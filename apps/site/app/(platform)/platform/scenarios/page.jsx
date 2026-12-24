@@ -126,6 +126,18 @@ export default function ScenariosPage() {
           The <a href={`${SOURCE}/tree/main/simulations`}>simulations folder</a> holds the data extracts, the models and
           their tests. The same input always gives the same result.
         </p>
+        <h3>Review</h3>
+        <p>
+          This claim was reviewed under the Solo-Operator Addendum
+          (<a href={`${SOURCE}/blob/main/protocol/rfcs/0005-solo-operator-governance-override.md`}>RFC-0005</a>): the
+          project currently has one active maintainer, so no independent two-person governance review (as GOVERNANCE.md
+          normally requires) has occurred. The evidence linked below is real and current as of the review date; the
+          review itself is self-review only.
+        </p>
+        <p>
+          Evidence and review date:{' '}
+          <a href={`${SOURCE}/blob/main/protocol/docs/governance/scenario-claims.md`}>claim record</a>.
+        </p>
       </section>
     </div>
   );
