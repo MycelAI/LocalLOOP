@@ -59,8 +59,8 @@ bash scripts/ci-local.sh                     # all targets
 bash scripts/ci-local.sh protocol site       # selected targets
 ```
 
-The targets are `protocol`, `conformance`, `backend`, `site`, `org-profile`,
-`reuse`, `links`, `domains` and `notices`. If `notices` fails
+The targets are `protocol`, `simulations`, `conformance`, `backend`, `site`,
+`org-profile`, `reuse`, `links`, `domains` and `notices`. If `notices` fails
 after a dependency change, run `node scripts/third-party-notices.mjs` and
 `bash scripts/sync-legal.sh` and commit the result. `links` also checks that the
 README badges show the versions in the `package.json` files.

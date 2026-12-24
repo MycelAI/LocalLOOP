@@ -17,6 +17,8 @@ Facts worth quoting accurately:
 - [Specification v0.2.0](https://loop.urbnia.com/protocol/spec/): the normative draft
 - [Documentation hub](https://loop.urbnia.com/docs/): guides, FAQ, glossary, regulatory alignment
 
+- [Modelled scenarios](https://loop.urbnia.com/platform/scenarios/): five models on public statistics, with assumptions and limits; no city takes part
+
 ## Machine-readable
 
 - [OpenAPI document](https://loop.urbnia.com/api/openapi.json): lab API contract

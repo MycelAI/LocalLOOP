@@ -1,0 +1,35 @@
+// SPDX-FileCopyrightText: 2025-2026 Alphin Tom / Mycel UG (haftungsbeschränkt)
+// SPDX-License-Identifier: MIT
+
+import { test, expect } from '@playwright/test';
+import data from '../../app/data/scenarios.json' with { type: 'json' };
+
+test.describe('scenarios page without JavaScript', () => {
+  test.use({ javaScriptEnabled: false });
+
+  test('shows five described charts and the findings as exported', async ({ page }) => {
+    await page.goto('/platform/scenarios/');
+    await expect(page.locator('main .status-notice')).toContainText('Lab demo only. No city takes part.');
+
+    const charts = page.locator('svg.scenario-chart');
+    await expect(charts).toHaveCount(5);
+    for (const chart of await charts.all()) await expect(chart).toHaveAttribute('aria-label', /table below/);
+
+    expect(data.scenarios).toHaveLength(5);
+    for (const { id, finding, limits, assumptions } of data.scenarios) {
+      await expect(page.locator(`[data-scenario-finding="${id}"]`)).toHaveText(finding);
+      const section = page.locator(`#${id}`);
+      await expect(section).toContainText(limits[0]);
+      const open = assumptions.filter((a: { no_source: boolean }) => a.no_source);
+      await expect(section.locator('.scenario-factors li')).toHaveCount(open.length);
+      await expect(section.locator('.scenario-factors')).toBeVisible();
+    }
+  });
+});
+
+test('charts and tables stay inside a phone screen', async ({ page }) => {
+  await page.setViewportSize({ width: 360, height: 780 });
+  await page.goto('/platform/scenarios/');
+  const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+  expect(overflow).toBeLessThanOrEqual(0);
+});

@@ -1,0 +1,2674 @@
+{
+  "assumptions": [
+    {
+      "name": "building-structural: component mass, kg per m2 floor area",
+      "range": [
+        20,
+        150
+      ],
+      "value": 60,
+      "why": "Placeholder set by the authors for steel beams, timber beams, facade panels. No open source for this factor was found, and the statistics contain no tonnages."
+    },
+    {
+      "name": "building-fixture: component mass, kg per m2 floor area",
+      "range": [
+        10,
+        50
+      ],
+      "value": 25,
+      "why": "Placeholder set by the authors for doors, windows, raised floors, sanitary ware. No open source for this factor was found, and the statistics contain no tonnages."
+    },
+    {
+      "name": "building-hvac: component mass, kg per m2 floor area",
+      "range": [
+        3,
+        20
+      ],
+      "value": 8,
+      "why": "Placeholder set by the authors for radiators, air handling units, ducts. No open source for this factor was found, and the statistics contain no tonnages."
+    },
+    {
+      "name": "building-electrical: component mass, kg per m2 floor area",
+      "range": [
+        1,
+        10
+      ],
+      "value": 4,
+      "why": "Placeholder set by the authors for luminaires, cable trays, distribution boards. No open source for this factor was found, and the statistics contain no tonnages."
+    },
+    {
+      "name": "building-structural: recoverable share",
+      "range": [
+        0.01,
+        0.15
+      ],
+      "value": 0.05,
+      "why": "Placeholder set by the authors: part of the component mass that could be removed intact. No open source was found."
+    },
+    {
+      "name": "building-fixture: recoverable share",
+      "range": [
+        0.05,
+        0.4
+      ],
+      "value": 0.2,
+      "why": "Placeholder set by the authors: part of the component mass that could be removed intact. No open source was found."
+    },
+    {
+      "name": "building-hvac: recoverable share",
+      "range": [
+        0.02,
+        0.25
+      ],
+      "value": 0.1,
+      "why": "Placeholder set by the authors: part of the component mass that could be removed intact. No open source was found."
+    },
+    {
+      "name": "building-electrical: recoverable share",
+      "range": [
+        0.05,
+        0.3
+      ],
+      "value": 0.15,
+      "why": "Placeholder set by the authors: part of the component mass that could be removed intact. No open source was found."
+    },
+    {
+      "name": "lead time: days between publishing the offer and demolition",
+      "range": [
+        14,
+        365
+      ],
+      "value": [
+        14,
+        21,
+        91,
+        182,
+        365
+      ],
+      "why": "The question under test. 21 days is the minimum in the EU proposal COM(2026) 1162; the others are round comparison points, not observed practice."
+    },
+    {
+      "name": "shortest order lead of a builder, days",
+      "range": [
+        0,
+        90
+      ],
+      "value": 30,
+      "why": "Synthetic. A builder must fix the part this many days before installing it. This assumption creates the value of early visibility."
+    },
+    {
+      "name": "longest order lead of a builder, days",
+      "range": [
+        60,
+        540
+      ],
+      "value": 270,
+      "why": "Synthetic. Order leads are spread evenly between the shortest and the longest value."
+    },
+    {
+      "name": "storage after demolition, days",
+      "range": [
+        7,
+        180
+      ],
+      "value": 30,
+      "why": "Synthetic. Storage replaces part of the lead time, but its cost is not modelled."
+    },
+    {
+      "name": "share of new housing projects open to used parts",
+      "range": [
+        0.02,
+        0.3
+      ],
+      "value": 0.1,
+      "why": "Synthetic. No data on willingness was found."
+    },
+    {
+      "name": "chance that one lot technically fits one project",
+      "range": [
+        0.05,
+        0.5
+      ],
+      "value": 0.2,
+      "why": "Synthetic. Stands for dimensions, fire and sound rules, and proof of performance."
+    },
+    {
+      "name": "demolition and installation dates",
+      "range": [
+        1,
+        40
+      ],
+      "value": "uniform over one circular synthetic year, seeds 1 to 40",
+      "why": "Synthetic. The statistics give only yearly totals. The range lists the seeds; the spread over the seeds is reported as p05 and p95."
+    },
+    {
+      "name": "size of single buildings",
+      "range": [
+        0.1,
+        3.1
+      ],
+      "value": "skewed synthetic split of the published area",
+      "why": "Synthetic. The range is the relative weight of one building. Only totals are published. The split always adds up to the published building count and floor area."
+    },
+    {
+      "name": "floor area of new dwellings",
+      "range": [
+        1,
+        1
+      ],
+      "value": "the city average for every dwelling",
+      "why": "Living area is published only as one total per city, so houses and flats get the same area per dwelling (about 65 m2 in Berlin, 75 m2 in Hamburg). This understates houses and overstates flats, and it decides which lots fit which project."
+    },
+    {
+      "name": "how much of a project one lot may cover",
+      "range": [
+        1,
+        1
+      ],
+      "value": 1,
+      "why": "One lot may cover up to the whole need of a project in its category, with the same kg per m2 in the old and the new building. A project takes at most one lot per category. The first point favours matching, the second limits it."
+    },
+    {
+      "name": "lots are not split",
+      "range": [
+        1,
+        1
+      ],
+      "value": 1,
+      "why": "One offer per building and category goes to one buyer: section 3.6.1 allows one active Match per Offer, and a Match has no quantity field."
+    }
+  ],
+  "finding": "In 2025 at least 263 buildings or parts of buildings were removed in Berlin and Hamburg, but the statistics do not say what reusable parts they held. With our unsourced placeholder factors it is about 2,100 t, and our own ranges run from about 200 to 11,400 t, so the first benefit of a shared inventory would be to replace a guess. In a model with invented dates and the best possible matching, about 3 percent of that mass finds a buyer in its own city when offers appear 3 weeks before demolition (the minimum in an EU proposal that is not law), against 20 percent at 3 months and 49 percent at 12 months. This gain comes from our assumption that builders order 1 to 9 months ahead, not from LOOP: if they order within 2 months, 3 weeks of notice already gives 35 percent, and any public register with the same notice would do as well. LOOP also has a gap: it has no material category for concrete, bricks, asphalt or soil, so about 61.7 of the 61.9 million tonnes that German rubble plants took in during 2024 fit none, although most of the plants' output already leaves as products and is not spare supply.",
+  "id": "construction-loop",
+  "inputs": [
+    {
+      "attribution": "© Statistisches Bundesamt (Destatis), 2026; dl-de/by-2-0 (www.govdata.de/dl-de/by-2-0); table 31141-0006; data changed",
+      "changes": "Kept the four top-level owner groups only (the five sub-groups of 'Unternehmen' are dropped, they repeat their parent). '-' (nil) became 0; '.' (suppressed) became null. Column names translated.",
+      "fixture": "fixtures/construction-loop/removals-2025.json",
+      "licence": "dl-de/by-2-0 (https://www.govdata.de/dl-de/by-2-0)",
+      "name": "Building removals by Land",
+      "publisher": "Statistisches Bundesamt (Destatis)",
+      "retrieved": "2026-12-23",
+      "source_sha256": "ff9c96bf0476307f85f819c20ffb5ba00dd47afe7c53816cd270e143ee447284",
+      "table": "31141-0006",
+      "url": "https://genesis.destatis.de/genesisWS/downloads/00/tables/31141-0006_00.csv",
+      "year": 2025
+    },
+    {
+      "attribution": "© Statistische Ämter des Bundes und der Länder, Deutschland, 2026; dl-de/by-2-0 (www.govdata.de/dl-de/by-2-0); table 31111-01-02-4; data changed",
+      "changes": "Kept Germany and the 16 Länder; dropped all Kreis rows. Decimal commas converted, column names translated.",
+      "fixture": "fixtures/construction-loop/permits-2025.json",
+      "licence": "dl-de/by-2-0 (https://www.govdata.de/dl-de/by-2-0)",
+      "name": "Building permits, new residential buildings",
+      "publisher": "Statistische Ämter des Bundes und der Länder (Regionaldatenbank Deutschland)",
+      "retrieved": "2026-12-23",
+      "source_sha256": "6268bbb5c28dd514b85f6701bd71ed1fb93f9d1065125167778edc1a47a57516",
+      "table": "31111-01-02-4",
+      "url": "https://www.regionalstatistik.de/genesisws/downloader/00/tables/31111-01-02-4_00.csv",
+      "year": 2025
+    },
+    {
+      "attribution": "© Statistische Ämter des Bundes und der Länder, Deutschland, 2024; dl-de/by-2-0 (www.govdata.de/dl-de/by-2-0); table 31121-01-02-4; data changed",
+      "changes": "Kept Germany and the 16 Länder; dropped all Kreis rows. Decimal commas converted, column names translated.",
+      "fixture": "fixtures/construction-loop/completions-2023.json",
+      "licence": "dl-de/by-2-0 (https://www.govdata.de/dl-de/by-2-0)",
+      "name": "Building completions, new residential buildings",
+      "publisher": "Statistische Ämter des Bundes und der Länder (Regionaldatenbank Deutschland)",
+      "retrieved": "2026-12-23",
+      "source_sha256": "71836c2ad9d9040828dd24d9e2c2ebd86d973931aeab677ea0effd2a647ad738",
+      "table": "31121-01-02-4",
+      "url": "https://www.regionalstatistik.de/genesisws/downloader/00/tables/31121-01-02-4_00.csv",
+      "year": 2023
+    },
+    {
+      "attribution": "© Statistisches Bundesamt (Destatis), 2026; dl-de/by-2-0 (www.govdata.de/dl-de/by-2-0); table 32141-0002; data changed",
+      "changes": "Kept rows with a reported input or output. Dropped EAV-99 (hazardous total, already contained in the chapters). Chapter rows and sub-codes are kept in separate lists. '-' became 0. Decimal commas converted.",
+      "fixture": "fixtures/construction-loop/mineral-processing-ewc-2024.json",
+      "licence": "dl-de/by-2-0 (https://www.govdata.de/dl-de/by-2-0)",
+      "name": "Rubble-processing plants by waste code",
+      "publisher": "Statistisches Bundesamt (Destatis)",
+      "retrieved": "2026-12-23",
+      "source_sha256": "223c70d6566c6e95dce55d8ddb919f1d26930f54d38d1260beaad57e6b731d5f",
+      "table": "32141-0002",
+      "url": "https://genesis.destatis.de/genesisWS/downloads/00/tables/32141-0002_00.csv",
+      "year": 2024
+    },
+    {
+      "attribution": "© Statistisches Bundesamt (Destatis), 2026; dl-de/by-2-0 (www.govdata.de/dl-de/by-2-0); table 32141-0004; data changed",
+      "changes": "Kept plants, input and output of the rubble-processing plants; dropped the capacity and asphalt-plant columns. Decimal commas converted.",
+      "fixture": "fixtures/construction-loop/mineral-processing-laender-2024.json",
+      "licence": "dl-de/by-2-0 (https://www.govdata.de/dl-de/by-2-0)",
+      "name": "Rubble-processing plants by Land",
+      "publisher": "Statistisches Bundesamt (Destatis)",
+      "retrieved": "2026-12-23",
+      "source_sha256": "ab303b2438ec2873e3d6b335b49529f7129cf135ff16281b482b6fd9dce7d465",
+      "table": "32141-0004",
+      "url": "https://genesis.destatis.de/genesisWS/downloads/00/tables/32141-0004_00.csv",
+      "year": 2024
+    }
+  ],
+  "limits": [
+    "No city or company takes part. Dates, building sizes, order leads, willingness and fit are synthetic; only building counts and floor areas are published figures.",
+    "The scenario does not show that LOOP raises reuse. The effect of early publication is assumed through the order lead, and any register with the same lead time would show the same effect.",
+    "The kg per m2 factors and recoverable shares are placeholders without a source. The tonnages show sensitivity, not a forecast.",
+    "The matching picks the best possible assignment with full knowledge. Real matching would find less. Price, dismantling cost, storage cost, transport, liability and testing are not modelled.",
+    "At 12 months of notice the matched share runs from 1 percent to 90 percent when all four matching assumptions sit at their low or high end. At the high end, earlier publication brings no gain at all. Storing parts for 6 months would lift the 3-week case to 62 percent, at a cost not modelled.",
+    "Pooling both cities raises the matched share only because every lot then has more possible buyers. Distance and transport cost between Berlin and Hamburg count as zero, so this is not evidence for long-distance reuse.",
+    "Demand covers permits for new residential buildings only, while most of the removed floor area in both cities is non-residential. A permit is not a purchase decision, and its year is not the year of installation.",
+    "Removals are lower bounds: suppressed cells count as zero, and floor areas are rounded to 1,000 m2 per cell. The table counts buildings and parts of buildings together and gives no cause, so an entry need not be a whole building or a demolition. The model treats each one as a demolished building.",
+    "Completions are from 2023 and permits from 2025. They are listed separately and must not be read as one flow or as a ratio.",
+    "The comparison of removed and permitted floor area sets usable plus living area against living area only. It is a scale, not a balance.",
+    "Mineral processing figures are for 2024 and for the location of the plant, not the origin of the waste. They include road and soil works. They must not be divided by the 2025 component figures. Processed tonnage is not tradeable surplus.",
+    "The suggested mineral-* names are an idea for an RFC. They are not part of LOOP v0.2.0. Waste codes describe the source stream and do not show whether a load is suitable for reuse.",
+    "Two Destatis tables differ slightly in the total input (61,911.4 and 61,911.9 thousand t), and about 160 thousand t cannot be assigned to a listed waste code.",
+    "The cap on buildings above 1,000 m2 covers only entries with published figures; suppressed entries could add more. It uses single entries. The proposed threshold refers to the affected floor area of the works, which may join several buildings."
+  ],
+  "payloads": [
+    {
+      "@context": "https://loop.urbnia.com/projects/loop-protocol/contexts/loop-v0.2.0.jsonld",
+      "@type": "ProductDNA",
+      "available_from": "2027-07-09T08:00:00Z",
+      "condition": "fair",
+      "current_city": "DEMO Hamburg",
+      "expires": "2027-08-08T08:00:00Z",
+      "functional_status": "untested",
+      "id": "PRD-DE-HAM-2027-FIXTURE-DDE026",
+      "lifecycle_stage": "in-use",
+      "metadata": {
+        "floor_area_m2": 6332,
+        "inventory_published_at": "2027-01-08T08:00:00Z",
+        "label": "modelled scenario, lab demo only",
+        "scenario": "construction-loop",
+        "synthetic": true
+      },
+      "name": "Interior doors, windows and sanitary ware (demo lot)",
+      "origin_city": "DEMO Hamburg",
+      "product_category": "building-fixture",
+      "quantity": {
+        "unit": "kg",
+        "value": 31658
+      },
+      "reuse_potential": "Synthetic inventory entry. Mass = floor area x assumed kg/m2 x assumed recoverable share; no real building is described.",
+      "schema_version": "0.2.0"
+    },
+    {
+      "@context": "https://loop.urbnia.com/projects/loop-protocol/contexts/loop-v0.2.0.jsonld",
+      "@type": "Offer",
+      "available_until": "2027-08-08T08:00:00Z",
+      "from_city": "DEMO Hamburg",
+      "id": "OFR-68240B-HAM",
+      "metadata": {
+        "label": "modelled scenario, lab demo only",
+        "scenario": "construction-loop",
+        "synthetic": true
+      },
+      "product_id": "PRD-DE-HAM-2027-FIXTURE-DDE026",
+      "quantity": {
+        "unit": "kg",
+        "value": 31658
+      },
+      "schema_version": "0.2.0",
+      "status": "reserved",
+      "terms": "Whole lot, collection after dismantling. Demo data.",
+      "to_city": "DEMO Berlin"
+    },
+    {
+      "@context": "https://loop.urbnia.com/projects/loop-protocol/contexts/loop-v0.2.0.jsonld",
+      "@type": "Match",
+      "from_city": "DEMO Hamburg",
+      "id": "MCH-5E74C8-DEMO",
+      "matched_at": "2027-06-05T12:00:00Z",
+      "metadata": {
+        "label": "modelled scenario, lab demo only",
+        "scenario": "construction-loop",
+        "synthetic": true
+      },
+      "offer_id": "OFR-68240B-HAM",
+      "product_id": "PRD-DE-HAM-2027-FIXTURE-DDE026",
+      "schema_version": "0.2.0",
+      "status": "accepted",
+      "to_city": "DEMO Berlin"
+    },
+    {
+      "@context": "https://loop.urbnia.com/projects/loop-protocol/contexts/loop-v0.2.0.jsonld",
+      "@type": "Transfer",
+      "handoff_at": "2027-07-22T08:00:00Z",
+      "id": "TRF-E71038-DEMO",
+      "match_id": "MCH-5E74C8-DEMO",
+      "metadata": {
+        "label": "modelled scenario, lab demo only",
+        "scenario": "construction-loop",
+        "synthetic": true
+      },
+      "product_id": "PRD-DE-HAM-2027-FIXTURE-DDE026",
+      "route": {
+        "from_city": "DEMO Hamburg",
+        "mode": "road",
+        "to_city": "DEMO Berlin"
+      },
+      "schema_version": "0.2.0",
+      "status": "scheduled"
+    },
+    {
+      "@context": "https://loop.urbnia.com/projects/loop-protocol/contexts/loop-v0.2.0.jsonld",
+      "@type": "ProductDNA",
+      "available_from": "2027-07-11T08:00:00Z",
+      "condition": "fair",
+      "current_city": "DEMO Hamburg",
+      "expires": "2027-08-10T08:00:00Z",
+      "functional_status": "untested",
+      "id": "PRD-DE-HAM-2027-BEAM-528225",
+      "lifecycle_stage": "in-use",
+      "metadata": {
+        "floor_area_m2": 450,
+        "inventory_published_at": "2027-01-10T08:00:00Z",
+        "label": "modelled scenario, lab demo only",
+        "scenario": "construction-loop",
+        "synthetic": true
+      },
+      "name": "Steel and timber beams (demo lot)",
+      "origin_city": "DEMO Hamburg",
+      "product_category": "building-structural",
+      "quantity": {
+        "unit": "kg",
+        "value": 1348
+      },
+      "reuse_potential": "Synthetic inventory entry. Mass = floor area x assumed kg/m2 x assumed recoverable share; no real building is described.",
+      "schema_version": "0.2.0"
+    },
+    {
+      "@context": "https://loop.urbnia.com/projects/loop-protocol/contexts/loop-v0.2.0.jsonld",
+      "@type": "Offer",
+      "available_until": "2027-08-10T08:00:00Z",
+      "from_city": "DEMO Hamburg",
+      "id": "OFR-403455-HAM",
+      "metadata": {
+        "label": "modelled scenario, lab demo only",
+        "scenario": "construction-loop",
+        "synthetic": true
+      },
+      "product_id": "PRD-DE-HAM-2027-BEAM-528225",
+      "quantity": {
+        "unit": "kg",
+        "value": 1348
+      },
+      "schema_version": "0.2.0",
+      "status": "open",
+      "terms": "Whole lot, collection after dismantling. Demo data.",
+      "to_city": "any"
+    }
+  ],
+  "question": "What would a pre-demolition inventory shared as LOOP ProductDNA offers make visible in Berlin and Hamburg, and how much does the reusable mass depend on assumptions?",
+  "regulation": [
+    {
+      "instrument": "Circular Economy Act, Commission proposal COM(2026) 1162, 2026/0399(COD)",
+      "relevance": "As proposed, clients of large construction works (generally at least 1,000 m2 of affected floor area) would upload pre-demolition audits to national digital platforms at least three weeks before works start. The data would be public, machine-readable and searchable until six months after the estimated completion. The duty for demolition would start three years after entry into force. In this model three weeks is too short for most orders, but only because we assume that builders order 1 to 9 months ahead.",
+      "source_url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:52026PC1162",
+      "status_today": "Proposal of 15 December 2026, not law."
+    },
+    {
+      "instrument": "Ersatzbaustoffverordnung (EBV), section 25",
+      "relevance": "A signed delivery note must travel with mineral substitute building materials (material and class, waste code, testing body, tonnes, date). It may be omitted for certain low-risk classes up to 200 t in total. A LOOP record could supplement the signed note but not replace it, and LOOP has no category for these materials.",
+      "source_url": "https://www.gesetze-im-internet.de/ersatzbaustoffv/__25.html",
+      "status_today": "In force since 1 August 2023, last technical change of 19 November 2026. A wider amendment is only a ministry draft of July 2026."
+    },
+    {
+      "instrument": "Construction Products Regulation (EU) 2024/3110",
+      "relevance": "The regulation covers construction products, including used products. A ProductDNA record does not show that a used part may be placed on the market or installed. Whether a reuse operator has the duties of a manufacturer was not checked.",
+      "source_url": "https://eur-lex.europa.eu/eli/reg/2024/3110/oj/eng",
+      "status_today": "Applies generally since 8 January 2026. No delegated act for the construction passport system (Article 75) was found; the Commission indicates Q2 2027."
+    }
+  ],
+  "results": {
+    "derived": {
+      "audit_threshold_1000m2": [
+        {
+          "building": "residential",
+          "buildings_at_least": 76,
+          "land": "Berlin",
+          "max_buildings_of_1000m2_or_more": 14,
+          "max_share_of_buildings": 0.184,
+          "mean_floor_area_m2": 145
+        },
+        {
+          "building": "non_residential",
+          "buildings_at_least": 83,
+          "land": "Berlin",
+          "max_buildings_of_1000m2_or_more": 83,
+          "max_share_of_buildings": 1,
+          "mean_floor_area_m2": 1036
+        },
+        {
+          "building": "residential",
+          "buildings_at_least": 50,
+          "land": "Hamburg",
+          "max_buildings_of_1000m2_or_more": 18,
+          "max_share_of_buildings": 0.36,
+          "mean_floor_area_m2": 320
+        },
+        {
+          "building": "non_residential",
+          "buildings_at_least": 54,
+          "land": "Hamburg",
+          "max_buildings_of_1000m2_or_more": 54,
+          "max_share_of_buildings": 1,
+          "mean_floor_area_m2": 2093
+        },
+        {
+          "building": "residential",
+          "buildings_at_least": 3567,
+          "land": "Sum of 16 Länder",
+          "max_buildings_of_1000m2_or_more": 1040,
+          "max_share_of_buildings": 0.292,
+          "mean_floor_area_m2": 276
+        },
+        {
+          "building": "non_residential",
+          "buildings_at_least": 6868,
+          "land": "Sum of 16 Länder",
+          "max_buildings_of_1000m2_or_more": 4433,
+          "max_share_of_buildings": 0.645,
+          "mean_floor_area_m2": 637
+        }
+      ],
+      "category_gap_2024": {
+        "chapter_total_kt": 61911.4,
+        "codes": [
+          {
+            "ewc_code": "17 01 01",
+            "existing_category": null,
+            "hazardous": false,
+            "input_kt": 19852.6,
+            "label": "concrete",
+            "national_code": "170101",
+            "suggested_category": "mineral-concrete"
+          },
+          {
+            "ewc_code": "17 01 07",
+            "existing_category": null,
+            "hazardous": false,
+            "input_kt": 13646.5,
+            "label": "mixtures of concrete, bricks, tiles",
+            "national_code": "170107",
+            "suggested_category": "mineral-mixed"
+          },
+          {
+            "ewc_code": "17 03 02",
+            "existing_category": null,
+            "hazardous": false,
+            "input_kt": 11169.2,
+            "label": "bituminous mixtures (asphalt)",
+            "national_code": "170302",
+            "suggested_category": "mineral-asphalt"
+          },
+          {
+            "ewc_code": "17 05 04",
+            "existing_category": null,
+            "hazardous": false,
+            "input_kt": 10902.5,
+            "label": "soil and stones",
+            "national_code": "170504",
+            "suggested_category": "mineral-soil"
+          },
+          {
+            "ewc_code": "17 01 02",
+            "existing_category": null,
+            "hazardous": false,
+            "input_kt": 2673,
+            "label": "bricks",
+            "national_code": "170102",
+            "suggested_category": "mineral-masonry"
+          },
+          {
+            "ewc_code": "17 05 08",
+            "existing_category": null,
+            "hazardous": false,
+            "input_kt": 1591.4,
+            "label": "track ballast",
+            "national_code": "170508",
+            "suggested_category": "mineral-ballast"
+          },
+          {
+            "ewc_code": "17 03 01",
+            "existing_category": null,
+            "hazardous": true,
+            "input_kt": 703.9,
+            "label": "coal-tar bituminous mixtures (hazardous)",
+            "national_code": "170301",
+            "suggested_category": null
+          },
+          {
+            "ewc_code": "19 01 12",
+            "existing_category": null,
+            "hazardous": false,
+            "input_kt": 251.8,
+            "label": "incineration bottom ash and slag",
+            "national_code": "190112",
+            "suggested_category": null
+          },
+          {
+            "ewc_code": "17 01 03",
+            "existing_category": null,
+            "hazardous": false,
+            "input_kt": 230.1,
+            "label": "tiles and ceramics",
+            "national_code": "170103",
+            "suggested_category": "mineral-masonry"
+          },
+          {
+            "ewc_code": "19 12 09",
+            "existing_category": null,
+            "hazardous": false,
+            "input_kt": 180.4,
+            "label": "minerals (sand, stones) from sorting",
+            "national_code": "19120900",
+            "suggested_category": null
+          },
+          {
+            "ewc_code": "17 09 04",
+            "existing_category": null,
+            "hazardous": false,
+            "input_kt": 116,
+            "label": "mixed construction and demolition waste",
+            "national_code": "170904",
+            "suggested_category": null
+          },
+          {
+            "ewc_code": "17 05 03",
+            "existing_category": null,
+            "hazardous": true,
+            "input_kt": 95.1,
+            "label": "soil and stones (hazardous)",
+            "national_code": "170503",
+            "suggested_category": null
+          },
+          {
+            "ewc_code": "20 03 03",
+            "existing_category": null,
+            "hazardous": false,
+            "input_kt": 90.8,
+            "label": "street sweepings",
+            "national_code": "200303",
+            "suggested_category": null
+          },
+          {
+            "ewc_code": "17 05 06",
+            "existing_category": null,
+            "hazardous": false,
+            "input_kt": 33.1,
+            "label": "dredging spoil",
+            "national_code": "170506",
+            "suggested_category": null
+          },
+          {
+            "ewc_code": "10 01 01",
+            "existing_category": null,
+            "hazardous": false,
+            "input_kt": 30.5,
+            "label": "bottom ash, slag and boiler dust",
+            "national_code": "100101",
+            "suggested_category": null
+          },
+          {
+            "ewc_code": "17 05 07",
+            "existing_category": null,
+            "hazardous": true,
+            "input_kt": 26.5,
+            "label": "track ballast (hazardous)",
+            "national_code": "170507",
+            "suggested_category": null
+          },
+          {
+            "ewc_code": "17 08 02",
+            "existing_category": null,
+            "hazardous": false,
+            "input_kt": 22.2,
+            "label": "gypsum-based construction materials",
+            "national_code": "170802",
+            "suggested_category": null
+          },
+          {
+            "ewc_code": "17 02 01",
+            "existing_category": "organic-wood",
+            "hazardous": false,
+            "input_kt": 22.1,
+            "label": "wood",
+            "national_code": "170201",
+            "suggested_category": null
+          },
+          {
+            "ewc_code": "10 09 03",
+            "existing_category": null,
+            "hazardous": false,
+            "input_kt": 21.9,
+            "label": "furnace slag (iron and steel casting)",
+            "national_code": "100903",
+            "suggested_category": null
+          },
+          {
+            "ewc_code": "10 13 14",
+            "existing_category": null,
+            "hazardous": false,
+            "input_kt": 18,
+            "label": "waste concrete and concrete sludge",
+            "national_code": "101314",
+            "suggested_category": "mineral-concrete"
+          },
+          {
+            "ewc_code": "20 02 01",
+            "existing_category": "organic-garden",
+            "hazardous": false,
+            "input_kt": 12.9,
+            "label": "biodegradable garden and park waste",
+            "national_code": "200201",
+            "suggested_category": null
+          },
+          {
+            "ewc_code": "10 10 06",
+            "existing_category": null,
+            "hazardous": false,
+            "input_kt": 10.5,
+            "label": "unused casting moulds and sands",
+            "national_code": "101006",
+            "suggested_category": null
+          },
+          {
+            "ewc_code": "17 01 06",
+            "existing_category": null,
+            "hazardous": true,
+            "input_kt": 10.3,
+            "label": "concrete, brick, tile mixtures (hazardous)",
+            "national_code": "170106",
+            "suggested_category": null
+          },
+          {
+            "ewc_code": "20 02 02",
+            "existing_category": null,
+            "hazardous": false,
+            "input_kt": 10.2,
+            "label": "soil and stones (municipal)",
+            "national_code": "200202",
+            "suggested_category": "mineral-soil"
+          },
+          {
+            "ewc_code": "19 12 02",
+            "existing_category": "metal-steel",
+            "hazardous": false,
+            "input_kt": 6.6,
+            "label": "ferrous metal from sorting",
+            "national_code": "191202",
+            "suggested_category": null
+          },
+          {
+            "ewc_code": "16 11 06",
+            "existing_category": null,
+            "hazardous": false,
+            "input_kt": 5.2,
+            "label": "refractories, non-metallurgical",
+            "national_code": "161106",
+            "suggested_category": null
+          },
+          {
+            "ewc_code": "17 03 03",
+            "existing_category": null,
+            "hazardous": true,
+            "input_kt": 5.1,
+            "label": "coal tar products (hazardous)",
+            "national_code": "170303",
+            "suggested_category": null
+          },
+          {
+            "ewc_code": "10 09 08",
+            "existing_category": null,
+            "hazardous": false,
+            "input_kt": 4.9,
+            "label": "used casting moulds and sands",
+            "national_code": "100908",
+            "suggested_category": null
+          },
+          {
+            "ewc_code": "20 03 06",
+            "existing_category": null,
+            "hazardous": false,
+            "input_kt": 2.8,
+            "label": "sewer cleaning waste",
+            "national_code": "200306",
+            "suggested_category": null
+          },
+          {
+            "ewc_code": "17 02 04",
+            "existing_category": null,
+            "hazardous": true,
+            "input_kt": 1.6,
+            "label": "glass, plastic, wood (hazardous)",
+            "national_code": "170204",
+            "suggested_category": null
+          },
+          {
+            "ewc_code": "19 12 12",
+            "existing_category": null,
+            "hazardous": false,
+            "input_kt": 1.1,
+            "label": "other sorting residues",
+            "national_code": "191212",
+            "suggested_category": null
+          },
+          {
+            "ewc_code": "01 04 13",
+            "existing_category": null,
+            "hazardous": false,
+            "input_kt": 1,
+            "label": "waste from stone cutting",
+            "national_code": "010413",
+            "suggested_category": null
+          },
+          {
+            "ewc_code": "17 04 05",
+            "existing_category": "metal-steel",
+            "hazardous": false,
+            "input_kt": 0.4,
+            "label": "iron and steel",
+            "national_code": "170405",
+            "suggested_category": null
+          },
+          {
+            "ewc_code": "17 02 02",
+            "existing_category": "glass-mixed",
+            "hazardous": false,
+            "input_kt": 0.3,
+            "label": "glass",
+            "national_code": "170202",
+            "suggested_category": null
+          },
+          {
+            "ewc_code": "17 06 05",
+            "existing_category": null,
+            "hazardous": true,
+            "input_kt": 0.3,
+            "label": "asbestos construction materials (hazardous)",
+            "national_code": "170605",
+            "suggested_category": null
+          },
+          {
+            "ewc_code": "17 06 03",
+            "existing_category": null,
+            "hazardous": true,
+            "input_kt": 0.1,
+            "label": "other insulation (hazardous)",
+            "national_code": "170603",
+            "suggested_category": null
+          },
+          {
+            "ewc_code": "19 12 05",
+            "existing_category": "glass-mixed",
+            "hazardous": false,
+            "input_kt": 0.1,
+            "label": "glass from sorting",
+            "national_code": "19120500",
+            "suggested_category": null
+          }
+        ],
+        "hazardous_without_category_kt": 842.9,
+        "listed_codes_kt": 61751,
+        "not_attributable_to_a_listed_code_kt": 160.4,
+        "share_covered_if_suggested_categories_existed": 0.9738,
+        "suggested_categories_kt": {
+          "mineral-asphalt": 11169.2,
+          "mineral-ballast": 1591.4,
+          "mineral-concrete": 19870.6,
+          "mineral-masonry": 2903.1,
+          "mineral-mixed": 13646.5,
+          "mineral-soil": 10912.7
+        },
+        "with_existing_category_kt": 42.4,
+        "without_category_kt": 61708.6,
+        "without_category_share_of_listed": 0.9993
+      },
+      "recycled_products_2024_total_kt": 53245.2,
+      "removals_2025_by_land": [
+        {
+          "buildings_at_least": 313,
+          "floor_area_1000m2_at_least": 121,
+          "land": "Schleswig-Holstein",
+          "non_residential": {
+            "buildings_at_least": 225,
+            "floor_area_1000m2_at_least": 102,
+            "rounding_1000m2": 3.5,
+            "suppressed_cells": 2
+          },
+          "permitted_living_1000m2": 786.1,
+          "removed_to_permitted_area": 0.154,
+          "residential": {
+            "buildings_at_least": 88,
+            "floor_area_1000m2_at_least": 19,
+            "rounding_1000m2": 4,
+            "suppressed_cells": 0
+          },
+          "rounding_1000m2": 7.5,
+          "suppressed_cells": 2
+        },
+        {
+          "buildings_at_least": 104,
+          "floor_area_1000m2_at_least": 129,
+          "land": "Hamburg",
+          "non_residential": {
+            "buildings_at_least": 54,
+            "floor_area_1000m2_at_least": 113,
+            "rounding_1000m2": 3.5,
+            "suppressed_cells": 2
+          },
+          "permitted_living_1000m2": 461.3,
+          "removed_to_permitted_area": 0.28,
+          "residential": {
+            "buildings_at_least": 50,
+            "floor_area_1000m2_at_least": 16,
+            "rounding_1000m2": 2.5,
+            "suppressed_cells": 5
+          },
+          "rounding_1000m2": 6,
+          "suppressed_cells": 7
+        },
+        {
+          "buildings_at_least": 483,
+          "floor_area_1000m2_at_least": 140,
+          "land": "Niedersachsen",
+          "non_residential": {
+            "buildings_at_least": 350,
+            "floor_area_1000m2_at_least": 111,
+            "rounding_1000m2": 4,
+            "suppressed_cells": 0
+          },
+          "permitted_living_1000m2": 1720.8,
+          "removed_to_permitted_area": 0.081,
+          "residential": {
+            "buildings_at_least": 133,
+            "floor_area_1000m2_at_least": 29,
+            "rounding_1000m2": 3.5,
+            "suppressed_cells": 2
+          },
+          "rounding_1000m2": 7.5,
+          "suppressed_cells": 2
+        },
+        {
+          "buildings_at_least": 14,
+          "floor_area_1000m2_at_least": 50,
+          "land": "Bremen",
+          "non_residential": {
+            "buildings_at_least": 10,
+            "floor_area_1000m2_at_least": 49,
+            "rounding_1000m2": 3,
+            "suppressed_cells": 4
+          },
+          "permitted_living_1000m2": 76.3,
+          "removed_to_permitted_area": 0.655,
+          "residential": {
+            "buildings_at_least": 4,
+            "floor_area_1000m2_at_least": 1,
+            "rounding_1000m2": 2,
+            "suppressed_cells": 6
+          },
+          "rounding_1000m2": 5,
+          "suppressed_cells": 10
+        },
+        {
+          "buildings_at_least": 1598,
+          "floor_area_1000m2_at_least": 1083,
+          "land": "Nordrhein-Westfalen",
+          "non_residential": {
+            "buildings_at_least": 1115,
+            "floor_area_1000m2_at_least": 935,
+            "rounding_1000m2": 4,
+            "suppressed_cells": 0
+          },
+          "permitted_living_1000m2": 3273.4,
+          "removed_to_permitted_area": 0.331,
+          "residential": {
+            "buildings_at_least": 483,
+            "floor_area_1000m2_at_least": 148,
+            "rounding_1000m2": 4,
+            "suppressed_cells": 0
+          },
+          "rounding_1000m2": 8,
+          "suppressed_cells": 0
+        },
+        {
+          "buildings_at_least": 1289,
+          "floor_area_1000m2_at_least": 573,
+          "land": "Hessen",
+          "non_residential": {
+            "buildings_at_least": 776,
+            "floor_area_1000m2_at_least": 453,
+            "rounding_1000m2": 4,
+            "suppressed_cells": 0
+          },
+          "permitted_living_1000m2": 1161.4,
+          "removed_to_permitted_area": 0.493,
+          "residential": {
+            "buildings_at_least": 513,
+            "floor_area_1000m2_at_least": 120,
+            "rounding_1000m2": 4,
+            "suppressed_cells": 0
+          },
+          "rounding_1000m2": 8,
+          "suppressed_cells": 0
+        },
+        {
+          "buildings_at_least": 486,
+          "floor_area_1000m2_at_least": 203,
+          "land": "Rheinland-Pfalz",
+          "non_residential": {
+            "buildings_at_least": 393,
+            "floor_area_1000m2_at_least": 178,
+            "rounding_1000m2": 4,
+            "suppressed_cells": 0
+          },
+          "permitted_living_1000m2": 1024.7,
+          "removed_to_permitted_area": 0.198,
+          "residential": {
+            "buildings_at_least": 93,
+            "floor_area_1000m2_at_least": 25,
+            "rounding_1000m2": 4,
+            "suppressed_cells": 0
+          },
+          "rounding_1000m2": 8,
+          "suppressed_cells": 0
+        },
+        {
+          "buildings_at_least": 1473,
+          "floor_area_1000m2_at_least": 702,
+          "land": "Baden-Württemberg",
+          "non_residential": {
+            "buildings_at_least": 969,
+            "floor_area_1000m2_at_least": 563,
+            "rounding_1000m2": 4,
+            "suppressed_cells": 0
+          },
+          "permitted_living_1000m2": 2241.3,
+          "removed_to_permitted_area": 0.313,
+          "residential": {
+            "buildings_at_least": 504,
+            "floor_area_1000m2_at_least": 139,
+            "rounding_1000m2": 4,
+            "suppressed_cells": 0
+          },
+          "rounding_1000m2": 8,
+          "suppressed_cells": 0
+        },
+        {
+          "buildings_at_least": 2040,
+          "floor_area_1000m2_at_least": 837,
+          "land": "Bayern",
+          "non_residential": {
+            "buildings_at_least": 1351,
+            "floor_area_1000m2_at_least": 682,
+            "rounding_1000m2": 4,
+            "suppressed_cells": 0
+          },
+          "permitted_living_1000m2": 4191.5,
+          "removed_to_permitted_area": 0.2,
+          "residential": {
+            "buildings_at_least": 689,
+            "floor_area_1000m2_at_least": 155,
+            "rounding_1000m2": 4,
+            "suppressed_cells": 0
+          },
+          "rounding_1000m2": 8,
+          "suppressed_cells": 0
+        },
+        {
+          "buildings_at_least": 131,
+          "floor_area_1000m2_at_least": 83,
+          "land": "Saarland",
+          "non_residential": {
+            "buildings_at_least": 86,
+            "floor_area_1000m2_at_least": 74,
+            "rounding_1000m2": 3.5,
+            "suppressed_cells": 2
+          },
+          "permitted_living_1000m2": 109.2,
+          "removed_to_permitted_area": 0.76,
+          "residential": {
+            "buildings_at_least": 45,
+            "floor_area_1000m2_at_least": 9,
+            "rounding_1000m2": 4,
+            "suppressed_cells": 0
+          },
+          "rounding_1000m2": 7.5,
+          "suppressed_cells": 2
+        },
+        {
+          "buildings_at_least": 159,
+          "floor_area_1000m2_at_least": 97,
+          "land": "Berlin",
+          "non_residential": {
+            "buildings_at_least": 83,
+            "floor_area_1000m2_at_least": 86,
+            "rounding_1000m2": 4,
+            "suppressed_cells": 0
+          },
+          "permitted_living_1000m2": 756.3,
+          "removed_to_permitted_area": 0.128,
+          "residential": {
+            "buildings_at_least": 76,
+            "floor_area_1000m2_at_least": 11,
+            "rounding_1000m2": 3,
+            "suppressed_cells": 3
+          },
+          "rounding_1000m2": 7,
+          "suppressed_cells": 3
+        },
+        {
+          "buildings_at_least": 567,
+          "floor_area_1000m2_at_least": 285,
+          "land": "Brandenburg",
+          "non_residential": {
+            "buildings_at_least": 337,
+            "floor_area_1000m2_at_least": 219,
+            "rounding_1000m2": 4,
+            "suppressed_cells": 0
+          },
+          "permitted_living_1000m2": 636.5,
+          "removed_to_permitted_area": 0.448,
+          "residential": {
+            "buildings_at_least": 230,
+            "floor_area_1000m2_at_least": 66,
+            "rounding_1000m2": 4,
+            "suppressed_cells": 0
+          },
+          "rounding_1000m2": 8,
+          "suppressed_cells": 0
+        },
+        {
+          "buildings_at_least": 231,
+          "floor_area_1000m2_at_least": 116,
+          "land": "Mecklenburg-Vorpommern",
+          "non_residential": {
+            "buildings_at_least": 154,
+            "floor_area_1000m2_at_least": 78,
+            "rounding_1000m2": 4,
+            "suppressed_cells": 0
+          },
+          "permitted_living_1000m2": 270.4,
+          "removed_to_permitted_area": 0.429,
+          "residential": {
+            "buildings_at_least": 77,
+            "floor_area_1000m2_at_least": 38,
+            "rounding_1000m2": 4,
+            "suppressed_cells": 0
+          },
+          "rounding_1000m2": 8,
+          "suppressed_cells": 0
+        },
+        {
+          "buildings_at_least": 540,
+          "floor_area_1000m2_at_least": 300,
+          "land": "Sachsen",
+          "non_residential": {
+            "buildings_at_least": 333,
+            "floor_area_1000m2_at_least": 210,
+            "rounding_1000m2": 4,
+            "suppressed_cells": 0
+          },
+          "permitted_living_1000m2": 630.7,
+          "removed_to_permitted_area": 0.476,
+          "residential": {
+            "buildings_at_least": 207,
+            "floor_area_1000m2_at_least": 90,
+            "rounding_1000m2": 4,
+            "suppressed_cells": 0
+          },
+          "rounding_1000m2": 8,
+          "suppressed_cells": 0
+        },
+        {
+          "buildings_at_least": 476,
+          "floor_area_1000m2_at_least": 438,
+          "land": "Sachsen-Anhalt",
+          "non_residential": {
+            "buildings_at_least": 248,
+            "floor_area_1000m2_at_least": 374,
+            "rounding_1000m2": 4,
+            "suppressed_cells": 0
+          },
+          "permitted_living_1000m2": 205.1,
+          "removed_to_permitted_area": 2.136,
+          "residential": {
+            "buildings_at_least": 228,
+            "floor_area_1000m2_at_least": 64,
+            "rounding_1000m2": 3,
+            "suppressed_cells": 3
+          },
+          "rounding_1000m2": 7,
+          "suppressed_cells": 3
+        },
+        {
+          "buildings_at_least": 531,
+          "floor_area_1000m2_at_least": 198,
+          "land": "Thüringen",
+          "non_residential": {
+            "buildings_at_least": 384,
+            "floor_area_1000m2_at_least": 145,
+            "rounding_1000m2": 3.5,
+            "suppressed_cells": 2
+          },
+          "permitted_living_1000m2": 168.1,
+          "removed_to_permitted_area": 1.178,
+          "residential": {
+            "buildings_at_least": 147,
+            "floor_area_1000m2_at_least": 53,
+            "rounding_1000m2": 3,
+            "suppressed_cells": 3
+          },
+          "rounding_1000m2": 6.5,
+          "suppressed_cells": 5
+        },
+        {
+          "buildings_at_least": 10435,
+          "floor_area_1000m2_at_least": 5355,
+          "land": "Sum of 16 Länder",
+          "non_residential": {
+            "buildings_at_least": 6868,
+            "floor_area_1000m2_at_least": 4372,
+            "rounding_1000m2": 61,
+            "suppressed_cells": 12
+          },
+          "permitted_living_1000m2": 17713.1,
+          "removed_to_permitted_area": 0.302,
+          "residential": {
+            "buildings_at_least": 3567,
+            "floor_area_1000m2_at_least": 983,
+            "rounding_1000m2": 57,
+            "suppressed_cells": 22
+          },
+          "rounding_1000m2": 118,
+          "suppressed_cells": 34
+        }
+      ]
+    },
+    "modelled": {
+      "component_mass_t_by_land": [
+        {
+          "base_t": 1137,
+          "by_category_t": {
+            "building-electrical": 73,
+            "building-fixture": 605,
+            "building-hvac": 97,
+            "building-structural": 363
+          },
+          "floor_area_1000m2": 121,
+          "high_t": 6111,
+          "land": "Schleswig-Holstein",
+          "low_t": 98
+        },
+        {
+          "base_t": 1213,
+          "by_category_t": {
+            "building-electrical": 77,
+            "building-fixture": 645,
+            "building-hvac": 103,
+            "building-structural": 387
+          },
+          "floor_area_1000m2": 129,
+          "high_t": 6515,
+          "land": "Hamburg",
+          "low_t": 104
+        },
+        {
+          "base_t": 1316,
+          "by_category_t": {
+            "building-electrical": 84,
+            "building-fixture": 700,
+            "building-hvac": 112,
+            "building-structural": 420
+          },
+          "floor_area_1000m2": 140,
+          "high_t": 7070,
+          "land": "Niedersachsen",
+          "low_t": 113
+        },
+        {
+          "base_t": 470,
+          "by_category_t": {
+            "building-electrical": 30,
+            "building-fixture": 250,
+            "building-hvac": 40,
+            "building-structural": 150
+          },
+          "floor_area_1000m2": 50,
+          "high_t": 2525,
+          "land": "Bremen",
+          "low_t": 41
+        },
+        {
+          "base_t": 10180,
+          "by_category_t": {
+            "building-electrical": 650,
+            "building-fixture": 5415,
+            "building-hvac": 866,
+            "building-structural": 3249
+          },
+          "floor_area_1000m2": 1083,
+          "high_t": 54692,
+          "land": "Nordrhein-Westfalen",
+          "low_t": 877
+        },
+        {
+          "base_t": 5386,
+          "by_category_t": {
+            "building-electrical": 344,
+            "building-fixture": 2865,
+            "building-hvac": 458,
+            "building-structural": 1719
+          },
+          "floor_area_1000m2": 573,
+          "high_t": 28937,
+          "land": "Hessen",
+          "low_t": 464
+        },
+        {
+          "base_t": 1908,
+          "by_category_t": {
+            "building-electrical": 122,
+            "building-fixture": 1015,
+            "building-hvac": 162,
+            "building-structural": 609
+          },
+          "floor_area_1000m2": 203,
+          "high_t": 10252,
+          "land": "Rheinland-Pfalz",
+          "low_t": 164
+        },
+        {
+          "base_t": 6599,
+          "by_category_t": {
+            "building-electrical": 421,
+            "building-fixture": 3510,
+            "building-hvac": 562,
+            "building-structural": 2106
+          },
+          "floor_area_1000m2": 702,
+          "high_t": 35451,
+          "land": "Baden-Württemberg",
+          "low_t": 569
+        },
+        {
+          "base_t": 7868,
+          "by_category_t": {
+            "building-electrical": 502,
+            "building-fixture": 4185,
+            "building-hvac": 670,
+            "building-structural": 2511
+          },
+          "floor_area_1000m2": 837,
+          "high_t": 42269,
+          "land": "Bayern",
+          "low_t": 678
+        },
+        {
+          "base_t": 780,
+          "by_category_t": {
+            "building-electrical": 50,
+            "building-fixture": 415,
+            "building-hvac": 66,
+            "building-structural": 249
+          },
+          "floor_area_1000m2": 83,
+          "high_t": 4192,
+          "land": "Saarland",
+          "low_t": 67
+        },
+        {
+          "base_t": 912,
+          "by_category_t": {
+            "building-electrical": 58,
+            "building-fixture": 485,
+            "building-hvac": 78,
+            "building-structural": 291
+          },
+          "floor_area_1000m2": 97,
+          "high_t": 4899,
+          "land": "Berlin",
+          "low_t": 79
+        },
+        {
+          "base_t": 2679,
+          "by_category_t": {
+            "building-electrical": 171,
+            "building-fixture": 1425,
+            "building-hvac": 228,
+            "building-structural": 855
+          },
+          "floor_area_1000m2": 285,
+          "high_t": 14393,
+          "land": "Brandenburg",
+          "low_t": 231
+        },
+        {
+          "base_t": 1090,
+          "by_category_t": {
+            "building-electrical": 70,
+            "building-fixture": 580,
+            "building-hvac": 93,
+            "building-structural": 348
+          },
+          "floor_area_1000m2": 116,
+          "high_t": 5858,
+          "land": "Mecklenburg-Vorpommern",
+          "low_t": 94
+        },
+        {
+          "base_t": 2820,
+          "by_category_t": {
+            "building-electrical": 180,
+            "building-fixture": 1500,
+            "building-hvac": 240,
+            "building-structural": 900
+          },
+          "floor_area_1000m2": 300,
+          "high_t": 15150,
+          "land": "Sachsen",
+          "low_t": 243
+        },
+        {
+          "base_t": 4117,
+          "by_category_t": {
+            "building-electrical": 263,
+            "building-fixture": 2190,
+            "building-hvac": 350,
+            "building-structural": 1314
+          },
+          "floor_area_1000m2": 438,
+          "high_t": 22119,
+          "land": "Sachsen-Anhalt",
+          "low_t": 355
+        },
+        {
+          "base_t": 1861,
+          "by_category_t": {
+            "building-electrical": 119,
+            "building-fixture": 990,
+            "building-hvac": 158,
+            "building-structural": 594
+          },
+          "floor_area_1000m2": 198,
+          "high_t": 9999,
+          "land": "Thüringen",
+          "low_t": 160
+        },
+        {
+          "base_t": 50337,
+          "by_category_t": {
+            "building-electrical": 3213,
+            "building-fixture": 26775,
+            "building-hvac": 4284,
+            "building-structural": 16065
+          },
+          "floor_area_1000m2": 5355,
+          "high_t": 270428,
+          "land": "Sum of 16 Länder",
+          "low_t": 4338
+        }
+      ],
+      "gain_12_months_over_3_weeks_t": 996.2,
+      "match_window": [
+        {
+          "reusable_t": 911.8,
+          "rows": [
+            {
+              "lead_days": 14,
+              "matched_share_mean": 0.0168,
+              "matched_t_mean": 15.3,
+              "matched_t_p05": 2.5,
+              "matched_t_p95": 38
+            },
+            {
+              "lead_days": 21,
+              "matched_share_mean": 0.0326,
+              "matched_t_mean": 29.7,
+              "matched_t_p05": 6.3,
+              "matched_t_p95": 61.2
+            },
+            {
+              "lead_days": 91,
+              "matched_share_mean": 0.2393,
+              "matched_t_mean": 218.2,
+              "matched_t_p05": 155.7,
+              "matched_t_p95": 295.2
+            },
+            {
+              "lead_days": 182,
+              "matched_share_mean": 0.4672,
+              "matched_t_mean": 426,
+              "matched_t_p05": 347.3,
+              "matched_t_p95": 489
+            },
+            {
+              "lead_days": 365,
+              "matched_share_mean": 0.604,
+              "matched_t_mean": 550.7,
+              "matched_t_p05": 469.6,
+              "matched_t_p95": 638.4
+            }
+          ],
+          "scope": "Berlin only"
+        },
+        {
+          "reusable_t": 1212.6,
+          "rows": [
+            {
+              "lead_days": 14,
+              "matched_share_mean": 0.0092,
+              "matched_t_mean": 11.1,
+              "matched_t_p05": 0.6,
+              "matched_t_p95": 31
+            },
+            {
+              "lead_days": 21,
+              "matched_share_mean": 0.0207,
+              "matched_t_mean": 25.1,
+              "matched_t_p05": 7.8,
+              "matched_t_p95": 49.8
+            },
+            {
+              "lead_days": 91,
+              "matched_share_mean": 0.1712,
+              "matched_t_mean": 207.5,
+              "matched_t_p05": 131.5,
+              "matched_t_p95": 302.3
+            },
+            {
+              "lead_days": 182,
+              "matched_share_mean": 0.3209,
+              "matched_t_mean": 389.1,
+              "matched_t_p05": 289.8,
+              "matched_t_p95": 475
+            },
+            {
+              "lead_days": 365,
+              "matched_share_mean": 0.4126,
+              "matched_t_mean": 500.3,
+              "matched_t_p05": 395.2,
+              "matched_t_p95": 603
+            }
+          ],
+          "scope": "Hamburg only"
+        },
+        {
+          "reusable_t": 2124.4,
+          "rows": [
+            {
+              "lead_days": 14,
+              "matched_share_mean": 0.0124,
+              "matched_t_mean": 26.4,
+              "matched_t_p05": 6.6,
+              "matched_t_p95": 50.8
+            },
+            {
+              "lead_days": 21,
+              "matched_share_mean": 0.0258,
+              "matched_t_mean": 54.8,
+              "matched_t_p05": 22.4,
+              "matched_t_p95": 90.7
+            },
+            {
+              "lead_days": 91,
+              "matched_share_mean": 0.2004,
+              "matched_t_mean": 425.8,
+              "matched_t_p05": 307.4,
+              "matched_t_p95": 527.6
+            },
+            {
+              "lead_days": 182,
+              "matched_share_mean": 0.3836,
+              "matched_t_mean": 815,
+              "matched_t_p05": 686.9,
+              "matched_t_p95": 934.7
+            },
+            {
+              "lead_days": 365,
+              "matched_share_mean": 0.4947,
+              "matched_t_mean": 1051,
+              "matched_t_p05": 936.1,
+              "matched_t_p95": 1167.3
+            }
+          ],
+          "scope": "both cities, each matching locally"
+        },
+        {
+          "reusable_t": 2124.4,
+          "rows": [
+            {
+              "lead_days": 14,
+              "matched_share_mean": 0.0259,
+              "matched_t_mean": 54.9,
+              "matched_t_p05": 23.8,
+              "matched_t_p95": 104.3
+            },
+            {
+              "lead_days": 21,
+              "matched_share_mean": 0.0491,
+              "matched_t_mean": 104.3,
+              "matched_t_p05": 50.8,
+              "matched_t_p95": 166.5
+            },
+            {
+              "lead_days": 91,
+              "matched_share_mean": 0.3313,
+              "matched_t_mean": 703.9,
+              "matched_t_p05": 568.9,
+              "matched_t_p95": 830
+            },
+            {
+              "lead_days": 182,
+              "matched_share_mean": 0.5998,
+              "matched_t_mean": 1274.3,
+              "matched_t_p05": 1136.2,
+              "matched_t_p95": 1414.2
+            },
+            {
+              "lead_days": 365,
+              "matched_share_mean": 0.7422,
+              "matched_t_mean": 1576.8,
+              "matched_t_p05": 1444.2,
+              "matched_t_p95": 1692.1
+            }
+          ],
+          "scope": "both cities, pooled offers"
+        }
+      ],
+      "offers_published_per_year": 1052,
+      "pair_probability_exact": [
+        {
+          "lead_days": 14,
+          "probability": 0.001364
+        },
+        {
+          "lead_days": 21,
+          "probability": 0.002876
+        },
+        {
+          "lead_days": 91,
+          "probability": 0.027136
+        },
+        {
+          "lead_days": 182,
+          "probability": 0.059205
+        },
+        {
+          "lead_days": 365,
+          "probability": 0.084932
+        }
+      ],
+      "reusable_kg_per_m2": {
+        "base": 9.4,
+        "high": 50.5,
+        "low": 0.81
+      },
+      "share_of_new_housing_need_if_everything_matched": [
+        {
+          "city": "Berlin",
+          "max_share_of_new_housing_need": {
+            "building-electrical": 0.0192,
+            "building-fixture": 0.0256,
+            "building-hvac": 0.0128,
+            "building-structural": 0.0064
+          }
+        },
+        {
+          "city": "Hamburg",
+          "max_share_of_new_housing_need": {
+            "building-electrical": 0.042,
+            "building-fixture": 0.056,
+            "building-hvac": 0.028,
+            "building-structural": 0.014
+          }
+        }
+      ]
+    },
+    "published": {
+      "completions_2023": [
+        {
+          "buildings": 96827,
+          "dwellings": 257241,
+          "land": "Deutschland",
+          "living_1000m2": 25530
+        },
+        {
+          "buildings": 4922,
+          "dwellings": 11756,
+          "land": "Schleswig-Holstein",
+          "living_1000m2": 1101.2
+        },
+        {
+          "buildings": 1092,
+          "dwellings": 5620,
+          "land": "Hamburg",
+          "living_1000m2": 462.8
+        },
+        {
+          "buildings": 11111,
+          "dwellings": 25383,
+          "land": "Niedersachsen",
+          "living_1000m2": 2628.5
+        },
+        {
+          "buildings": 248,
+          "dwellings": 1317,
+          "land": "Bremen",
+          "living_1000m2": 94.1
+        },
+        {
+          "buildings": 14143,
+          "dwellings": 42278,
+          "land": "Nordrhein-Westfalen",
+          "living_1000m2": 4138.5
+        },
+        {
+          "buildings": 5900,
+          "dwellings": 17795,
+          "land": "Hessen",
+          "living_1000m2": 1774.9
+        },
+        {
+          "buildings": 5487,
+          "dwellings": 12098,
+          "land": "Rheinland-Pfalz",
+          "living_1000m2": 1379.6
+        },
+        {
+          "buildings": 13523,
+          "dwellings": 37247,
+          "land": "Baden-Württemberg",
+          "living_1000m2": 3798.2
+        },
+        {
+          "buildings": 23459,
+          "dwellings": 57077,
+          "land": "Bayern",
+          "living_1000m2": 5931.6
+        },
+        {
+          "buildings": 783,
+          "dwellings": 1884,
+          "land": "Saarland",
+          "living_1000m2": 202.4
+        },
+        {
+          "buildings": 1436,
+          "dwellings": 14431,
+          "land": "Berlin",
+          "living_1000m2": 918.9
+        },
+        {
+          "buildings": 5517,
+          "dwellings": 10709,
+          "land": "Brandenburg",
+          "living_1000m2": 1095.7
+        },
+        {
+          "buildings": 2058,
+          "dwellings": 4211,
+          "land": "Mecklenburg-Vorpommern",
+          "living_1000m2": 407.3
+        },
+        {
+          "buildings": 3443,
+          "dwellings": 8414,
+          "land": "Sachsen",
+          "living_1000m2": 851.8
+        },
+        {
+          "buildings": 2165,
+          "dwellings": 3529,
+          "land": "Sachsen-Anhalt",
+          "living_1000m2": 392.3
+        },
+        {
+          "buildings": 1540,
+          "dwellings": 3492,
+          "land": "Thüringen",
+          "living_1000m2": 351.9
+        }
+      ],
+      "mineral_processing_2024_by_land": [
+        {
+          "input_kt": 10570.9,
+          "land": "Baden-Württemberg",
+          "output_kt": 10580.4,
+          "plants": 263
+        },
+        {
+          "input_kt": 8168.5,
+          "land": "Bayern",
+          "output_kt": 8098.9,
+          "plants": 492
+        },
+        {
+          "input_kt": 3060.7,
+          "land": "Berlin",
+          "output_kt": 3196.5,
+          "plants": 48
+        },
+        {
+          "input_kt": 3159.1,
+          "land": "Brandenburg",
+          "output_kt": 3155.2,
+          "plants": 90
+        },
+        {
+          "input_kt": 148.9,
+          "land": "Bremen",
+          "output_kt": 131.8,
+          "plants": 3
+        },
+        {
+          "input_kt": 692.5,
+          "land": "Hamburg",
+          "output_kt": 668,
+          "plants": 14
+        },
+        {
+          "input_kt": 2864.8,
+          "land": "Hessen",
+          "output_kt": 2804.9,
+          "plants": 117
+        },
+        {
+          "input_kt": 935,
+          "land": "Mecklenburg-Vorpommern",
+          "output_kt": 936.4,
+          "plants": 46
+        },
+        {
+          "input_kt": 6276.2,
+          "land": "Niedersachsen",
+          "output_kt": 6149.9,
+          "plants": 249
+        },
+        {
+          "input_kt": 14622,
+          "land": "Nordrhein-Westfalen",
+          "output_kt": 14967.4,
+          "plants": 288
+        },
+        {
+          "input_kt": 2609.5,
+          "land": "Rheinland-Pfalz",
+          "output_kt": 2442.7,
+          "plants": 104
+        },
+        {
+          "input_kt": 491.7,
+          "land": "Saarland",
+          "output_kt": 429.2,
+          "plants": 37
+        },
+        {
+          "input_kt": 3165.1,
+          "land": "Sachsen",
+          "output_kt": 3042,
+          "plants": 186
+        },
+        {
+          "input_kt": 2053.8,
+          "land": "Sachsen-Anhalt",
+          "output_kt": 2025.7,
+          "plants": 87
+        },
+        {
+          "input_kt": 2204.9,
+          "land": "Schleswig-Holstein",
+          "output_kt": 2264.8,
+          "plants": 123
+        },
+        {
+          "input_kt": 888.2,
+          "land": "Thüringen",
+          "output_kt": 871.3,
+          "plants": 51
+        },
+        {
+          "input_kt": 61911.9,
+          "land": "Deutschland",
+          "output_kt": 61765.1,
+          "plants": 2198
+        }
+      ],
+      "permits_2025": [
+        {
+          "buildings": 62148,
+          "dwellings": 193896,
+          "land": "Deutschland",
+          "living_1000m2": 17713.1
+        },
+        {
+          "buildings": 3381,
+          "dwellings": 9078,
+          "land": "Schleswig-Holstein",
+          "living_1000m2": 786.1
+        },
+        {
+          "buildings": 1119,
+          "dwellings": 6163,
+          "land": "Hamburg",
+          "living_1000m2": 461.3
+        },
+        {
+          "buildings": 6948,
+          "dwellings": 18289,
+          "land": "Niedersachsen",
+          "living_1000m2": 1720.8
+        },
+        {
+          "buildings": 158,
+          "dwellings": 987,
+          "land": "Bremen",
+          "living_1000m2": 76.3
+        },
+        {
+          "buildings": 10358,
+          "dwellings": 36018,
+          "land": "Nordrhein-Westfalen",
+          "living_1000m2": 3273.4
+        },
+        {
+          "buildings": 3349,
+          "dwellings": 12752,
+          "land": "Hessen",
+          "living_1000m2": 1161.4
+        },
+        {
+          "buildings": 3719,
+          "dwellings": 9857,
+          "land": "Rheinland-Pfalz",
+          "living_1000m2": 1024.7
+        },
+        {
+          "buildings": 7863,
+          "dwellings": 23071,
+          "land": "Baden-Württemberg",
+          "living_1000m2": 2241.3
+        },
+        {
+          "buildings": 15636,
+          "dwellings": 44317,
+          "land": "Bayern",
+          "living_1000m2": 4191.5
+        },
+        {
+          "buildings": 427,
+          "dwellings": 1104,
+          "land": "Saarland",
+          "living_1000m2": 109.2
+        },
+        {
+          "buildings": 1247,
+          "dwellings": 11553,
+          "land": "Berlin",
+          "living_1000m2": 756.3
+        },
+        {
+          "buildings": 3068,
+          "dwellings": 7022,
+          "land": "Brandenburg",
+          "living_1000m2": 636.5
+        },
+        {
+          "buildings": 1183,
+          "dwellings": 2875,
+          "land": "Mecklenburg-Vorpommern",
+          "living_1000m2": 270.4
+        },
+        {
+          "buildings": 1998,
+          "dwellings": 7133,
+          "land": "Sachsen",
+          "living_1000m2": 630.7
+        },
+        {
+          "buildings": 914,
+          "dwellings": 2008,
+          "land": "Sachsen-Anhalt",
+          "living_1000m2": 205.1
+        },
+        {
+          "buildings": 780,
+          "dwellings": 1669,
+          "land": "Thüringen",
+          "living_1000m2": 168.1
+        }
+      ],
+      "recycled_products_2024_kt": {
+        "asphalt_mixing": 6668,
+        "concrete_mixing": 1109.6,
+        "other_earthworks": 13086.1,
+        "other_uses": 2719.6,
+        "road_building": 29661.9
+      }
+    }
+  },
+  "sensitivity": [
+    {
+      "end": "base case",
+      "lead_days": 14,
+      "matched_share": 0.0124,
+      "matched_t": 26.4,
+      "parameter": "base",
+      "reusable_t": 2124,
+      "setting": "base"
+    },
+    {
+      "end": "base case",
+      "lead_days": 21,
+      "matched_share": 0.0258,
+      "matched_t": 54.8,
+      "parameter": "base",
+      "reusable_t": 2124,
+      "setting": "base"
+    },
+    {
+      "end": "base case",
+      "lead_days": 91,
+      "matched_share": 0.2004,
+      "matched_t": 425.8,
+      "parameter": "base",
+      "reusable_t": 2124,
+      "setting": "base"
+    },
+    {
+      "end": "base case",
+      "lead_days": 182,
+      "matched_share": 0.3836,
+      "matched_t": 815,
+      "parameter": "base",
+      "reusable_t": 2124,
+      "setting": "base"
+    },
+    {
+      "end": "base case",
+      "lead_days": 365,
+      "matched_share": 0.4947,
+      "matched_t": 1051,
+      "parameter": "base",
+      "reusable_t": 2124,
+      "setting": "base"
+    },
+    {
+      "end": "low",
+      "lead_days": 14,
+      "matched_share": 0.0122,
+      "matched_t": 9.5,
+      "parameter": "components per m2",
+      "reusable_t": 780,
+      "setting": "low end of all four ranges"
+    },
+    {
+      "end": "low",
+      "lead_days": 21,
+      "matched_share": 0.0253,
+      "matched_t": 19.7,
+      "parameter": "components per m2",
+      "reusable_t": 780,
+      "setting": "low end of all four ranges"
+    },
+    {
+      "end": "low",
+      "lead_days": 91,
+      "matched_share": 0.1974,
+      "matched_t": 153.9,
+      "parameter": "components per m2",
+      "reusable_t": 780,
+      "setting": "low end of all four ranges"
+    },
+    {
+      "end": "low",
+      "lead_days": 182,
+      "matched_share": 0.3781,
+      "matched_t": 294.8,
+      "parameter": "components per m2",
+      "reusable_t": 780,
+      "setting": "low end of all four ranges"
+    },
+    {
+      "end": "low",
+      "lead_days": 365,
+      "matched_share": 0.4881,
+      "matched_t": 380.6,
+      "parameter": "components per m2",
+      "reusable_t": 780,
+      "setting": "low end of all four ranges"
+    },
+    {
+      "end": "high",
+      "lead_days": 14,
+      "matched_share": 0.0128,
+      "matched_t": 60.6,
+      "parameter": "components per m2",
+      "reusable_t": 4746,
+      "setting": "high end of all four ranges"
+    },
+    {
+      "end": "high",
+      "lead_days": 21,
+      "matched_share": 0.0264,
+      "matched_t": 125.5,
+      "parameter": "components per m2",
+      "reusable_t": 4746,
+      "setting": "high end of all four ranges"
+    },
+    {
+      "end": "high",
+      "lead_days": 91,
+      "matched_share": 0.2044,
+      "matched_t": 970.3,
+      "parameter": "components per m2",
+      "reusable_t": 4746,
+      "setting": "high end of all four ranges"
+    },
+    {
+      "end": "high",
+      "lead_days": 182,
+      "matched_share": 0.391,
+      "matched_t": 1855.9,
+      "parameter": "components per m2",
+      "reusable_t": 4746,
+      "setting": "high end of all four ranges"
+    },
+    {
+      "end": "high",
+      "lead_days": 365,
+      "matched_share": 0.5035,
+      "matched_t": 2389.6,
+      "parameter": "components per m2",
+      "reusable_t": 4746,
+      "setting": "high end of all four ranges"
+    },
+    {
+      "end": "low",
+      "lead_days": 14,
+      "matched_share": 0.0197,
+      "matched_t": 9.8,
+      "parameter": "recoverable share",
+      "reusable_t": 499,
+      "setting": "low end of all four ranges"
+    },
+    {
+      "end": "low",
+      "lead_days": 21,
+      "matched_share": 0.0396,
+      "matched_t": 19.8,
+      "parameter": "recoverable share",
+      "reusable_t": 499,
+      "setting": "low end of all four ranges"
+    },
+    {
+      "end": "low",
+      "lead_days": 91,
+      "matched_share": 0.3011,
+      "matched_t": 150.4,
+      "parameter": "recoverable share",
+      "reusable_t": 499,
+      "setting": "low end of all four ranges"
+    },
+    {
+      "end": "low",
+      "lead_days": 182,
+      "matched_share": 0.5386,
+      "matched_t": 269,
+      "parameter": "recoverable share",
+      "reusable_t": 499,
+      "setting": "low end of all four ranges"
+    },
+    {
+      "end": "low",
+      "lead_days": 365,
+      "matched_share": 0.668,
+      "matched_t": 333.7,
+      "parameter": "recoverable share",
+      "reusable_t": 499,
+      "setting": "low end of all four ranges"
+    },
+    {
+      "end": "high",
+      "lead_days": 14,
+      "matched_share": 0.0101,
+      "matched_t": 50.8,
+      "parameter": "recoverable share",
+      "reusable_t": 5017,
+      "setting": "high end of all four ranges"
+    },
+    {
+      "end": "high",
+      "lead_days": 21,
+      "matched_share": 0.0204,
+      "matched_t": 102.6,
+      "parameter": "recoverable share",
+      "reusable_t": 5017,
+      "setting": "high end of all four ranges"
+    },
+    {
+      "end": "high",
+      "lead_days": 91,
+      "matched_share": 0.1511,
+      "matched_t": 758.3,
+      "parameter": "recoverable share",
+      "reusable_t": 5017,
+      "setting": "high end of all four ranges"
+    },
+    {
+      "end": "high",
+      "lead_days": 182,
+      "matched_share": 0.2969,
+      "matched_t": 1489.6,
+      "parameter": "recoverable share",
+      "reusable_t": 5017,
+      "setting": "high end of all four ranges"
+    },
+    {
+      "end": "high",
+      "lead_days": 365,
+      "matched_share": 0.3906,
+      "matched_t": 1959.6,
+      "parameter": "recoverable share",
+      "reusable_t": 5017,
+      "setting": "high end of all four ranges"
+    },
+    {
+      "end": "low",
+      "lead_days": 14,
+      "matched_share": 0.2965,
+      "matched_t": 629.9,
+      "parameter": "buyer order lead",
+      "reusable_t": 2124,
+      "setting": "0 to 60 days"
+    },
+    {
+      "end": "low",
+      "lead_days": 21,
+      "matched_share": 0.3514,
+      "matched_t": 746.4,
+      "parameter": "buyer order lead",
+      "reusable_t": 2124,
+      "setting": "0 to 60 days"
+    },
+    {
+      "end": "low",
+      "lead_days": 91,
+      "matched_share": 0.4947,
+      "matched_t": 1051,
+      "parameter": "buyer order lead",
+      "reusable_t": 2124,
+      "setting": "0 to 60 days"
+    },
+    {
+      "end": "low",
+      "lead_days": 182,
+      "matched_share": 0.4947,
+      "matched_t": 1051,
+      "parameter": "buyer order lead",
+      "reusable_t": 2124,
+      "setting": "0 to 60 days"
+    },
+    {
+      "end": "low",
+      "lead_days": 365,
+      "matched_share": 0.4947,
+      "matched_t": 1051,
+      "parameter": "buyer order lead",
+      "reusable_t": 2124,
+      "setting": "0 to 60 days"
+    },
+    {
+      "end": "high",
+      "lead_days": 14,
+      "matched_share": 0,
+      "matched_t": 0,
+      "parameter": "buyer order lead",
+      "reusable_t": 2124,
+      "setting": "90 to 540 days"
+    },
+    {
+      "end": "high",
+      "lead_days": 21,
+      "matched_share": 0,
+      "matched_t": 0,
+      "parameter": "buyer order lead",
+      "reusable_t": 2124,
+      "setting": "90 to 540 days"
+    },
+    {
+      "end": "high",
+      "lead_days": 91,
+      "matched_share": 0.027,
+      "matched_t": 57.3,
+      "parameter": "buyer order lead",
+      "reusable_t": 2124,
+      "setting": "90 to 540 days"
+    },
+    {
+      "end": "high",
+      "lead_days": 182,
+      "matched_share": 0.1527,
+      "matched_t": 324.5,
+      "parameter": "buyer order lead",
+      "reusable_t": 2124,
+      "setting": "90 to 540 days"
+    },
+    {
+      "end": "high",
+      "lead_days": 365,
+      "matched_share": 0.359,
+      "matched_t": 762.7,
+      "parameter": "buyer order lead",
+      "reusable_t": 2124,
+      "setting": "90 to 540 days"
+    },
+    {
+      "end": "low",
+      "lead_days": 14,
+      "matched_share": 0,
+      "matched_t": 0,
+      "parameter": "storage after demolition",
+      "reusable_t": 2124,
+      "setting": "7 days"
+    },
+    {
+      "end": "low",
+      "lead_days": 21,
+      "matched_share": 0,
+      "matched_t": 0,
+      "parameter": "storage after demolition",
+      "reusable_t": 2124,
+      "setting": "7 days"
+    },
+    {
+      "end": "low",
+      "lead_days": 91,
+      "matched_share": 0.059,
+      "matched_t": 125.3,
+      "parameter": "storage after demolition",
+      "reusable_t": 2124,
+      "setting": "7 days"
+    },
+    {
+      "end": "low",
+      "lead_days": 182,
+      "matched_share": 0.1317,
+      "matched_t": 279.8,
+      "parameter": "storage after demolition",
+      "reusable_t": 2124,
+      "setting": "7 days"
+    },
+    {
+      "end": "low",
+      "lead_days": 365,
+      "matched_share": 0.1908,
+      "matched_t": 405.4,
+      "parameter": "storage after demolition",
+      "reusable_t": 2124,
+      "setting": "7 days"
+    },
+    {
+      "end": "mid",
+      "lead_days": 14,
+      "matched_share": 0.2066,
+      "matched_t": 438.9,
+      "parameter": "storage after demolition",
+      "reusable_t": 2124,
+      "setting": "90 days"
+    },
+    {
+      "end": "mid",
+      "lead_days": 21,
+      "matched_share": 0.2365,
+      "matched_t": 502.5,
+      "parameter": "storage after demolition",
+      "reusable_t": 2124,
+      "setting": "90 days"
+    },
+    {
+      "end": "mid",
+      "lead_days": 91,
+      "matched_share": 0.5098,
+      "matched_t": 1082.9,
+      "parameter": "storage after demolition",
+      "reusable_t": 2124,
+      "setting": "90 days"
+    },
+    {
+      "end": "mid",
+      "lead_days": 182,
+      "matched_share": 0.7355,
+      "matched_t": 1562.4,
+      "parameter": "storage after demolition",
+      "reusable_t": 2124,
+      "setting": "90 days"
+    },
+    {
+      "end": "mid",
+      "lead_days": 365,
+      "matched_share": 0.7896,
+      "matched_t": 1677.5,
+      "parameter": "storage after demolition",
+      "reusable_t": 2124,
+      "setting": "90 days"
+    },
+    {
+      "end": "high",
+      "lead_days": 14,
+      "matched_share": 0.5952,
+      "matched_t": 1264.5,
+      "parameter": "storage after demolition",
+      "reusable_t": 2124,
+      "setting": "180 days"
+    },
+    {
+      "end": "high",
+      "lead_days": 21,
+      "matched_share": 0.6231,
+      "matched_t": 1323.6,
+      "parameter": "storage after demolition",
+      "reusable_t": 2124,
+      "setting": "180 days"
+    },
+    {
+      "end": "high",
+      "lead_days": 91,
+      "matched_share": 0.8171,
+      "matched_t": 1735.9,
+      "parameter": "storage after demolition",
+      "reusable_t": 2124,
+      "setting": "180 days"
+    },
+    {
+      "end": "high",
+      "lead_days": 182,
+      "matched_share": 0.87,
+      "matched_t": 1848.1,
+      "parameter": "storage after demolition",
+      "reusable_t": 2124,
+      "setting": "180 days"
+    },
+    {
+      "end": "high",
+      "lead_days": 365,
+      "matched_share": 0.8772,
+      "matched_t": 1863.4,
+      "parameter": "storage after demolition",
+      "reusable_t": 2124,
+      "setting": "180 days"
+    },
+    {
+      "end": "low",
+      "lead_days": 14,
+      "matched_share": 0.0035,
+      "matched_t": 7.4,
+      "parameter": "builders open to used parts",
+      "reusable_t": 2124,
+      "setting": "2 %"
+    },
+    {
+      "end": "low",
+      "lead_days": 21,
+      "matched_share": 0.0059,
+      "matched_t": 12.5,
+      "parameter": "builders open to used parts",
+      "reusable_t": 2124,
+      "setting": "2 %"
+    },
+    {
+      "end": "low",
+      "lead_days": 91,
+      "matched_share": 0.0483,
+      "matched_t": 102.6,
+      "parameter": "builders open to used parts",
+      "reusable_t": 2124,
+      "setting": "2 %"
+    },
+    {
+      "end": "low",
+      "lead_days": 182,
+      "matched_share": 0.0954,
+      "matched_t": 202.6,
+      "parameter": "builders open to used parts",
+      "reusable_t": 2124,
+      "setting": "2 %"
+    },
+    {
+      "end": "low",
+      "lead_days": 365,
+      "matched_share": 0.1307,
+      "matched_t": 277.7,
+      "parameter": "builders open to used parts",
+      "reusable_t": 2124,
+      "setting": "2 %"
+    },
+    {
+      "end": "high",
+      "lead_days": 14,
+      "matched_share": 0.0367,
+      "matched_t": 77.9,
+      "parameter": "builders open to used parts",
+      "reusable_t": 2124,
+      "setting": "30 %"
+    },
+    {
+      "end": "high",
+      "lead_days": 21,
+      "matched_share": 0.0742,
+      "matched_t": 157.7,
+      "parameter": "builders open to used parts",
+      "reusable_t": 2124,
+      "setting": "30 %"
+    },
+    {
+      "end": "high",
+      "lead_days": 91,
+      "matched_share": 0.4892,
+      "matched_t": 1039.2,
+      "parameter": "builders open to used parts",
+      "reusable_t": 2124,
+      "setting": "30 %"
+    },
+    {
+      "end": "high",
+      "lead_days": 182,
+      "matched_share": 0.7365,
+      "matched_t": 1564.5,
+      "parameter": "builders open to used parts",
+      "reusable_t": 2124,
+      "setting": "30 %"
+    },
+    {
+      "end": "high",
+      "lead_days": 365,
+      "matched_share": 0.8251,
+      "matched_t": 1752.9,
+      "parameter": "builders open to used parts",
+      "reusable_t": 2124,
+      "setting": "30 %"
+    },
+    {
+      "end": "low",
+      "lead_days": 14,
+      "matched_share": 0.0032,
+      "matched_t": 6.8,
+      "parameter": "technical fit of a pair",
+      "reusable_t": 2124,
+      "setting": "5 %"
+    },
+    {
+      "end": "low",
+      "lead_days": 21,
+      "matched_share": 0.0073,
+      "matched_t": 15.5,
+      "parameter": "technical fit of a pair",
+      "reusable_t": 2124,
+      "setting": "5 %"
+    },
+    {
+      "end": "low",
+      "lead_days": 91,
+      "matched_share": 0.0636,
+      "matched_t": 135.2,
+      "parameter": "technical fit of a pair",
+      "reusable_t": 2124,
+      "setting": "5 %"
+    },
+    {
+      "end": "low",
+      "lead_days": 182,
+      "matched_share": 0.1334,
+      "matched_t": 283.5,
+      "parameter": "technical fit of a pair",
+      "reusable_t": 2124,
+      "setting": "5 %"
+    },
+    {
+      "end": "low",
+      "lead_days": 365,
+      "matched_share": 0.1853,
+      "matched_t": 393.8,
+      "parameter": "technical fit of a pair",
+      "reusable_t": 2124,
+      "setting": "5 %"
+    },
+    {
+      "end": "high",
+      "lead_days": 14,
+      "matched_share": 0.0271,
+      "matched_t": 57.5,
+      "parameter": "technical fit of a pair",
+      "reusable_t": 2124,
+      "setting": "50 %"
+    },
+    {
+      "end": "high",
+      "lead_days": 21,
+      "matched_share": 0.0532,
+      "matched_t": 113,
+      "parameter": "technical fit of a pair",
+      "reusable_t": 2124,
+      "setting": "50 %"
+    },
+    {
+      "end": "high",
+      "lead_days": 91,
+      "matched_share": 0.3439,
+      "matched_t": 730.7,
+      "parameter": "technical fit of a pair",
+      "reusable_t": 2124,
+      "setting": "50 %"
+    },
+    {
+      "end": "high",
+      "lead_days": 182,
+      "matched_share": 0.6069,
+      "matched_t": 1289.3,
+      "parameter": "technical fit of a pair",
+      "reusable_t": 2124,
+      "setting": "50 %"
+    },
+    {
+      "end": "high",
+      "lead_days": 365,
+      "matched_share": 0.7325,
+      "matched_t": 1556.2,
+      "parameter": "technical fit of a pair",
+      "reusable_t": 2124,
+      "setting": "50 %"
+    },
+    {
+      "end": "low",
+      "lead_days": 14,
+      "matched_share": 0,
+      "matched_t": 0,
+      "parameter": "all four matching assumptions",
+      "reusable_t": 2124,
+      "setting": "order lead 90 to 540 days, storage 7 days, 2 % open, 5 % fit"
+    },
+    {
+      "end": "low",
+      "lead_days": 21,
+      "matched_share": 0,
+      "matched_t": 0,
+      "parameter": "all four matching assumptions",
+      "reusable_t": 2124,
+      "setting": "order lead 90 to 540 days, storage 7 days, 2 % open, 5 % fit"
+    },
+    {
+      "end": "low",
+      "lead_days": 91,
+      "matched_share": 0.0003,
+      "matched_t": 0.6,
+      "parameter": "all four matching assumptions",
+      "reusable_t": 2124,
+      "setting": "order lead 90 to 540 days, storage 7 days, 2 % open, 5 % fit"
+    },
+    {
+      "end": "low",
+      "lead_days": 182,
+      "matched_share": 0.0032,
+      "matched_t": 6.9,
+      "parameter": "all four matching assumptions",
+      "reusable_t": 2124,
+      "setting": "order lead 90 to 540 days, storage 7 days, 2 % open, 5 % fit"
+    },
+    {
+      "end": "low",
+      "lead_days": 365,
+      "matched_share": 0.0087,
+      "matched_t": 18.4,
+      "parameter": "all four matching assumptions",
+      "reusable_t": 2124,
+      "setting": "order lead 90 to 540 days, storage 7 days, 2 % open, 5 % fit"
+    },
+    {
+      "end": "high",
+      "lead_days": 14,
+      "matched_share": 0.8995,
+      "matched_t": 1911,
+      "parameter": "all four matching assumptions",
+      "reusable_t": 2124,
+      "setting": "order lead 0 to 60 days, storage 180 days, 30 % open, 50 % fit"
+    },
+    {
+      "end": "high",
+      "lead_days": 21,
+      "matched_share": 0.8995,
+      "matched_t": 1911,
+      "parameter": "all four matching assumptions",
+      "reusable_t": 2124,
+      "setting": "order lead 0 to 60 days, storage 180 days, 30 % open, 50 % fit"
+    },
+    {
+      "end": "high",
+      "lead_days": 91,
+      "matched_share": 0.8995,
+      "matched_t": 1911,
+      "parameter": "all four matching assumptions",
+      "reusable_t": 2124,
+      "setting": "order lead 0 to 60 days, storage 180 days, 30 % open, 50 % fit"
+    },
+    {
+      "end": "high",
+      "lead_days": 182,
+      "matched_share": 0.8995,
+      "matched_t": 1911,
+      "parameter": "all four matching assumptions",
+      "reusable_t": 2124,
+      "setting": "order lead 0 to 60 days, storage 180 days, 30 % open, 50 % fit"
+    },
+    {
+      "end": "high",
+      "lead_days": 365,
+      "matched_share": 0.8995,
+      "matched_t": 1911,
+      "parameter": "all four matching assumptions",
+      "reusable_t": 2124,
+      "setting": "order lead 0 to 60 days, storage 180 days, 30 % open, 50 % fit"
+    }
+  ],
+  "status": "modelled scenario, lab demo only",
+  "title": "Construction loop: what an early demolition inventory would show"
+}

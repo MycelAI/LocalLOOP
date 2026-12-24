@@ -1,0 +1,132 @@
+// SPDX-FileCopyrightText: 2025-2026 Alphin Tom / Mycel UG (haftungsbeschränkt)
+// SPDX-License-Identifier: MIT
+
+import { ScenarioChart, chartTable, formatNumber } from '@/app/components/ScenarioChart';
+import { createMetadata } from '@/app/config/metadata';
+import data from '@/app/data/scenarios.json';
+
+const SOURCE = 'https://github.com/MycelAI/LocalLOOP';
+
+export const metadata = createMetadata({
+  title: 'Modelled scenarios',
+  description: 'Five modelled scenarios on public German and EU statistics: what they suggest, what they assume and what they do not show. Lab demo only.',
+  path: '/platform/scenarios',
+});
+
+const plain = (v) => {
+  if (typeof v === 'boolean') return v ? 'yes' : 'no';
+  if (typeof v === 'number') return Math.abs(v) < 0.1 ? String(v) : formatNumber(v);
+  return Array.isArray(v) ? v.map(plain).join(', ') : v;
+};
+const range = (r) => {
+  if (r.length !== 2) return r.map(plain).join(', ');
+  return r[0] === r[1] ? 'not varied' : `${plain(r[0])} to ${plain(r[1])}`;
+};
+
+function Table({ head, rows, caption }) {
+  return (
+    // biome-ignore lint/a11y/noNoninteractiveTabindex: a table that scrolls sideways must be reachable by keyboard
+    <section className="demo-table-wrap" tabIndex={0} aria-label={caption}>
+      <table className="demo-table">
+        <caption className="visually-hidden">{caption}</caption>
+        <thead><tr>{head.map((h) => <th key={h} scope="col">{h || <span className="visually-hidden">Item</span>}</th>)}</tr></thead>
+        <tbody>{rows.map((row) => <tr key={row[0]}>{row.map((cell, i) => <td key={head[i]}>{cell}</td>)}</tr>)}</tbody>
+      </table>
+    </section>
+  );
+}
+
+function Scenario({ scenario }) {
+  const { id, title, question, finding, chart, assumptions, limits, regulation } = scenario;
+  const table = chartTable(chart);
+  const open = assumptions.filter((a) => a.no_source);
+  return (
+    <section className="content-panel scenario" id={id} aria-labelledby={`${id}-title`}>
+      <h2 id={`${id}-title`}>{title}</h2>
+      <p className="scenario-question">{question}</p>
+
+      <figure className="scenario-figure">
+        <figcaption><strong>{chart.title}</strong> ({chart.unit})</figcaption>
+        <ScenarioChart chart={chart} />
+      </figure>
+      <Table head={table.head} rows={table.rows} caption={`Numbers of the chart: ${chart.title}`} />
+      {table.note && <p className="text-soft">{table.note.label}: {formatNumber(table.note.value)} {chart.unit}</p>}
+
+      <h3>What the model suggests</h3>
+      <p data-scenario-finding={id}>{finding}</p>
+
+      <h3>What we assumed</h3>
+      <p>These values have no published source. We set them ourselves, and the result depends on them:</p>
+      <ul className="scenario-factors">
+        {open.map((a) => <li key={a.name}>{a.name}: <strong>{plain(a.value)}</strong> (tested: {range(a.range)})</li>)}
+      </ul>
+      <details>
+        <summary>All {assumptions.length} assumptions and the reason for each</summary>
+        <Table
+          caption={`Assumptions: ${title}`}
+          head={['Assumption', 'Value', 'Range tested', 'Why']}
+          rows={assumptions.map((a) => [a.name, plain(a.value), range(a.range), a.why])}
+        />
+      </details>
+
+      <h3>What this does not show</h3>
+      <ul>{limits.map((l) => <li key={l}>{l}</li>)}</ul>
+
+      <h3>Rules that matter here</h3>
+      <p>Context for the scenario, not legal advice and not a statement that LOOP meets these rules.</p>
+      <ul>
+        {regulation.map((r) => (
+          <li key={r.instrument}>
+            <a href={r.source_url}>{r.instrument}</a>. <strong>Status:</strong> {r.status_today} <strong>Here:</strong> {r.relevance}
+          </li>
+        ))}
+      </ul>
+
+      <p>
+        <a href={`${SOURCE}/blob/main/simulations/scenarios/${id}/result.json`}>Full result</a>
+        {' · '}
+        <a href={`${SOURCE}/tree/main/simulations/scenarios/${id}`}>Model code</a>
+      </p>
+    </section>
+  );
+}
+
+export default function ScenariosPage() {
+  const sources = new Map(data.scenarios.flatMap((s) => s.sources).map((s) => [s.attribution, s]));
+  return (
+    <div className="content-stack">
+      <div className="content-panel">
+        <h1 className="hub-heading">Modelled scenarios</h1>
+        <div className="status-notice">
+          <strong>Modelled scenarios on public statistics. Lab demo only. No city takes part.</strong>
+          The published figures are real. Everything that depends on LOOP is a model with assumptions, and no
+          result is a saving achieved by LOOP.
+        </div>
+        <p>
+          Five questions about material that a city could keep in use. Each scenario starts from open data, states
+          what we had to assume and says where LOOP falls short today.
+        </p>
+        <ol>
+          {data.scenarios.map((s) => <li key={s.id}><a href={`#${s.id}`}>{s.title}</a></li>)}
+        </ol>
+      </div>
+
+      {data.scenarios.map((s) => <Scenario key={s.id} scenario={s} />)}
+
+      <section className="content-panel scenario" id="sources" aria-labelledby="sources-title">
+        <h2 id="sources-title">Data sources</h2>
+        <ul>
+          {[...sources.values()].map((s) => (
+            <li key={s.attribution}>
+              <a href={s.url}>{s.name}</a> ({s.year}, retrieved {s.retrieved}). {s.attribution}
+            </li>
+          ))}
+        </ul>
+        <p>
+          The <a href={`${SOURCE}/tree/main/simulations`}>simulations folder</a> holds the data extracts, the models and
+          their tests. The same input always gives the same result.
+        </p>
+      </section>
+    </div>
+  );
+}

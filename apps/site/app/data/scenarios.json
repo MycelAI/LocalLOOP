@@ -1,0 +1,1384 @@
+{
+  "generated_by": "simulations/export-site.mjs",
+  "scenarios": [
+    {
+      "assumptions": [
+        {
+          "name": "building-structural: component mass, kg per m2 floor area",
+          "no_source": true,
+          "range": [
+            20,
+            150
+          ],
+          "value": 60,
+          "why": "Placeholder set by the authors for steel beams, timber beams, facade panels. No open source for this factor was found, and the statistics contain no tonnages."
+        },
+        {
+          "name": "building-fixture: component mass, kg per m2 floor area",
+          "no_source": true,
+          "range": [
+            10,
+            50
+          ],
+          "value": 25,
+          "why": "Placeholder set by the authors for doors, windows, raised floors, sanitary ware. No open source for this factor was found, and the statistics contain no tonnages."
+        },
+        {
+          "name": "building-hvac: component mass, kg per m2 floor area",
+          "no_source": true,
+          "range": [
+            3,
+            20
+          ],
+          "value": 8,
+          "why": "Placeholder set by the authors for radiators, air handling units, ducts. No open source for this factor was found, and the statistics contain no tonnages."
+        },
+        {
+          "name": "building-electrical: component mass, kg per m2 floor area",
+          "no_source": true,
+          "range": [
+            1,
+            10
+          ],
+          "value": 4,
+          "why": "Placeholder set by the authors for luminaires, cable trays, distribution boards. No open source for this factor was found, and the statistics contain no tonnages."
+        },
+        {
+          "name": "building-structural: recoverable share",
+          "no_source": true,
+          "range": [
+            0.01,
+            0.15
+          ],
+          "value": 0.05,
+          "why": "Placeholder set by the authors: part of the component mass that could be removed intact. No open source was found."
+        },
+        {
+          "name": "building-fixture: recoverable share",
+          "no_source": true,
+          "range": [
+            0.05,
+            0.4
+          ],
+          "value": 0.2,
+          "why": "Placeholder set by the authors: part of the component mass that could be removed intact. No open source was found."
+        },
+        {
+          "name": "building-hvac: recoverable share",
+          "no_source": true,
+          "range": [
+            0.02,
+            0.25
+          ],
+          "value": 0.1,
+          "why": "Placeholder set by the authors: part of the component mass that could be removed intact. No open source was found."
+        },
+        {
+          "name": "building-electrical: recoverable share",
+          "no_source": true,
+          "range": [
+            0.05,
+            0.3
+          ],
+          "value": 0.15,
+          "why": "Placeholder set by the authors: part of the component mass that could be removed intact. No open source was found."
+        },
+        {
+          "name": "lead time: days between publishing the offer and demolition",
+          "no_source": true,
+          "range": [
+            14,
+            365
+          ],
+          "value": [
+            14,
+            21,
+            91,
+            182,
+            365
+          ],
+          "why": "The question under test. 21 days is the minimum in the EU proposal COM(2026) 1162; the others are round comparison points, not observed practice."
+        },
+        {
+          "name": "shortest order lead of a builder, days",
+          "no_source": true,
+          "range": [
+            0,
+            90
+          ],
+          "value": 30,
+          "why": "Synthetic. A builder must fix the part this many days before installing it. This assumption creates the value of early visibility."
+        },
+        {
+          "name": "longest order lead of a builder, days",
+          "no_source": true,
+          "range": [
+            60,
+            540
+          ],
+          "value": 270,
+          "why": "Synthetic. Order leads are spread evenly between the shortest and the longest value."
+        },
+        {
+          "name": "storage after demolition, days",
+          "no_source": true,
+          "range": [
+            7,
+            180
+          ],
+          "value": 30,
+          "why": "Synthetic. Storage replaces part of the lead time, but its cost is not modelled."
+        },
+        {
+          "name": "share of new housing projects open to used parts",
+          "no_source": true,
+          "range": [
+            0.02,
+            0.3
+          ],
+          "value": 0.1,
+          "why": "Synthetic. No data on willingness was found."
+        },
+        {
+          "name": "chance that one lot technically fits one project",
+          "no_source": true,
+          "range": [
+            0.05,
+            0.5
+          ],
+          "value": 0.2,
+          "why": "Synthetic. Stands for dimensions, fire and sound rules, and proof of performance."
+        },
+        {
+          "name": "demolition and installation dates",
+          "no_source": true,
+          "range": [
+            1,
+            40
+          ],
+          "value": "uniform over one circular synthetic year, seeds 1 to 40",
+          "why": "Synthetic. The statistics give only yearly totals. The range lists the seeds; the spread over the seeds is reported as p05 and p95."
+        },
+        {
+          "name": "size of single buildings",
+          "no_source": true,
+          "range": [
+            0.1,
+            3.1
+          ],
+          "value": "skewed synthetic split of the published area",
+          "why": "Synthetic. The range is the relative weight of one building. Only totals are published. The split always adds up to the published building count and floor area."
+        },
+        {
+          "name": "floor area of new dwellings",
+          "no_source": false,
+          "range": [
+            1,
+            1
+          ],
+          "value": "the city average for every dwelling",
+          "why": "Living area is published only as one total per city, so houses and flats get the same area per dwelling (about 65 m2 in Berlin, 75 m2 in Hamburg). This understates houses and overstates flats, and it decides which lots fit which project."
+        },
+        {
+          "name": "how much of a project one lot may cover",
+          "no_source": false,
+          "range": [
+            1,
+            1
+          ],
+          "value": 1,
+          "why": "One lot may cover up to the whole need of a project in its category, with the same kg per m2 in the old and the new building. A project takes at most one lot per category. The first point favours matching, the second limits it."
+        },
+        {
+          "name": "lots are not split",
+          "no_source": false,
+          "range": [
+            1,
+            1
+          ],
+          "value": 1,
+          "why": "One offer per building and category goes to one buyer: section 3.6.1 allows one active Match per Offer, and a Match has no quantity field."
+        }
+      ],
+      "chart": {
+        "kind": "line",
+        "rows": [
+          {
+            "value": 1.2,
+            "x": 14
+          },
+          {
+            "value": 2.6,
+            "x": 21
+          },
+          {
+            "value": 20,
+            "x": 91
+          },
+          {
+            "value": 38.4,
+            "x": 182
+          },
+          {
+            "value": 49.5,
+            "x": 365
+          }
+        ],
+        "title": "Share matched locally, by days of notice",
+        "unit": "% of reusable mass matched",
+        "xUnit": "days of notice"
+      },
+      "finding": "In 2025 at least 263 buildings or parts of buildings were removed in Berlin and Hamburg, but the statistics do not say what reusable parts they held. With our unsourced placeholder factors it is about 2,100 t, and our own ranges run from about 200 to 11,400 t, so the first benefit of a shared inventory would be to replace a guess. In a model with invented dates and the best possible matching, about 3 percent of that mass finds a buyer in its own city when offers appear 3 weeks before demolition (the minimum in an EU proposal that is not law), against 20 percent at 3 months and 49 percent at 12 months. This gain comes from our assumption that builders order 1 to 9 months ahead, not from LOOP: if they order within 2 months, 3 weeks of notice already gives 35 percent, and any public register with the same notice would do as well. LOOP also has a gap: it has no material category for concrete, bricks, asphalt or soil, so about 61.7 of the 61.9 million tonnes that German rubble plants took in during 2024 fit none, although most of the plants' output already leaves as products and is not spare supply.",
+      "id": "construction-loop",
+      "limits": [
+        "No city or company takes part. Dates, building sizes, order leads, willingness and fit are synthetic; only building counts and floor areas are published figures.",
+        "The scenario does not show that LOOP raises reuse. The effect of early publication is assumed through the order lead, and any register with the same lead time would show the same effect.",
+        "The kg per m2 factors and recoverable shares are placeholders without a source. The tonnages show sensitivity, not a forecast.",
+        "The matching picks the best possible assignment with full knowledge. Real matching would find less. Price, dismantling cost, storage cost, transport, liability and testing are not modelled.",
+        "At 12 months of notice the matched share runs from 1 percent to 90 percent when all four matching assumptions sit at their low or high end. At the high end, earlier publication brings no gain at all. Storing parts for 6 months would lift the 3-week case to 62 percent, at a cost not modelled.",
+        "Pooling both cities raises the matched share only because every lot then has more possible buyers. Distance and transport cost between Berlin and Hamburg count as zero, so this is not evidence for long-distance reuse.",
+        "Demand covers permits for new residential buildings only, while most of the removed floor area in both cities is non-residential. A permit is not a purchase decision, and its year is not the year of installation.",
+        "Removals are lower bounds: suppressed cells count as zero, and floor areas are rounded to 1,000 m2 per cell. The table counts buildings and parts of buildings together and gives no cause, so an entry need not be a whole building or a demolition. The model treats each one as a demolished building.",
+        "Completions are from 2023 and permits from 2025. They are listed separately and must not be read as one flow or as a ratio.",
+        "The comparison of removed and permitted floor area sets usable plus living area against living area only. It is a scale, not a balance.",
+        "Mineral processing figures are for 2024 and for the location of the plant, not the origin of the waste. They include road and soil works. They must not be divided by the 2025 component figures. Processed tonnage is not tradeable surplus.",
+        "The suggested mineral-* names are an idea for an RFC. They are not part of LOOP v0.2.0. Waste codes describe the source stream and do not show whether a load is suitable for reuse.",
+        "Two Destatis tables differ slightly in the total input (61,911.4 and 61,911.9 thousand t), and about 160 thousand t cannot be assigned to a listed waste code.",
+        "The cap on buildings above 1,000 m2 covers only entries with published figures; suppressed entries could add more. It uses single entries. The proposed threshold refers to the affected floor area of the works, which may join several buildings."
+      ],
+      "question": "What would a pre-demolition inventory shared as LOOP ProductDNA offers make visible in Berlin and Hamburg, and how much does the reusable mass depend on assumptions?",
+      "regulation": [
+        {
+          "instrument": "Circular Economy Act, Commission proposal COM(2026) 1162, 2026/0399(COD)",
+          "relevance": "As proposed, clients of large construction works (generally at least 1,000 m2 of affected floor area) would upload pre-demolition audits to national digital platforms at least three weeks before works start. The data would be public, machine-readable and searchable until six months after the estimated completion. The duty for demolition would start three years after entry into force. In this model three weeks is too short for most orders, but only because we assume that builders order 1 to 9 months ahead.",
+          "source_url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:52026PC1162",
+          "status_today": "Proposal of 15 December 2026, not law."
+        },
+        {
+          "instrument": "Ersatzbaustoffverordnung (EBV), section 25",
+          "relevance": "A signed delivery note must travel with mineral substitute building materials (material and class, waste code, testing body, tonnes, date). It may be omitted for certain low-risk classes up to 200 t in total. A LOOP record could supplement the signed note but not replace it, and LOOP has no category for these materials.",
+          "source_url": "https://www.gesetze-im-internet.de/ersatzbaustoffv/__25.html",
+          "status_today": "In force since 1 August 2023, last technical change of 19 November 2026. A wider amendment is only a ministry draft of July 2026."
+        },
+        {
+          "instrument": "Construction Products Regulation (EU) 2024/3110",
+          "relevance": "The regulation covers construction products, including used products. A ProductDNA record does not show that a used part may be placed on the market or installed. Whether a reuse operator has the duties of a manufacturer was not checked.",
+          "source_url": "https://eur-lex.europa.eu/eli/reg/2024/3110/oj/eng",
+          "status_today": "Applies generally since 8 January 2026. No delegated act for the construction passport system (Article 75) was found; the Commission indicates Q2 2027."
+        }
+      ],
+      "sources": [
+        {
+          "attribution": "© Statistisches Bundesamt (Destatis), 2026; dl-de/by-2-0 (www.govdata.de/dl-de/by-2-0); table 31141-0006; data changed",
+          "licence": "dl-de/by-2-0 (https://www.govdata.de/dl-de/by-2-0)",
+          "name": "Building removals by Land",
+          "publisher": "Statistisches Bundesamt (Destatis)",
+          "retrieved": "2026-12-23",
+          "table": "31141-0006",
+          "url": "https://genesis.destatis.de/genesisWS/downloads/00/tables/31141-0006_00.csv",
+          "year": 2025
+        },
+        {
+          "attribution": "© Statistische Ämter des Bundes und der Länder, Deutschland, 2026; dl-de/by-2-0 (www.govdata.de/dl-de/by-2-0); table 31111-01-02-4; data changed",
+          "licence": "dl-de/by-2-0 (https://www.govdata.de/dl-de/by-2-0)",
+          "name": "Building permits, new residential buildings",
+          "publisher": "Statistische Ämter des Bundes und der Länder (Regionaldatenbank Deutschland)",
+          "retrieved": "2026-12-23",
+          "table": "31111-01-02-4",
+          "url": "https://www.regionalstatistik.de/genesisws/downloader/00/tables/31111-01-02-4_00.csv",
+          "year": 2025
+        },
+        {
+          "attribution": "© Statistische Ämter des Bundes und der Länder, Deutschland, 2024; dl-de/by-2-0 (www.govdata.de/dl-de/by-2-0); table 31121-01-02-4; data changed",
+          "licence": "dl-de/by-2-0 (https://www.govdata.de/dl-de/by-2-0)",
+          "name": "Building completions, new residential buildings",
+          "publisher": "Statistische Ämter des Bundes und der Länder (Regionaldatenbank Deutschland)",
+          "retrieved": "2026-12-23",
+          "table": "31121-01-02-4",
+          "url": "https://www.regionalstatistik.de/genesisws/downloader/00/tables/31121-01-02-4_00.csv",
+          "year": 2023
+        },
+        {
+          "attribution": "© Statistisches Bundesamt (Destatis), 2026; dl-de/by-2-0 (www.govdata.de/dl-de/by-2-0); table 32141-0002; data changed",
+          "licence": "dl-de/by-2-0 (https://www.govdata.de/dl-de/by-2-0)",
+          "name": "Rubble-processing plants by waste code",
+          "publisher": "Statistisches Bundesamt (Destatis)",
+          "retrieved": "2026-12-23",
+          "table": "32141-0002",
+          "url": "https://genesis.destatis.de/genesisWS/downloads/00/tables/32141-0002_00.csv",
+          "year": 2024
+        },
+        {
+          "attribution": "© Statistisches Bundesamt (Destatis), 2026; dl-de/by-2-0 (www.govdata.de/dl-de/by-2-0); table 32141-0004; data changed",
+          "licence": "dl-de/by-2-0 (https://www.govdata.de/dl-de/by-2-0)",
+          "name": "Rubble-processing plants by Land",
+          "publisher": "Statistisches Bundesamt (Destatis)",
+          "retrieved": "2026-12-23",
+          "table": "32141-0004",
+          "url": "https://genesis.destatis.de/genesisWS/downloads/00/tables/32141-0004_00.csv",
+          "year": 2024
+        }
+      ],
+      "status": "modelled scenario, lab demo only",
+      "title": "Construction loop: what an early demolition inventory would show"
+    },
+    {
+      "assumptions": [
+        {
+          "name": "Weibull shape",
+          "no_source": true,
+          "range": [
+            2,
+            5
+          ],
+          "value": 3,
+          "why": "Declared. Above 1 means failures and replacements rise with age. No verified service-life data for home storage was available, and it is not fitted to the register's decommissioned records."
+        },
+        {
+          "name": "Weibull scale (years)",
+          "no_source": true,
+          "range": [
+            10,
+            20
+          ],
+          "value": 15,
+          "why": "Declared. Age by which 63 percent of units have left first use; with shape 3 the mean is 13.4 years. Not calibrated."
+        },
+        {
+          "name": "New installations from 2027, relative to the yearly average of 2023-2025",
+          "no_source": false,
+          "range": [
+            0,
+            2
+          ],
+          "value": 1,
+          "why": "Rule: the average of the last three full years in the register continues in each place. This is not a market forecast. 2026 was already higher by 23 December, and a higher pace lowers the share of units from before the passport date. 0 looks at today's units only."
+        },
+        {
+          "name": "Days between placing on the market and commissioning",
+          "no_source": true,
+          "range": [
+            0,
+            365
+          ],
+          "value": 90,
+          "why": "Declared. The law looks at placing on the market or putting into service, the register at commissioning. Warehouse stock therefore still arrives without a passport after the date."
+        },
+        {
+          "name": "Share of later units at or below 2 kWh",
+          "no_source": true,
+          "range": [
+            0,
+            0.3
+          ],
+          "value": 0,
+          "why": "Unknown. Such units need no passport even after the date. 0 makes the share without a mandatory passport a lower bound."
+        },
+        {
+          "name": "Share of leaving units fit for a second life",
+          "no_source": true,
+          "range": [
+            0,
+            0.6
+          ],
+          "value": 0.3,
+          "why": "Declared, for arithmetic only. No verified figure was found. It does not depend on LOOP."
+        },
+        {
+          "name": "Usable capacity per unit (kWh)",
+          "no_source": true,
+          "range": [
+            5,
+            12
+          ],
+          "value": 8,
+          "why": "Declared. The register keeps usable capacity in other files of the export, which were not read, so none is quoted."
+        },
+        {
+          "name": "System mass (kg per kWh)",
+          "no_source": true,
+          "range": [
+            8,
+            20
+          ],
+          "value": 12,
+          "why": "Declared, including housing. No verified source; tonnage scales in proportion."
+        }
+      ],
+      "chart": {
+        "kind": "stacked-years",
+        "rows": [
+          {
+            "values": [
+              540,
+              0
+            ],
+            "year": 2027
+          },
+          {
+            "values": [
+              813,
+              6
+            ],
+            "year": 2028
+          },
+          {
+            "values": [
+              1151,
+              31
+            ],
+            "year": 2029
+          },
+          {
+            "values": [
+              1542,
+              91
+            ],
+            "year": 2030
+          },
+          {
+            "values": [
+              1967,
+              203
+            ],
+            "year": 2031
+          },
+          {
+            "values": [
+              2402,
+              381
+            ],
+            "year": 2032
+          },
+          {
+            "values": [
+              2822,
+              636
+            ],
+            "year": 2033
+          },
+          {
+            "values": [
+              3200,
+              978
+            ],
+            "year": 2034
+          },
+          {
+            "values": [
+              3508,
+              1409
+            ],
+            "year": 2035
+          },
+          {
+            "values": [
+              3723,
+              1928
+            ],
+            "year": 2036
+          },
+          {
+            "values": [
+              3829,
+              2528
+            ],
+            "year": 2037
+          },
+          {
+            "values": [
+              3817,
+              3195
+            ],
+            "year": 2038
+          },
+          {
+            "values": [
+              3686,
+              3909
+            ],
+            "year": 2039
+          },
+          {
+            "values": [
+              3449,
+              4649
+            ],
+            "year": 2040
+          },
+          {
+            "values": [
+              3125,
+              5387
+            ],
+            "year": 2041
+          },
+          {
+            "values": [
+              2739,
+              6101
+            ],
+            "year": 2042
+          },
+          {
+            "values": [
+              2321,
+              6765
+            ],
+            "year": 2043
+          },
+          {
+            "values": [
+              1899,
+              7363
+            ],
+            "year": 2044
+          },
+          {
+            "values": [
+              1500,
+              7882
+            ],
+            "year": 2045
+          }
+        ],
+        "series": [
+          "Placed on the market before 18 February 2027 (no passport duty)",
+          "Placed on the market later"
+        ],
+        "title": "Battery units leaving first use, Munich and Berlin",
+        "unit": "units per year"
+      },
+      "finding": "Munich and Berlin have 48,019 battery storage units in operation with a usable commissioning year, and 94 percent of them date from 2021 or later, so few should leave first use soon: about 540 in 2027 under our assumed service life, and between 230 and 1,750 if units last a third longer or a third less. Most exits come later, and their timing is uncertain: exits of today's units peak around 2037 in the model, but around 2033 or 2042 with the shorter or longer life. None of today's units had to carry a battery passport; if new installations continue at the average of 2023 to 2025, units from before the passport date make up 47 percent of everything leaving first use up to 2045, or 42 percent at the higher pace of 2026 (21 to 85 percent in the combinations we tested). A voluntary LOOP record could hold type, age and a link to test results, but it does not test a battery, extend its life or find a buyer, and today's LOOP product record has named fields for only 9 of the 19 facts we listed for a second-life decision.",
+      "id": "home-battery-second-life",
+      "limits": [
+        "Service life is assumed. No measured lifetimes were available, and the register's decommissioned records were deliberately not used, because they include replacements and corrections.",
+        "The assumed early losses may be too high. For Germany the model expects about 38,000 units to leave in 2027 alone, while the register lists only 18,299 as permanently decommissioned in total so far. Either units last longer at first than assumed, or many removals are never reported; the data cannot tell.",
+        "The register counts all battery storage units, including commercial and large ones. How many are home batteries was not counted.",
+        "Units with no commissioning year or a year outside 2008-2026 are left out of the model; the results list them per place.",
+        "The most recent weeks may be incomplete, because units can be registered after they start operating. Even so, 11,883 units in Munich and Berlin already carry the year 2026, against 9,525 per year on average in 2023 to 2025. The assumed pace is therefore rather low, and the share from before the passport date rather high.",
+        "That today's units have no mandatory passport follows from the calendar; it is not a model result. The share up to 2045 depends mainly on how many new units are assumed, and it falls if sales keep growing.",
+        "The passport date is the one in force on 23 December 2026. A further amendment (COM(2025) 981) is still in procedure and its latest text was not read.",
+        "The range in the finding covers 81 combinations of service life, new sales and market delay. It leaves out the case of no new sales at all, where the share is 100 percent by construction.",
+        "The register counts by commissioning year here. The model treats every unit as commissioned at mid-year, and the few units from 2008 to 2013, kept as one group, as commissioned in 2013.",
+        "The register gives the commissioning date, not the date of placing on the market, and says nothing here about chemistry, health or weight.",
+        "Tonnage rests on two assumed factors and is not a supply figure. Units leaving first use are not automatically available, safe, tested or for sale.",
+        "The scenario does not show any effect of LOOP on reuse. The second-life share is an input, and it stays the same with or without a record.",
+        "A voluntary record is not a battery passport and does not replace testing, dangerous-goods rules or official waste records. Whether an older unit needs a new passport in its second life is legally open here.",
+        "Expected values only: no replacement behaviour, repairs, recalls, removals before failure or moves between cities are modelled."
+      ],
+      "question": "How many registered battery storage units leave first use per year to 2045, how many of them were placed on the market before the battery passport date of 18 February 2027, and what could a voluntary LOOP record add?",
+      "regulation": [
+        {
+          "instrument": "Regulation (EU) 2023/1542 (Batteries Regulation), Art. 77",
+          "relevance": "Sets which batteries need a passport and from when. A LOOP record is not a battery passport.",
+          "source_url": "https://eur-lex.europa.eu/eli/reg/2023/1542/oj/eng",
+          "status_today": "In force. Passport duty starts on 18 February 2027. The implementing act on access rights was due by 18 August 2026 and was not found on 23 December 2026; the Commission indicates Q1 2027."
+        },
+        {
+          "instrument": "Regulation (EU) 2023/1542, Art. 77(2), (7), (8) and Annex XIII",
+          "relevance": "Data on an individual battery is only for persons with a legitimate interest. After preparation for re-use, preparation for repurposing, repurposing or remanufacturing, a battery gets a new passport linked to the original. When a battery becomes waste, responsibility passes to the producer, its organisation or the waste operator.",
+          "source_url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32023R1542",
+          "status_today": "In force; applies with the passport."
+        },
+        {
+          "instrument": "Regulation (EU) 2023/1542, Art. 72, 73 and Annex XIV",
+          "relevance": "Used batteries shipped as non-waste need evidence of testing, function and contract. A waste battery prepared for re-use or repurposing stops being waste only with evidence of a state-of-health test and a contract or invoice. A LOOP record can point to such evidence but does not replace it.",
+          "source_url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32023R1542",
+          "status_today": "In force."
+        },
+        {
+          "instrument": "Delegated Decision (EU) 2025/934 (List of Waste, batteries) with corrigendum OJ L, 2025/90657",
+          "relevance": "Waste lithium-based batteries are 16 06 07*, municipal ones 20 01 43*; both are hazardous. 16 06 05, 20 01 33* and 20 01 34 no longer exist.",
+          "source_url": "https://eur-lex.europa.eu/eli/dec_del/2025/934/corrigendum/2025-08-19/oj/eng",
+          "status_today": "Applies since 9 December 2026 (the original text said 9 November 2026 and was corrected)."
+        },
+        {
+          "instrument": "German amendment of the Abfallverzeichnis-Verordnung (BR-Drs. 766/26)",
+          "relevance": "The codes above are EU law that applies, while the German list still shows the old text.",
+          "source_url": "https://dserver.bundestag.de/brd/2026/0766-26.pdf",
+          "status_today": "Sent to the Bundesrat on 17 December 2026; not yet approved or promulgated."
+        },
+        {
+          "instrument": "Batterierecht-Durchführungsgesetz (BattDG, BGBl. 2025 I Nr. 233)",
+          "relevance": "End users must hand in waste batteries separately. Under the EU Regulation, whoever first makes available a battery resulting from preparation for re-use, repurposing or remanufacturing counts as its producer, so a second-life offer should say who that operator is.",
+          "source_url": "https://www.gesetze-im-internet.de/battdg/BJNR0E90B0025.html",
+          "status_today": "In force since 7 October 2025, amended on 25 November 2025."
+        },
+        {
+          "instrument": "Nachweisverordnung (NachwV)",
+          "relevance": "Commercial holders and carriers of hazardous waste keep official records; households are exempt and take-back flows are exempt until take-back is completed. LOOP can hold a reference number but is not such a record system.",
+          "source_url": "https://www.gesetze-im-internet.de/nachwv_2007/__17.html",
+          "status_today": "In force, last amended on 28 April 2022."
+        }
+      ],
+      "sources": [
+        {
+          "attribution": "Bundesnetzagentur, Marktstammdatenregister, Gesamtdatenexport 23.12.2026; dl-de/by-2-0 (www.govdata.de/dl-de/by-2-0); https://www.marktstammdatenregister.de/MaStR/Datendownload; Daten aggregiert",
+          "licence": "dl-de/by-2-0",
+          "name": "Battery storage units in operation, by municipality and commissioning year",
+          "publisher": "Bundesnetzagentur",
+          "retrieved": "2026-12-24",
+          "table": "Marktstammdatenregister, Gesamtdatenexport of 2026-12-23, files EinheitenStromSpeicher",
+          "url": "https://www.marktstammdatenregister.de/MaStR/Datendownload",
+          "year": "register state 2026-12-23"
+        }
+      ],
+      "status": "modelled scenario, lab demo only",
+      "title": "Battery storage units leaving first use, and the years without a passport"
+    },
+    {
+      "assumptions": [
+        {
+          "name": "devices booked in per depot and year",
+          "no_source": true,
+          "range": [
+            500,
+            5000
+          ],
+          "value": 2000,
+          "why": "Synthetic. The statistics give tonnes, not devices. Only the ratio of devices to device kinds matters for the result."
+        },
+        {
+          "name": "usable share of booked devices",
+          "no_source": true,
+          "range": [
+            0.017,
+            0.3
+          ],
+          "value": 0.1,
+          "why": "Synthetic. No open source gives the condition of collected devices. It must exceed the published 1.65 %; France and Poland report 2024 shares of 12.7 % and 9.2 %, so 10 % is not out of reach, but national reporting differs."
+        },
+        {
+          "name": "device kinds a seeker distinguishes",
+          "no_source": true,
+          "range": [
+            10,
+            1000
+          ],
+          "value": 100,
+          "why": "Synthetic. A seeker wants one kind and takes no substitute; all kinds are equally common. More kinds mean thinner local markets and a larger network effect."
+        },
+        {
+          "name": "offer lifetime in days",
+          "no_source": true,
+          "range": [
+            14,
+            180
+          ],
+          "value": 60,
+          "why": "Synthetic. Stands for storage space and patience of a depot; afterwards the device leaves the model unmatched."
+        },
+        {
+          "name": "days an unserved request stays on file",
+          "no_source": false,
+          "range": [
+            0,
+            60
+          ],
+          "value": 0,
+          "why": "LOOP v0.2.0 has offers but no request document, so an unserved seeker leaves."
+        },
+        {
+          "name": "share of seekers who accept a device from another node",
+          "no_source": true,
+          "range": [
+            0,
+            1
+          ],
+          "value": 0.5,
+          "why": "Synthetic. This is the assumption that turns visibility into matches; at 0 the network has no effect at all."
+        },
+        {
+          "name": "requests per node and year",
+          "no_source": true,
+          "range": [
+            33,
+            21750.1
+          ],
+          "value": 127.7,
+          "why": "Not observed. Solved so that the exact one-node formula gives 1,492 / 90,304. Changes with every other assumption."
+        },
+        {
+          "name": "depots work alone today",
+          "no_source": true,
+          "range": [
+            false,
+            true
+          ],
+          "value": true,
+          "why": "Assumed, not observed. The published share is read as the result of local visibility only. Where used devices are already offered on national platforms, part of the modelled gain exists today and the remaining effect is smaller."
+        },
+        {
+          "name": "every added node brings the same supply and the same demand",
+          "no_source": false,
+          "range": [
+            false,
+            true
+          ],
+          "value": true,
+          "why": "Conservative symmetric case. If only seekers join and no further depot competes, the effect is larger; see results.modelled.only_seekers_join."
+        },
+        {
+          "name": "devices have equal mass",
+          "no_source": false,
+          "range": [
+            false,
+            true
+          ],
+          "value": true,
+          "why": "Needed to set a share of devices equal to a published share of tonnes. If usable devices are lighter or heavier than average, the anchor shifts."
+        }
+      ],
+      "chart": {
+        "kind": "line-band",
+        "reference": {
+          "label": "Published share, Germany 2024",
+          "value": 1.652
+        },
+        "rows": [
+          {
+            "high": 2.15,
+            "low": 1.2,
+            "value": 1.64,
+            "x": 1
+          },
+          {
+            "high": 2.55,
+            "low": 1.85,
+            "value": 2.2,
+            "x": 2
+          },
+          {
+            "high": 3.36,
+            "low": 2.83,
+            "value": 3.1,
+            "x": 5
+          },
+          {
+            "high": 3.87,
+            "low": 3.46,
+            "value": 3.67,
+            "x": 10
+          },
+          {
+            "high": 4.11,
+            "low": 3.83,
+            "value": 3.97,
+            "x": 25
+          }
+        ],
+        "title": "Reuse share, by network size",
+        "unit": "% prepared for reuse",
+        "xUnit": "depots that see each other's offers"
+      },
+      "finding": "In Germany, 1.7 % of collected small IT equipment was prepared for reuse in 2024 (1,492 of 90,304 tonnes). In a model with invented devices and requests, set to match that share for a depot working alone, it rises to about 4 % when 25 depots see each other's offers; this assumes that one device in ten is usable and that half of those looking accept a device from another city. We found no published figures on either point, and other assumed values give anything from no gain at all, when almost no device is usable or few people ask, to about 9 %, in single cases more. Keeping offers open twice as long already gives 2.7 % without any network, and any shared list would work as well as LOOP here, so a city should first count its usable devices and unserved requests.",
+      "id": "it-equipment-reuse",
+      "limits": [
+        "Devices, their condition, their kinds and all requests are synthetic. Only the tonnes are published values.",
+        "The published 1.65 % is preparation for reuse of WASTE, by mass, for a whole country. The model counts used devices caught before they become waste at a depot. The figure is an anchor for the order of magnitude, not the same quantity.",
+        "The modelled shares must not be multiplied by the 90,304 tonnes. Collected tonnage is not tradeable surplus.",
+        "The effect comes from the assumption that seekers see and accept offers of other nodes. Any shared list or marketplace would have it; the model does not show an advantage of LOOP over existing platforms.",
+        "The calibration puts the whole gap between usable and reused devices down to missed matches. Reasons such as the ban on taking waste devices out of the containers, missing testing or data removal are not in the model, so only levers that help people find a device can move the result.",
+        "Seed bands show chance in arrivals only. The larger uncertainty is in the assumptions; see results.modelled.all_assumptions_varied and regime_map.",
+        "A match is not yet a reuse: testing, repair, data removal, transport, price, warranty and no-shows are not modelled, and each would lower the share.",
+        "Sharing also moves devices away: in the central case slightly fewer devices reach people at the own node than without a network, because other nodes take some of them first.",
+        "All kinds are equally common and all depots are alike. Regional shortages or surpluses, which could raise or lower the benefit, are not modelled.",
+        "Small IT is WEEE category 6 (phones, routers, desktop PCs, printers). Laptops, tablets and monitors fall under category 2 and are not covered.",
+        "National shares differ in reporting practice and jump between years; the country comparison is context, not a benchmark.",
+        "No city takes part. DEMO node names are labels; no distances or real locations enter the matching.",
+        "Emissions are left out because no verified factor for reusing small IT was available."
+      ],
+      "question": "If a municipal depot publishes offers for used IT devices that other nodes can see, how does the share that finds a new user depend on network size, device condition, offer lifetime and demand?",
+      "regulation": [
+        {
+          "instrument": "Kreislaufwirtschaftsgesetz (KrWG) § 20, last amended by the Act of 13 October 2026 (BGBl. 2026 I Nr. 304)",
+          "relevance": "Public waste authorities must collect bulky waste so that preparation for reuse and recycling stay possible (§ 20(2)). This is a duty about careful collection. It contains no duty to publish offers or to share them with other cities.",
+          "source_url": "https://www.gesetze-im-internet.de/krwg/BJNR021210012.html",
+          "status_today": "In force."
+        },
+        {
+          "instrument": "KrWG § 20a, ministry draft (Referentenentwurf) of June 2026",
+          "relevance": "As drafted, public waste authorities would from 1 January 2033 accept usable items, keep them apart from waste, offer them for reuse and provide or link to a digital offer; yearly quantities would be reported from 1 January 2034. A shared offer list between depots would be one possible way to do this, not a requirement of the draft. The list of items does not exist yet.",
+          "source_url": "https://www.bundesumweltministerium.de/fileadmin/Daten_BMU/Download_PDF/Glaeserne_Gesetze/21._LP/krwg/refe_krwg_bf.pdf",
+          "status_today": "DRAFT only, not adopted and not law. Hearing closed on 7 August 2026; a further developed draft is to reach the cabinet by January 2027."
+        },
+        {
+          "instrument": "KrWG amendment, revised ministry draft, version of 11 November 2026",
+          "relevance": "According to that analysis the § 20a duties stay (2033 and 2034), but the yearly report would count the mass actually put to reuse. In this model that is the matched share, not the offered share.",
+          "source_url": "https://www.gleisslutz.com/de/know-how/novelle-des-kreislaufwirtschaftsgesetzes-ueberarbeiteter-referentenentwurf-neue-recyclingoptionen-abgeschwaechte",
+          "status_today": "DRAFT, known only through a law-firm analysis; the text is not on the ministry page."
+        },
+        {
+          "instrument": "Elektro- und Elektronikgerätegesetz (ElektroG) § 14, last amended by the Act of 25 November 2025 (BGBl. 2025 I Nr. 286)",
+          "relevance": "Waste devices may not be separated at the collection point or taken out of the containers later (§ 14(4)). Used devices that are not waste may be separated for reuse. The model therefore only covers devices caught before they become waste; the two other routes (cooperation with an approved first-treatment facility under § 17b, own management of a collection group under § 14(5)) are not modelled.",
+          "source_url": "https://www.gesetze-im-internet.de/elektrog_2015/__14.html",
+          "status_today": "In force. A new collection group for battery-powered devices was passed by the Bundestag on 17 December 2026 and is not yet promulgated."
+        },
+        {
+          "instrument": "Directive (EU) 2024/1799 on the repair of goods (right to repair)",
+          "relevance": "Duties fall on manufacturers and repairers, not on depots. National online repair platforms are due by 31 July 2027 and Member States may open them to sellers of refurbished goods and community repair.",
+          "source_url": "https://eur-lex.europa.eu/eli/dir/2024/1799/oj/eng",
+          "status_today": "In force; national rules apply from 31 July 2026."
+        },
+        {
+          "instrument": "German act transposing Directive (EU) 2024/1799 (BGBl. 2026 I Nr. 212), §§ 479a ff. BGB",
+          "relevance": "Manufacturers must repair listed product groups at the request of consumers. More repair could raise the usable share, which this model treats as an assumption, not as an effect of the act.",
+          "source_url": "https://www.gesetze-im-internet.de/bgb/__479a.html",
+          "status_today": "In force since 23 July 2026; sales contracts concluded before 31 July 2026 stay under the old rules."
+        },
+        {
+          "instrument": "Proposal for a Regulation on waste electrical and electronic equipment, COM(2026) 1163, 2026/0398(COD), of 15 December 2026",
+          "relevance": "Would replace the Directive two years after entry into force. It would bring targets for preparation for reuse by equipment category; see results.derived.proposed_target_context.",
+          "source_url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:52026PC1163",
+          "status_today": "PROPOSAL only, not law. Directive 2012/19/EU remains in force."
+        }
+      ],
+      "sources": [
+        {
+          "attribution": "Source: Eurostat, https://doi.org/10.2908/ENV_WASELEEOS, accessed 2026-12-23. Data filtered and modified; Eurostat is not responsible for the modifications.",
+          "licence": "Eurostat free re-use, source must be acknowledged (https://ec.europa.eu/eurostat/web/main/help/copyright-notice)",
+          "name": "WEEE by waste management operations, open scope, six product categories",
+          "publisher": "Eurostat",
+          "retrieved": "2026-12-23",
+          "table": "ENV_WASELEEOS",
+          "url": "https://ec.europa.eu/eurostat/api/dissemination/sdmx/2.1/data/ENV_WASELEEOS/?format=SDMX-CSV&compressed=true&lang=en",
+          "year": "2024 (comparison years 2022-2023, Germany 2019-2024)"
+        }
+      ],
+      "status": "modelled scenario, lab demo only",
+      "title": "Used IT devices: does it help if other cities can see the offer?"
+    },
+    {
+      "assumptions": [
+        {
+          "name": "load of one truck, tonnes",
+          "no_source": true,
+          "range": [
+            18,
+            26
+          ],
+          "unit": "t per truck",
+          "value": 24,
+          "why": "Declared round value for a full articulated lorry. No measured load is in the data. Rail and barge lots are larger and would need fewer documents."
+        },
+        {
+          "name": "documents per truck",
+          "no_source": false,
+          "range": [
+            1,
+            1
+          ],
+          "unit": "documents per load",
+          "value": 1,
+          "why": "Every load is treated as one road shipment above 20 kg of green-listed paper (Basel B3020) with its own Annex VII document. The trade statistics do not record this."
+        },
+        {
+          "name": "mistakes per manual entry",
+          "no_source": true,
+          "range": [
+            0.001,
+            0.05
+          ],
+          "unit": "per manual entry",
+          "value": 0.01,
+          "why": "ASSUMPTION. No published error rate for Annex VII documents was found. One in a hundred is a round value; the difference between the flows depends directly on it."
+        },
+        {
+          "name": "share of mistakes that leave an entry empty",
+          "no_source": true,
+          "range": [
+            0,
+            1
+          ],
+          "unit": "share of errors",
+          "value": 0.5,
+          "why": "ASSUMPTION. Half of the errors leave an entry empty, half write a wrong but plausible value. A missing signature always counts as empty."
+        },
+        {
+          "name": "times an early entry is copied by hand",
+          "no_source": true,
+          "range": [
+            0,
+            5
+          ],
+          "unit": "copies of an early entry",
+          "value": 3,
+          "why": "ASSUMPTION. An entry known at the order is copied three times: into the Annex VII form, the intake record of the facility and the certificate file. Entries that arise later are copied less often."
+        },
+        {
+          "name": "times an entry carried in the record is typed",
+          "no_source": false,
+          "range": [
+            1,
+            1
+          ],
+          "unit": "entries",
+          "value": 1,
+          "why": "True by construction: an entry carried in the record is typed once and never copied. The first entry can still be wrong in every flow."
+        },
+        {
+          "name": "share of deadlines missed",
+          "no_source": true,
+          "range": [
+            0,
+            0.2
+          ],
+          "unit": "per deadline",
+          "value": 0.05,
+          "why": "ASSUMPTION. Completion, receipt confirmation and certificate each miss the deadline in 5 % of cases, equally in every flow. No reminder effect is assumed."
+        },
+        {
+          "name": "share of hand-calculated retention dates that are wrong",
+          "no_source": true,
+          "range": [
+            0,
+            0.3
+          ],
+          "unit": "per hand-calculated date",
+          "value": 0.1,
+          "why": "ASSUMPTION. Share of hand-calculated retention dates that count the five years from the shipment instead of the certificate."
+        },
+        {
+          "name": "flows that calculate the retention date by rule",
+          "no_source": false,
+          "range": [
+            0,
+            1
+          ],
+          "unit": "flow",
+          "value": 1,
+          "why": "Set by us, not a result: only the flow with all fields computes the retention date from the certificate, so it has almost no wrong dates. A formula in a spreadsheet would do the same. These dates are counted separately and are not part of the mistake shares."
+        },
+        {
+          "name": "documents that need the producer entries",
+          "no_source": false,
+          "range": [
+            0,
+            1
+          ],
+          "unit": "per document",
+          "value": 1,
+          "why": "Simplest case: the arranger is not the waste producer, and the producer also signs. Art. 18(4) asks for that signature only in this case and only where practicable."
+        },
+        {
+          "name": "time between the steps of a shipment",
+          "no_source": true,
+          "range": [
+            "1 day",
+            "90 days"
+          ],
+          "value": "transit 1-3 days, recovery 5-90 days after receipt",
+          "why": "Declared uniform ranges. They only place the dates on a calendar. The one-year limit is never reached with them and is covered by unit tests."
+        },
+        {
+          "name": "calendar of working days",
+          "no_source": true,
+          "range": [
+            "weekends only",
+            "table of all Laender and Member States"
+          ],
+          "value": "Monday to Friday without the public holidays common to all German Laender, 2026-2029",
+          "why": "Declared table. The start day is not counted. The limits of 30 days and one year move to the next working day when they end on a weekend or holiday (Regulation 1182/71, Art. 3(4)); the five years of retention are not moved. The rule uses the holidays of the country where the action is due; the model wrongly applies the German ones to facilities and senders abroad."
+        },
+        {
+          "name": "shipments in the sample",
+          "no_source": false,
+          "range": [
+            2000,
+            2000
+          ],
+          "unit": "shipments",
+          "value": 2000,
+          "why": "Seeded sample with shipping dates from 1 June 2026 to 31 August 2027, while DIWASS is voluntary for these documents."
+        }
+      ],
+      "chart": {
+        "kind": "one-stacked-bar",
+        "rows": [
+          {
+            "label": "Defined place in LOOP",
+            "value": 7
+          },
+          {
+            "label": "No defined place",
+            "value": 16
+          },
+          {
+            "label": "Personal data or signature, kept out on purpose",
+            "value": 11
+          }
+        ],
+        "title": "Annex VII entries LOOP can hold (34 checked)",
+        "unit": "entries"
+      },
+      "finding": "Germany traded 5.83 million tonnes of waste paper with other EU countries in 2025; at an assumed 24 t per truck that is about 243,000 loads, each of which would need an Annex VII document. LOOP can link to this document but cannot carry it today: only 7 of the 34 entries we checked have a defined place in LOOP, and none of the 5 legal date rules can be checked from them. Even if the missing fields were added, the model leaves 31 to 33 % of documents with an unnoticed mistake, hardly better than the 34 to 35 % from running the same check on typed-up paper forms, and worse if entries are copied less often than we assume; both figures also assume that one manual entry in a hundred goes wrong, and no check makes a late confirmation arrive on time. LOOP does not replace DIWASS, the EU system for these documents, which stays voluntary until 1 September 2027 under an agreement of 25 November 2026 and is mandatory from then; the duties lie with the companies involved, not with a city.",
+      "id": "paper-annex-vii",
+      "limits": [
+        "LOOP does not replace DIWASS and is not connected to it. A LOOP record is not an Annex VII document and has no legal effect.",
+        "The error, copy and delay rates are assumptions. The scenario does not show how many real documents contain mistakes.",
+        "Fewer mistakes in the carried flow follow from the assumption that a carried entry is not retyped. DIWASS or any other shared record would give the same effect; it is not specific to LOOP.",
+        "The same rule check on typed-up paper forms finds missing entries and late dates too. The check does not need LOOP. The model counts no extra mistakes for typing the forms up, which favours the paper flow.",
+        "Almost no wrong retention dates in the LOOP flow with all fields is a consequence of how we set it up (date computed by rule), not evidence for LOOP.",
+        "Contact details and signatures stay outside LOOP, so its check cannot see when they are missing. With two or fewer copy steps the check on typed-up paper forms leaves fewer unnoticed mistakes than the LOOP flow.",
+        "The check cannot see a wrong but plausible value, for example another valid waste code. It finds missing entries, late dates and wrong retention dates.",
+        "A late event is reported, not prevented. Late events are the same in every flow.",
+        "The flow with all fields uses a proposed block in Transfer.metadata. It is not part of LOOP v0.2.0. The schema accepts it only because metadata allows any content.",
+        "The paper form has one date each in boxes 14 and 15. The two-day and 30-day rules also need the date of confirmation and the date recovery was completed. The scenario assumes that both are recorded.",
+        "The life cycle assumes that a Transfer can be updated after handover. The lab backend can only create and read a Transfer.",
+        "Eurostat gives national totals only. Routes, cities and operators in the sample are invented and no real city takes part.",
+        "The 2025 tonnage predates the application of Regulation (EU) 2024/1157 on 21 May 2026. Trade statistics count waste paper by goods code, not by legal waste status, and do not show the transport mode.",
+        "Trade with countries outside the EU is shown but not counted as documents.",
+        "Imported tonnage is material that was already traded. It is not a surplus open to new offers.",
+        "German nationwide holidays are applied to every party, also to facilities and senders abroad, and holidays of single Laender are missing. Some working-day deadlines are therefore a day or more too early or too late.",
+        "Contracts under Art. 18(10), interim recovery, several carriers and shipments refused at the facility are not modelled. Quantities received and recovered are set equal to the quantity shipped.",
+        "Not every mistake has the same weight. The Regulation treats minor clerical errors differently; the scenario counts all mistakes equally."
+      ],
+      "question": "How many Annex VII documents does German intra-EU waste-paper trade need, and what would a rule check on a LOOP Transfer find or miss?",
+      "regulation": [
+        {
+          "instrument": "Regulation (EU) 2024/1157 on shipments of waste, Art. 18 and 20",
+          "relevance": "Annex VII is completed no later than two working days before the shipment starts; actual quantity, carrier and container number may follow up to the start. Receipt is confirmed within two working days. The certificate is due no later than 30 days after recovery is completed and no later than one year after receipt. The information is kept in the Union for at least five years from the certificate. The duties fall on the person who arranges the shipment, the consignee and the facility.",
+          "source_url": "https://eur-lex.europa.eu/eli/reg/2024/1157/oj/eng",
+          "status_today": "In force; applies since 21 May 2026."
+        },
+        {
+          "instrument": "DIWASS transition for green-listed waste (Regulation (EU) 2024/1157, Art. 18(4) and 27)",
+          "relevance": "Paper on the new Annex VII form remains possible until then. From then on DIWASS carries these documents, whatever a city runs. LOOP does not replace DIWASS. Companies in Germany should confirm the date with their Land authority.",
+          "source_url": "https://environment.ec.europa.eu/news/eu-extends-digital-transition-waste-shipment-documents-2026-11-25_en",
+          "status_today": "Voluntary for Annex VII documents until 1 September 2027, mandatory from then. This rests on a common understanding of 25 November 2026 between the Commission and Member States; no amendment of the Regulation was found. Published guidance of the German environment ministry, dated 28 April 2026, still names 1 January 2027, and no German notice with the new date was found as of 23 December 2026."
+        }
+      ],
+      "sources": [
+        {
+          "attribution": "Source: Eurostat, https://doi.org/10.2908/ENV_WASTRDMP, accessed 2026-12-23. Data filtered; Eurostat is not responsible for the modifications.",
+          "licence": "Eurostat free re-use, source must be acknowledged (https://ec.europa.eu/eurostat/web/main/help/copyright-notice)",
+          "name": "German trade in waste paper, intra-EU and extra-EU",
+          "publisher": "Eurostat",
+          "retrieved": "2026-12-23",
+          "table": "ENV_WASTRDMP, Trade in waste by type of material and partner",
+          "url": "https://ec.europa.eu/eurostat/api/dissemination/sdmx/2.1/data/ENV_WASTRDMP/?format=SDMX-CSV&compressed=true&lang=en",
+          "year": "2025 (series 2015-2025)"
+        }
+      ],
+      "status": "modelled scenario, lab demo only",
+      "title": "Cross-border waste paper: the Annex VII paper trail"
+    },
+    {
+      "assumptions": [
+        {
+          "name": "share of collected material that is free to trade",
+          "no_source": true,
+          "range": [
+            0.05,
+            0.25
+          ],
+          "value": 0.1,
+          "why": "Collected tonnage is not tradeable surplus: most of it is under contract. No source gives the free share, so 10 % is a placeholder; totals scale with it, km per tonne hardly does."
+        },
+        {
+          "name": "price difference between offers for the same material",
+          "no_source": true,
+          "range": [
+            0,
+            0.3
+          ],
+          "value": 0.1,
+          "why": "Offers for the same material differ in price and quality fit. Each buyer sees each seller's price at the EU unit value plus or minus up to 10 % (uniform, seeded). No source gives the spread between local sellers, so this is a placeholder, and the result depends on it: with equal prices every rule with a distance term gives short hauls. For scale only: 2025 EU unit values of one material differ by 4 to 53 % between trade directions."
+        },
+        {
+          "name": "charge in the variant rule, LC per tonne and km",
+          "no_source": true,
+          "range": [
+            0.0008,
+            0.5
+          ],
+          "value": 0.1,
+          "why": "LC per tonne-km in the variant rule. Not in the spec and not taken from a dataset (no open source for freight prices was found): a declared policy value. For a full lot it equals 2.50 LC per km, 125 times the spec charge."
+        },
+        {
+          "name": "charge in the higher flat rule, LC per km and lot",
+          "no_source": false,
+          "range": [
+            0.02,
+            2.5
+          ],
+          "value": 2.5,
+          "why": "LC per km and lot in the comparison rule \"flat_higher\": the flat form of the spec at the level the variant reaches for a full lot. It separates the effect of a higher charge from the effect of counting tonnes."
+        },
+        {
+          "name": "largest lot, tonnes",
+          "no_source": false,
+          "range": [
+            0.5,
+            25
+          ],
+          "value": 25,
+          "why": "Largest lot, about one articulated truck. The spec charge is per lot, so lot size decides how much it weighs. The worked example in §12 of the spec has a 0.5-tonne lot, for which the charge matters much more."
+        },
+        {
+          "name": "LoopSignal in the rule with signals",
+          "no_source": false,
+          "range": [
+            0,
+            0.3
+          ],
+          "value": 0.05,
+          "why": "LoopSignal used only in the rule \"spec_signals\": 0.05 for all nodes, the \"default\" value in the §6.1 example. The other rules use 0 to isolate the distance term, so \"spec\" is the spec formula without community signals."
+        },
+        {
+          "name": "how buyers and offers are matched",
+          "no_source": false,
+          "range": [
+            "sequential",
+            "exact minimum-cost flow"
+          ],
+          "value": "sequential: buyers act one lot at a time in seeded random order, each takes the cheapest open offer",
+          "why": "The spec has no central optimiser; §3.3 lets each node calculate its own LoopCost. The lower bound and a cross-check use an exact minimum-cost flow."
+        },
+        {
+          "name": "total demand relative to total offers",
+          "no_source": false,
+          "range": [
+            0.8,
+            1.25
+          ],
+          "value": 1,
+          "why": "Total absorption equals total offers, so everything finds a taker."
+        },
+        {
+          "name": "where material can be absorbed",
+          "no_source": false,
+          "range": [
+            "equal weights",
+            "population"
+          ],
+          "value": "tonnes of GT14 goods unloaded in 2025",
+          "why": "Proxy for where material can be absorbed. GT14 mixes municipal waste, other waste and secondary raw materials, covers national transport by German trucks only and is the same for every material here. It shows arrivals, not purchase demand, and is noisy from year to year."
+        },
+        {
+          "name": "road distance relative to a straight line",
+          "no_source": false,
+          "range": [
+            1.2,
+            1.4
+          ],
+          "value": 1.3,
+          "why": "Road km = straight line between population centres x 1.3."
+        },
+        {
+          "name": "km for a lot that stays in its own district",
+          "no_source": false,
+          "range": [
+            0,
+            19
+          ],
+          "value": 0,
+          "why": "Road km for a lot that stays in its own node. 0 follows the spec, which charges no distance there, but it flatters rules that keep more material local. 19 km is the real average in the \"under 50 km\" class."
+        },
+        {
+          "name": "value of lightweight packaging relative to plastics",
+          "no_source": false,
+          "range": [
+            0.05,
+            1
+          ],
+          "value": 0.25,
+          "why": "Lightweight packaging is an unsorted mix, not plastic. No price source: set to 25 % of the plastics unit value. A low value gives distance more weight under every rule."
+        },
+        {
+          "name": "price level relative to the published unit values",
+          "no_source": false,
+          "range": [
+            0.5,
+            2
+          ],
+          "value": 1,
+          "why": "Unit values come from two Eurostat tables (cei_srm040 for paper, glass, plastics; env_wastrdmp intra-EU exports for ferrous metal, wood, textiles). Municipal metal is priced as ferrous scrap. 1 LC = 1 EUR as in the §5.1 example."
+        },
+        {
+          "name": "truck type and emission factor",
+          "no_source": false,
+          "range": [
+            101,
+            250
+          ],
+          "value": "articulated truck, 101 g CO2e per tonne-km",
+          "why": "UBA fleet average 2024 at average load. Trucks over 12 t without trailer: 250 g."
+        }
+      ],
+      "chart": {
+        "kind": "bars",
+        "reference": {
+          "label": "Real average, German trucks",
+          "value": 71.2
+        },
+        "rows": [
+          {
+            "label": "Buyers look only at price",
+            "value": 106.4
+          },
+          {
+            "label": "LoopCost today (0.02 LC per km)",
+            "value": 104.5
+          },
+          {
+            "label": "LoopCost today with 5 % signals",
+            "value": 77.3
+          },
+          {
+            "label": "Assumed 0.10 LC per tonne and km",
+            "value": 45.7
+          },
+          {
+            "label": "Same charge for a full truck, but flat",
+            "value": 45.4
+          },
+          {
+            "label": "Shortest possible plan",
+            "value": 10.7
+          }
+        ],
+        "title": "Average distance per tonne in the model",
+        "unit": "km per tonne"
+      },
+      "finding": "In this model, the distance charge in today's LoopCost rule (0.02 LC per km for a whole lot, with 1 LC assumed to equal 1 EUR) has little effect on truckload-sized lots: 100 km adds 2 LC to a 25-tonne lot of waste paper worth about 3,855 LC. Material travels 104.5 km on average, against 106.4 km if buyers look only at price. This holds if offers for the same material differ in price by a few percent or more, which we assume; with equal prices, even today's charge would lead buyers to nearby offers. An assumed charge of 0.10 LC per tonne and kilometre gives 45.7 km, mainly because it is 125 times higher for a full truck: a flat charge of that size gives almost the same result (45.4 km). Counting tonnes matters when lots differ in size. Community preference signals (LoopSignal), left out above, also shorten the trips, to 77.3 km at a signal of 5 %. None of this is a saving against today's practice: real transports of waste and secondary raw materials by German trucks average 71 km. Between the price-only case and the higher charge lie about 6 kg CO2e of transport per tonne moved.",
+      "id": "recyclables-exchange-nrw",
+      "limits": [
+        "No district, city or company takes part. DEMO nodes only borrow published statistics.",
+        "Collected tonnage is not tradeable surplus. The scenario does not show how much material is free to trade, who owns it or whether a trade would be allowed.",
+        "The price-only case is a comparison case, not a description of today: it assumes buyers ignore distance. Real hauls of this kind of goods average about 71 km in Germany. The difference to the variant rule must not be quoted as a saving through LOOP.",
+        "The variant rule shortens hauls because it is told to. The model shows how strong the rule must be, not that buyers would accept it.",
+        "For full truckloads the model cannot tell a charge per tonne-km from a higher flat charge. The lot-size sweep shows the difference: the effect of a flat charge changes with lot size, the effect of a charge per tonne-km does not.",
+        "The size of every effect depends on the assumed price differences between sellers, for which no data were found.",
+        "Buyers in the model see no freight bill. In practice transport has to be paid for, so the price-only and spec cases probably overstate distances.",
+        "Lots that stay in their node count as 0 km. This lowers the averages, most of all for the shortest possible plan, where about three quarters of the tonnes stay in place. The localKm sweep shows the effect.",
+        "Absorption is a freight proxy, equal for all materials. Real paper mills, glassworks or sorting plants are not modelled, and most of their inputs cross district and state borders.",
+        "Unit values are EU trade averages (value divided by weight), not quotes. Streams with a negative price, where the taker is paid, are not modelled.",
+        "Straight lines times a factor replace routing. Collection rounds, empty return trips beyond the fleet average, storage and sorting are left out.",
+        "No processing emissions, no avoided primary production and no effect on recycling rates are modelled.",
+        "A dash in the source table is treated as no offer. It means nothing reported, not a measured zero.",
+        "Some districts report little or no lightweight packaging but much plastic (for example Mettmann and Mönchengladbach), so the two streams are probably not separated in the same way everywhere. The data also contain some commercial waste collected together with household waste."
+      ],
+      "question": "When nodes can see each other's offers, how does the choice of LoopCost rule change where material goes, how far it travels and how much transport CO2e that causes?",
+      "regulation": [
+        {
+          "instrument": "Kreislaufwirtschaftsgesetz (KrWG)",
+          "relevance": "Offered recyclables are normally still waste, so an exchange does not replace registers or the end-of-waste test.",
+          "source_url": "https://www.gesetze-im-internet.de/krwg/BJNR021210012.html",
+          "status_today": "In force, last amended by the Act of 13 October 2026 (BGBl. 2026 I Nr. 304). Public waste authorities draw up waste concepts and balances (§ 21); waste disposal operators keep registers (§ 49); § 5 sets the criteria for the end of waste status."
+        },
+        {
+          "instrument": "Implementing Regulation (EU) 2026/2737 (when plastic waste ceases to be waste)",
+          "relevance": "The plastics in this scenario are collected, not recycled, so they stay waste. Recyclate made from them could stop being waste under these rules.",
+          "source_url": "https://eur-lex.europa.eu/eli/reg_impl/2026/2737/oj/eng",
+          "status_today": "Published on 16 December 2026, applies from 1 July 2027. It covers plastic waste used for mechanical or solvent-based recycling (Art. 1). For each consignment of recyclate the producer or importer issues an electronic statement of conformity, passes it to the next operator and keeps it for at least five years (Art. 4)."
+        },
+        {
+          "instrument": "Verpackungsrecht-Durchführungsgesetz (VerpackDG)",
+          "relevance": "Glass, lightweight packaging and part of the paper stream are packaging. The model does not check who may sell them.",
+          "source_url": "https://www.gesetze-im-internet.de/verpackdg/BJNR0CF0B0026.html",
+          "status_today": "In force since 12 August 2026; it replaced the VerpackG. Producers must register before first making packaging available (§ 6) and submit data reports (§ 9)."
+        },
+        {
+          "instrument": "Gewerbeabfallverordnung (GewAbfV)",
+          "relevance": "If separately collected commercial waste were offered, the records would also have to name the taker, the recovery type and the intended destination.",
+          "source_url": "https://www.gesetze-im-internet.de/gewabfv_2017/BJNR089600017.html",
+          "status_today": "In force, last changed by the Act of 13 July 2026 (BGBl. 2026 I Nr. 207). Commercial waste producers must collect fractions separately and document this, including a statement by the taker with name, address, mass, recovery type and intended destination (§ 3(3))."
+        },
+        {
+          "instrument": "Directive (EU) 2025/1892 (textiles, food waste)",
+          "relevance": "The textile lots in this scenario are waste, not second-hand goods.",
+          "source_url": "https://eur-lex.europa.eu/eli/dir/2025/1892/oj/eng",
+          "status_today": "In force, to be transposed by 17 June 2027. Separately collected used textiles are waste on collection unless handed over directly by the end user and professionally assessed as fit for re-use at the collection point. Producer responsibility schemes for textiles must exist by 17 April 2028."
+        },
+        {
+          "instrument": "Waste Shipment Regulation (EU) 2024/1157",
+          "relevance": "Not triggered here because all routes stay inside Germany. It would be as soon as a buyer in the Netherlands or Belgium joined.",
+          "source_url": "https://environment.ec.europa.eu/news/eu-extends-digital-transition-waste-shipment-documents-2026-11-25_en",
+          "status_today": "Applies since 21 May 2026. The digital system DIWASS is mandatory for notified shipments. For green-listed waste the Commission announced on 25 November 2026 that its use stays voluntary until 1 September 2027. This is a transition agreed with the Member States, not an amendment; older German guidance still names 1 January 2027."
+        },
+        {
+          "instrument": "Zahlungsdiensteaufsichtsgesetz (ZAG)",
+          "relevance": "LC is used here only as a unit of account to compare offers. No payment is modelled.",
+          "source_url": "https://www.gesetze-im-internet.de/zag_2018/BJNR244610017.html",
+          "status_today": "In force. As drafted, LoopCoin could count as e-money under § 1(2) if units are issued against payment, are a claim on the issuer and are accepted by third parties. Issuing e-money without a licence is a criminal offence; municipalities are exempt from the licence requirement, so the licence risk concerns other node operators. LOOP currently issues nothing. This is an assessment, not legal advice."
+        }
+      ],
+      "sources": [
+        {
+          "attribution": "© IT.NRW, Düsseldorf, 2026; dl-de/by-2-0 (www.govdata.de/dl-de/by-2-0); table 32121-02i, https://www.landesdatenbank.nrw.de/ldbnrwws/downloader/00/tables/32121-02i_00.csv; data changed (filtered)",
+          "licence": "dl-de/by-2-0",
+          "name": "Separately collected recyclables by district",
+          "publisher": "IT.NRW (Landesdatenbank NRW)",
+          "retrieved": "2026-12-23",
+          "table": "32121-02i",
+          "url": "https://www.landesdatenbank.nrw.de/ldbnrwws/downloader/00/tables/32121-02i_00.csv",
+          "year": "2025"
+        },
+        {
+          "attribution": "© Statistisches Bundesamt (Destatis), 2026; Gemeindeverzeichnis, Gebietsstand 30.09.2026 (3. Quartal); Vervielfältigung und Verbreitung, auch auszugsweise, mit Quellenangabe gestattet; https://www.destatis.de/DE/Themen/Laender-Regionen/Regionales/Gemeindeverzeichnis/Administrativ/Archiv/GVAuszugQ/AuszugGV3QAktuell.html",
+          "licence": "Reproduction and distribution allowed with source (notice in the file)",
+          "name": "Municipalities: population and coordinates",
+          "publisher": "Statistisches Bundesamt (Destatis)",
+          "retrieved": "2026-12-23",
+          "table": "Gemeindeverzeichnis, 3. Quartal 2026 (AuszugGV3QAktuell.xlsx)",
+          "url": "https://www.destatis.de/DE/Themen/Laender-Regionen/Regionales/Gemeindeverzeichnis/Administrativ/Archiv/GVAuszugQ/AuszugGV3QAktuell.html",
+          "year": "boundaries 2026-09-30, population 2025-12-31, coordinates 2024-12-31"
+        },
+        {
+          "attribution": "Source: Eurostat, https://doi.org/10.2908/ROAD_GO_NA_RU3G, accessed 2026-12-23. Data filtered and modified; Eurostat is not responsible for the modifications.",
+          "licence": "Eurostat free re-use, source must be acknowledged",
+          "name": "Road freight unloaded per district, waste and secondary raw materials (proxy for absorption)",
+          "publisher": "Eurostat",
+          "retrieved": "2026-12-23",
+          "table": "ROAD_GO_NA_RU3G",
+          "url": "https://doi.org/10.2908/ROAD_GO_NA_RU3G",
+          "year": "2024 and 2025"
+        },
+        {
+          "attribution": "Source: Eurostat, https://doi.org/10.2908/CEI_SRM040, accessed 2026-12-23. Data filtered and modified; Eurostat is not responsible for the modifications.",
+          "licence": "Eurostat free re-use, source must be acknowledged",
+          "name": "Unit values: paper, glass, plastics",
+          "publisher": "Eurostat",
+          "retrieved": "2026-12-23",
+          "table": "CEI_SRM040",
+          "url": "https://doi.org/10.2908/CEI_SRM040",
+          "year": "2025"
+        },
+        {
+          "attribution": "Source: Eurostat, https://doi.org/10.2908/ENV_WASTRDMP, accessed 2026-12-23. Data filtered and modified; Eurostat is not responsible for the modifications.",
+          "licence": "Eurostat free re-use, source must be acknowledged",
+          "name": "Unit values: ferrous metal, wood, textiles",
+          "publisher": "Eurostat",
+          "retrieved": "2026-12-23",
+          "table": "ENV_WASTRDMP",
+          "url": "https://doi.org/10.2908/ENV_WASTRDMP",
+          "year": "2025"
+        },
+        {
+          "attribution": "Source: Eurostat, https://doi.org/10.2908/ROAD_GO_TA_DCTG, accessed 2026-12-23. Data filtered and modified; Eurostat is not responsible for the modifications.",
+          "licence": "Eurostat free re-use, source must be acknowledged",
+          "name": "Real haul distances of waste and secondary raw materials in Germany (plausibility check)",
+          "publisher": "Eurostat",
+          "retrieved": "2026-12-23",
+          "table": "ROAD_GO_TA_DCTG",
+          "url": "https://doi.org/10.2908/ROAD_GO_TA_DCTG",
+          "year": "2025"
+        },
+        {
+          "attribution": "Quelle: Umweltbundesamt, TREMOD 6.71B (10/2025), Bezugsjahr 2024; https://www.umweltbundesamt.de/themen/verkehr/emissionsdaten; Werte übernommen/umgerechnet",
+          "licence": "UBA terms for data under § 12a EGovG: re-use and modification allowed with attribution (numeric values only)",
+          "name": "Truck emission factors",
+          "publisher": "Umweltbundesamt (UBA)",
+          "retrieved": "2026-12-23",
+          "table": "Vergleich der durchschnittlichen Emissionen einzelner Verkehrsmittel im Güterverkehr in Deutschland (TREMOD 6.71B)",
+          "url": "https://www.umweltbundesamt.de/themen/verkehr/emissionsdaten",
+          "year": "2024"
+        }
+      ],
+      "status": "modelled scenario, lab demo only",
+      "title": "Recyclables exchange between 52 DEMO nodes in North Rhine-Westphalia: which LoopCost rule keeps material close?"
+    }
+  ]
+}

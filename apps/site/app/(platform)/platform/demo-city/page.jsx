@@ -32,6 +32,7 @@ export default function DemoCityPage() {
         <div className="status-notice">
           <strong>No public deployment.</strong> This demo illustrates a possible city-portal interface
           with seeded lab data; it does not predict a live-node experience.
+          <a href="/platform/scenarios/">See the modelled scenarios</a>
           <a href="/interest/">Register city interest</a>
         </div>
         <div data-demo-heartbeat className="demo-heartbeat" role="status" aria-live="polite">

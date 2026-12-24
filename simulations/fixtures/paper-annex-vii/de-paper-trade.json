@@ -1,0 +1,109 @@
+{
+  "note": "National aggregates only. No partner country is available for German intra-EU flows in 2025.",
+  "series": {
+    "extra_eu": {
+      "2015": {
+        "exports_t": 718139,
+        "imports_t": 494415
+      },
+      "2016": {
+        "exports_t": 722150,
+        "imports_t": 533512
+      },
+      "2017": {
+        "exports_t": 762826,
+        "imports_t": 571651
+      },
+      "2018": {
+        "exports_t": 630003,
+        "imports_t": 631213
+      },
+      "2019": {
+        "exports_t": 521745,
+        "imports_t": 611091
+      },
+      "2020": {
+        "exports_t": 425644,
+        "imports_t": 593447
+      },
+      "2021": {
+        "exports_t": 179306,
+        "imports_t": 651536
+      },
+      "2022": {
+        "exports_t": 206499,
+        "imports_t": 682341
+      },
+      "2023": {
+        "exports_t": 265746,
+        "imports_t": 500491
+      },
+      "2024": {
+        "exports_t": 225092,
+        "imports_t": 507859
+      },
+      "2025": {
+        "exports_t": 249700,
+        "imports_t": 467540
+      }
+    },
+    "intra_eu": {
+      "2015": {
+        "exports_t": 1937573,
+        "imports_t": 3506763
+      },
+      "2016": {
+        "exports_t": 2069009,
+        "imports_t": 3779535
+      },
+      "2017": {
+        "exports_t": 2101062,
+        "imports_t": 3972263
+      },
+      "2018": {
+        "exports_t": 2119643,
+        "imports_t": 3998669
+      },
+      "2019": {
+        "exports_t": 1901874,
+        "imports_t": 4028038
+      },
+      "2020": {
+        "exports_t": 1630789,
+        "imports_t": 3775585
+      },
+      "2021": {
+        "exports_t": 1616047,
+        "imports_t": 4762790
+      },
+      "2022": {
+        "exports_t": 1426941,
+        "imports_t": 4633443
+      },
+      "2023": {
+        "exports_t": 1364468,
+        "imports_t": 3823997
+      },
+      "2024": {
+        "exports_t": 1489855,
+        "imports_t": 4347137
+      },
+      "2025": {
+        "exports_t": 1214123,
+        "imports_t": 4617476
+      }
+    }
+  },
+  "source": {
+    "attribution": "Source: Eurostat, https://doi.org/10.2908/ENV_WASTRDMP, accessed 2026-12-23. Data filtered; Eurostat is not responsible for the modifications.",
+    "changes": "Filtered to geo=DE, rawmat=PAPER, unit=T, partners INT_EU27_2020 and EXT_EU27_2020, years 2015-2025. No value changed.",
+    "licence": "Eurostat free re-use, source must be acknowledged (https://ec.europa.eu/eurostat/web/main/help/copyright-notice)",
+    "publisher": "Eurostat",
+    "retrieved": "2026-12-23",
+    "source_sha256": "a4a64f27771ad6cb5db3bd7c57c42f2719a132c2277529c2844e655a91517c77",
+    "table": "ENV_WASTRDMP, Trade in waste by type of material and partner",
+    "url": "https://ec.europa.eu/eurostat/api/dissemination/sdmx/2.1/data/ENV_WASTRDMP/?format=SDMX-CSV&compressed=true&lang=en",
+    "year": "2025 (series 2015-2025)"
+  },
+  "unit": "t"
+}

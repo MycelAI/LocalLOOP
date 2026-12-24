@@ -1,0 +1,217 @@
+// SPDX-FileCopyrightText: 2025-2026 Alphin Tom / Mycel UG (haftungsbeschränkt)
+// SPDX-License-Identifier: MIT
+
+// Charts of the scenarios page: inline SVG rendered at build time, no client
+// script. One accent colour plus grey; the same numbers follow in a table.
+
+const W = 460;
+const ACCENT = '#c2410c';
+const GREY = '#64748b';
+const PALE = '#cbd5e1';
+const INK = '#0f172a';
+const SOFT = '#475569';
+const GRID = '#e2e8f0';
+const number = new Intl.NumberFormat('en-GB', { maximumFractionDigits: 1 });
+export const formatNumber = (n) => number.format(n);
+
+/** Clean axis ticks from 0 to at least max. */
+function ticks(max) {
+  const raw = max / 4;
+  const power = 10 ** Math.floor(Math.log10(raw));
+  const step = [1, 2, 2.5, 5, 10].map((m) => m * power).find((s) => s >= raw);
+  const out = [];
+  for (let v = 0; v < max + step; v += step) out.push(Math.round(v * 1000) / 1000);
+  return out;
+}
+
+function Text({ children, x, y, anchor = 'start', size = 13, fill = SOFT, weight = 400 }) {
+  return <text x={x} y={y} textAnchor={anchor} fontSize={size} fontWeight={weight} fill={fill}>{children}</text>;
+}
+
+function Frame({ height, label, children }) {
+  return (
+    // biome-ignore lint/a11y/noNoninteractiveTabindex: on phones the chart scrolls sideways and must be reachable by keyboard
+    <section className="scenario-chart-wrap" tabIndex={0} aria-label={`Chart: ${label}`}>
+      <svg className="scenario-chart" viewBox={`0 0 ${W} ${height}`} role="img" aria-label={label}>
+        {children}
+      </svg>
+    </section>
+  );
+}
+
+/** Bar with a rounded data end and a square baseline. */
+function barPath(x, y, w, h) {
+  const r = Math.min(4, w);
+  return `M${x} ${y}h${w - r}a${r} ${r} 0 0 1 ${r} ${r}v${h - 2 * r}a${r} ${r} 0 0 1 ${-r} ${r}h${-(w - r)}z`;
+}
+
+function Bars({ chart, label }) {
+  const { rows, reference } = chart;
+  const top = 26;
+  const slot = 42;
+  const right = W - 52;
+  const scale = (v) => (v / Math.max(reference.value, ...rows.map((r) => r.value))) * right;
+  const height = top + rows.length * slot + 6;
+  const at = scale(reference.value);
+  return (
+    <Frame height={height} label={label}>
+      <Text x={at} y={14} anchor="middle" fill={INK} weight={600}>{`${reference.label}: ${formatNumber(reference.value)}`}</Text>
+      {rows.map((row, i) => {
+        const y = top + i * slot;
+        return (
+          <g key={row.label}>
+            <title>{`${row.label}: ${formatNumber(row.value)} ${chart.unit}`}</title>
+            <path d={barPath(0, y + 19, scale(row.value), 14)} fill={ACCENT} />
+            <Text x={scale(row.value) + 8} y={y + 31} fill={INK} weight={600}>{formatNumber(row.value)}</Text>
+          </g>
+        );
+      })}
+      <line x1={at} x2={at} y1={20} y2={height} stroke={SOFT} strokeWidth="1.5" strokeDasharray="6 4" />
+      {rows.map((row, i) => (
+        <g key={row.label}>
+          <text x={0} y={top + i * slot + 13} fontSize={13} fill={INK} stroke="#fff" strokeWidth="4" paintOrder="stroke">{row.label}</text>
+        </g>
+      ))}
+    </Frame>
+  );
+}
+
+function Legend({ items }) {
+  return (
+    <ul className="scenario-legend">
+      {items.map(({ label, color }) => (
+        <li key={label}>
+          <svg viewBox="0 0 12 12" width="12" height="12" aria-hidden="true"><rect width="12" height="12" rx="3" fill={color} /></svg>
+          {label}
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+function StackedYears({ chart, label }) {
+  const { rows, series } = chart;
+  const box = { left: 56, right: W - 14, top: 12, bottom: 222 };
+  const axis = ticks(Math.max(...rows.map((r) => r.values[0] + r.values[1])));
+  const y = (v) => box.bottom - (v / axis.at(-1)) * (box.bottom - box.top);
+  const slot = (box.right - box.left) / rows.length;
+  const width = Math.min(24, slot - 6);
+  return (
+    <>
+      <Legend items={[{ label: series[0], color: ACCENT }, { label: series[1], color: PALE }]} />
+      <Frame height={248} label={label}>
+        {axis.map((v) => (
+          <g key={v}>
+            <line x1={box.left} x2={box.right} y1={y(v)} y2={y(v)} stroke={GRID} />
+            <Text x={box.left - 8} y={y(v) + 4} anchor="end" size={12}>{v.toLocaleString('en-GB')}</Text>
+          </g>
+        ))}
+        {rows.map((row, i) => {
+          const x = box.left + i * slot + (slot - width) / 2;
+          const [before, after] = row.values;
+          const gap = after > 0 ? 2 : 0;
+          return (
+            <g key={row.year}>
+              <title>{`${row.year}: ${before.toLocaleString('en-GB')} ${series[0].toLowerCase()}; ${after.toLocaleString('en-GB')} ${series[1].toLowerCase()}`}</title>
+              <rect x={x} width={width} y={y(before)} height={box.bottom - y(before)} fill={ACCENT} />
+              {after > 0 && <rect x={x} width={width} y={y(before + after)} height={Math.max(1, y(before) - y(before + after) - gap)} fill={PALE} />}
+              {i % 3 === 0 && <Text x={x + width / 2} y={box.bottom + 18} anchor="middle" size={12}>{row.year}</Text>}
+            </g>
+          );
+        })}
+      </Frame>
+    </>
+  );
+}
+
+/** Right of the last point, otherwise below the line, or above it where the axis is too close. */
+function PointLabel({ x, y, floor, isLast, children }) {
+  const place = isLast ? [9, 4, 'start'] : floor - y < 24 ? [-2, -12, 'middle'] : [9, 15, 'start'];
+  return <Text x={x + place[0]} y={y + place[1]} anchor={place[2]} fill={INK} weight={600}>{children}</Text>;
+}
+
+function Line({ chart, label, labelled }) {
+  const { rows, reference } = chart;
+  const box = { left: 36, right: W - 46, top: 14, bottom: 206 };
+  const axis = ticks(Math.max(...rows.map((r) => r.high ?? r.value), reference?.value ?? 0));
+  const last = rows.at(-1).x;
+  const x = (v) => box.left + (v / last) * (box.right - box.left);
+  const y = (v) => box.bottom - (v / axis.at(-1)) * (box.bottom - box.top);
+  const path = (points) => points.map(([a, b], i) => `${i ? 'L' : 'M'}${x(a).toFixed(1)} ${y(b).toFixed(1)}`).join('');
+  const band = rows[0].low !== undefined
+    && `${path(rows.map((r) => [r.x, r.high]))}${path([...rows].reverse().map((r) => [r.x, r.low])).replace('M', 'L')}Z`;
+  return (
+    <Frame height={250} label={label}>
+      {axis.map((v) => (
+        <g key={v}>
+          <line x1={box.left} x2={box.right} y1={y(v)} y2={y(v)} stroke={GRID} />
+          <Text x={box.left - 8} y={y(v) + 4} anchor="end" size={12}>{formatNumber(v)}</Text>
+        </g>
+      ))}
+      {band && <path d={band} fill={ACCENT} opacity="0.14" />}
+      {reference && (
+        <>
+          <line x1={box.left} x2={box.right} y1={y(reference.value)} y2={y(reference.value)} stroke={SOFT} strokeWidth="1.5" strokeDasharray="6 4" />
+          <Text x={box.right} y={y(reference.value) + 18} anchor="end" fill={INK} weight={600}>{`${reference.label}: ${formatNumber(reference.value)}`}</Text>
+        </>
+      )}
+      <path d={path(rows.map((r) => [r.x, r.value]))} fill="none" stroke={ACCENT} strokeWidth="2" strokeLinejoin="round" strokeLinecap="round" />
+      {rows.map((row) => (
+        <g key={row.x}>
+          <title>{`${row.x} ${chart.xUnit}: ${formatNumber(row.value)} ${chart.unit}${row.low === undefined ? '' : ` (${formatNumber(row.low)} to ${formatNumber(row.high)})`}`}</title>
+          <circle cx={x(row.x)} cy={y(row.value)} r="12" fill="transparent" />
+          <circle cx={x(row.x)} cy={y(row.value)} r="5" fill={ACCENT} stroke="#fff" strokeWidth="2" />
+          {labelled.includes(row.x) && <PointLabel x={x(row.x)} y={y(row.value)} floor={box.bottom} isLast={row.x === last}>{formatNumber(row.value)}</PointLabel>}
+        </g>
+      ))}
+      {rows.filter((r) => !(chart.kind === 'line' && r.x === 14) && !(chart.kind === 'line-band' && r.x === 2)).map((row) => (
+        <Text key={row.x} x={x(row.x)} y={box.bottom + 18} anchor="middle" size={12}>{row.x}</Text>
+      ))}
+      <Text x={(box.left + box.right) / 2} y={box.bottom + 38} anchor="middle" size={12}>{chart.xUnit}</Text>
+    </Frame>
+  );
+}
+
+function OneStackedBar({ chart, label }) {
+  const fills = [[ACCENT, '#fff'], [GREY, '#fff'], [PALE, INK]];
+  const total = chart.rows.reduce((n, r) => n + r.value, 0);
+  const gap = 2;
+  let x = 0;
+  return (
+    <>
+      <Legend items={chart.rows.map((row, i) => ({ label: row.label, color: fills[i][0] }))} />
+      <Frame height={30} label={label}>
+        {chart.rows.map((row, i) => {
+          const w = (row.value / total) * (W - gap * (chart.rows.length - 1));
+          const at = x;
+          x += w + gap;
+          return (
+            <g key={row.label}>
+              <title>{`${row.label}: ${row.value} of ${total}`}</title>
+              <rect x={at} y={1} width={w} height={28} rx="4" fill={fills[i][0]} />
+              <Text x={at + 10} y={20} fill={fills[i][1]} weight={600}>{row.value}</Text>
+            </g>
+          );
+        })}
+      </Frame>
+    </>
+  );
+}
+
+/** Head and rows of the table that repeats the numbers of a chart. */
+export function chartTable({ kind, rows, unit, xUnit, series, reference }) {
+  if (kind === 'stacked-years') return { head: ['Year', ...series], rows: rows.map((r) => [r.year, ...r.values.map(formatNumber)]) };
+  if (kind === 'line-band') return { head: [xUnit, unit, '5 to 95 % of runs'], rows: rows.map((r) => [r.x, formatNumber(r.value), `${formatNumber(r.low)} to ${formatNumber(r.high)}`]), note: reference };
+  if (kind === 'line') return { head: [xUnit, unit], rows: rows.map((r) => [r.x, formatNumber(r.value)]) };
+  return { head: ['', unit], rows: rows.map((r) => [r.label, formatNumber(r.value)]), note: reference };
+}
+
+export function ScenarioChart({ chart }) {
+  const label = `${chart.title}, in ${chart.unit}. The table below the chart has the same numbers.`;
+  if (chart.kind === 'bars') return <Bars chart={chart} label={label} />;
+  if (chart.kind === 'stacked-years') return <StackedYears chart={chart} label={label} />;
+  if (chart.kind === 'line') return <Line chart={chart} label={label} labelled={[21, 91, 365]} />;
+  if (chart.kind === 'line-band') return <Line chart={chart} label={label} labelled={[25]} />;
+  if (chart.kind === 'one-stacked-bar') return <OneStackedBar chart={chart} label={label} />;
+  throw new Error(`unknown chart kind ${chart.kind}`);
+}

@@ -1,0 +1,10 @@
+Umweltbundesamt, terms of use for data (section 12a EGovG)
+https://www.umweltbundesamt.de/datenschutz-haftung-urheberrecht (read 2026-12-23)
+
+"Soweit nicht anders gekennzeichnet, ist die Nutzung von Daten im Sinne des
+§ 12a EGovG zulässig. Die bereitgestellten Daten und Metadaten dürfen für die
+kommerzielle und nicht kommerzielle Nutzung insbesondere vervielfältigt,
+ausgedruckt, präsentiert, verändert, bearbeitet sowie an Dritte übermittelt
+werden"
+
+Only numeric values are used here, with attribution to the Umweltbundesamt.

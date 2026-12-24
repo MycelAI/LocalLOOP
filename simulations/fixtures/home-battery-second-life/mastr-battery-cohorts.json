@@ -1,0 +1,381 @@
+{
+ "source": {
+  "name": "Battery storage units in operation, by municipality and commissioning year",
+  "publisher": "Bundesnetzagentur",
+  "table": "Marktstammdatenregister, Gesamtdatenexport of 2026-12-23, files EinheitenStromSpeicher",
+  "year": "register state 2026-12-23",
+  "url": "https://www.marktstammdatenregister.de/MaStR/Datendownload",
+  "licence": "dl-de/by-2-0",
+  "attribution": "Bundesnetzagentur, Marktstammdatenregister, Gesamtdatenexport 23.12.2026; dl-de/by-2-0 (www.govdata.de/dl-de/by-2-0); https://www.marktstammdatenregister.de/MaStR/Datendownload; Daten aggregiert",
+  "retrieved": "2026-12-24",
+  "source_sha256": "0a32a0b4187d6293afdab2806891cd1c1212bce333e81a0da4ef5ce81f9363b8",
+  "source_sha256_note": "sha256 of the lines '<sha256>  <member name>' for the members listed under export.members, in that order, each line ending with a line feed. The hashes are those of the unpacked members.",
+  "changes": "Aggregated to counts. Filter: Technologie = Batterie (524), EinheitBetriebsstatus = In Betrieb (35), by Gemeindeschluessel; year of Inbetriebnahmedatum. The years 2008-2013 are one group, because a single year could describe a single unit. Units with no year or a year outside 2008-2026, some of them implausible, are counted separately."
+ },
+ "export": {
+  "file": "Gesamtdatenexport_20261223_26.2.zip",
+  "date": "2026-12-23",
+  "download": "https://download.marktstammdatenregister.de/Gesamtdatenexport_20261223_26.2.zip",
+  "bytes": 3375379418,
+  "note": "Only the members below were read, not the whole file. The daily export is replaced; quarterly exports stay on the download page.",
+  "storage_records_read": 3071560,
+  "members": [
+   {
+    "name": "Katalogwerte.xml",
+    "bytes": 415092,
+    "compressed_bytes": 28408,
+    "crc32": "5117362b",
+    "sha256": "6d5b5564592fc5713a9b3c730e4f1d0bf22bf87a46f7ca3f529f0af79206a63f"
+   },
+   {
+    "name": "EinheitenStromSpeicher_1.xml",
+    "bytes": 319722040,
+    "compressed_bytes": 16424374,
+    "crc32": "18d2d5bf",
+    "sha256": "1f74bdb4f0ca7bc5955c02bcd3fb85ee1020a02fb187159832d2b9d6ba94b219"
+   },
+   {
+    "name": "EinheitenStromSpeicher_2.xml",
+    "bytes": 319755636,
+    "compressed_bytes": 16452039,
+    "crc32": "a60a3226",
+    "sha256": "e6e501e2387751807fc68e3c846e9cd8062ca51bc15dd0ae7bf9081e52f6eedc"
+   },
+   {
+    "name": "EinheitenStromSpeicher_3.xml",
+    "bytes": 319651284,
+    "compressed_bytes": 16215398,
+    "crc32": "6e368920",
+    "sha256": "d2e34539eec50f8165b0ccfc986480b51a00ce6121f8b06c53b2b10f0c49e08d"
+   },
+   {
+    "name": "EinheitenStromSpeicher_4.xml",
+    "bytes": 319287032,
+    "compressed_bytes": 16210847,
+    "crc32": "ceba8dcf",
+    "sha256": "15fe211365df8ff8be48509498867b682466d9d70e9f6276b158b057965f9911"
+   },
+   {
+    "name": "EinheitenStromSpeicher_5.xml",
+    "bytes": 318709604,
+    "compressed_bytes": 16209982,
+    "crc32": "9a1cfe54",
+    "sha256": "cbdc976d5d39b40bfd54754be822c5f3c342f79aa5f08f70d10f025e8eb83330"
+   },
+   {
+    "name": "EinheitenStromSpeicher_6.xml",
+    "bytes": 314570250,
+    "compressed_bytes": 15766711,
+    "crc32": "729d8fdd",
+    "sha256": "4e478f8492c5ee9e8ecfffa8c1a8e031aaa7daba5232de0a5f82070999c14084"
+   },
+   {
+    "name": "EinheitenStromSpeicher_7.xml",
+    "bytes": 310624746,
+    "compressed_bytes": 15254390,
+    "crc32": "ae6c1dff",
+    "sha256": "3c0b667c8967057a218525fa37f4e9a9316710f6ee6e8031e7d10ebc0d4af073"
+   },
+   {
+    "name": "EinheitenStromSpeicher_8.xml",
+    "bytes": 310296002,
+    "compressed_bytes": 15215765,
+    "crc32": "67095baf",
+    "sha256": "8fb69bc64913e70cd573a72cbbfb3d4f9abb23a37b2767bc1549d67b5dad8572"
+   },
+   {
+    "name": "EinheitenStromSpeicher_9.xml",
+    "bytes": 310285294,
+    "compressed_bytes": 15335587,
+    "crc32": "4a7dfb89",
+    "sha256": "debb173db73c18be51a6301d69591cb5af634102033bde8d184f9d8bd5b6b6cb"
+   },
+   {
+    "name": "EinheitenStromSpeicher_10.xml",
+    "bytes": 310216132,
+    "compressed_bytes": 15464004,
+    "crc32": "f08d2192",
+    "sha256": "650efceb7e2ce42a3e931700314c0a1625ccf34185d128657beead04db06cbdb"
+   },
+   {
+    "name": "EinheitenStromSpeicher_11.xml",
+    "bytes": 310232146,
+    "compressed_bytes": 15570016,
+    "crc32": "0d90fba1",
+    "sha256": "aa64bc03ecc366b2528f01743cab541fda8d106889cac9d099ee800182ce6dbe"
+   },
+   {
+    "name": "EinheitenStromSpeicher_12.xml",
+    "bytes": 310142886,
+    "compressed_bytes": 15742894,
+    "crc32": "9a9ee42c",
+    "sha256": "0e3cb66ccd7c655a9b5acc92110cd3ffc023afbe4a864803a07909479035c804"
+   },
+   {
+    "name": "EinheitenStromSpeicher_13.xml",
+    "bytes": 319143774,
+    "compressed_bytes": 16599885,
+    "crc32": "dc8303fb",
+    "sha256": "fede71dbaa76e802214d263e500d59ce177261120e7f580808a4fd10ae19e2f5"
+   },
+   {
+    "name": "EinheitenStromSpeicher_14.xml",
+    "bytes": 326097774,
+    "compressed_bytes": 16969238,
+    "crc32": "372f2a13",
+    "sha256": "25f816464fed0ae8ac7beb4fed6232130d9a6fb57595bfabe50647cb25cd4d7c"
+   },
+   {
+    "name": "EinheitenStromSpeicher_15.xml",
+    "bytes": 326384818,
+    "compressed_bytes": 16952110,
+    "crc32": "22dda99e",
+    "sha256": "ba4d7d8b29d55290abb4ccf95ab8c6f06bfc9eb5e0dbd9095b8a847d131367b5"
+   },
+   {
+    "name": "EinheitenStromSpeicher_16.xml",
+    "bytes": 326103874,
+    "compressed_bytes": 16962249,
+    "crc32": "be900f58",
+    "sha256": "35561ecca442644abcf0cb351c23d4437992b04b058a04db015a5652b0ef5a66"
+   },
+   {
+    "name": "EinheitenStromSpeicher_17.xml",
+    "bytes": 326117850,
+    "compressed_bytes": 16961340,
+    "crc32": "cac2af86",
+    "sha256": "8c5f6d1160f31ffdc3df25ac44d33e97b79d06c4f1fbb45cae83651e1ecedd99"
+   },
+   {
+    "name": "EinheitenStromSpeicher_18.xml",
+    "bytes": 325482790,
+    "compressed_bytes": 16890356,
+    "crc32": "2537d6d3",
+    "sha256": "b73ae24321ee010c336c2448750a78d18d139a7cf0bc641128cb741a5b2a46d0"
+   },
+   {
+    "name": "EinheitenStromSpeicher_19.xml",
+    "bytes": 325311078,
+    "compressed_bytes": 16717072,
+    "crc32": "aeff9677",
+    "sha256": "ca9adf03f8946038f4e4ae840ab0726469bf267617b67e3c47db45f9d9e6e6d4"
+   },
+   {
+    "name": "EinheitenStromSpeicher_20.xml",
+    "bytes": 325717064,
+    "compressed_bytes": 16669314,
+    "crc32": "c9216249",
+    "sha256": "556f907e650f4690d6aecc4cc17a9093ead9587f8c72604294e709ff8df9bc9d"
+   },
+   {
+    "name": "EinheitenStromSpeicher_21.xml",
+    "bytes": 325802402,
+    "compressed_bytes": 16623232,
+    "crc32": "05820057",
+    "sha256": "a81b34cad465b5f7b67d19107bcf6d17a5138f56d02d88656bc0f874f2fac6e7"
+   },
+   {
+    "name": "EinheitenStromSpeicher_22.xml",
+    "bytes": 325514266,
+    "compressed_bytes": 16664520,
+    "crc32": "a6e68b29",
+    "sha256": "a22515531189c669dfb9ae385e082e588da66c1cfab1947abaf72cf65e37f171"
+   },
+   {
+    "name": "EinheitenStromSpeicher_23.xml",
+    "bytes": 326176192,
+    "compressed_bytes": 16779874,
+    "crc32": "be762838",
+    "sha256": "e424af8162b7bfebcf52716a5b79dfd5f8d9cd62eb761ec06787dee6c96c227a"
+   },
+   {
+    "name": "EinheitenStromSpeicher_24.xml",
+    "bytes": 325231332,
+    "compressed_bytes": 16690963,
+    "crc32": "57e07b9c",
+    "sha256": "5ba164c87c527f667309d2ec49fb1e885b651bfbb516b4defc701605b706b03c"
+   },
+   {
+    "name": "EinheitenStromSpeicher_25.xml",
+    "bytes": 325048824,
+    "compressed_bytes": 16356748,
+    "crc32": "3474d746",
+    "sha256": "87eb1da23e35402ceb12452778b60c448ad7047189868f970974701eb7bcefe9"
+   },
+   {
+    "name": "EinheitenStromSpeicher_26.xml",
+    "bytes": 325446932,
+    "compressed_bytes": 16350621,
+    "crc32": "d77923a9",
+    "sha256": "157b08e6ca90d0be36a618437553685746d879e58222de86113ff4935e1268f8"
+   },
+   {
+    "name": "EinheitenStromSpeicher_27.xml",
+    "bytes": 327660302,
+    "compressed_bytes": 16423251,
+    "crc32": "7bfa4766",
+    "sha256": "f438df6a5a660d51cc1b58a2b244fb943bd6967a43a5c088cd332dce1ff2bda5"
+   },
+   {
+    "name": "EinheitenStromSpeicher_28.xml",
+    "bytes": 327715758,
+    "compressed_bytes": 16415562,
+    "crc32": "f921fec2",
+    "sha256": "8358e49de73ba26fdccda72b5945b9fccf9bb045d9af64b79bff3bdc86577d8a"
+   },
+   {
+    "name": "EinheitenStromSpeicher_29.xml",
+    "bytes": 328473236,
+    "compressed_bytes": 16540728,
+    "crc32": "ad4a93a8",
+    "sha256": "3ca6b7e70944877bf7734670e9f75213655bc2470d38318214d9ac47bc900f2c"
+   },
+   {
+    "name": "EinheitenStromSpeicher_30.xml",
+    "bytes": 328790642,
+    "compressed_bytes": 16527550,
+    "crc32": "84e9684a",
+    "sha256": "e903aeebb35b2abab550fb8e14053e3e8fdbaa403d94ed95ba4b92bc0f458f67"
+   },
+   {
+    "name": "EinheitenStromSpeicher_31.xml",
+    "bytes": 236286864,
+    "compressed_bytes": 11735429,
+    "crc32": "65ff9a57",
+    "sha256": "eed3a61fa94db6e04574ee51a23a60e588eeb985c26f241b408f7183ab68756d"
+   }
+  ]
+ },
+ "places": {
+  "munich": {
+   "ags": "09162000",
+   "units_in_operation": 15365,
+   "units_by_commissioning_year": {
+    "2008-2013": 12,
+    "2014": 14,
+    "2015": 27,
+    "2016": 48,
+    "2017": 78,
+    "2018": 94,
+    "2019": 199,
+    "2020": 394,
+    "2021": 594,
+    "2022": 861,
+    "2023": 2707,
+    "2024": 3162,
+    "2025": 3173,
+    "2026": 3992
+   },
+   "units_outside_2008_2026": 10
+  },
+  "berlin": {
+   "ags": "11000000",
+   "units_in_operation": 32668,
+   "units_by_commissioning_year": {
+    "2008-2013": 25,
+    "2014": 42,
+    "2015": 62,
+    "2016": 84,
+    "2017": 194,
+    "2018": 200,
+    "2019": 362,
+    "2020": 875,
+    "2021": 1199,
+    "2022": 2197,
+    "2023": 5974,
+    "2024": 6430,
+    "2025": 7129,
+    "2026": 7891
+   },
+   "units_outside_2008_2026": 4
+  },
+  "hamburg": {
+   "ags": "02000000",
+   "units_in_operation": 19792,
+   "units_by_commissioning_year": {
+    "2008-2013": 20,
+    "2014": 15,
+    "2015": 37,
+    "2016": 37,
+    "2017": 70,
+    "2018": 84,
+    "2019": 174,
+    "2020": 324,
+    "2021": 601,
+    "2022": 990,
+    "2023": 3152,
+    "2024": 3602,
+    "2025": 4976,
+    "2026": 5703
+   },
+   "units_outside_2008_2026": 7
+  },
+  "cologne": {
+   "ags": "05315000",
+   "units_in_operation": 14666,
+   "units_by_commissioning_year": {
+    "2008-2013": 8,
+    "2014": 10,
+    "2015": 10,
+    "2016": 25,
+    "2017": 44,
+    "2018": 58,
+    "2019": 122,
+    "2020": 270,
+    "2021": 479,
+    "2022": 812,
+    "2023": 3062,
+    "2024": 2783,
+    "2025": 2865,
+    "2026": 4113
+   },
+   "units_outside_2008_2026": 5
+  },
+  "leipzig": {
+   "ags": "14713000",
+   "units_in_operation": 7321,
+   "units_by_commissioning_year": {
+    "2008-2013": 8,
+    "2014": 25,
+    "2015": 33,
+    "2016": 43,
+    "2017": 66,
+    "2018": 59,
+    "2019": 127,
+    "2020": 277,
+    "2021": 310,
+    "2022": 526,
+    "2023": 1500,
+    "2024": 1225,
+    "2025": 1423,
+    "2026": 1697
+   },
+   "units_outside_2008_2026": 2
+  },
+  "germany": {
+   "ags": null,
+   "units_in_operation": 3020825,
+   "units_by_commissioning_year": {
+    "2008-2013": 3711,
+    "2014": 4762,
+    "2015": 6826,
+    "2016": 10974,
+    "2017": 17808,
+    "2018": 22949,
+    "2019": 42041,
+    "2020": 86560,
+    "2021": 141731,
+    "2022": 220110,
+    "2023": 608705,
+    "2024": 576590,
+    "2025": 569207,
+    "2026": 708025
+   },
+   "units_outside_2008_2026": 826
+  }
+ },
+ "context_not_used_in_model": {
+  "units_permanently_decommissioned_germany": 18299,
+  "note": "Battery units with status Endgültig stillgelegt. Includes replacements and register corrections; not a measure of service life and not used to set it."
+ }
+}

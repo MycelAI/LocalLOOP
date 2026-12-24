@@ -82,6 +82,12 @@
         "label": "DEMO City",
         "icon": "ph-map-pin",
         "description": "Lab demo city surface for exploring LOOP flows."
+      },
+      {
+        "href": "/platform/scenarios",
+        "label": "Scenarios",
+        "icon": "ph-chart-bar",
+        "description": "Five modelled scenarios on public statistics, with their limits."
       }
     ]
   },

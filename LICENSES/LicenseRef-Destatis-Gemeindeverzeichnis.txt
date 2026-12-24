@@ -1,0 +1,5 @@
+Statistisches Bundesamt (Destatis), Gemeindeverzeichnis-Informationssystem
+Notice inside the downloaded file (read 2026-12-23):
+
+"Vervielfältigung und Verbreitung, auch auszugsweise, mit Quellenangabe
+gestattet."

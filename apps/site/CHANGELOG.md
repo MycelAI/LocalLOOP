@@ -7,6 +7,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+- Scenarios page: five models on public statistics, with their assumptions, sources and limits. The figures are model results, not results of using LOOP.
+
 ## [0.17.3] - 2026-12-24
 
 ### Changed

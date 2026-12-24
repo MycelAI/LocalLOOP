@@ -3,14 +3,14 @@
 # SPDX-License-Identifier: MIT
 
 # The static part of the required Gate workflow, which also runs the DB-backed
-# backend tests. No Playwright (site.yml). Usage: scripts/ci-local.sh [backend|site|protocol|conformance|org-profile|reuse|links|domains|notices]...
+# backend tests. No Playwright (site.yml). Usage: scripts/ci-local.sh [backend|site|protocol|simulations|conformance|org-profile|reuse|links|domains|notices]...
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 NPM="${NPM:-$(command -v /home/alphin/.volta/bin/npm || command -v npm)}"
 source "$ROOT/scripts/lib/install-deps.sh"
 targets=("$@")
-[[ ${#targets[@]} -eq 0 ]] && targets=(protocol conformance backend site org-profile reuse links domains notices)
+[[ ${#targets[@]} -eq 0 ]] && targets=(protocol simulations conformance backend site org-profile reuse links domains notices)
 
 step() { printf '\n==> %s\n' "$*"; }
 
@@ -31,6 +31,13 @@ for t in "${targets[@]}"; do
         "$NPM" run -s "conformance:$profile" >/dev/null || { "$NPM" run -s "conformance:$profile" | tail -40; exit 1; }
         echo "conformance:$profile ok"
       done
+      ;;
+    simulations)
+      install_deps "$ROOT/protocol"
+      cd "$ROOT/simulations"
+      step "simulations: committed results and page data equal a fresh run"
+      "$NPM" run -s check
+      node export-site.mjs --check
       ;;
     conformance)
       cd "$ROOT"

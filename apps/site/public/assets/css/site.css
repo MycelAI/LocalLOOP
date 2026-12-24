@@ -6099,3 +6099,21 @@ a.card h3:not(.card-title) {
   outline-offset: 3px;
 }
 
+
+/* Scenarios page: charts are inline SVG, with a smallest width so that the text stays readable on phones. */
+.scenario-question { font-size: var(--text-lg); color: var(--ink-soft); }
+.scenario-figure { margin: var(--space-4) 0; max-width: 600px; }
+.scenario-figure figcaption { margin-bottom: var(--space-3); font-size: var(--text-sm); color: var(--ink-soft); }
+.scenario-figure figcaption strong { color: var(--ink); }
+.scenario-chart-wrap { overflow-x: auto; }
+.scenario-chart { display: block; width: 100%; min-width: 420px; height: auto; font-family: var(--font-sans); font-variant-numeric: tabular-nums; }
+.scenario-legend { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-4); margin: 0 0 var(--space-3); padding: 0; list-style: none; font-size: var(--text-sm); }
+.scenario-legend li { display: flex; align-items: center; gap: var(--space-2); }
+.scenario-legend svg { flex: none; }
+.scenario .demo-table { max-width: 600px; }
+.scenario .demo-table th { white-space: normal; }
+.scenario details .demo-table { max-width: none; min-width: 640px; }
+/* Grid items grow to their widest table unless told otherwise. */
+.content-stack > .scenario { min-width: 0; overflow-wrap: anywhere; }
+.scenario .demo-table td, .scenario .demo-table th { overflow-wrap: normal; }
+.scenario summary { cursor: pointer; font-weight: 600; }

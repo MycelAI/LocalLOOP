@@ -1,0 +1,33 @@
+{
+ "source": {
+   "publisher": "Statistische Ämter des Bundes und der Länder (Regionaldatenbank Deutschland)",
+   "table": "31111-01-02-4",
+   "year": 2025,
+   "url": "https://www.regionalstatistik.de/genesisws/downloader/00/tables/31111-01-02-4_00.csv",
+   "licence": "dl-de/by-2-0 (https://www.govdata.de/dl-de/by-2-0)",
+   "attribution": "© Statistische Ämter des Bundes und der Länder, Deutschland, 2026; dl-de/by-2-0 (www.govdata.de/dl-de/by-2-0); table 31111-01-02-4; data changed",
+   "retrieved": "2026-12-23",
+   "table_status": "17.12.2026",
+   "source_sha256": "6268bbb5c28dd514b85f6701bd71ed1fb93f9d1065125167778edc1a47a57516",
+   "changes": "Kept Germany and the 16 Länder; dropped all Kreis rows. Decimal commas converted, column names translated."
+ },
+ "rows": [
+  {"ags": "DG", "land": "Deutschland", "buildings": 62148, "buildings_1_dwelling": 44442, "buildings_2_dwellings": 6290, "buildings_3plus_dwellings": 11416, "dwellings": 193896, "dwellings_in_3plus": 136874, "living_1000m2": 17713.1},
+  {"ags": "01", "land": "Schleswig-Holstein", "buildings": 3381, "buildings_1_dwelling": 2375, "buildings_2_dwellings": 360, "buildings_3plus_dwellings": 646, "dwellings": 9078, "dwellings_in_3plus": 5983, "living_1000m2": 786.1},
+  {"ags": "02", "land": "Hamburg", "buildings": 1119, "buildings_1_dwelling": 602, "buildings_2_dwellings": 130, "buildings_3plus_dwellings": 387, "dwellings": 6163, "dwellings_in_3plus": 5301, "living_1000m2": 461.3},
+  {"ags": "03", "land": "Niedersachsen", "buildings": 6948, "buildings_1_dwelling": 4779, "buildings_2_dwellings": 892, "buildings_3plus_dwellings": 1277, "dwellings": 18289, "dwellings_in_3plus": 11726, "living_1000m2": 1720.8},
+  {"ags": "04", "land": "Bremen", "buildings": 158, "buildings_1_dwelling": 79, "buildings_2_dwellings": 16, "buildings_3plus_dwellings": 63, "dwellings": 987, "dwellings_in_3plus": 876, "living_1000m2": 76.3},
+  {"ags": "05", "land": "Nordrhein-Westfalen", "buildings": 10358, "buildings_1_dwelling": 7149, "buildings_2_dwellings": 1021, "buildings_3plus_dwellings": 2188, "dwellings": 36018, "dwellings_in_3plus": 26827, "living_1000m2": 3273.4},
+  {"ags": "06", "land": "Hessen", "buildings": 3349, "buildings_1_dwelling": 2337, "buildings_2_dwellings": 302, "buildings_3plus_dwellings": 710, "dwellings": 12752, "dwellings_in_3plus": 9811, "living_1000m2": 1161.4},
+  {"ags": "07", "land": "Rheinland-Pfalz", "buildings": 3719, "buildings_1_dwelling": 2668, "buildings_2_dwellings": 482, "buildings_3plus_dwellings": 569, "dwellings": 9857, "dwellings_in_3plus": 6225, "living_1000m2": 1024.7},
+  {"ags": "08", "land": "Baden-Württemberg", "buildings": 7863, "buildings_1_dwelling": 5308, "buildings_2_dwellings": 990, "buildings_3plus_dwellings": 1565, "dwellings": 23071, "dwellings_in_3plus": 15783, "living_1000m2": 2241.3},
+  {"ags": "09", "land": "Bayern", "buildings": 15636, "buildings_1_dwelling": 11661, "buildings_2_dwellings": 1528, "buildings_3plus_dwellings": 2447, "dwellings": 44317, "dwellings_in_3plus": 29600, "living_1000m2": 4191.5},
+  {"ags": "10", "land": "Saarland", "buildings": 427, "buildings_1_dwelling": 316, "buildings_2_dwellings": 44, "buildings_3plus_dwellings": 67, "dwellings": 1104, "dwellings_in_3plus": 700, "living_1000m2": 109.2},
+  {"ags": "11", "land": "Berlin", "buildings": 1247, "buildings_1_dwelling": 664, "buildings_2_dwellings": 61, "buildings_3plus_dwellings": 522, "dwellings": 11553, "dwellings_in_3plus": 10767, "living_1000m2": 756.3},
+  {"ags": "12", "land": "Brandenburg", "buildings": 3068, "buildings_1_dwelling": 2534, "buildings_2_dwellings": 221, "buildings_3plus_dwellings": 313, "dwellings": 7022, "dwellings_in_3plus": 4046, "living_1000m2": 636.5},
+  {"ags": "13", "land": "Mecklenburg-Vorpommern", "buildings": 1183, "buildings_1_dwelling": 948, "buildings_2_dwellings": 83, "buildings_3plus_dwellings": 152, "dwellings": 2875, "dwellings_in_3plus": 1761, "living_1000m2": 270.4},
+  {"ags": "14", "land": "Sachsen", "buildings": 1998, "buildings_1_dwelling": 1589, "buildings_2_dwellings": 76, "buildings_3plus_dwellings": 333, "dwellings": 7133, "dwellings_in_3plus": 5392, "living_1000m2": 630.7},
+  {"ags": "15", "land": "Sachsen-Anhalt", "buildings": 914, "buildings_1_dwelling": 765, "buildings_2_dwellings": 47, "buildings_3plus_dwellings": 102, "dwellings": 2008, "dwellings_in_3plus": 1149, "living_1000m2": 205.1},
+  {"ags": "16", "land": "Thüringen", "buildings": 780, "buildings_1_dwelling": 668, "buildings_2_dwellings": 37, "buildings_3plus_dwellings": 75, "dwellings": 1669, "dwellings_in_3plus": 927, "living_1000m2": 168.1}
+ ]
+}

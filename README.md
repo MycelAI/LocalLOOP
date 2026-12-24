@@ -135,6 +135,7 @@ apps/
   backend/        Bun + Fastify 5 API (plain SQL via pg, PostGIS, Valkey)  → https://loop.urbnia.com/api/
   site/           Next.js 16 static docs hub served by nginx                 → https://loop.urbnia.com
 protocol/         LOOP specification, JSON Schemas, JSON-LD contexts, RFCs, profiles, openapi.json
+simulations/      Five scenario models on public statistics, with their data extracts and tests
 ops/
   ledger/         Agent ledger, repo manifest, verification evidence, plans (internal)
   org-profile/    Source of the local-loop-io GitHub org profile (historical)
@@ -146,8 +147,9 @@ scripts/          Monorepo-wide tooling (ci-local.sh, check-links.mjs)
 Each tree keeps its own toolchain and lockfile; there is no root package
 manager workspace. Per-tree details live in
 [`apps/backend/README.md`](apps/backend/README.md),
-[`apps/site/README.md`](apps/site/README.md) and
-[`protocol/README.md`](protocol/README.md).
+[`apps/site/README.md`](apps/site/README.md),
+[`protocol/README.md`](protocol/README.md) and
+[`simulations/README.md`](simulations/README.md).
 
 ## Architecture
 
@@ -416,7 +418,8 @@ Copyright 2025-2026 Alphin Tom / Mycel UG (haftungsbeschränkt).
 
 | What | Licence |
 | --- | --- |
-| First-party code: `apps/backend`, `apps/site`, `scripts`, tooling | [MIT](LICENSE) |
+| First-party code: `apps/backend`, `apps/site`, `simulations`, `scripts`, tooling | [MIT](LICENSE) |
+| Public data extracts in `simulations/fixtures/` | Terms of each publisher, listed in [`REUSE.toml`](REUSE.toml) and [`LICENSES/`](LICENSES) |
 | Protocol prose: `SPECIFICATION.md`, `docs/`, `rfcs/` and other Markdown in `protocol/` | CC BY-SA 4.0 |
 | Protocol code and machine-readable artifacts: scripts, schemas, contexts, `openapi.json` | MIT |
 | The localLOOP and LOOP names, logo, favicons, the six concept images, and the banner and screenshots in `docs/assets/` | All rights reserved (`LicenseRef-Mycel-Brand`) |
