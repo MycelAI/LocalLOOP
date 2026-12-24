@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.20.0] - 2026-12-24
+
 ### Added
 - The home hero tells the worked example of the specification (§12.1) step by step: a batch of spent grain, the signals, three bids with the full LoopCost sum, the local match and the settlement.
 - A still image of the scene is part of the page. It shows from the first paint, for visitors with reduced motion or data saving, and where WebGL is missing.
@@ -967,7 +969,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
-[Unreleased]: https://github.com/MycelAI/LocalLOOP/compare/site/v0.19.1...HEAD
+[Unreleased]: https://github.com/MycelAI/LocalLOOP/compare/site/v0.20.0...HEAD
+[0.20.0]: https://github.com/MycelAI/LocalLOOP/compare/site/v0.19.1...site/v0.20.0
 [0.19.1]: https://github.com/MycelAI/LocalLOOP/compare/site/v0.19.0...site/v0.19.1
 [0.19.0]: https://github.com/MycelAI/LocalLOOP/compare/site/v0.18.0...site/v0.19.0
 [0.18.0]: https://github.com/MycelAI/LocalLOOP/compare/site/v0.17.3...site/v0.18.0
