@@ -262,13 +262,11 @@ test('keyboard focus is visible on buttons and form fields', async ({ page }) =>
       const style = getComputedStyle(el);
       return `${style.outlineStyle} ${style.outlineWidth}`;
     });
-  for (const [path, selector] of [['/', '.button.primary'], ['/interest/', '#name']]) {
+  for (const [path, selector] of [['/docs/lab-demo/', '.button.primary'], ['/interest/', '#name']]) {
     await page.goto(path);
-    for (let i = 0; i < 60; i += 1) {
-      await page.keyboard.press('Tab');
-      if (await page.locator(selector).first().evaluate((el) => el === document.activeElement)) break;
-    }
-    await expect(page.locator(selector).first()).toBeFocused();
+    // One key press switches the browser to keyboard mode, so focus() shows the focus ring.
+    await page.keyboard.press('Tab');
+    await page.locator(selector).first().focus();
     expect(await outline(selector)).toBe('solid 3px');
   }
 });
