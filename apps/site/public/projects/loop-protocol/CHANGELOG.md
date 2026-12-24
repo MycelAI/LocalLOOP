@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.6.3] - 2026-12-24
+
 ### Fixed
 - §3.6.1: an Offer past its `available_until` cannot be matched. Until now it stopped counting against the available quantity but could still be matched.
 
@@ -577,7 +579,8 @@ This changelog is maintained by the LOOP maintainer (see `docs/governance/GOVERN
 
 ---
 
-[Unreleased]: https://github.com/MycelAI/LocalLOOP/compare/protocol/v0.6.2...HEAD
+[Unreleased]: https://github.com/MycelAI/LocalLOOP/compare/protocol/v0.6.3...HEAD
+[0.6.3]: https://github.com/MycelAI/LocalLOOP/compare/protocol/v0.6.2...protocol/v0.6.3
 [0.6.2]: https://github.com/MycelAI/LocalLOOP/compare/protocol/v0.6.1...protocol/v0.6.2
 [0.6.1]: https://github.com/MycelAI/LocalLOOP/compare/protocol/v0.6.0...protocol/v0.6.1
 [0.6.0]: https://github.com/MycelAI/LocalLOOP/compare/protocol/v0.5.2...protocol/v0.6.0
