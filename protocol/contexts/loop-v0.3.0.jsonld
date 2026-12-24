@@ -310,6 +310,7 @@
     "lab_only": "loop:lab_only",
     "waste_status": "loop:waste_status",
     "waste_status_reference": "loop:waste_status_reference",
+    "distance_cost": "loop:distance_cost",
     "official_refs": "loop:official_refs",
     "system": "loop:system",
     "type": "loop:type",
