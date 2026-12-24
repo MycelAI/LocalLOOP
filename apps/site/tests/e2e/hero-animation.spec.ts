@@ -114,3 +114,32 @@ for (const width of [1100, 1280, 1536, 1920, 2560]) {
     expect(figure.width).toBeGreaterThan(width * 0.45);
   });
 }
+
+for (const width of [320, 360, 390, 800, 1440]) {
+  test(`hero labels do not cover each other at ${width}px`, async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await page.setViewportSize({ width, height: 800 });
+    await page.goto('/');
+    // Without the scene the labels stay where the still image has the cities,
+    // so start it and stop it again before stepping through the story.
+    await page.getByRole('button', { name: 'Play the animation' }).click();
+    const drawn = await page.locator('.hero-stage.is-drawn').waitFor({ timeout: 15_000 }).then(() => true, () => false);
+    test.skip(!drawn, 'this browser cannot draw the scene');
+    await page.getByRole('button', { name: 'Pause the animation' }).click();
+    for (let step = 0; step < 5; step += 1) {
+      await page.locator('.hero-step').nth(step).click();
+      await page.waitForTimeout(600);
+      const covered = await page.locator('.hero-label:not(.is-off)').evaluateAll((labels) => {
+        const boxes = labels.map((label) => ({ name: label.textContent, box: label.getBoundingClientRect() }));
+        const found = boxes.filter(({ box }) => box.left < 0 || box.right > window.innerWidth).map(({ name }) => `${name} leaves the screen`);
+        boxes.forEach((a, i) => {
+          for (const b of boxes.slice(i + 1)) {
+            if (a.box.left < b.box.right && b.box.left < a.box.right && a.box.top < b.box.bottom && b.box.top < a.box.bottom) found.push(`${a.name} covers ${b.name}`);
+          }
+        });
+        return found;
+      });
+      expect(covered, `step ${step + 1}`).toEqual([]);
+    }
+  });
+}
