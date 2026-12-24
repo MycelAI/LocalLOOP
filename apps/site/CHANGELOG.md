@@ -7,6 +7,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+- On phones the place labels in the hero no longer cover each other.
+
 ## [0.20.1] - 2026-12-24
 
 ### Fixed

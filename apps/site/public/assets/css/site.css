@@ -6062,6 +6062,10 @@ a.card h3:not(.card-title) {
   .hero-figure { margin: var(--space-3) 0 var(--space-5); }
   .hero-stage { width: calc(100% + var(--gutter) * 2); margin: 0 calc(var(--gutter) * -1); }
   .hero-label { gap: 4px; padding: 2px 7px; font-size: 0.6875rem; }
+  /* The places are close together here: these offsets keep the labels apart. */
+  .hero-label[data-anchor='farm'] { transform: translate(-50%, 0); }
+  .hero-label[data-anchor='munich'] { transform: translate(-20%, 100%); }
+  .hero-label[data-anchor='vienna'] { transform: translate(-30%, 0); }
   .hero-label-batch { padding: 4px 8px; }
   .hero-label-batch code { font-size: 0.5625rem; }
   .hero-cost { left: var(--gutter); width: 164px; padding: 6px 10px; font-size: 0.6875rem; }
@@ -6070,6 +6074,10 @@ a.card h3:not(.card-title) {
   .hero-step { min-height: 32px; padding: 0; }
   .hero-step::before, .hero-step::after { top: 20px; }
   .hero-step-name { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+}
+
+@media (max-width: 345px) {
+  .hero-label-batch { padding-inline: 5px; transform: translate(-92%, -32%); }
 }
 
 @media (min-width: 1100px) {
