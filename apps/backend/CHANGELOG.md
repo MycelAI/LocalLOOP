@@ -13,6 +13,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   `isGreenListPaperEligible()` to check a shipment date; a comment said
   31 December 2026.
 
+### Added
+- `GET /api/privacy` returns `notice`, the address of the privacy notice.
+
 ## [0.12.0] - 2026-12-24
 
 ### Security

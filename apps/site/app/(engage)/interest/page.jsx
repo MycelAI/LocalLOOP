@@ -66,7 +66,7 @@ export default function InterestPage() {
               Do not submit sensitive information. Submissions are stored by Mycel UG
               (haftungsbeschränkt) for the lab registry only and deleted after 24 months, or
               earlier on request — see the{' '}
-              <a href="/docs/dpia-lite/">data-protection assessment</a> for what is collected, why,
+              <a href="/privacy/">privacy notice</a> for what is collected, why,
               and for how long. Request access or deletion via{' '}
               <a href="mailto:dev@mycel-ai.de">dev@mycel-ai.de</a>.
             </div>
@@ -131,7 +131,7 @@ export default function InterestPage() {
                 <input id="consentPublic" name="consentPublic" type="checkbox" />
                 <label htmlFor="consentPublic">
                   List my name, organization, role, location, website and message publicly
-                  (optional) (see <a href="/docs/dpia-lite/">privacy &amp; retention</a>)
+                  (optional) (see <a href="/privacy/">privacy notice</a>)
                 </label>
               </div>
               <div className="field inline">
