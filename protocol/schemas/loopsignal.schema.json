@@ -116,6 +116,21 @@
             "turnout": { "type": "number", "minimum": 0, "maximum": 1, "examples": [0.35] },
             "approval": { "type": "number", "minimum": 0, "maximum": 1, "examples": [0.68] }
           }
+        },
+        "distance_cost": {
+          "description": "Optional rule for the distance part of LoopCost (SPECIFICATION.md section 7). Without it the flat rule of 0.02 LC per kilometre applies.",
+          "type": "object",
+          "required": ["model", "rate", "currency"],
+          "properties": {
+            "model": {
+              "description": "flat: rate per kilometre and lot. per_tonne_km: rate per tonne and kilometre.",
+              "type": "string",
+              "enum": ["flat", "per_tonne_km"]
+            },
+            "rate": { "type": "number", "minimum": 0, "examples": [0.05] },
+            "currency": { "type": "string", "enum": ["LC", "EUR"] }
+          },
+          "additionalProperties": true
         }
       },
       "additionalProperties": true

@@ -26,6 +26,7 @@ This directory contains JSON examples that validate against the schemas in `sche
 - `21-concrete-lot.json`: MaterialDNA for a lot of crushed concrete with a mineral category and a waste status, from the construction scenario (v0.3.0).
 - `22-second-life-battery.json`: ProductDNA with the `battery` block, from the home-battery scenario (v0.3.0). Not a battery passport.
 - `23-annex-vii-transfer.json`: Transfer with the `shipment` block, from the waste-paper scenario (v0.3.0). Not an Annex VII document.
+- `24-signal-distance-rule.json`: LoopSignalConfig that publishes its own distance rule (v0.3.0). The rate is a made-up value, not a recommendation.
 
 ## Validation
 Run `npm run test` from the repository root to validate all examples.

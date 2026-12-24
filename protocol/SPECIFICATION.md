@@ -133,7 +133,7 @@ LoopCoin is a node-issued local digital currency used to settle material transfe
 A LoopSignal is a community-expressed preference signal for material categories, published by a node. Each signal is a percentage (between 0.0 and 1.0) that represents how strongly the community wants materials in a given category to circulate locally — higher values raise the cost of moving them across the node boundary in either direction. LoopSignals are set through democratic voting (LoopVote) and are subject to constraints: changes MUST NOT exceed 0.10 per voting period, and signals MUST apply equally to imports and exports. LoopSignals serve as inputs to the LoopCost calculation (§7), where they determine the export and import penalty components. A LoopSignal is the preference input; LoopCost is the computed outcome.
 
 **LoopCost.**
-LoopCost is the total routing cost for a material transfer between nodes, computed according to the formula: `LoopCost = BasePrice + ExportPenalty + ImportPenalty + DistanceCost`. The BasePrice is the offered price in LoopCoins. The ExportPenalty equals `BasePrice × OriginLoopSignal` (applied when a material leaves its origin node). The ImportPenalty equals `BasePrice × DestinationLoopSignal` (applied when a material enters the destination node). The DistanceCost equals `Distance_km × 0.02 LC/km`. For local transactions (same node), only the BasePrice applies, making intra-node exchanges structurally cheaper than cross-boundary ones. This cost asymmetry keeps circular value circulating close to its source while still permitting inter-node trade when economically justified. The full calculation methodology and settlement distribution are specified in §7. Pricing, settlement and federation messages for products are not defined in v0.3.0.
+LoopCost is the total routing cost for a material transfer between nodes, computed according to the formula: `LoopCost = BasePrice + ExportPenalty + ImportPenalty + DistanceCost`. The BasePrice is the offered price in LoopCoins. The ExportPenalty equals `BasePrice × OriginLoopSignal` (applied when a material leaves its origin node). The ImportPenalty equals `BasePrice × DestinationLoopSignal` (applied when a material enters the destination node). The DistanceCost equals `Distance_km × 0.02 LC/km` unless the origin node publishes another rule (§7.1). For local transactions (same node), only the BasePrice applies, making intra-node exchanges structurally cheaper than cross-boundary ones. This cost asymmetry keeps circular value circulating close to its source while still permitting inter-node trade when economically justified. The full calculation methodology and settlement distribution are specified in §7. Pricing, settlement and federation messages for products are not defined in v0.3.0.
 
 ---
 
@@ -699,7 +699,23 @@ Where:
 - `BasePrice`: Offered price in LoopCoins
 - `ExportPenalty`: BasePrice × OriginSignal (if leaving origin)
 - `ImportPenalty`: BasePrice × DestinationSignal (if entering destination)
-- `DistanceCost`: Distance_km × 0.02 LC/km, charged once per transfer. This is a lab simplification: it does not depend on quantity, mass or transport mode.
+- `DistanceCost`: by default Distance_km × 0.02 LC/km, charged once per transfer. This is a lab simplification: it does not depend on quantity, mass or transport mode.
+
+A node can publish another distance rule in the optional `distance_cost` object of its LoopSignalConfig (since 0.3.0):
+
+```json
+"distance_cost": {
+  "model": "per_tonne_km",
+  "rate": 0.05,
+  "currency": "EUR"
+}
+```
+
+- With `flat`, DistanceCost is Distance_km × `rate`. With `per_tonne_km`, it is Distance_km × Mass_t × `rate`.
+- The rule of the origin node applies.
+- `currency` is `LC` or `EUR`. All parts of one LoopCost use the same unit; LOOP defines no exchange rate.
+- `per_tonne_km` needs a mass: a quantity in g, kg or t, or `weight_kg`. Without one, the default rule applies and the result says so. If the unit is EUR, the distance part is left out and reported as unknown.
+- The rate in the example is not a recommendation. A 0.2.0 receiver ignores `distance_cost`, so both sides compare the breakdown before they accept a price.
 
 ### 7.2 Calculation Rules
 
@@ -733,14 +749,24 @@ function calculateLoopCost(offer) {
     loopCost += importPenalty;
   }
   
-  // Distance cost (simplified)
+  // Distance cost: the origin's published rule, else 0.02 LC per km
+  let distanceRule = origin.distanceCost ?? { model: 'flat', rate: 0.02, currency: 'LC' };
   if (origin.node !== destination.node && distance > 0) {
-    distanceCost = distance * 0.02;
-    loopCost += distanceCost;
+    if (distanceRule.model === 'per_tonne_km' && offer.massTonnes === undefined) {
+      distanceRule = distanceRule.currency === 'LC' ? { model: 'flat', rate: 0.02, currency: 'LC' } : null;
+    }
+    if (distanceRule === null) {
+      distanceCost = null; // unknown: no mass, and no default rate in EUR
+    } else {
+      const mass = distanceRule.model === 'per_tonne_km' ? offer.massTonnes : 1;
+      distanceCost = distance * mass * distanceRule.rate;
+      loopCost += distanceCost;
+    }
   }
   
   return {
     total: loopCost,
+    distanceRule,
     breakdown: {
       base: basePrice,
       export: exportPenalty,
@@ -1538,6 +1564,7 @@ Record identifiers are not IRIs. JSON-LD processors have to supply a base IRI wh
 
 - Added optional fields: `waste_status`, `waste_status_reference`, `traceability.official_refs`, `Transfer.shipment` and `ProductDNA.battery` (RFC-0007)
 - Added six mineral material categories, also as LoopSignal keys
+- Added the optional `distance_cost` rule to LoopSignalConfig (RFC-0008); the flat rule stays the default
 - Product ids and vote categories are checked strictly for payloads that declare 0.3.0 or later; earlier payloads are unaffected
 - Added the v0.3.0 JSON-LD context with typed dates and references
 
