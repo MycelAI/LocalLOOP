@@ -75,7 +75,7 @@ services:
       - localloop-edge
 
   postgres:
-    image: postgis/postgis:18-3.6@sha256:60f6ad1d21ea86a67d47780b9a0d1e1d200500f62b19293fa834d0dea80b8677
+    image: postgis/postgis:18-3.7@sha256:5444531ee802df86c55f9c9b36f95b1c56b99768278c48105e9e927fe8359a7a
     security_opt:
       - no-new-privileges:true
     deploy:
