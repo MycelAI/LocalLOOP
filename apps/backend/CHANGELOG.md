@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.17.0] - 2026-12-24
+
 ### Changed
 - The API validates against schema 0.3.0 and sends 0.3.0 in its own messages. Payloads that declare 0.1.1 or 0.2.0 are still accepted.
 
@@ -926,7 +928,8 @@ To go back, start the 3.6 image and restore the backup from step 1.
 - Lab demo scripts (seed + simulate + one-command runner).
 - Privacy notice endpoint and in-memory metrics snapshot.
 
-[Unreleased]: https://github.com/MycelAI/LocalLOOP/compare/backend/v0.16.0...HEAD
+[Unreleased]: https://github.com/MycelAI/LocalLOOP/compare/backend/v0.17.0...HEAD
+[0.17.0]: https://github.com/MycelAI/LocalLOOP/compare/backend/v0.16.0...backend/v0.17.0
 [0.16.0]: https://github.com/MycelAI/LocalLOOP/compare/backend/v0.15.1...backend/v0.16.0
 [0.15.1]: https://github.com/MycelAI/LocalLOOP/compare/backend/v0.15.0...backend/v0.15.1
 [0.15.0]: https://github.com/MycelAI/LocalLOOP/compare/backend/v0.14.0...backend/v0.15.0

@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.7.0] - 2026-12-24
+
 ### Added
 - `docs/governance/scenario-claims.md`: evidence and review record for the figures on the scenarios page.
 - Schema 0.3.0 (RFC-0007), all optional: `waste_status`, `waste_status_reference` and `traceability.official_refs` on MaterialDNA and ProductDNA, `Transfer.shipment` and `ProductDNA.battery`.
@@ -19,8 +21,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - The specification describes version 0.3.0. Payloads that declare 0.2.0 stay valid unchanged.
 - Payloads that declare 0.3.0 or later are checked more strictly: product ids follow the `PRD-` pattern, and LoopSignal votes and proposals name a known category.
 - The schemas served under `v0.1.1/`, `v0.2.0/` and `v1/` are now frozen copies.
-
-### Changed
 - The backup runbook says which image restores a backup made before PostGIS 3.7.
 - RFC-0006 clarifies the solo-operator override: it now names all six charter
   rules it replaces, each with its limits, and states that an automated agent
@@ -539,7 +539,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 | Version | Date | Status | Key Changes |
 |---------|------|---------|------------|
-| 0.6.3 | 2026-12-24 | **Current** | Expired offers cannot be matched; no object store in the guides; no schema change |
+| 0.7.0 | 2026-12-24 | **Current** | Schema 0.3.0: optional fields for waste status, shipments and used batteries, six mineral categories, an optional distance rule; RFC-0006 to RFC-0008 |
+| 0.6.3 | 2026-12-24 | Superseded | Expired offers cannot be matched; no object store in the guides; no schema change |
 | 0.6.2 | 2026-12-24 | Superseded | Runbooks, RFC-0009, wording and review-date checks; no schema change |
 | 0.6.1 | 2026-12-24 | Superseded | Corrected cost sums, law references, waste codes and API contract; two more transaction status values |
 | 0.6.0 | 2026-10-14 | Superseded | All identifiers moved to loop.urbnia.com (breaking for old context URLs) |
@@ -599,7 +600,8 @@ This changelog is maintained by the LOOP maintainer (see `docs/governance/GOVERN
 
 ---
 
-[Unreleased]: https://github.com/MycelAI/LocalLOOP/compare/protocol/v0.6.3...HEAD
+[Unreleased]: https://github.com/MycelAI/LocalLOOP/compare/protocol/v0.7.0...HEAD
+[0.7.0]: https://github.com/MycelAI/LocalLOOP/compare/protocol/v0.6.3...protocol/v0.7.0
 [0.6.3]: https://github.com/MycelAI/LocalLOOP/compare/protocol/v0.6.2...protocol/v0.6.3
 [0.6.2]: https://github.com/MycelAI/LocalLOOP/compare/protocol/v0.6.1...protocol/v0.6.2
 [0.6.1]: https://github.com/MycelAI/LocalLOOP/compare/protocol/v0.6.0...protocol/v0.6.1

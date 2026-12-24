@@ -7,14 +7,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
-## [0.18.0] - 2026-12-24
+## [0.19.0] - 2026-12-24
 
 ### Added
-- Scenarios page: five models on public statistics, with their assumptions, sources and limits. The figures are model results, not results of using LOOP.
 - The scenario pages show, where a model exposed a gap, what schema 0.3.0 changed: before, after and out of how many.
 
 ### Changed
 - The protocol pages describe version 0.3.0.
+
+## [0.18.0] - 2026-12-24
+
+### Added
+- Scenarios page: five models on public statistics, with their assumptions, sources and limits. The figures are model results, not results of using LOOP.
 
 ## [0.17.3] - 2026-12-24
 
@@ -945,7 +949,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
-[Unreleased]: https://github.com/MycelAI/LocalLOOP/compare/site/v0.18.0...HEAD
+[Unreleased]: https://github.com/MycelAI/LocalLOOP/compare/site/v0.19.0...HEAD
+[0.19.0]: https://github.com/MycelAI/LocalLOOP/compare/site/v0.18.0...site/v0.19.0
 [0.18.0]: https://github.com/MycelAI/LocalLOOP/compare/site/v0.17.3...site/v0.18.0
 [0.17.3]: https://github.com/MycelAI/LocalLOOP/compare/site/v0.17.2...site/v0.17.3
 [0.17.2]: https://github.com/MycelAI/LocalLOOP/compare/site/v0.17.1...site/v0.17.2

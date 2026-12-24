@@ -10,7 +10,7 @@ end-to-end against the running lab node", not production readiness.
 
 ## Endpoint matrix
 
-Checked against loop-protocol **v0.6.3** (SPECIFICATION.md v0.2.0 baseline, `openapi.json` with 15 paths) on 2026-12-24; version tags in the Notes column record the backend release that first implemented or fixed a row.
+Checked against loop-protocol **v0.7.0** (SPECIFICATION.md v0.3.0, `openapi.json` with 15 paths) on 2026-12-24; version tags in the Notes column record the backend release that first implemented or fixed a row.
 
 | Spec endpoint | Requirement | Status | Notes |
 | --- | --- | --- | --- |
