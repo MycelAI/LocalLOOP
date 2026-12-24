@@ -45,7 +45,7 @@ third-party components are listed in THIRD_PARTY_NOTICES.md.
 3. LicenseRef-Mycel-Brand (all rights reserved; see
    LICENSES/LicenseRef-Mycel-Brand.txt)
    - the names and marks "localLOOP" and "LOOP"
-   - apps/site/public/assets/local-loop-logo.png (and its resized
+   - apps/site/assets-src/local-loop-logo.png (and its resized
      local-loop-logo-* variants), apps/site/public/assets/og-image.png
    - apps/site/public/favicon.ico, apps/site/public/favicon.svg
    - apps/site/public/assets/images/localloop-0*-16x9.webp (six concept

@@ -171,7 +171,7 @@ SPDX-License-Identifier = "ODbL-1.0"
 # ---------------------------------------------------------------------------
 [[annotations]]
 path = [
-  "apps/site/public/assets/local-loop-logo.png",
+  "apps/site/assets-src/local-loop-logo.png",
   "apps/site/public/assets/local-loop-logo-*",
   "apps/site/public/assets/og-image.png",
   "apps/site/public/favicon.ico",

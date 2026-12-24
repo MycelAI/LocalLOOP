@@ -131,7 +131,7 @@ const identifierParts = [
 const nodeComponents = [
   { icon: 'ph-archive', label: 'Material registry', note: 'Implemented' },
   { icon: 'ph-package', label: 'Product registry', note: 'Implemented' },
-  { icon: 'ph-arrows-left-right', label: 'Offer, match, transfer', note: 'Implemented' },
+  { icon: 'ph-arrows-left-right', label: 'Settlement handler', note: 'Record-only' },
   { icon: 'ph-coins', label: 'Currency engine', note: 'Not implemented' },
   { icon: 'ph-broadcast', label: 'Signal governor', note: 'Not implemented' },
   { icon: 'ph-path', label: 'Routing calculator', note: 'Not implemented' },
@@ -556,10 +556,10 @@ export default function WhatIsLoopPage() {
       </div>
 
       <div className="content-panel">
-        <h2 id="concepts">The six core concepts</h2>
+        <h2 id="concepts">Six ideas to know</h2>
         <p>
-          The specification names six concepts. Two are implemented and exercised in the lab
-          demonstration. LoopSignal exists only as seeded, read-only demo data; LoopCoin and
+          MaterialDNA and ProductDNA are implemented and exercised in the lab demonstration, and
+          federation has a two-node lab script. LoopSignal exists only as seeded, read-only demo data; LoopCoin and
           LoopCost are design models on paper. Each card below states which.
         </p>
         <div className="concepts-grid">
@@ -668,8 +668,9 @@ export default function WhatIsLoopPage() {
         <h2 id="node">What a node is, and what running one involves</h2>
         <p>
           A node is one city's LOOP implementation. The specification says what a node must be able
-          to do, not how to build it. Three of the six components it describes are built; the
-          economic three are not.
+          to do, not how to build it. Two of the six components it describes are built, the
+          settlement handler only records transactions, and the other three are not implemented.
+          The lab node also runs the offer, match and transfer flow.
         </p>
         <div className="grid wil-grid-3">
           {nodeComponents.map((component) => (
@@ -978,7 +979,7 @@ export default function WhatIsLoopPage() {
           </span>
         </p>
         <div className="cta-row">
-          <a className="button secondary" href="/platform/demo-city/">Watch the flow run</a>
+          <a className="button secondary" href="/platform/demo-city/">Browse the lab records</a>
           <a className="button secondary" href="/docs/lab-demo/">Lab demo walkthrough</a>
         </div>
       </div>
@@ -1008,9 +1009,9 @@ export default function WhatIsLoopPage() {
               <i className="ph-bold ph-scales" aria-hidden="true" /> Candid about its limits
             </p>
             <p>
-              A public proposal records that the standing two-person review quorum is not currently
+              <a href="/governance/solo-operator/">A public proposal</a> records that the standing two-person review quorum is not currently
               meetable with one active maintainer, and documents the narrower substitute rather than
-              quietly ignoring the rule. A published claims policy forbids asserting pilots,
+              quietly ignoring the rule. <a href="/governance/claims-policy/">A published claims policy</a> forbids asserting pilots,
               deployments, or compliance without current evidence.
             </p>
           </div>

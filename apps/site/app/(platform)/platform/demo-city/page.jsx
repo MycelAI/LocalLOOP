@@ -4,7 +4,11 @@
 import { MaturityStatus } from '@/app/components/MaturityStatus';
 import { createMetadata } from '@/app/config/metadata';
 
-export const metadata = createMetadata({ title: 'DEMO City', path: '/platform/demo-city' });
+export const metadata = createMetadata({
+  title: 'DEMO City',
+  description: 'Read-only view of a localLOOP lab node: example materials, offers, matches and transfers from the lab API.',
+  path: '/platform/demo-city',
+});
 
 export default function DemoCityPage() {
   return (
@@ -98,12 +102,12 @@ export default function DemoCityPage() {
         <h2>
           Live event stream
           <span
-            className="demo-stream-dot demo-stream-dot-live"
+            className="demo-stream-dot demo-stream-dot-offline"
             role="status"
             aria-live="polite"
             style={{marginLeft:'10px', display:'inline-block', verticalAlign:'middle'}}
           >
-            <span className="visually-hidden" data-demo-stream-status-text>Live</span>
+            <span className="visually-hidden" data-demo-stream-status-text>Connecting</span>
           </span>
         </h2>
         <p>
@@ -119,21 +123,21 @@ export default function DemoCityPage() {
       <div className="content-panel">
         <h2>LoopSignal configuration</h2>
         <p>
-          Signal values used in this demo node (<code>demo.loop</code>). Values are from the
-          example LoopSignalConfig payload and are illustrative. A production governance model
+          Illustrative signal values, the same ones the lab node publishes at{' '}
+          <code>GET /api/v1/signals</code> (seeded, not voted). A production governance model
           would need to define how community-voted signals are proposed, approved, and published;
           this demo does not establish that process.
         </p>
         <div className="demo-signal-list">
           {[
-            ['Organic food',   0.40],
-            ['Plastic PET',    0.20],
-            ['Paper clean',    0.65],
-            ['Glass clear',    0.55],
-            ['Metal steel',    0.75],
-            ['Textile cotton', 0.30],
-            ['E-waste mixed',  0.80],
-            ['Default',        0.05],
+            ['Organic food',    0.40],
+            ['E-waste phones',  0.35],
+            ['Plastic PET',     0.30],
+            ['Plastic HDPE',    0.25],
+            ['Metal aluminium', 0.15],
+            ['Glass clear',     0.10],
+            ['Paper clean',     0.05],
+            ['Default',         0.05],
           ].map(([label, val]) => (
             <div key={label} className="demo-signal-row">
               <span className="demo-signal-label">{label}</span>
@@ -145,7 +149,7 @@ export default function DemoCityPage() {
           ))}
         </div>
         <p style={{marginTop:'12px', fontSize:'0.85rem', color:'var(--ink-soft)'}}>
-          Higher values may lower a modelled import penalty; they do not guarantee demand,
+          Higher values raise the modelled export and import penalties; they do not guarantee demand,
           routing, locality, or settlement outcomes.
           See <a href="/platform/loopsignal/">LoopSignal</a> and <a href="/platform/loopcost/">LoopCost</a>.
         </p>
@@ -191,7 +195,7 @@ export default function DemoCityPage() {
           <div><span>Example node ID</span><div><code>demo.loop</code></div></div>
           <div><span>Example payload version</span><div>v0.2.0</div></div>
           <div><span>Value model</span><div>LC-DEMO — illustrative draft fields only; no backing, currency operation, or settlement is provided.</div></div>
-          <div><span>Example capability labels</span><div>material-registry · loopcoin · loopsignal · federation</div></div>
+          <div><span>Example capability labels</span><div>material-registry · loopsignal</div></div>
           <div><span>Referenced lab API</span><div><a href="https://loop.urbnia.com/api/docs" target="_blank" rel="noopener noreferrer">loop.urbnia.com/api/docs</a></div></div>
           <div><span>Status</span><div>Lab demo only — no real logistics or settlement</div></div>
         </div>

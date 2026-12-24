@@ -7,6 +7,29 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+- Darker accent colours, so text and buttons meet WCAG AA contrast, and one
+  visible focus outline for all controls.
+- DEMO City loads each list with one request and shows an error per list instead
+  of an empty page. Its signal values match the specification example.
+- Key-concept images on the home page load at the size shown, and only when
+  needed. About 5,000 characters of unused CSS are gone.
+
+### Fixed
+- Header menus close with Escape and when focus leaves them.
+- Without JavaScript the interest form can no longer put its fields in the
+  address bar: the button stays disabled and the page gives an email address.
+- Long code blocks can be scrolled with the keyboard. Hidden panels of the
+  key-concepts section are skipped by keyboard and screen readers.
+- Text files are served with a UTF-8 charset, and mirrored documents are
+  revalidated instead of cached for an unspecified time.
+
+### Added
+- Governance pages for the charter, the claims policy and the solo-operator
+  addendum, linked from the navigation.
+- Every page has its own meta description.
+- An automated accessibility check (axe) runs on every page in the browser tests.
+
 ## [0.16.0] - 2026-12-24
 
 ### Fixed

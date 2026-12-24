@@ -26,7 +26,7 @@
       const escapeHtml = (value) => String(value ?? '')
         .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
         .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
-      const labels = { loop_material_created: 'Materials created', loop_offer_created: 'Offers published', loop_match_created: 'Matches accepted', loop_transfer_created: 'Transfers completed', loop_event_emitted: 'Events emitted', loop_event_relayed: 'Events relayed', federation_handshake: 'Federation handshakes', interest_submitted: 'Interest submissions' };
+      const labels = { loop_material_created: 'Materials created', loop_offer_created: 'Offers created', loop_match_created: 'Matches created', loop_transfer_created: 'Transfers created', loop_event_emitted: 'Events emitted', loop_event_relayed: 'Events relayed', federation_handshake: 'Federation handshakes', interest_submitted: 'Interest submissions' };
       const render = (payload, notice) => {
         if (disposed) return;
         if (!payload) { panel.innerHTML = `<div class="notice">${escapeHtml(notice || 'Metrics unavailable.')}</div>`; return; }

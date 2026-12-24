@@ -8,7 +8,5 @@ export {
   DocsLayout,
   ProtocolLayout,
   GovernanceLayout,
-  LibraryLayout,
-  PlatformLayout,
-  EngageLayout
+  PlatformLayout
 } from './ContentLayout';

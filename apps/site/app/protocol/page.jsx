@@ -3,7 +3,11 @@
 
 import { createMetadata } from '@/app/config/metadata';
 
-export const metadata = createMetadata({ title: 'Protocol', path: '/protocol' });
+export const metadata = createMetadata({
+  title: 'Protocol',
+  description: 'Start here for the LOOP protocol: introduction, draft specification, changelog and security policy.',
+  path: '/protocol',
+});
 
 export default function ProtocolPage() {
   return (

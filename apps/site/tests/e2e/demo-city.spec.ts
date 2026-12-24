@@ -161,7 +161,16 @@ test('SSE messages refresh their matching panel and the stream indicator recover
   await page.goto('/platform/demo-city/');
   await expect(page.locator('[data-demo-city]')).toHaveAttribute('data-demo-ready', 'true');
 
+  // One request per list feeds both its table and its stat card.
+  await expect(page.locator('[data-demo-stats] .demo-stat-card')).toHaveCount(4);
+  for (const path of ['/api/v1/material', '/api/v1/offer', '/api/v1/match', '/api/v1/transfer']) {
+    expect(requestCounts[path], path).toBe(1);
+  }
+
   const dot = page.locator('.demo-stream-dot');
+  await expect(dot).toHaveClass(/demo-stream-dot-offline/);
+  await expect(dot).toHaveText('Connecting');
+  await page.evaluate(() => (window as any).testEventSource.instances.at(-1).onopen?.());
   await expect(dot).toHaveClass(/demo-stream-dot-live/);
 
   const offerBefore = requestCounts['/api/v1/offer'] || 0;
@@ -201,4 +210,22 @@ test('SSE messages refresh their matching panel and the stream indicator recover
   for (const [index, path] of lists.entries()) {
     await expect.poll(() => requestCounts[path] || 0).toBeGreaterThan(before[index]);
   }
+});
+
+test('offers show their product and mark a past end date', async ({ page }) => {
+  const offer = { from_city: 'DEMO Munich', to_city: 'DEMO Berlin', quantity_value: '1', quantity_unit: 'piece', status: 'open' };
+  await page.route((url) => url.pathname === '/api/v1/offer', (route) => route.fulfill({
+    status: 200,
+    contentType: 'application/json',
+    body: JSON.stringify([
+      { ...offer, id: 'OFR-PAST', product_id: 'PRD-DE-MUC-2025-CHAIR-000001', available_until: '2026-01-01T00:00:00Z' },
+      { ...offer, id: 'OFR-OPEN', material_id: 'MAT-DE-MUC-2025-PLASTIC-000001', available_until: '2099-01-01T00:00:00Z' },
+    ]),
+  }));
+  await page.goto('/platform/demo-city/');
+  const row = (id: string) => page.locator('[data-demo-offers] tr', { hasText: id });
+  await expect(row('OFR-PAST')).toContainText('PRD-DE-MUC-2025-CHAIR-000001');
+  await expect(row('OFR-PAST')).toContainText('(past)');
+  await expect(row('OFR-OPEN')).toContainText('MAT-DE-MUC-2025-PLASTIC-000001');
+  await expect(row('OFR-OPEN')).not.toContainText('(past)');
 });

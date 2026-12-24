@@ -4,7 +4,11 @@
 import { MaturityStatus } from '@/app/components/MaturityStatus';
 import { createMetadata } from '@/app/config/metadata';
 
-export const metadata = createMetadata({ title: 'LoopCost', path: '/platform/loopcost' });
+export const metadata = createMetadata({
+  title: 'LoopCost',
+  description: 'LoopCost is a draft formula that compares transfer scenarios from a base price, two signal penalties and a distance cost.',
+  path: '/platform/loopcost',
+});
 
 export default function LoopCostPage() {
   return (
@@ -105,7 +109,7 @@ export default function LoopCostPage() {
               <i className="ph-bold ph-activity"></i>
             </span>
             <h3>Lab demo</h3>
-            <p>Lab examples may include a calculated LoopCost value alongside draft match and transfer payloads.</p>
+            <p>Two example payloads carry an illustrative loop_cost value, but the lab demo runs registration, offer, match and transfer without calculating it.</p>
             <a href="/docs/lab-demo/">Lab demo →</a>
           </div>
         </div>

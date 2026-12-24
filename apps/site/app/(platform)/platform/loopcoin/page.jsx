@@ -5,7 +5,11 @@ import MarkdownDoc from '@/app/components/docs/MarkdownDoc'
 import { MaturityStatus } from '@/app/components/MaturityStatus';
 import { createMetadata } from '@/app/config/metadata';
 
-export const metadata = createMetadata({ title: 'LoopCoin', path: '/platform/loopcoin' });
+export const metadata = createMetadata({
+  title: 'LoopCoin',
+  description: 'LoopCoin is a draft data model for node-issued value with expiry and decay. No currency is operated and no payments are made.',
+  path: '/platform/loopcoin',
+});
 
 export default function LoopCoinPage() {
   return (

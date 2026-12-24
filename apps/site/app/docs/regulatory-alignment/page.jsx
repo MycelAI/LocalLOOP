@@ -4,7 +4,11 @@
 import MarkdownDoc from '@/app/components/docs/MarkdownDoc'
 import { createMetadata } from '@/app/config/metadata';
 
-export const metadata = createMetadata({ title: 'Regulatory research', path: '/docs/regulatory-alignment' });
+export const metadata = createMetadata({
+  title: 'Regulatory research',
+  description: 'EU and German circular-economy law, act by act: legal status, dates, sources, and what LOOP does and does not do.',
+  path: '/docs/regulatory-alignment',
+});
 
 export default function RegulatoryAlignmentPage() {
   return (

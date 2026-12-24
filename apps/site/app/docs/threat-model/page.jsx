@@ -4,7 +4,11 @@
 import MarkdownDoc from '@/app/components/docs/MarkdownDoc'
 import { createMetadata } from '@/app/config/metadata';
 
-export const metadata = createMetadata({ title: 'Threat model', path: '/docs/threat-model' });
+export const metadata = createMetadata({
+  title: 'Threat model',
+  description: 'STRIDE-lite threat assessment for the localLOOP lab: node communication, data handling and API exposure.',
+  path: '/docs/threat-model',
+});
 
 export default function ThreatModelPage() {
   return (

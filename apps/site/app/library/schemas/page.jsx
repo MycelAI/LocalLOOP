@@ -3,7 +3,11 @@
 
 import { createMetadata } from '@/app/config/metadata';
 
-export const metadata = createMetadata({ title: 'Schemas', path: '/library/schemas' });
+export const metadata = createMetadata({
+  title: 'Schemas',
+  description: 'Catalogue of the JSON Schemas that validate LOOP payloads, from MaterialDNA to federation messages.',
+  path: '/library/schemas',
+});
 
 export default function SchemasPage() {
   return (
@@ -19,7 +23,7 @@ export default function SchemasPage() {
           <a className="button primary" href="/library/">Back to library</a>
           <a
             className="button secondary"
-            href="/library/schemas/"
+            href="https://github.com/MycelAI/LocalLOOP/blob/main/protocol/schemas/README.md"
           >
             Schema README
           </a>
@@ -99,8 +103,14 @@ export default function SchemasPage() {
               <i className="ph-bold ph-flask"></i>
             </span>
             <h3>Exploratory schemas</h3>
-            <p>LoopCoin, LoopSignal, transaction, and node-info drafts.</p>
-            <a href="/library/schemas/">Browse all schemas</a>
+            <p>LoopCoin, LoopSignal, transaction, and node-info drafts, and the federate-accepted response.</p>
+            <ul>
+              <li><a href="/library/schemas/node-info/">Node info</a></li>
+              <li><a href="/library/schemas/transaction/">Transaction</a></li>
+              <li><a href="/library/schemas/loopsignal/">LoopSignal</a></li>
+              <li><a href="/library/schemas/loopcoin/">LoopCoin</a></li>
+              <li><a href="/library/schemas/federate-accepted/">Federate accepted</a></li>
+            </ul>
           </div>
         </div>
       </div>

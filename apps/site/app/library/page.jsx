@@ -3,7 +3,11 @@
 
 import { createMetadata } from '@/app/config/metadata';
 
-export const metadata = createMetadata({ title: 'Library', path: '/library' });
+export const metadata = createMetadata({
+  title: 'Library',
+  description: 'JSON Schemas and validated example payloads for people who implement the LOOP protocol.',
+  path: '/library',
+});
 
 export default function LibraryPage() {
   return (

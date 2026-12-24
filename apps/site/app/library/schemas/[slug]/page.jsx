@@ -14,7 +14,11 @@ export async function generateMetadata({ params }) {
   const { slug } = await params
   const schema = schemas.find(s => s.slug === slug)
   if (!schema) return {}
-  return createMetadata({ title: schema.title, path: `/library/schemas/${schema.slug}` })
+  return createMetadata({
+    title: schema.title,
+    description: `${schema.title}: JSON Schema for LOOP protocol v0.2.0 payloads, rendered from the canonical file. Lab demo only.`,
+    path: `/library/schemas/${schema.slug}`,
+  })
 }
 
 export default async function SchemaPage({ params }) {

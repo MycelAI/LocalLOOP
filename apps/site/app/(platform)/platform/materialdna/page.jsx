@@ -5,7 +5,11 @@ import MarkdownDoc from '@/app/components/docs/MarkdownDoc'
 import { MaturityStatus } from '@/app/components/MaturityStatus'
 import { createMetadata } from '@/app/config/metadata'
 
-export const metadata = createMetadata({ title: 'MaterialDNA', path: '/platform/materialdna' });
+export const metadata = createMetadata({
+  title: 'MaterialDNA',
+  description: 'MaterialDNA is a draft record for a batch of material: identity, category, quantity, quality and origin.',
+  path: '/platform/materialdna',
+});
 
 export default function MaterialDNAPage() {
   return (
@@ -53,7 +57,7 @@ export default function MaterialDNAPage() {
         </p>
         <div className="table-list">
           <div><span>Identity</span><div>Example identifiers for raw and processed material records</div></div>
-          <div><span>Metadata</span><div>Category, quantity, quality, condition, and lifecycle stage</div></div>
+          <div><span>Metadata</span><div>Category, quantity, quality, location, and availability dates</div></div>
           <div><span>Provenance</span><div>Origin city, batch references, and certifications</div></div>
           <div><span>Interoperability</span><div>Shared schemas across city nodes, supporting Offer/Match/Transfer flows</div></div>
         </div>
@@ -81,7 +85,7 @@ export default function MaterialDNAPage() {
               <i className="ph-bold ph-timer"></i>
             </span>
             <h3>Availability</h3>
-            <p>Time windows and status fields for matching logic.</p>
+            <p>Available-from and expiry dates for matching logic; status changes are separate MaterialStatusUpdate records.</p>
           </div>
         </div>
       </div>

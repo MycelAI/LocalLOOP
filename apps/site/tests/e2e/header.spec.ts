@@ -4,7 +4,7 @@
 import { test, expect, type Page } from '@playwright/test';
 
 const getSectionLink = (page: Page, label: string) =>
-  page.locator('#site-nav-links .nav-section-link', { hasText: new RegExp(`^${label}$`) }).first();
+  page.locator('#site-nav-links .nav-section-link', { hasText: new RegExp(`^\\s*${label}\\s*$`) }).first();
 
 test('desktop header links navigate and dropdowns stay aligned', async ({ page }) => {
   await page.goto('/');
@@ -78,3 +78,36 @@ test('static headers use the same navigation model', async ({ page }) => {
   await specHeader.locator('.nav-section-link', { hasText: 'Library' }).first().click();
   await expect(page).toHaveURL(/\/library\/?$/);
 });
+
+for (const [name, path] of [['React', '/'], ['static', '/projects/loop-protocol/']]) {
+  test(`${name} header menus close with Escape and when focus leaves`, async ({ page }) => {
+    await page.goto(path);
+    const docs = getSectionLink(page, 'Docs');
+    const menu = page.locator('#nav-menu-docs');
+
+    await docs.focus();
+    await expect(menu).toBeVisible();
+    await page.keyboard.press('Escape');
+    await expect(menu).toBeHidden();
+    await expect(docs).toBeFocused();
+
+    // From inside the menu, focus returns to the section link.
+    await getSectionLink(page, 'Engage').focus();
+    await docs.focus();
+    await menu.locator('a').first().focus();
+    await expect(menu).toBeVisible();
+    await page.keyboard.press('Escape');
+    await expect(menu).toBeHidden();
+    await expect(docs).toBeFocused();
+
+    await getSectionLink(page, 'Engage').focus();
+    await expect(page.locator('#nav-menu-engage')).toBeVisible();
+    await page.locator('main a[href]').first().focus();
+    await expect(page.locator('#nav-menu-engage')).toBeHidden();
+
+    await docs.hover();
+    await expect(menu).toBeVisible();
+    await page.keyboard.press('Escape');
+    await expect(menu).toBeHidden();
+  });
+}

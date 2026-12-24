@@ -3,7 +3,11 @@
 
 import { createMetadata } from '@/app/config/metadata';
 
-export const metadata = createMetadata({ title: 'Lab metrics', path: '/docs/metrics' });
+export const metadata = createMetadata({
+  title: 'Lab metrics',
+  description: 'Live counters from the LOOP lab API: records created and events sent since the lab node last started.',
+  path: '/docs/metrics',
+});
 
 export default function MetricsPage() {
   return (

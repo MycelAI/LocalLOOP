@@ -4,7 +4,11 @@
 import { MaturityStatus } from '@/app/components/MaturityStatus';
 import { createMetadata } from '@/app/config/metadata';
 
-export const metadata = createMetadata({ title: 'Expression of interest', path: '/interest' });
+export const metadata = createMetadata({
+  title: 'Expression of interest',
+  description: 'Tell us that you are interested in localLOOP research updates. Entries are private unless you choose to list them.',
+  path: '/interest',
+});
 
 export default function InterestPage() {
   return (
@@ -94,7 +98,14 @@ export default function InterestPage() {
               Your entry is private unless you tick the box below. A public listing lets
               collaborators see who is exploring the protocol.
             </p>
-            <form className="interest-form" data-interest-form>
+            <noscript>
+              <p className="notice">
+                This form needs JavaScript. You can write to{' '}
+                <a href="mailto:dev@mycel-ai.de">dev@mycel-ai.de</a> instead.
+              </p>
+            </noscript>
+            {/* POST, and a button that interest.js enables: a submit without the script must not put the fields in the URL. */}
+            <form className="interest-form" data-interest-form method="post">
               <div className="field">
                 <label htmlFor="name">Name *</label>
                 <input id="name" name="name" type="text" required minLength={2} maxLength={80} autoComplete="name" />
@@ -147,7 +158,7 @@ export default function InterestPage() {
                 aria-hidden="true"
               />
               <div className="field">
-                <button className="button primary" type="submit">Submit interest</button>
+                <button className="button primary" type="submit" disabled>Submit interest</button>
               </div>
               <div className="notice" data-interest-status role="status" aria-live="polite">
                 Ready for your submission.

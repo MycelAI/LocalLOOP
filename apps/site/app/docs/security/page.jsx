@@ -4,7 +4,11 @@
 import MarkdownDoc from '@/app/components/docs/MarkdownDoc'
 import { createMetadata } from '@/app/config/metadata';
 
-export const metadata = createMetadata({ title: 'Security guide', path: '/docs/security' });
+export const metadata = createMetadata({
+  title: 'Security guide',
+  description: 'Practical guidance for securing localLOOP lab nodes and the integrations that talk to them.',
+  path: '/docs/security',
+});
 
 export default function SecurityGuidePage() {
   return (

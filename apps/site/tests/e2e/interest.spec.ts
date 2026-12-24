@@ -120,3 +120,14 @@ test('interest form mirrors the API field limits', async ({ page }) => {
   await expect(page.getByLabel('Name *')).toHaveAttribute('maxlength', '80');
   await expect(page.locator('#message')).toHaveAttribute('maxlength', '500');
 });
+
+test('interest form cannot put its fields in the URL without JavaScript', async ({ browser }) => {
+  const context = await browser.newContext({ javaScriptEnabled: false });
+  const page = await context.newPage();
+  await page.goto('/interest/');
+  await expect(page.locator('[data-interest-form]')).toHaveAttribute('method', 'post');
+  await expect(page.getByRole('button', { name: /Submit interest/i })).toBeDisabled();
+  // getByText skips <noscript> content.
+  await expect(page.locator('noscript .notice')).toContainText('This form needs JavaScript.');
+  await context.close();
+});

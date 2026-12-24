@@ -101,12 +101,12 @@ export function specificationJsonLd() {
   return {
     '@context': 'https://schema.org',
     '@type': 'TechArticle',
-    '@id': `${SITE_URL}/protocol/spec#article`,
+    '@id': `${SITE_URL}/protocol/spec/#article`,
     headline: 'LOOP Specification v0.2.0 (draft)',
     alternativeHeadline: 'Local Optimization with Overflow Protocol',
     description:
       'Draft specification of the LOOP protocol: JSON-LD payloads and JSON Schemas for MaterialDNA, ProductDNA, offers, matches and transfers between federated city nodes. Lab demo only; no public pilots or deployments.',
-    url: `${SITE_URL}/protocol/spec`,
+    url: `${SITE_URL}/protocol/spec/`,
     version: '0.2.0',
     inLanguage: 'en',
     license: 'https://creativecommons.org/licenses/by-sa/4.0/',

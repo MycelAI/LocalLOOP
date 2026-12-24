@@ -36,11 +36,14 @@ It does three things:
 | **Platform** | `/platform` | Platform hub |
 | └ MaterialDNA | `/platform/materialdna` | Material identity layer |
 | └ ProductDNA | `/platform/productdna` | Draft product-identity and passport-style fields for research (not ESPR-aligned) |
+| └ LoopCoin | `/platform/loopcoin` | Draft design model |
+| └ LoopSignal | `/platform/loopsignal` | Draft design model |
+| └ LoopCost | `/platform/loopcost` | Draft design model |
 | └ City Portals | `/platform/city-portals` | City landing pages |
 | └ DEMO City | `/platform/demo-city` | Sample city portal |
 | **Library** | `/library` | Schemas and payload examples |
-| **Docs** | `/docs` | 13 implementation + reference guides |
-| **Governance** | `/governance` | RFC guide, template, smart contract RFC |
+| **Docs** | `/docs` | Implementation and reference guides |
+| **Governance** | `/governance` | Charter, claims policy, RFC guide and template, RFCs |
 | **Engage** | `/interest` | Expression of interest form |
 
 ---

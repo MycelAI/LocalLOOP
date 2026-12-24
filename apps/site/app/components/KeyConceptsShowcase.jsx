@@ -202,16 +202,18 @@ export function KeyConceptsShowcase() {
                 aria-labelledby={`${instanceId}-tab-${c.slug}`}
                 // biome-ignore lint/a11y/noNoninteractiveTabindex: tabpanels are focusable per the WAI-ARIA tabs pattern
                 tabIndex={0}
-                inert={active !== i ? '' : undefined}
+                inert={active !== i}
               >
                 <div className="kc-panel-media">
                   <img
                     src={c.image}
+                    srcSet={`${c.image.replace('-16x9.webp', '-800w-16x9.webp')} 800w, ${c.image} 1600w`}
+                    sizes="(max-width: 1199px) 100vw, 60vw"
                     alt={`${c.name} — ${c.fullName}`}
                     className="kc-panel-img"
                     width={1600}
                     height={900}
-                    loading={i === 0 ? 'eager' : 'lazy'}
+                    loading="lazy"
                     decoding="async"
                   />
                 </div>

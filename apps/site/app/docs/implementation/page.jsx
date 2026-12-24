@@ -4,7 +4,11 @@
 import MarkdownDoc from '@/app/components/docs/MarkdownDoc'
 import { createMetadata } from '@/app/config/metadata';
 
-export const metadata = createMetadata({ title: 'Implementation guide', path: '/docs/implementation' });
+export const metadata = createMetadata({
+  title: 'Implementation guide',
+  description: 'Step-by-step guidance for operators and developers who set up a LOOP lab node. A living draft; there are no public deployments.',
+  path: '/docs/implementation',
+});
 
 export default function ImplementationPage() {
   return (

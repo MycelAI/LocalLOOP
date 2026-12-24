@@ -135,6 +135,16 @@ function rehypeLabelTaskCheckboxes() {
   }
 }
 
+// Long lines scroll inside the code element, so it must be reachable by keyboard.
+function rehypeFocusableCode() {
+  return (tree) => {
+    visit(tree, 'element', (node) => {
+      if (node.tagName !== 'pre') return
+      for (const child of node.children) if (child.tagName === 'code') child.properties.tabIndex = 0
+    })
+  }
+}
+
 const processor = unified()
   .use(remarkParse)
   .use(remarkGfm)
@@ -146,6 +156,7 @@ const processor = unified()
   .use(rehypeResolveRelativeLinks)
   .use(rehypeDemoteHeadings)
   .use(rehypeLabelTaskCheckboxes)
+  .use(rehypeFocusableCode)
   .use(rehypeHighlight)
   .use(rehypeStringify)
 
