@@ -3,7 +3,7 @@
 
 import { SiteHeader } from '../SiteHeader';
 import { SiteFooter } from '../SiteFooter';
-import { Sidebar } from './Sidebar';
+import { SectionTabs, Sidebar } from './Sidebar';
 
 /**
  * Unified ContentLayout component - replaces 6 duplicate layout patterns
@@ -11,20 +11,22 @@ import { Sidebar } from './Sidebar';
  * @param {string} section - Section key for sidebar (docs, protocol, governance, library, platform, engage)
  * @param {string} subtitle - Header subtitle text (the section name). Each page renders its
  *   own title as the document's single <h1 className="hub-heading">.
- * @param {boolean} showSidebar - Whether to show sidebar (default: true)
+ * @param {'sidebar'|'tabs'|'none'} nav - How the section's pages are listed: beside the page
+ *   (reference documents), as a row above it (introducing pages), or not at all
  * @param {React.ReactNode} children - Page content
  */
 export function ContentLayout({
   section,
   subtitle,
-  showSidebar = true,
+  nav = 'sidebar',
   children
 }) {
   return (
     <>
       <SiteHeader subtitle={subtitle} />
       <main id="main-content" className="content-main" tabIndex={-1}>
-        {showSidebar ? (
+        {nav === 'tabs' && <SectionTabs section={section} />}
+        {nav === 'sidebar' ? (
           <div className="content-layout">
             <Sidebar section={section} />
             <div className="content-body">
@@ -71,7 +73,7 @@ export function GovernanceLayout({ children }) {
 
 export function PlatformLayout({ children }) {
   return (
-    <ContentLayout section="platform" subtitle="Platform">
+    <ContentLayout nav="tabs" section="platform" subtitle="Platform">
       {children}
     </ContentLayout>
   );

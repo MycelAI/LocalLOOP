@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2025-2026 Alphin Tom / Mycel UG (haftungsbeschränkt)
 // SPDX-License-Identifier: MIT
 
-import { MaturityStatus } from '@/app/components/MaturityStatus';
+import { Facts, Limits, LinkRows, PageOpening, Section, StatusLine } from '@/app/components/marketing/PageKit';
 import { createMetadata } from '@/app/config/metadata';
 
 export const metadata = createMetadata({
@@ -12,54 +12,50 @@ export const metadata = createMetadata({
 
 export default function CityPortalsPage() {
   return (
-    <div className="content-stack">
-      <div className="content-panel">
-        <h1 className="hub-heading">City Portals</h1>
-        <div className="status-notice">
-          <strong>No active deployments.</strong> City portals are in the design and concept phase.
-          This page describes illustrative portal patterns for future research discussions.
-        </div>
-        <MaturityStatus />
+    <div className="mk">
+      <PageOpening
+        actions={[['Open DEMO City', '/platform/demo-city/'], ['Express interest', '/interest/']]}
+        alt="Model of Munich with its church towers, a brewery and a tractor."
+        picture="city-portals"
+        status={<StatusLine tag="Concept">No active deployments. This page describes patterns for research discussions.</StatusLine>}
+        tagline="A public page for a city’s material"
+        title="City portals"
+      >
         <p>
-          A future implementation could present local initiatives, partner information, and material-flow
-          metrics; this site does not verify or operate those data sources.
+          What is spare in our city, who takes it, and where does it go? A portal could show it in
+          one place. So far there is one sample, filled with lab data.
         </p>
-        <div className="cta-row">
-          <a className="button primary" href="/platform/demo-city/">View DEMO City</a>
-          <a className="button secondary" href="/interest/">Register interest</a>
-        </div>
-      </div>
+      </PageOpening>
 
-      <div className="content-panel">
-        <h2>What to expect</h2>
-        <div className="table-list">
-          <div><span>Profiles</span><div>City goals and program details</div></div>
-          <div><span>Partners</span><div>Illustrative operator and supplier information</div></div>
-          <div><span>Metrics</span><div>Impact and material flow tracking</div></div>
-        </div>
-      </div>
+      <Section title="What a portal could show">
+        <Facts
+          rows={[
+            ['Profile', 'The goals of the city and details of its programmes.'],
+            ['Offers', 'Materials and products that are available now, with amount and quality.'],
+            ['Partners', 'Operators and suppliers who take part. Illustrative only.'],
+            ['Metrics', 'How much material was offered, matched and moved.'],
+          ]}
+        />
+      </Section>
 
-      <div className="content-panel">
-        <h2>Available portals</h2>
-        <div className="grid">
-          <div className="card has-icon">
-            <span className="card-icon" aria-hidden="true">
-              <i className="ph-bold ph-city"></i>
-            </span>
-            <h3>DEMO City</h3>
-            <p>Sample portal to illustrate a future city experience.</p>
-            <a href="/platform/demo-city/">Open demo portal</a>
-          </div>
-          <div className="card has-icon">
-            <span className="card-icon" aria-hidden="true">
-              <i className="ph-bold ph-compass"></i>
-            </span>
-            <h3>Future cities</h3>
-            <p>Future city participation is exploratory; no launch or deployment is scheduled here.</p>
-            <a href="/interest/">Express interest</a>
-          </div>
-        </div>
-      </div>
+      <Section title="What it does not do">
+        <Limits
+          items={[
+            'This site does not verify or operate the data sources a real portal would need.',
+            'No city takes part, and no launch or deployment is scheduled.',
+          ]}
+        />
+      </Section>
+
+      <Section title="Read on">
+        <LinkRows
+          links={[
+            ['DEMO City', 'The sample portal, with live records of the lab node.', '/platform/demo-city/', 'ph-compass'],
+            ['Implementation guide', 'What a city would need to run a node.', '/docs/implementation/', 'ph-gear'],
+            ['Express interest', 'Tell us what your city would want to show.', '/interest/', 'ph-paper-plane-tilt'],
+          ]}
+        />
+      </Section>
     </div>
   );
 }

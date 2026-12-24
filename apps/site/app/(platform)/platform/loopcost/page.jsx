@@ -1,7 +1,8 @@
 // SPDX-FileCopyrightText: 2025-2026 Alphin Tom / Mycel UG (haftungsbeschränkt)
 // SPDX-License-Identifier: MIT
 
-import { MaturityStatus } from '@/app/components/MaturityStatus';
+import { LoopCostCalculator } from '@/app/components/LoopCostCalculator';
+import { Facts, Limits, LinkRows, PageOpening, Section, StatusLine } from '@/app/components/marketing/PageKit';
 import { createMetadata } from '@/app/config/metadata';
 
 export const metadata = createMetadata({
@@ -12,108 +13,68 @@ export const metadata = createMetadata({
 
 export default function LoopCostPage() {
   return (
-    <div className="content-stack">
-      <div className="content-panel">
-        <h1 className="hub-heading">LoopCost</h1>
+    <div className="mk">
+      <PageOpening
+        actions={[['Try the calculator', '#calculator'], ['Read the rule', '/protocol/spec/']]}
+        alt="Model landscape with three arcs, bids from Vienna, Berlin and a farm, meeting above a crate in Munich."
+        picture="loopcost"
+        status={<StatusLine tag="Design only">The formula is on paper and in the calculator below. The lab backend does not compute it.</StatusLine>}
+        tagline="What a transfer really costs"
+        title="LoopCost"
+      >
         <p>
-          LoopCost is a draft formula for comparing material transfer scenarios. It combines
-          a stated base price with illustrative export and import penalties and a distance input. It is a lab model whose parameters and results
-          require local validation; it does not guarantee locality, price, or cost outcomes.
+          The cheapest bid is not always the best one for a city. LoopCost is a draft formula that
+          adds two things to the price: how much both cities want to keep the material close, and
+          the distance.
         </p>
-        <MaturityStatus />
-        <div className="cta-row">
-          <a className="button secondary" href="/platform/loopsignal/">
-            LoopSignal
-          </a>
-          <a className="button secondary" href="/platform/loopcoin/">
-            LoopCoin
-          </a>
-        </div>
-      </div>
+      </PageOpening>
 
-      <div className="content-panel">
-        <h2>The formula</h2>
-        <p>
-          LoopCost is a computed value, not a standalone schema. It is calculated at routing
-          time from four components:
-        </p>
-        <div className="table-list">
-          <div><span>Base price</span><div>An illustrative transfer-price input in a draft LoopCoin field, supplied by a lab scenario.</div></div>
-          <div><span>Export penalty</span><div>A configurable lab input that a scenario may derive from a draft LoopSignal value; the policy meaning and effect require local validation.</div></div>
-          <div><span>Import penalty</span><div>A configurable lab input that may model receiving-node preferences; it does not predict demand or route selection.</div></div>
-          <div><span>Distance cost</span><div>An illustrative per-kilometre input for lab scenarios; it may influence comparisons but does not ensure trade behaviour.</div></div>
-        </div>
-      </div>
+      <Section id="calculator" intro="Move the sliders. It runs in your browser only; nothing is sent." title="Try it">
+        <LoopCostCalculator />
+      </Section>
 
-      <div className="content-panel">
-        <h2>Why this matters</h2>
-        <div className="table-list">
-          <div><span>Local-first hypothesis</span><div>Lab scenarios can model zero intra-node penalties. Actual local prices, decisions, and environmental outcomes depend on node policy and real-world conditions.</div></div>
-          <div><span>Policy exploration</span><div>Lab examples can associate penalties with locally chosen draft signal values. They do not demonstrate democratic approval, governance outcomes, or community control.</div></div>
-          <div><span>Overflow hypothesis</span><div>Scenarios can compare how changing penalties might affect an overflow-style exchange. They do not establish surplus handling, demand, or cross-node movement.</div></div>
-          <div><span>Inspectable calculation</span><div>The draft formula makes scenario inputs reviewable. Inspectability alone does not establish fairness, correctness, or settlement outcomes.</div></div>
-        </div>
-      </div>
+      <Section intro="Section 7 of the specification has the formal rule." title="The four parts">
+        <Facts
+          rows={[
+            ['Base price', 'What the buyer offers, in draft LoopCoin units.'],
+            ['Export penalty', 'Base price times the LoopSignal of the city the material leaves.'],
+            ['Import penalty', 'Base price times the LoopSignal of the city it goes to.'],
+            ['Distance', 'An illustrative 0.02 LC per kilometre.'],
+          ]}
+        />
+      </Section>
 
-      <div className="content-panel">
-        <h2>Relationship to other concepts</h2>
-        <div className="grid">
-          <div className="card has-icon">
-            <span className="card-icon" aria-hidden="true">
-              <i className="ph-bold ph-broadcast"></i>
-            </span>
-            <h3>LoopSignal feeds penalties</h3>
-            <p>Lab scenarios may calculate illustrative penalties from draft LoopSignalConfig values for a material category.</p>
-            <a href="/platform/loopsignal/">LoopSignal →</a>
-          </div>
-          <div className="card has-icon">
-            <span className="card-icon" aria-hidden="true">
-              <i className="ph-bold ph-coins"></i>
-            </span>
-            <h3>LoopCoin scenario fields</h3>
-            <p>A lab scenario may denominate a calculated value in a draft LoopCoin field; no settlement or clearing operation is demonstrated.</p>
-            <a href="/platform/loopcoin/">LoopCoin →</a>
-          </div>
-          <div className="card has-icon">
-            <span className="card-icon" aria-hidden="true">
-              <i className="ph-bold ph-scroll"></i>
-            </span>
-            <h3>Spec reference</h3>
-            <p>The formal LoopCost formula and penalty derivation rules are defined in SPECIFICATION.md §7.</p>
-            <a href="/protocol/spec/">Protocol spec →</a>
-          </div>
-        </div>
-      </div>
+      <Section intro="Ideas to test, not results." title="Why we want to try this">
+        <Facts
+          rows={[
+            ['Local first', 'Inside one city both penalties are zero. Whether that keeps material closer in practice depends on local rules and real conditions.'],
+            ['Overflow', 'How would changed penalties affect what moves on to the next city when local demand is used up?'],
+            ['Open to inspection', 'Everyone can see which inputs led to a figure. That alone does not make the figure fair or correct.'],
+          ]}
+        />
+      </Section>
 
-      <div className="content-panel">
-        <h2>Current status</h2>
-        <div className="grid">
-          <div className="card has-icon">
-            <span className="card-icon" aria-hidden="true">
-              <i className="ph-bold ph-scroll"></i>
-            </span>
-            <h3>Specification</h3>
-            <p>LoopCost formula and penalty rules are defined in the protocol spec (§7).</p>
-            <a href="/protocol/spec/">Read the spec</a>
-          </div>
-          <div className="card has-icon">
-            <span className="card-icon" aria-hidden="true">
-              <i className="ph-bold ph-map-pin"></i>
-            </span>
-            <h3>Status</h3>
-            <p>Not computed by the lab backend. The calculator on the <a href="/protocol/what-is-loop/#concepts">What is LOOP?</a> page illustrates the draft formula. No public pilots or deployments yet.</p>
-            <a href="/interest/">Register interest</a>
-          </div>
-          <div className="card has-icon">
-            <span className="card-icon" aria-hidden="true">
-              <i className="ph-bold ph-activity"></i>
-            </span>
-            <h3>Lab demo</h3>
-            <p>Two example payloads carry an illustrative loop_cost value, but the lab demo runs registration, offer, match and transfer without calculating it.</p>
-            <a href="/docs/lab-demo/">Lab demo →</a>
-          </div>
-        </div>
-      </div>
+      <Section title="What it does not do">
+        <Limits
+          items={[
+            'It does not guarantee a price, a cost or that material stays local. Its parameters need local validation.',
+            'It does not predict demand or decide on routes.',
+            'It does not show that a community approved anything. The signals in the examples were not voted on.',
+            'It does not settle or clear anything. Two example records carry a loop_cost value for illustration.',
+            'No public pilots or deployments yet.',
+          ]}
+        />
+      </Section>
+
+      <Section title="Read on">
+        <LinkRows
+          links={[
+            ['Modelled on public data', 'Which LoopCost rule keeps material close? 52 DEMO nodes in North Rhine-Westphalia.', '/platform/scenarios/#recyclables-exchange-nrw', 'ph-chart-bar'],
+            ['LoopSignal', 'Where the two penalties come from.', '/platform/loopsignal/', 'ph-broadcast'],
+            ['LoopCoin', 'The draft unit in which the figures are stated.', '/platform/loopcoin/', 'ph-coins'],
+          ]}
+        />
+      </Section>
     </div>
   );
 }

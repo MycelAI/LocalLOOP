@@ -67,3 +67,21 @@ export function Sidebar({ section }) {
     </aside>
   );
 }
+
+/** The pages of a section in one row; it scrolls sideways where there is no room. */
+export function SectionTabs({ section }) {
+  const current = normalizePath(usePathname());
+  const { title, href, groups } = sectionConfigs[section];
+  const links = [...(groups.some((group) => group.links.some((link) => link.href === href)) ? [] : [{ href, label: 'Overview' }]), ...groups.flatMap((group) => group.links)];
+  return (
+    <nav aria-label={title} className="section-tabs">
+      <ul>
+        {links.map((link) => (
+          <li key={link.href}>
+            <a aria-current={normalizePath(link.href) === current ? 'page' : undefined} href={link.href}>{link.label}</a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+  );
+}

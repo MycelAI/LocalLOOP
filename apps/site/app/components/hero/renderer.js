@@ -283,8 +283,7 @@ export function createRenderer(canvas) {
       canvas.width = Math.max(1, Math.round(width));
       canvas.height = Math.max(1, Math.round(height));
     },
-    draw(time, tilt) {
-      const { eye, matrix } = cameraAt(time, tilt);
+    draw(time, tilt, { eye, matrix } = cameraAt(time, tilt)) {
       poseBones(time, bones);
       poseWaves(time, waves);
       poseArcs(time, bids);

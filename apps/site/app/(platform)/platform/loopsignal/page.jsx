@@ -1,8 +1,8 @@
 // SPDX-FileCopyrightText: 2025-2026 Alphin Tom / Mycel UG (haftungsbeschränkt)
 // SPDX-License-Identifier: MIT
 
-import MarkdownDoc from '@/app/components/docs/MarkdownDoc'
-import { MaturityStatus } from '@/app/components/MaturityStatus';
+import { SignalBars } from '@/app/components/SignalBars';
+import { Facts, Limits, LinkRows, PageOpening, Section, StatusLine } from '@/app/components/marketing/PageKit';
 import { createMetadata } from '@/app/config/metadata';
 
 export const metadata = createMetadata({
@@ -13,105 +13,59 @@ export const metadata = createMetadata({
 
 export default function LoopSignalPage() {
   return (
-    <div className="content-stack">
-      <div className="content-panel">
-        <h1 className="hub-heading">LoopSignal</h1>
+    <div className="mk">
+      <PageOpening
+        actions={[['See its effect on a price', '/platform/loopcost/'], ['Open the schema', '/library/schemas/loopsignal/']]}
+        alt="Model landscape with an orange ring spreading from Munich and a smaller teal ring from Vienna."
+        picture="loopsignal"
+        status={<StatusLine tag="Read-only demo data" tone="soon">The lab node publishes one set of example values. Nobody voted on them.</StatusLine>}
+        tagline="How much a city wants to keep a material close"
+        title="LoopSignal"
+      >
         <p>
-          LoopSignal is a draft preference-signal model for lab discussions of demand or surplus intent
-          by material category. It can be used in examples of routing and matching, but it does not
-          collect community input, govern a node, or determine operational priorities.
+          One number from 0 to 1 for each kind of material. The higher it is, the more a transfer
+          to or from another city would cost in the LoopCost formula.
         </p>
-        <MaturityStatus />
-        <div className="cta-row">
-          <a className="button secondary" href="/platform/loopcoin/">
-            LoopCoin
-          </a>
-          <a className="button secondary" href="/platform/loopcost/">
-            LoopCost
-          </a>
-        </div>
-      </div>
+      </PageOpening>
 
-      <div className="content-panel">
-        <h2>Scope & boundaries</h2>
-        <div className="table-list">
-          <div><span>In scope</span><div>Draft signal configuration, proposed voting fields, and scenario routing weights.</div></div>
-          <div><span>Out of scope</span><div>Individual user preference tracking, binding regulatory commitments, or financial instruments.</div></div>
-          <div><span>Status</span><div>Lab-demo concept only — no public pilots or deployments yet.</div></div>
-        </div>
-      </div>
+      <Section intro="The worked example of the specification. The values are illustrative, not measured demand or surplus." title="One city’s signals">
+        <SignalBars />
+      </Section>
 
-      <div className="content-panel">
-        <h2>How it works</h2>
-        <div className="table-list">
-          <div><span>Signal values</span><div>Lab examples use a 0.0–1.0 value to represent an illustrative scenario input, not measured demand or surplus.</div></div>
-          <div><span>Material categories</span><div>Signals can use the 30 LOOP material categories: plastics (PET, HDPE, PVC, mixed), metals (steel, aluminium, copper), organics, glass, paper, cardboard, textiles, and e-waste.</div></div>
-          <div><span>Governance</span><div>Draft SignalProposal, LoopVote, and LoopSignalConfig payloads include fields that could support a future governance process; no approval or publication process is running here.</div></div>
-          <div><span>Routing effect</span><div>Examples may use values as inputs to a draft penalty calculation; they do not predict offers, routing, or locality.</div></div>
-          <div><span>Validity window</span><div>Draft payloads include valid_from and valid_until fields; they do not ensure that a routing system uses current or approved values.</div></div>
-        </div>
-      </div>
+      <Section title="How it works">
+        <Facts
+          rows={[
+            ['Value', 'From 0.0, no preference, to 1.0, the strongest wish to keep it local.'],
+            ['Materials', 'The 30 LOOP material categories: plastics (PET, HDPE, PVC, mixed), metals (steel, aluminium, copper), organics, glass, paper, cardboard, textiles, and e-waste.'],
+            ['Effect', 'The value becomes a surcharge on moving that material across the city boundary.'],
+            ['Decision', 'Draft SignalProposal, LoopVote and LoopSignalConfig records have fields for proposing, voting on and publishing new values.'],
+            ['Validity', 'Each set of values says from when until when it applies.'],
+          ]}
+        />
+      </Section>
 
-      <div className="content-panel">
-        <h2>Data model snapshot</h2>
-        <div className="grid">
-          <div className="card has-icon">
-            <span className="card-icon" aria-hidden="true">
-              <i className="ph-bold ph-broadcast"></i>
-            </span>
-            <h3>LoopSignalConfig</h3>
-            <p>Node identifier, signal values by category, validity window, and governance vote reference.</p>
-          </div>
-          <div className="card has-icon">
-            <span className="card-icon" aria-hidden="true">
-              <i className="ph-bold ph-check-square"></i>
-            </span>
-            <h3>LoopVote</h3>
-            <p>Vote ID, proposals (category, current/proposed value, rationale), voting period, and results (turnout, approval, status).</p>
-          </div>
-          <div className="card has-icon">
-            <span className="card-icon" aria-hidden="true">
-              <i className="ph-bold ph-pencil-line"></i>
-            </span>
-            <h3>SignalProposal</h3>
-            <p>Proposed changes to signal values for one or more categories, with voting window and per-change rationale.</p>
-          </div>
-        </div>
-      </div>
+      <Section title="What it does not do">
+        <Limits
+          items={[
+            'It does not collect community input. No approval or publication process is running here.',
+            'It does not govern a city node or set anyone’s priorities.',
+            'It does not predict offers, routes or how local material stays.',
+            'The validity dates do not guarantee that a system uses current or approved values.',
+            'It does not track the preferences of single people, create binding commitments or act as a financial instrument.',
+            'No public pilots or deployments yet.',
+          ]}
+        />
+      </Section>
 
-      <div className="content-panel">
-        <h2>Current status</h2>
-        <div className="grid">
-          <div className="card has-icon">
-            <span className="card-icon" aria-hidden="true">
-              <i className="ph-bold ph-scroll"></i>
-            </span>
-            <h3>Specification</h3>
-            <p>Draft LoopSignal fields and proposed governance rules are documented in the protocol spec.</p>
-            <a href="/protocol/spec/">Read the spec</a>
-          </div>
-          <div className="card has-icon">
-            <span className="card-icon" aria-hidden="true">
-              <i className="ph-bold ph-map-pin"></i>
-            </span>
-            <h3>Status</h3>
-            <p>No public pilots or deployments yet.</p>
-            <a href="/interest/">Register interest</a>
-          </div>
-          <div className="card has-icon">
-            <span className="card-icon" aria-hidden="true">
-              <i className="ph-bold ph-calculator"></i>
-            </span>
-            <h3>Effect on routing</h3>
-            <p>Lab examples may use LoopSignal values as inputs to a draft LoopCost calculation.</p>
-            <a href="/platform/loopcost/">LoopCost →</a>
-          </div>
-        </div>
-      </div>
-
-      <div className="content-panel">
-        <MarkdownDoc filePath="projects/loop-protocol/schemas/loopsignal.schema.json" />
-      </div>
+      <Section title="Read on">
+        <LinkRows
+          links={[
+            ['LoopCost', 'Move the signals yourself and watch the cost change.', '/platform/loopcost/', 'ph-calculator'],
+            ['Modelled effect on distance', 'What signals of 5 % did in a model of 52 DEMO nodes.', '/platform/scenarios/#recyclables-exchange-nrw', 'ph-chart-bar'],
+            ['Draft rules', 'Signals and voting records in the specification.', '/protocol/spec/', 'ph-scroll'],
+          ]}
+        />
+      </Section>
     </div>
   );
 }

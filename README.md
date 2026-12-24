@@ -94,7 +94,7 @@ Read the full model in the [specification](protocol/SPECIFICATION.md) and the
 
 <table>
   <tr>
-    <td width="50%"><a href="https://loop.urbnia.com"><img alt="Home page of loop.urbnia.com: the headline 'A draft protocol for circular material exchange between cities' next to a 3D map of central Europe where Berlin, Vienna and a farm near Munich bid for a batch of spent grain" src="docs/assets/screenshots/home.webp"></a></td>
+    <td width="50%"><a href="https://loop.urbnia.com"><img alt="Home page of loop.urbnia.com: the headline 'One city’s leftovers, another city’s raw material' next to a 3D map of central Europe where Berlin, Vienna and a farm near Munich bid for a batch of spent grain" src="docs/assets/screenshots/home.webp"></a></td>
     <td width="50%"><a href="https://loop.urbnia.com/protocol/spec/"><img alt="Specification page on loop.urbnia.com showing 'Specification v0.3.0' with the protocol sidebar and a summary of endpoints, compliance and security" src="docs/assets/screenshots/protocol-spec.webp"></a></td>
   </tr>
   <tr>

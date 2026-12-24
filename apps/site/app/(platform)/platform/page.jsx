@@ -1,7 +1,10 @@
 // SPDX-FileCopyrightText: 2025-2026 Alphin Tom / Mycel UG (haftungsbeschränkt)
 // SPDX-License-Identifier: MIT
 
+import { PageOpening, StatusLine } from '@/app/components/marketing/PageKit';
+import { PictureCards } from '@/app/components/marketing/PictureCards';
 import { createMetadata } from '@/app/config/metadata';
+import { concepts } from '@/app/data/concepts';
 
 export const metadata = createMetadata({
   title: 'Platform concepts',
@@ -9,96 +12,38 @@ export const metadata = createMetadata({
   path: '/platform',
 });
 
+const TOGETHER = [
+  { name: 'DEMO City', view: 'demo-city', href: '/platform/demo-city/', body: 'A read-only sample portal with the records of the lab node: materials, offers, matches and transfers.' },
+  { name: 'Scenarios', view: 'scenarios', href: '/platform/scenarios/', body: 'Five modelled scenarios on public statistics, with their assumptions and limits.' },
+  { name: 'City portals', view: 'city-portals', href: '/platform/city-portals/', body: 'A concept sketch: how a city could present local initiatives and example metrics.' },
+];
+
 export default function PlatformPage() {
   return (
-    <div className="content-stack">
-      <div className="content-panel">
-        <h1 className="hub-heading">Platform</h1>
+    <div className="mk">
+      <PageOpening
+        actions={[['Open the sample city', '/platform/demo-city/'], ['What is LOOP?', '/protocol/what-is-loop/']]}
+        alt="Model landscape of central Europe with rings spreading from Munich and Vienna."
+        picture="platform"
+        status={<StatusLine tag="Lab demo only">Early-stage research. There are no active city deployments or public pilots yet.</StatusLine>}
+        tagline="The building blocks of LOOP"
+        title="Platform"
+      >
         <p>
-          The localLOOP platform comprises five protocol concepts — two identity layers,
-          a local currency, a community signal mechanism, and a routing cost model — plus
-          city portals that surface local circular economy initiatives.
+          Two records say what is there. Two numbers help to compare where it should go. One draft
+          unit counts what it is worth. Every block says how far it is.
         </p>
-        <div className="status-notice">
-          <strong>Early-stage research.</strong> All components are lab-demo concepts.
-          There are no active city deployments or public pilots yet.
-          <a href="/interest/">Express interest</a> for possible future research updates.
-        </div>
-      </div>
+      </PageOpening>
 
-      <div className="content-panel">
-        <h2>Identity layers</h2>
-        <div className="grid">
-          <a className="card has-icon" href="/platform/materialdna/">
-            <span className="card-icon" aria-hidden="true">
-              <i className="ph-bold ph-fingerprint"></i>
-            </span>
-            <h3>MaterialDNA</h3>
-            <p>Identification layer for raw and processed materials across city loops.</p>
-          </a>
-          <a className="card has-icon" href="/platform/productdna/">
-            <span className="card-icon" aria-hidden="true">
-              <i className="ph-bold ph-cube"></i>
-            </span>
-            <h3>ProductDNA</h3>
-            <p>Draft product-identity fields for discussing product-passport interoperability; not an EU DPP compliance claim.</p>
-          </a>
-        </div>
-      </div>
+      <section className="mk-section mk-section--stacked">
+        <div className="mk-section-head"><h2>The building blocks</h2></div>
+        <PictureCards cards={concepts} />
+      </section>
 
-      <div className="content-panel">
-        <h2>Exchange mechanics</h2>
-        <div className="grid">
-          <a className="card has-icon" href="/platform/loopcoin/">
-            <span className="card-icon" aria-hidden="true">
-              <i className="ph-bold ph-coins"></i>
-            </span>
-            <h3>LoopCoin</h3>
-            <p>Draft node-issued value and settlement data fields for controlled lab scenarios.</p>
-          </a>
-          <a className="card has-icon" href="/platform/loopsignal/">
-            <span className="card-icon" aria-hidden="true">
-              <i className="ph-bold ph-broadcast"></i>
-            </span>
-            <h3>LoopSignal</h3>
-            <p>Draft preference-signal data for exploring routing and matching scenarios.</p>
-          </a>
-          <a className="card has-icon" href="/platform/loopcost/">
-            <span className="card-icon" aria-hidden="true">
-              <i className="ph-bold ph-calculator"></i>
-            </span>
-            <h3>LoopCost</h3>
-            <p>Draft routing-cost formula combining a stated price, illustrative penalties, and distance inputs; it does not guarantee local cost outcomes.</p>
-          </a>
-        </div>
-      </div>
-
-      <div className="content-panel">
-        <h2>City portals</h2>
-        <div className="grid">
-          <a className="card has-icon" href="/platform/city-portals/">
-            <span className="card-icon" aria-hidden="true">
-              <i className="ph-bold ph-city"></i>
-            </span>
-            <h3>City Portals</h3>
-            <p>Concept sketches for how a city could present local initiatives and example metrics.</p>
-          </a>
-          <a className="card has-icon" href="/platform/demo-city/">
-            <span className="card-icon" aria-hidden="true">
-              <i className="ph-bold ph-compass"></i>
-            </span>
-            <h3>DEMO City</h3>
-            <p>Read-only sample portal showing illustrative lab data and interface patterns.</p>
-          </a>
-          <a className="card has-icon" href="/platform/scenarios/">
-            <span className="card-icon" aria-hidden="true">
-              <i className="ph-bold ph-chart-bar"></i>
-            </span>
-            <h3>Scenarios</h3>
-            <p>Five modelled scenarios on public statistics, with their assumptions and limits.</p>
-          </a>
-        </div>
-      </div>
+      <section className="mk-section mk-section--stacked">
+        <div className="mk-section-head"><h2>See them together</h2></div>
+        <PictureCards cards={TOGETHER} />
+      </section>
     </div>
   );
 }

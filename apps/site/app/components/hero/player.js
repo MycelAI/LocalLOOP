@@ -2,14 +2,11 @@
 // SPDX-License-Identifier: MIT
 
 // Draws the scene on a canvas against a shared clock. The page and the worker
-// each work out the current time from the same { playing, time, at } message,
+// each work out the current time from the same clock message (clock.js),
 // so a busy page never holds up the picture.
 
+import { clockTime } from './clock.js';
 import { createRenderer } from './renderer.js';
-import { TOTAL } from './timeline.js';
-
-export const now = () => performance.timeOrigin + performance.now();
-export const clockTime = ({ playing, time, at }) => (playing ? (time + Math.max(0, now() - at) / 1000) % TOTAL : time);
 
 // Share of the display's resolution. Lowered while frames take too long; a
 // paused picture is always drawn in full.

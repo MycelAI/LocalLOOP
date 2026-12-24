@@ -208,12 +208,9 @@ test('the legal notice and privacy notice are complete and linked from every pag
 test('root layout and feature scripts provide the accessibility and route-scoping primitives', () => {
   const layout = read(['app', 'layout.jsx']);
   const routeScripts = read(['app', 'components', 'RouteScripts.jsx']);
-  const concepts = read(['app', 'components', 'KeyConceptsShowcase.jsx']);
   assert.ok(layout.includes('Skip to main content'));
   assert.ok(routeScripts.includes("pathname === '/interest'"));
   assert.ok(routeScripts.includes("pathname === '/platform/demo-city'"));
-  assert.ok(concepts.includes('role="tablist"'));
-  assert.ok(concepts.includes("prefers-reduced-motion"));
 });
 
 test('claim audit and route metadata guards reject known unsupported live claims', () => {
@@ -697,6 +694,27 @@ test('the hero stays light and needs no 3D library', () => {
   assert.ok(!('three' in JSON.parse(read(['package.json'])).dependencies));
 });
 
+test('pictures below the first screen stay light', () => {
+  const dir = path.join(process.cwd(), 'public', 'assets', 'hero');
+  for (const file of fs.readdirSync(dir).filter((name) => /^(view-|still-[2-5])/.test(name))) {
+    const { size } = fs.statSync(path.join(dir, file));
+    assert.ok(size < (/-1120\./.test(file) ? 160_000 : 90_000), `${file} is ${size} bytes`);
+  }
+});
+
+test('the figure on the home page is the published one the scenario uses', () => {
+  const { results, inputs } = JSON.parse(fs.readFileSync(path.join(process.cwd(), '..', '..', 'simulations', 'scenarios', 'it-equipment-reuse', 'result.json'), 'utf8'));
+  const find = (node) => {
+    if (!node || typeof node !== 'object') return undefined;
+    if (node.geo === 'DE' && Array.isArray(node.years)) return node.years.find(({ year }) => year === 2024);
+    return Object.values(node).map(find).find(Boolean);
+  };
+  const { collected_t: collected, prepared_for_reuse_t: reused } = find({ results, inputs });
+  const home = read(['app', 'page.jsx']);
+  assert.ok(home.includes(`${reused.toLocaleString('en-GB')} of ${collected.toLocaleString('en-GB')} tonnes`));
+  assert.ok(home.includes(`const REUSED = ${((reused / collected) * 100).toFixed(1)};`));
+});
+
 test('the hero island stays inside its box during the whole animation', async () => {
   const { GRID, hexCenter, insideIsland } = await import('../app/components/hero/map.js');
   const { TOTAL, cameraAt, project } = await import('../app/components/hero/timeline.js');
@@ -763,11 +781,11 @@ test('the library catalogue links every schema and no page links to itself', () 
   assert.ok(!read(['app', 'library', 'examples', 'page.jsx']).includes('href="/library/examples/"'));
 });
 
-test('DEMO City shows the signal values of the specification example', () => {
+test('the signal chart shows the values of the specification example', () => {
   const spec = read(['public', 'projects', 'loop-protocol', 'SPECIFICATION.md']);
   const block = [...spec.matchAll(/```json\n([\s\S]*?)```/g)].map((match) => match[1]).find((json) => json.includes('"LoopSignalConfig"'));
   const { signals } = JSON.parse(block);
-  const page = read(['app', '(platform)', 'platform', 'demo-city', 'page.jsx']);
+  const page = read(['app', 'data', 'signals.js']);
   const shown = [...page.matchAll(/\['([^']+)',\s*(\d\.\d\d)\]/g)].map(([, label, value]) => [label.toLowerCase().replaceAll(' ', '-').replace('e-waste', 'ewaste').replace('aluminium', 'aluminum'), Number(value)]);
   assert.deepEqual(Object.fromEntries(shown), signals);
 });
@@ -792,6 +810,5 @@ test('built pages have unique descriptions, and the home page preloads only the 
     seen.set(description, file);
   }
   const home = fs.readFileSync(path.join(outDir, 'index.html'), 'utf8');
-  assert.ok(![...home.matchAll(/<link rel="preload"[^>]*>/g)].some(([tag]) => tag.includes('/assets/images/localloop-0')));
-  assert.equal([...home.matchAll(/<div[^>]*role="tabpanel"[^>]*>/g)].filter(([tag]) => /\sinert/.test(tag)).length, 5);
+  assert.ok(![...home.matchAll(/<link rel="preload"[^>]*>/g)].some(([tag]) => /\/assets\/hero\/(view-|still-[2-5])/.test(tag)));
 });

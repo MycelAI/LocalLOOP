@@ -3,26 +3,18 @@
 
 'use client';
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { ASPECT, CHAPTERS, POSTER_TIME, TOTAL, anchorsAt, cameraAt, chapterAt, chapterEnd, chapterStill, project } from './timeline.js';
+import { StageLabels } from './StageLabels';
+import { percent } from './labels.js';
+import { clockTime, now } from './clock.js';
+import { ASPECT, CHAPTERS, POSTER_TIME, anchorsAt, cameraAt, chapterAt, chapterEnd, chapterStill, project } from './timeline.js';
 
-// What each label shows per chapter. All figures: SPECIFICATION.md, section 12.1.
-const PLACES = [
-  { id: 'munich', name: 'Munich', notes: { 1: 'signal 40%' } },
-  { id: 'berlin', name: 'Berlin', notes: { 2: 'bid 103 LC', 3: 'bid 103 LC' } },
-  { id: 'vienna', name: 'Vienna', notes: { 1: 'signal 20%', 2: 'bid 104 LC', 3: 'bid 104 LC' } },
-  { id: 'farm', name: 'Farm', notes: { 2: 'bid 50 LC', 3: 'wins with 50 LC', 4: 'pays 50 LC' }, from: 2 },
-];
-const COST = [['Base price', '60'], ['Munich signal 40%', '+24'], ['Vienna signal 20%', '+12'], ['Distance 400 km', '+8']];
-
-const now = () => performance.timeOrigin + performance.now();
-const percent = (value) => `${(value * 100).toFixed(2)}%`;
 
 function positions(time, tilt) {
   const { matrix } = cameraAt(time, tilt);
   return Object.entries(anchorsAt(time)).map(([id, point]) => [id, ...project(matrix, point)]);
 }
 const START = Object.fromEntries(positions(POSTER_TIME).map(([id, ...at]) => [id, at]));
-const startStyle = ([x, y]) => ({ left: percent(x), top: percent(y) });
+const START_STYLE = Object.fromEntries(Object.entries(START).map(([id, [x, y]]) => [id, { left: percent(x), top: percent(y) }]));
 
 /** Runs the scene in a worker. Returns null where a worker cannot draw. */
 function startWorker(canvas, size, report) {
@@ -40,6 +32,12 @@ function startWorker(canvas, size, report) {
   };
 }
 
+/**
+ * The live scene. On its own it plays the story in a loop. On wide screens it
+ * stays in view while the reader scrolls past the [data-story-step] blocks:
+ * each block then plays its own step once and holds the end of it. Everywhere
+ * else those blocks carry still images and the scene stays at the top.
+ */
 export function HeroStage() {
   const stageRef = useRef(null);
   const barRef = useRef(null);
@@ -53,7 +51,7 @@ export function HeroStage() {
     const stage = stageRef.current;
     const labels = Object.fromEntries([...stage.querySelectorAll('[data-anchor]')].map((node) => [node.dataset.anchor, node]));
     const query = window.matchMedia('(prefers-reduced-motion: reduce)');
-    const engine = { clock: { playing: false, time: POSTER_TIME, at: 0 }, wanted: false, visible: true, player: null, state: 'idle', useWorker: true };
+    const engine = { clock: { playing: false, time: POSTER_TIME, at: 0 }, wanted: false, visible: true, player: null, state: 'idle', useWorker: true, step: null };
     engineRef.current = engine;
     let raf = 0;
     let shown = 0;
@@ -68,10 +66,11 @@ export function HeroStage() {
     });
     let box = measure();
 
-    const time = () => {
-      const { clock } = engine;
-      return clock.playing ? (clock.time + Math.max(0, now() - clock.at) / 1000) % TOTAL : clock.time;
-    };
+    const story = stage.closest('[data-story]');
+    const wide = window.matchMedia('(min-width: 1100px)');
+    const follows = () => Boolean(story) && wide.matches && !query.matches && story.dataset.story !== 'stills';
+
+    const time = () => clockTime(engine.clock);
     const place = () => {
       const t = time();
       const current = chapterAt(t);
@@ -98,6 +97,7 @@ export function HeroStage() {
         engine.player?.setTilt([...tilt]);
       }
       place();
+      if (engine.clock.playing && engine.clock.time < engine.clock.until && time() >= engine.clock.until) engine.sync();
       if (engine.clock.playing || leaning) raf = requestAnimationFrame(tick);
     };
     const wake = () => {
@@ -105,8 +105,12 @@ export function HeroStage() {
     };
 
     // The clock runs only while the picture is there, wanted and on screen.
-    engine.sync = (at = time()) => {
-      engine.clock = { playing: engine.state === 'ready' && engine.wanted && engine.visible && !document.hidden, time: at, at: now() };
+    // A step of the story stops at its end; a paused one shows that end.
+    engine.sync = (from = time()) => {
+      const until = engine.step === null ? undefined : chapterStill(engine.step);
+      const at = engine.step !== null && !engine.wanted ? until : from;
+      const playing = engine.state === 'ready' && engine.wanted && engine.visible && !document.hidden && !(at >= until);
+      engine.clock = { playing, time: at, at: now(), until };
       engine.player?.setClock(engine.clock);
       wake();
     };
@@ -133,7 +137,10 @@ export function HeroStage() {
           if (engine.useWorker) {
             engine.useWorker = false;
             engine.state = 'idle';
-          } else setFailed(true);
+          } else {
+            setFailed(true);
+            if (story) story.dataset.story = 'stills';
+          }
         }
       }
       engine.sync();
@@ -175,10 +182,32 @@ export function HeroStage() {
       engine.sync();
     }, { threshold: 0.1 });
     seen.observe(stage);
+    engine.show = (step) => {
+      if (step === engine.step) return;
+      engine.step = step;
+      engine.sync(step === null ? time() : CHAPTERS[step].start);
+    };
+    // The step whose text is in the middle of the screen, or none.
+    const steps = [...(story?.querySelectorAll('[data-story-step]') ?? [])];
+    const inMiddle = new Set();
+    const reader = new IntersectionObserver((entries) => {
+      for (const { target, isIntersecting } of entries) inMiddle[isIntersecting ? 'add' : 'delete'](target);
+      const current = steps.findLastIndex((step) => inMiddle.has(step));
+      for (const [index, step] of steps.entries()) step.classList.toggle('is-current', index === current);
+      if (current >= 0 && follows()) engine.show(current);
+      else if (current < 0 && steps[0].getBoundingClientRect().top > 0) engine.show(null);
+    }, { rootMargin: '-50% 0px -49% 0px' });
+    for (const step of steps) reader.observe(step);
+    const onWide = () => {
+      if (!follows()) engine.show(null);
+    };
+    wide.addEventListener('change', onWide);
+    query.addEventListener('change', onWide);
+
     const onHidden = () => engine.sync();
     document.addEventListener('visibilitychange', onHidden);
 
-    const hero = stage.closest('.hero-section') ?? stage;
+    const hero = story ?? stage;
     const onPointer = (event) => {
       if (event.pointerType !== 'mouse' || query.matches || engine.state !== 'ready') return;
       const area = hero.getBoundingClientRect();
@@ -203,6 +232,7 @@ export function HeroStage() {
       if ('requestIdleCallback' in window) idle = requestIdleCallback(run, { timeout: 2500 });
       else timer = setTimeout(run, 600);
     };
+    if (!canStart && story) story.dataset.story = 'stills';
     if (canStart) {
       if (document.readyState === 'complete') autoStart();
       else window.addEventListener('load', autoStart, { once: true });
@@ -218,6 +248,9 @@ export function HeroStage() {
       hero.removeEventListener('pointermove', onPointer);
       resize.disconnect();
       seen.disconnect();
+      reader.disconnect();
+      wide.removeEventListener('change', onWide);
+      query.removeEventListener('change', onWide);
       engine.player?.dispose();
       stage.querySelector('.hero-stage-canvas')?.remove();
       engineRef.current = null;
@@ -229,13 +262,18 @@ export function HeroStage() {
     if (!engine) return;
     engine.wanted = !engine.wanted;
     engine.load();
-    engine.sync();
+    engine.sync(engine.wanted && engine.step !== null ? CHAPTERS[engine.step].start : undefined);
     setPlaying(engine.wanted && ['loading', 'ready'].includes(engine.state));
   }, []);
 
   const jump = useCallback((index) => {
     const engine = engineRef.current;
     if (!engine) return;
+    if (engine.step !== null) {
+      // Beside the text of the steps, a button leads to the text of its step.
+      document.querySelectorAll('[data-story-step]')[index]?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      return;
+    }
     engine.load();
     // While playing, start the step from its beginning; otherwise show it complete.
     engine.sync(engine.wanted && engine.state === 'ready' ? CHAPTERS[index].start : chapterStill(index));
@@ -264,32 +302,7 @@ export function HeroStage() {
             width="1400"
           />
         </picture>
-        <div className="hero-stage-labels">
-          {PLACES.map(({ id, name, notes, from = 0 }) => (
-            <span
-              className={`hero-label${notes[chapter] ? ' has-note' : ''}${chapter < from ? ' is-off' : ''}`}
-              data-anchor={id}
-              key={id}
-              style={startStyle(START[id])}
-            >
-              <b>{name}</b>
-              {notes[chapter] && <span className="hero-label-note">{notes[chapter]}</span>}
-            </span>
-          ))}
-          <span className={`hero-label hero-label-batch${chapter === 0 ? '' : ' is-off'}`} data-anchor="batch" style={startStyle(START.batch)}>
-            <code>MAT-DE-MUC-2025-FOOD-B847F3</code>
-            <span className="hero-label-note">500 kg spent grain</span>
-          </span>
-        </div>
-        {chapter === 2 && (
-          <dl className="hero-cost">
-            <div className="hero-cost-head"><dt>Vienna’s bid</dt><dd>LC</dd></div>
-            {COST.map(([label, value]) => (
-              <div key={label}><dt>{label}</dt><dd>{value}</dd></div>
-            ))}
-            <div className="hero-cost-total"><dt>LoopCost</dt><dd>104</dd></div>
-          </dl>
-        )}
+        <StageLabels at={START_STYLE} chapter={chapter} />
       </div>
       <figcaption className="hero-story">
         <p aria-live={playing ? 'off' : 'polite'} className="hero-story-line">

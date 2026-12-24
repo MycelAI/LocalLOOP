@@ -28,9 +28,9 @@ test('with reduced motion only the still image loads until Play is pressed', asy
   await page.waitForTimeout(3000); // longer than the idle start
   await expect(page.locator('canvas.hero-stage-canvas')).toHaveCount(0);
   expect(requests).toEqual([]);
-  const still = page.locator('.hero-stage-still img');
+  const still = page.locator('.hero-figure .hero-stage-still img');
   expect(await still.evaluate((image: HTMLImageElement) => image.complete && image.naturalWidth > 0)).toBe(true);
-  await expect(page.locator('.hero-label', { hasText: 'Munich' }).first()).toBeVisible();
+  await expect(page.locator('.hero-figure .hero-label', { hasText: 'Munich' }).first()).toBeVisible();
 
   const worker = page.waitForEvent('worker', { timeout: 15_000 });
   await page.getByRole('button', { name: 'Play the animation' }).click();
@@ -47,8 +47,8 @@ test('without WebGL the still image stays and the steps tell the story', async (
     await page.getByRole('button', { name: 'Step 3: LoopCost' }).click();
     await expect(page.locator('.hero-story-line')).toContainText('LoopCost', { timeout: 500 });
   }).toPass();
-  await expect(page.locator('.hero-stage')).not.toHaveClass(/is-drawn/);
-  await expect(page.locator('.hero-stage-still img')).toBeVisible();
+  await expect(page.locator('.hero-figure .hero-stage')).not.toHaveClass(/is-drawn/);
+  await expect(page.locator('.hero-figure .hero-stage-still img')).toBeVisible();
   // A button that cannot do anything is not offered.
   await expect(page.getByRole('button', { name: 'Play the animation' })).toHaveCount(0);
 });
@@ -76,9 +76,9 @@ test('the bid adds up to the LoopCost of the worked example', async ({ page }) =
   await page.goto('/');
   await expect(async () => {
     await page.getByRole('button', { name: 'Step 3: LoopCost' }).click();
-    await expect(page.locator('.hero-cost')).toBeVisible({ timeout: 500 });
+    await expect(page.locator('.hero-figure .hero-cost')).toBeVisible({ timeout: 500 });
   }).toPass();
-  const values = (await page.locator('.hero-cost dd').allTextContents()).slice(1).map(Number);
+  const values = (await page.locator('.hero-figure .hero-cost dd').allTextContents()).slice(1).map(Number);
   expect(values).toEqual([60, 24, 12, 8, 104]);
   expect(values.slice(0, 4).reduce((sum, value) => sum + value)).toBe(values[4]);
 });
@@ -123,13 +123,13 @@ for (const width of [320, 360, 390, 800, 1440]) {
     // Without the scene the labels stay where the still image has the cities,
     // so start it and stop it again before stepping through the story.
     await page.getByRole('button', { name: 'Play the animation' }).click();
-    const drawn = await page.locator('.hero-stage.is-drawn').waitFor({ timeout: 15_000 }).then(() => true, () => false);
+    const drawn = await page.locator('.hero-figure .hero-stage.is-drawn').waitFor({ timeout: 15_000 }).then(() => true, () => false);
     test.skip(!drawn, 'this browser cannot draw the scene');
     await page.getByRole('button', { name: 'Pause the animation' }).click();
     for (let step = 0; step < 5; step += 1) {
       await page.locator('.hero-step').nth(step).click();
       await page.waitForTimeout(600);
-      const covered = await page.locator('.hero-label:not(.is-off)').evaluateAll((labels) => {
+      const covered = await page.locator('.hero-figure .hero-label:not(.is-off)').evaluateAll((labels) => {
         const boxes = labels.map((label) => ({ name: label.textContent, box: label.getBoundingClientRect() }));
         const found = boxes.filter(({ box }) => box.left < 0 || box.right > window.innerWidth).map(({ name }) => `${name} leaves the screen`);
         boxes.forEach((a, i) => {

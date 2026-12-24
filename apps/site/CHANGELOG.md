@@ -7,6 +7,25 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+- The home page tells the story in seven scenes. The worked example is told once, beside the island, which follows the reader step by step on wide screens. Phones, reduced motion and pages without JavaScript show the same steps with still images.
+- One published figure on the home page: of the small IT equipment collected in Germany in 2024, 1.7 % was prepared for reuse (Eurostat). A test compares it with the scenario data.
+- The charts of the five modelled scenarios are on the home page, marked as models, with links to their assumptions.
+- A published example record is shown for people and for machines, read from the protocol examples at build time.
+- Every introducing page opens with a picture of the island, one plain sentence, the next step and its status.
+- The LoopCost page has the calculator.
+
+### Changed
+- New headline: "One city's leftovers, another city's raw material".
+- The platform, engage and section start pages are shorter and use the full page width with larger text. Each limitation is said once, in a list "What it does not do".
+- The pages of the platform and engage sections are listed in a row above the content instead of a sidebar.
+- "What is LOOP?" starts with a table of contents and leaves the glossary to its own page.
+- The form fields of the interest page stand in pairs on wide screens.
+- The dashed reference line in the bar chart no longer runs through the labels.
+
+### Removed
+- The "Key Concepts" tabs on the home page and their images.
+
 ## [0.20.2] - 2026-12-24
 
 ### Fixed
