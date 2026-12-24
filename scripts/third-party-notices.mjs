@@ -173,7 +173,12 @@ async function spdxText(id) {
   const cached = join(CACHE, `${id}.txt`);
   if (existsSync(cached)) return readFileSync(cached, 'utf8');
   const url = `https://raw.githubusercontent.com/spdx/license-list-data/v3.29.0/text/${id}.txt`;
-  const res = await fetch(url);
+  let res = await fetch(url);
+  // A short outage of the download host must not fail the check.
+  for (let wait = 2; res.status >= 500 && wait <= 16; wait *= 2) {
+    await new Promise((resolve) => setTimeout(resolve, wait * 1000));
+    res = await fetch(url);
+  }
   if (!res.ok) throw new Error(`cannot fetch licence text ${id} (${res.status}) from ${url}`);
   const text = await res.text();
   writeFileSync(cached, text);
