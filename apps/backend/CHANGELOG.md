@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.13.0] - 2026-12-24
+
 ### Changed
 - `POST /api/v1/material` and `/product` answer with the registered document
   plus `status` and `created_at` as `application/ld+json`, as the protocol
@@ -860,7 +862,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Lab demo scripts (seed + simulate + one-command runner).
 - Privacy notice endpoint and in-memory metrics snapshot.
 
-[Unreleased]: https://github.com/MycelAI/LocalLOOP/compare/backend/v0.12.0...HEAD
+[Unreleased]: https://github.com/MycelAI/LocalLOOP/compare/backend/v0.13.0...HEAD
+[0.13.0]: https://github.com/MycelAI/LocalLOOP/compare/backend/v0.12.0...backend/v0.13.0
 [0.12.0]: https://github.com/MycelAI/LocalLOOP/compare/backend/v0.11.2...backend/v0.12.0
 [0.11.2]: https://github.com/MycelAI/LocalLOOP/compare/backend/v0.11.1...backend/v0.11.2
 [0.11.1]: https://github.com/MycelAI/LocalLOOP/compare/backend/v0.11.0...backend/v0.11.1

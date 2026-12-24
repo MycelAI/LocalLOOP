@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.6.1] - 2026-12-24
+
 ### Fixed
 - `openapi.json`: `POST /api/v1/federate/announce` and `/federate/offer`
   declare the three headers SPECIFICATION.md §9.2 makes mandatory
@@ -495,7 +497,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 | Version | Date | Status | Key Changes |
 |---------|------|---------|------------|
-| 0.6.0 | 2026-10-14 | **Current** | All identifiers moved to loop.urbnia.com (breaking for old context URLs) |
+| 0.6.1 | 2026-12-24 | **Current** | Corrected cost sums, law references, waste codes and API contract; no schema change |
+| 0.6.0 | 2026-10-14 | Superseded | All identifiers moved to loop.urbnia.com (breaking for old context URLs) |
 | 0.5.2 | 2026-09-05 | Superseded | `transaction` evidence subject type; pilot claim re-review |
 | 0.5.1 | 2026-09-04 | Superseded | Offer/Match/Transfer endpoints in §8.1 and openapi.json; spec example and docs corrections |
 | 0.5.0 | 2026-08-15 | Superseded | Solo-operator governance override, pilot-readiness docs, DPIA/threat-model reassessment |
@@ -552,6 +555,8 @@ This changelog is maintained by the LOOP maintainer (see `docs/governance/GOVERN
 
 ---
 
+[Unreleased]: https://github.com/MycelAI/LocalLOOP/compare/protocol/v0.6.1...HEAD
+[0.6.1]: https://github.com/MycelAI/LocalLOOP/compare/protocol/v0.6.0...protocol/v0.6.1
 [0.6.0]: https://github.com/MycelAI/LocalLOOP/compare/protocol/v0.5.2...protocol/v0.6.0
 [0.5.2]: https://github.com/local-loop-io/loop-protocol/compare/v0.5.1...v0.5.2
 [0.5.1]: https://github.com/local-loop-io/loop-protocol/compare/v0.5.0...v0.5.1
