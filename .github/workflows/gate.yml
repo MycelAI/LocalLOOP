@@ -3,9 +3,9 @@
 
 # The one required status check for `main`. It runs on every pull request and
 # push, whatever the paths, because a required check from a path-filtered
-# workflow would never report on PRs that don't touch its paths. It runs the
-# same gate as `scripts/ci-local.sh`; the per-tree workflows add the heavier
-# DB-backed backend tests and the Playwright suite.
+# workflow would never report on PRs that don't touch its paths. It runs
+# `scripts/ci-local.sh` and the backend tests against Postgres and Valkey; the
+# per-tree workflows add the site build with Playwright.
 name: Gate
 
 on:
@@ -24,6 +24,34 @@ jobs:
   gate:
     name: gate
     runs-on: ubuntu-latest
+    services:
+      postgres:
+        # Same image as docker-compose.yml's postgres service — migrations
+        # require the bundled PostGIS extension, plain postgres won't do.
+        image: postgis/postgis:18-3.6@sha256:60f6ad1d21ea86a67d47780b9a0d1e1d200500f62b19293fa834d0dea80b8677
+        env:
+          POSTGRES_DB: localloop
+          POSTGRES_USER: localloop
+          POSTGRES_PASSWORD: localloop_ci_password
+        ports:
+          - 55432:5432
+        options: >-
+          --health-cmd "pg_isready -U localloop -d localloop"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+      redis:
+        # Same pinned Valkey image as docker-compose.yml's redis service, started
+        # with --requirepass to match its authenticated credential scheme.
+        image: valkey/valkey:9.2@sha256:247b5e730bdc9dc29fddb8274d1731b203a1a1a46af63eae3a9d55b4bf74853f
+        command: --requirepass localloop_ci_redis_password
+        ports:
+          - 6381:6379
+        options: >-
+          --health-cmd "valkey-cli --no-auth-warning -a localloop_ci_redis_password ping"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
@@ -36,3 +64,10 @@ jobs:
         run: pipx install reuse
       - name: scripts/ci-local.sh
         run: bash scripts/ci-local.sh
+      # Step-level env: ci-local.sh above runs without a database.
+      - name: Backend tests
+        working-directory: apps/backend
+        env:
+          DATABASE_URL: postgresql://localloop:localloop_ci_password@localhost:55432/localloop
+          REDIS_URL: redis://:localloop_ci_redis_password@localhost:6381
+        run: bun run test
