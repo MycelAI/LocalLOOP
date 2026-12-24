@@ -7,6 +7,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+- Pages no longer list an object store as part of a node: the lab does not use one.
+
 ## [0.17.0] - 2026-12-24
 
 ### Added

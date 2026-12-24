@@ -7,6 +7,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+- FAQ, implementation guide and backup runbook no longer mention an object store.
+
 ## [0.6.2] - 2026-12-24
 
 ### Added

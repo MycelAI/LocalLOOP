@@ -152,7 +152,6 @@ const nodeStack = [
   { icon: 'ph-hard-drives', label: 'A modest server', note: 'A small VPS or bare-metal host is enough for lab volumes' },
   { icon: 'ph-database', label: 'PostgreSQL-compatible database', note: 'Holds the registries and the evidence log' },
   { icon: 'ph-lightning', label: 'Redis-compatible cache', note: 'Queues and short-lived state' },
-  { icon: 'ph-cloud-arrow-up', label: 'S3-compatible object store', note: 'Documents and attachments' },
 ];
 
 const costLines = [
@@ -295,7 +294,7 @@ const faqs = [
   },
   {
     q: 'What would it cost a city to run a node?',
-    a: 'In the lab configuration a node is a modest server running a PostgreSQL-compatible database, a Redis-compatible cache, and an S3-compatible object store as containers. The protocol itself is open source and royalty-free. The real cost driver is integration with whatever waste-management or asset system the city already runs.',
+    a: 'In the lab configuration a node is a modest server running a PostgreSQL-compatible database and a Redis-compatible cache as containers. The protocol itself is open source and royalty-free. The real cost driver is integration with whatever waste-management or asset system the city already runs.',
   },
   {
     q: 'Where does our data live, and who can see it?',

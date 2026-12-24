@@ -30,7 +30,7 @@ require_file() {
 require_command docker
 require_file "$COMPOSE_FILE"
 
-mkdir -p "$RUN_DIR/postgres" "$RUN_DIR/redis" "$RUN_DIR/seaweedfs" "$RUN_DIR/manifests"
+mkdir -p "$RUN_DIR/postgres" "$RUN_DIR/redis" "$RUN_DIR/manifests"
 
 echo "Creating backup at $RUN_DIR"
 
@@ -63,8 +63,6 @@ if [[ "$save_result" != "OK" ]]; then
 fi
 cp "$PROJECT_DIR/data/redis/dump.rdb" "$RUN_DIR/redis/dump.rdb"
 
-tar -czf "$RUN_DIR/seaweedfs/seaweedfs-data.tar.gz" -C "$PROJECT_DIR" data/seaweedfs
-
 printf '%s\n' \
   "timestamp=$STAMP" \
   "project_dir=$PROJECT_DIR" \
@@ -72,7 +70,7 @@ printf '%s\n' \
   "retention_days=$RETENTION_DAYS" \
   > "$RUN_DIR/manifests/backup.env"
 
-(cd "$RUN_DIR" && find postgres redis seaweedfs -type f -print0 | xargs -0 sha256sum > manifests/SHA256SUMS)
+(cd "$RUN_DIR" && find postgres redis -type f -print0 | xargs -0 sha256sum > manifests/SHA256SUMS)
 
 ln -sfn "$RUN_DIR" "$BACKUP_ROOT/latest"
 

@@ -141,36 +141,6 @@ services:
       timeout: 5s
       retries: 5
 
-  seaweedfs:
-    deploy:
-      resources:
-        limits:
-          cpus: '0.5'
-          memory: 256M
-          pids: 256
-        reservations:
-          memory: 64M
-    # "mini" mode bundles master+volume+filer+S3 gateway in one process,
-    # matching the single-node MinIO deployment it replaced. No root
-    # credentials needed for this mode (S3 API is unauthenticated by
-    # default) - nothing in the app currently calls this service at all.
-    image: chrislusf/seaweedfs:4.48@sha256:4e61d15fd35994cb1e43e1e553dff106794841fd9a99ade2fc8c8bfce4d7872d
-    security_opt:
-      - no-new-privileges:true
-    # S3 gateway: seaweedfs:8333 inside the compose network, 127.0.0.1:9200 on
-    # the host (the host address the S3 endpoint has always used).
-    ports:
-      - "127.0.0.1:9200:8333"
-    volumes:
-      - ./data/seaweedfs:/data
-    restart: unless-stopped
-    logging: *default-logging
-    healthcheck:
-      test: ["CMD", "wget", "-qO-", "http://localhost:9333/cluster/status"]
-      interval: 10s
-      timeout: 5s
-      retries: 5
-
 networks:
   # Created once on the host (see apps/backend/README.md "Edge network"):
   #   docker network create --subnet 10.250.250.0/29 localloop-edge

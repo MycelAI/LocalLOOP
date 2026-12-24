@@ -132,7 +132,7 @@ OpenStreetMap contributors, ODbL).</sub>
 
 ```
 apps/
-  backend/        Bun + Fastify 5 API (plain SQL via pg, PostGIS, Valkey, SeaweedFS)  → https://loop.urbnia.com/api/
+  backend/        Bun + Fastify 5 API (plain SQL via pg, PostGIS, Valkey)  → https://loop.urbnia.com/api/
   site/           Next.js 16 static docs hub served by nginx                 → https://loop.urbnia.com
 protocol/         LOOP specification, JSON Schemas, JSON-LD contexts, RFCs, profiles, openapi.json
 ops/
@@ -154,7 +154,7 @@ manager workspace. Per-tree details live in
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/assets/diagrams/architecture-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="docs/assets/diagrams/architecture-light.svg">
-  <img alt="Architecture diagram. Runtime: browser to the shared Traefik, which routes /api/* to the Bun and Fastify backend on port 8088 and everything else to the site's nginx serving the static export; the backend uses PostgreSQL with PostGIS, Valkey and SeaweedFS. Former hostnames answer with 308 redirects. Build time: protocol/ is canonical; schemas are synced into the backend, artifacts are mirrored into the site, and a conformance check fails on drift." src="docs/assets/diagrams/architecture-light.svg">
+  <img alt="Architecture diagram. Runtime: browser to the shared Traefik, which routes /api/* to the Bun and Fastify backend on port 8088 and everything else to the site's nginx serving the static export; the backend uses PostgreSQL with PostGIS and Valkey. Former hostnames answer with 308 redirects. Build time: protocol/ is canonical; schemas are synced into the backend, artifacts are mirrored into the site, and a conformance check fails on drift." src="docs/assets/diagrams/architecture-light.svg">
 </picture>
 
 - **One origin, two routers.** On `https://loop.urbnia.com` the shared Traefik
@@ -176,7 +176,6 @@ manager workspace. Per-tree details live in
 | Docker with Compose v2 | recent | running the backend stack and building the images |
 | PostgreSQL + PostGIS | 18 + 3.6 (`postgis/postgis:18-3.6`) | backend data (started by compose) |
 | Valkey | 9.2 (Redis-compatible) | backend queue (started by compose) |
-| SeaweedFS | 4.48 (S3 gateway, host `127.0.0.1:9200`) | configured object store, no route uses it yet (started by compose) |
 
 > [!NOTE]
 > Where `npm` is aliased to Bun, use `npm run test` rather than bare
@@ -228,8 +227,8 @@ bun install
 bun run typecheck && bun run lint
 ```
 
-Running the API needs Postgres, Valkey and SeaweedFS. Compose starts them on
-`127.0.0.1` ports 55432, 6381 and 9200. Do this on a development machine, never
+Running the API needs Postgres and Valkey. Compose starts them on
+`127.0.0.1` ports 55432 and 6381. Do this on a development machine, never
 on the production host:
 
 ```bash
@@ -238,7 +237,7 @@ bun install
 cp .env.example .env                  # development machines only
 cp .env.docker.example .env.docker    # compose needs the file to exist
 docker network create --subnet 10.250.250.0/29 localloop-edge   # once per machine
-docker compose up -d postgres redis seaweedfs
+docker compose up -d postgres redis
 bun run lab:demo                      # migrate, seed and simulate the lab flow
 bun run dev                           # API on :8088
 ```
@@ -354,7 +353,7 @@ containers keep their historical names.
   `apps/site/docker-compose.yml`).
 
 ```bash
-cd apps/backend && docker compose up -d --build   # API + Postgres + Valkey + SeaweedFS
+cd apps/backend && docker compose up -d --build   # API + Postgres + Valkey
 cd apps/site    && docker compose up -d --build   # static site (nginx)
 ```
 

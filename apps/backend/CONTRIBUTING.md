@@ -19,7 +19,7 @@ bun install
 cp .env.example .env                  # development machines only
 cp .env.docker.example .env.docker    # compose needs the file to exist
 docker network create --subnet 10.250.250.0/29 localloop-edge   # once per machine
-docker compose up -d postgres redis seaweedfs
+docker compose up -d postgres redis
 bun run lab:demo                      # migrate, seed and simulate the lab flow
 bun run dev                           # API on :8088
 ```

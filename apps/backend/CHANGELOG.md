@@ -7,6 +7,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Removed
+- The SeaweedFS service and the `STORAGE_*` and `MINIO_*` settings. No route used them. Leftover settings in `.env` files are ignored, and files under `data/seaweedfs` stay on disk.
+
 ## [0.14.0] - 2026-12-24
 
 ### Security

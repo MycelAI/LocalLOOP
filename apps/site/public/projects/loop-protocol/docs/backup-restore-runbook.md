@@ -1,7 +1,7 @@
 # Backup and Restore Runbook (VPS / Docker)
 
-This runbook covers the localLOOP backend stack: Postgres, Valkey and the
-object store. Run every command from `apps/backend` of the checkout that the
+This runbook covers the localLOOP backend stack: Postgres and
+Valkey. Run every command from `apps/backend` of the checkout that the
 stack runs from. The containers and `backups/` belong to root, so the commands
 use `sudo`. Lab demo only.
 
@@ -20,7 +20,6 @@ Each run writes one directory and points `backups/latest` at it:
 | --- | --- |
 | `postgres/localloop.dump` | `pg_dump` custom format |
 | `redis/dump.rdb` | Valkey snapshot |
-| `seaweedfs/seaweedfs-data.tar.gz` | object store files (`data/seaweedfs`) |
 | `manifests/row-counts.txt` | rows per table at backup time |
 | `manifests/SHA256SUMS` | checksums of the files above |
 
@@ -71,15 +70,6 @@ sudo cat "$RUN/postgres/localloop.dump" | sudo docker compose exec -T postgres s
 sudo docker compose stop redis
 sudo cp "$RUN/redis/dump.rdb" data/redis/dump.rdb
 sudo docker compose start redis
-```
-
-**Object store** (no API route uses it)
-
-```bash
-sudo docker compose stop seaweedfs
-sudo mv data/seaweedfs "data/seaweedfs.before-restore"
-sudo tar -xzf "$RUN/seaweedfs/seaweedfs-data.tar.gz" -C .
-sudo docker compose start seaweedfs
 ```
 
 Then start the API and check it:

@@ -8,7 +8,7 @@ Backend service for the localLOOP lab demo — interest registry, city data, and
 | Item | Details |
 | --- | --- |
 | Runtime | Bun + Fastify |
-| Data | PostgreSQL (PostGIS), Valkey 9 (Redis-compatible, via BullMQ/ioredis), SeaweedFS (S3-compatible, configured via `STORAGE_*`; not yet used by any route) |
+| Data | PostgreSQL (PostGIS), Valkey 9 (Redis-compatible, via BullMQ/ioredis) |
 | API base | https://loop.urbnia.com/api/ (same-origin behind the site; the former API hostname redirects here, see [DOMAIN-POLICY.md](DOMAIN-POLICY.md)) |
 | Docs | Live OpenAPI at `/openapi.json`, Redoc at `/docs` (also `/api/openapi.json`, `/api/docs`, `/api/health`) |
 
@@ -18,7 +18,7 @@ bun install
 cp .env.example .env                  # development machines only
 cp .env.docker.example .env.docker    # compose needs the file to exist
 docker network create --subnet 10.250.250.0/29 localloop-edge   # once per machine
-docker compose up -d postgres redis seaweedfs
+docker compose up -d postgres redis
 bun run lab:demo                      # migrate, seed and simulate the lab flow
 bun run dev                           # API on :8088
 bun run test                          # all tests (--isolate; see CONTRIBUTING.md)
@@ -35,8 +35,8 @@ these steps on the production host.
 > explicit `REDIS_URL` with the password before running `bun run test`.
 
 `.env.example` holds host-reachable addresses for running the API on the host;
-`.env.docker.example` holds the in-network service names (`postgres`, `redis`,
-`seaweedfs`) the compose `api` container uses. DB-backed tests apply
+`.env.docker.example` holds the in-network service names (`postgres`,
+`redis`) the compose `api` container uses. DB-backed tests apply
 migrations to whatever `DATABASE_URL` points at and report as *skipped* when no
 database is reachable.
 
@@ -168,7 +168,6 @@ See `.env.example` for the full list with descriptions. Key variables:
 | `DB_CONNECTION_TIMEOUT_MS` | `5000` | Fail if no pool slot in ms |
 | `REDIS_URL` | `redis://localhost:6381` | Valkey/Redis connection string (must embed a password in production; the compose service always requires one) |
 | `REDIS_PASSWORD` | — | Redis password for the compose redis service |
-| `STORAGE_SECRET_KEY` | `localloop_dev_secret` | SeaweedFS S3 secret (must be set and non-weak in production even though no route uses the store yet). `STORAGE_ENDPOINT`/`STORAGE_PORT`/`STORAGE_ACCESS_KEY`/`STORAGE_BUCKET`/`STORAGE_USE_SSL` complete the set; the former `MINIO_*` names are still read as a deprecated fallback |
 | `ALLOWED_ORIGINS` | `https://loop.urbnia.com` | CORS allowlist (comma-separated) |
 | `NODE_ID` | `lab-hub.loop` | Node identifier (pattern: `*.loop`) |
 | `NODE_CAPABILITIES` | `material-registry,loopsignal` | Advertised capabilities; canonical enum only |

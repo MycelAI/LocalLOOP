@@ -44,9 +44,9 @@ dependencies are in scope.
 - Keep `ALLOWED_ORIGINS` limited to the site origin, which by default is
   `https://loop.urbnia.com`.
 - Run with `NODE_ENV=production`. The config then refuses missing or weak
-  secrets (`DATABASE_URL` password, `STORAGE_SECRET_KEY`, `BETTER_AUTH_SECRET`
+  secrets (`DATABASE_URL` password, `BETTER_AUTH_SECRET`
   and `API_KEY` whenever set) and a `REDIS_URL` without a password.
-- PostgreSQL, Valkey and SeaweedFS listen on loopback ports only. Keep their
+- PostgreSQL and Valkey listen on loopback ports only. Keep their
   data directories (`data/`) and nightly dumps (`backups/`) out of version
   control and readable only by the service owner.
 - Keep `.env` and `.env.docker` git-ignored and never commit them.

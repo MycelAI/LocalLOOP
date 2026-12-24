@@ -34,7 +34,7 @@ describe('docker-compose routing', () => {
     expect(api).toContain('cap_drop:\n      - ALL');
     expect(api).toContain('no-new-privileges:true');
     expect(api).toContain("BUN_RUNTIME_TRANSPILER_CACHE_PATH: \"0\"");
-    expect(compose.match(/^ {10}pids: \d+$/gm)?.length).toBe(4);
+    expect(compose.match(/^ {10}pids: \d+$/gm)?.length).toBe(3);
   });
 
   it('pins every image by digest and keeps the Valkey password out of argv', () => {
@@ -45,10 +45,5 @@ describe('docker-compose routing', () => {
     const backup = readFileSync(join(import.meta.dir, '..', 'deploy', 'backup.sh'), 'utf8');
     for (const text of [compose, backup]) expect(text).not.toMatch(/valkey-cli[^\n]* -a /);
     expect(compose).toContain('/tmp/valkey-auth.conf');
-  });
-
-  it('talks to SeaweedFS directly (no storage-proxy nginx)', () => {
-    expect(compose).not.toContain('storage-proxy');
-    expect(compose).toContain('127.0.0.1:9200:8333');
   });
 });
