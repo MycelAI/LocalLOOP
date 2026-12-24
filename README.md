@@ -94,7 +94,7 @@ Read the full model in the [specification](protocol/SPECIFICATION.md) and the
 
 <table>
   <tr>
-    <td width="50%"><a href="https://loop.urbnia.com"><img alt="Home page of loop.urbnia.com: the headline 'Circular Economy Infrastructure for Cities' over a map of central Europe with demo city nodes such as Munich, Berlin and Vienna" src="docs/assets/screenshots/home.webp"></a></td>
+    <td width="50%"><a href="https://loop.urbnia.com"><img alt="Home page of loop.urbnia.com: the headline 'A draft protocol for circular material exchange between cities' over a map of central Europe with demo city nodes such as Munich, Berlin and Vienna" src="docs/assets/screenshots/home.webp"></a></td>
     <td width="50%"><a href="https://loop.urbnia.com/protocol/spec/"><img alt="Specification page on loop.urbnia.com showing 'Specification v0.2.0' with the protocol sidebar and a summary of endpoints, compliance and security" src="docs/assets/screenshots/protocol-spec.webp"></a></td>
   </tr>
   <tr>
@@ -124,7 +124,7 @@ styling, navigation and search-friendly URLs:
   </tr>
 </table>
 
-<sub>Screenshots taken from the live site on 2026-10-14 at 1280 px wide. The
+<sub>Screenshots taken from the live site on 2026-12-24 at 1280 px wide. The
 site has a single light theme. The home page map uses OpenStreetMap data (©
 OpenStreetMap contributors, ODbL).</sub>
 
