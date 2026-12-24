@@ -2,11 +2,27 @@
 // SPDX-License-Identifier: MIT
 
 import type { PoolClient } from 'pg';
-import { pool } from './db/pool';
+import { pool, rollback } from './db/pool';
 import { canonicalHash } from './crypto/canonical';
 import { CoreDpError } from './errors';
 
 type CachedResponse = { status: number; body: unknown };
+type HandlerResult = CachedResponse & { afterCommit?: () => void };
+
+/**
+ * Request-header schema for the routes that accept an Idempotency-Key. The key
+ * is part of a btree primary key, so an unbounded one could not be stored.
+ */
+export const idempotencyHeaderSchema = {
+  type: 'object',
+  properties: {
+    'idempotency-key': {
+      type: 'string',
+      maxLength: 255,
+      description: 'Optional. Repeating a request with the same key and body within 24 hours replays the first response; the same key with another body answers 409.',
+    },
+  },
+};
 
 /**
  * How long a cached Idempotency-Key response is honored. Past this, the key is
@@ -40,50 +56,56 @@ export async function purgeExpiredIdempotencyKeys() {
  * for the other) for what the client believes is a single retried request —
  * defeating the purpose of the Idempotency-Key contract.
  *
- * The advisory lock is a *session* lock, so the client holding it stays
- * checked out for the whole call. That same client is handed to `handler` so
- * the underlying create can run its transaction on it (see
- * `withTransaction`'s `existing` parameter) instead of waiting for a second
- * pool slot; without this, `DB_POOL_SIZE` concurrent keyed writes deadlock
- * until the connection timeout and fail with 500s.
+ * The lock, the handler's own writes and the cache row share one transaction
+ * on one client: either the entity and its cached response both exist or
+ * neither does, and the lock ends with the transaction. The handler gets that
+ * client and must run its writes on it (`withTransaction`'s `existing`).
+ *
+ * Side effects that must not happen before the data is durable (broadcasts,
+ * metrics, log lines) go into the result's `afterCommit`. It runs once after
+ * COMMIT, or after the handler resolves when there is no key, and never on a
+ * replay.
  */
 export async function withIdempotency(
   route: string,
   key: string | undefined,
   requestBody: unknown,
-  handler: (client?: PoolClient) => Promise<CachedResponse>,
+  handler: (client?: PoolClient) => Promise<HandlerResult>,
 ): Promise<CachedResponse> {
   if (!key) {
-    return handler();
+    const { afterCommit, ...response } = await handler();
+    afterCommit?.();
+    return response;
   }
 
   const requestHash = canonicalHash(requestBody);
   const cutoff = new Date(Date.now() - IDEMPOTENCY_RETENTION_MS);
 
-  const lockClient = await pool.connect();
+  const client = await pool.connect();
+  let broken: Error | undefined;
+  let result: HandlerResult;
   try {
-    await lockClient.query('SELECT pg_advisory_lock(hashtext($1))', [key]);
-    try {
-      const { rows } = await lockClient.query(
-        'SELECT request_hash_sha256, response_status, response_body FROM loop_idempotency_keys WHERE key = $1 AND route = $2 AND created_at >= $3',
-        [key, route, cutoff],
-      );
-      const existing = rows[0] as
-        | { request_hash_sha256: string; response_status: number; response_body: unknown }
-        | undefined;
+    await client.query('BEGIN');
+    await client.query('SELECT pg_advisory_xact_lock(hashtext($1))', [key]);
+    const { rows } = await client.query(
+      'SELECT request_hash_sha256, response_status, response_body FROM loop_idempotency_keys WHERE key = $1 AND route = $2 AND created_at >= $3',
+      [key, route, cutoff],
+    );
+    const existing = rows[0] as
+      | { request_hash_sha256: string; response_status: number; response_body: unknown }
+      | undefined;
 
-      if (existing) {
-        if (existing.request_hash_sha256 !== requestHash) {
-          throw new CoreDpError('conflict', `Idempotency-Key '${key}' was already used with a different request body`, {
-            details: { idempotency_key: key },
-          });
-        }
-        return { status: existing.response_status, body: existing.response_body };
-      }
+    if (existing && existing.request_hash_sha256 !== requestHash) {
+      throw new CoreDpError('conflict', `Idempotency-Key '${key}' was already used with a different request body`, {
+        details: { idempotency_key: key },
+      });
+    }
 
-      const result = await handler(lockClient);
-
-      await lockClient.query(
+    if (existing) {
+      result = { status: existing.response_status, body: existing.response_body };
+    } else {
+      result = await handler(client);
+      await client.query(
         `INSERT INTO loop_idempotency_keys (key, route, request_hash_sha256, response_status, response_body, created_at)
          VALUES ($1,$2,$3,$4,$5,NOW())
          ON CONFLICT (key, route) DO UPDATE SET
@@ -93,12 +115,16 @@ export async function withIdempotency(
            created_at = EXCLUDED.created_at`,
         [key, route, requestHash, result.status, result.body],
       );
-
-      return result;
-    } finally {
-      await lockClient.query('SELECT pg_advisory_unlock(hashtext($1))', [key]);
     }
+    await client.query('COMMIT');
+  } catch (error) {
+    broken = await rollback(client);
+    throw error;
   } finally {
-    lockClient.release();
+    client.release(broken);
   }
+
+  const { afterCommit, ...response } = result;
+  afterCommit?.();
+  return response;
 }

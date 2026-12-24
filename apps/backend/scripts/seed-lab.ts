@@ -111,7 +111,7 @@ export async function seedLab() {
       event_type: 'material.seeded',
       entity_type: 'material',
       entity_id: id,
-      payload: materialPayload,
+      payload: { type: 'material.seeded', entity: 'material', entity_id: id, data: materialPayload },
     });
 
     const offerPayload = {
@@ -134,7 +134,7 @@ export async function seedLab() {
       event_type: 'offer.seeded',
       entity_type: 'offer',
       entity_id: offerPayload.id,
-      payload: offerPayload,
+      payload: { type: 'offer.seeded', entity: 'offer', entity_id: offerPayload.id, data: offerPayload },
     });
   }
 
@@ -169,7 +169,7 @@ export async function seedLab() {
       event_type: 'product.seeded',
       entity_type: 'product',
       entity_id: productId,
-      payload: productPayload,
+      payload: { type: 'product.seeded', entity: 'product', entity_id: productId, data: productPayload },
     });
 
     const productOfferPayload = {
@@ -192,7 +192,7 @@ export async function seedLab() {
       event_type: 'offer.seeded',
       entity_type: 'offer',
       entity_id: productOfferPayload.id,
-      payload: productOfferPayload,
+      payload: { type: 'offer.seeded', entity: 'offer', entity_id: productOfferPayload.id, data: productOfferPayload },
     });
   }
 }

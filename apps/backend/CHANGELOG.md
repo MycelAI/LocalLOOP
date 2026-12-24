@@ -13,6 +13,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   documents; they returned only `id` and `created_at`.
 - The protocol form of `POST /api/v1/material/search` pages with `?page=N` (50
   results) and returns `next` while there are more.
+- List routes document and accept only the filters they apply; the live OpenAPI
+  document names the node headers, `Idempotency-Key`, error statuses and JSON-LD
+  content types.
+- The API no longer waits for the unused SeaweedFS service at start.
 
 ### Fixed
 - The DIWASS adapter holds the end of the paper transition for green-listed
@@ -22,6 +26,37 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - A Core-DP search cursor is accepted for record ids of any practical length and
   only for the search it was issued for; reusing it with other filters or for
   the other entity type answers `400` instead of skipping records.
+- Offers are checked against the available quantity of their material or
+  product with units converted, under a row lock: 50 t against 100 kg passed,
+  500 kg against 2 t was refused, products were not checked, and several offers
+  could together exceed the material.
+- A match on an unknown offer and a transfer on an unknown match answer `404`,
+  as the protocol documents (was `400`), and both subject ids of a match or
+  transfer are checked.
+- A withdrawn material cannot become available again (`409`).
+- Protocol request bodies are validated as sent. Values were coerced and unknown
+  search keys dropped, so an invalid document could be registered in altered form
+  and a misspelled filter returned everything. Core-DP searches accept
+  `entity_type`.
+- Values that Postgres cannot store (NUL characters, year-0000 dates) and a
+  `null` cursor answer `400`, not a retryable `500`.
+- An `Idempotency-Key` response is stored in the same transaction as the entity,
+  and live events are sent only after the commit. Keys are limited to 255
+  characters.
+- `GET /api/v1/node/info` is served as `application/ld+json`, and its `version`
+  is the LOOP version, as the schema says.
+- Shutdown ends open event streams first; one connected client delayed it by
+  10 seconds and skipped closing the worker and the database pools.
+- A stream client that stops reading is dropped at 4 MiB of queued data, and
+  `HEAD` on a stream answers `404` instead of holding a slot.
+- `GET /api/v1/signals` no longer lets errors be cached.
+- Relayed and federated events are stored in the shape they are broadcast in.
+- `loop_transaction_updated` counts settlements and status updates, which were
+  counted as created transactions.
+- The auth database pool handles dropped connections (auth is off by default).
+- `lab:federation` works: it sent an invalid material id. It needs `API_KEY`.
+- The DIWASS adapter rejects file types other than PDF and JPEG and keeps the
+  shipment document reference.
 
 ### Added
 - `GET /api/privacy` returns `notice`, the address of the privacy notice.

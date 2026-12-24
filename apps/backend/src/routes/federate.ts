@@ -11,6 +11,7 @@ import { requireApiKey } from '../security/apiKey';
 import { loopContentType } from '../protocol';
 import { federationSchemaIds, registerFederationSchemas } from '../schemas/federationSchemas';
 import { sendSpecError, specErrorResponseSchema } from '../specErrors';
+import { useStrictBodyValidation } from '../strictBody';
 
 /**
  * SPEC §8.2 federation endpoints (node-to-node).
@@ -56,6 +57,20 @@ const materialOfferBodySchema = {
 };
 
 const apiKeySecurity = [{ ApiKeyAuth: [] }];
+
+// Documented for the live OpenAPI page. Not marked `required` in the schema:
+// Fastify would answer 400 before requireNodeHeaders can answer 401.
+const nodeHeadersSchema = {
+  type: 'object',
+  properties: {
+    'x-node-id': { type: 'string', description: 'Required (SPEC §9.2). Identifier of the sending node.' },
+    'x-node-signature': {
+      type: 'string',
+      description: 'Required (SPEC §9.2). This lab node checks that it is present, not that it is valid.',
+    },
+    'x-timestamp': { type: 'string', description: 'Required (SPEC §9.2). ISO 8601 time of the request, within 5 minutes.' },
+  },
+};
 
 const writeRateLimit = {
   max: config.rateLimitWriteMax,
@@ -108,6 +123,7 @@ function requireNodeHeaders(request: FastifyRequest, reply: FastifyReply): boole
 
 export async function registerFederateRoutes(app: FastifyInstance, deps: FederateDeps = defaultDeps) {
   registerFederationSchemas(app);
+  useStrictBodyValidation(app);
   app.addHook('onRequest', async (_req, reply) => { setNoStore(reply); });
 
   app.post('/api/v1/federate/announce', {
@@ -115,11 +131,13 @@ export async function registerFederateRoutes(app: FastifyInstance, deps: Federat
     schema: {
       consumes: ['application/json', loopContentType],
       security: apiKeySecurity,
+      headers: nodeHeadersSchema,
       body: announcementBodySchema,
       response: {
         202: { $ref: federationSchemaIds.federateAccepted },
         400: specErrorResponseSchema,
         401: specErrorResponseSchema,
+        503: specErrorResponseSchema,
       },
     },
   }, async (request, reply) => {
@@ -149,7 +167,7 @@ export async function registerFederateRoutes(app: FastifyInstance, deps: Federat
       event_type: 'federation.announcement',
       entity_type: 'material',
       entity_id: payload.material,
-      payload: { ...payload, source_node: sourceNode },
+      payload: eventPayload,
     });
 
     deps.broadcastLoopEvent({ ...eventPayload, created_at: created.created_at });
@@ -165,11 +183,13 @@ export async function registerFederateRoutes(app: FastifyInstance, deps: Federat
     schema: {
       consumes: ['application/json', loopContentType],
       security: apiKeySecurity,
+      headers: nodeHeadersSchema,
       body: materialOfferBodySchema,
       response: {
         202: { $ref: federationSchemaIds.federateAccepted },
         400: specErrorResponseSchema,
         401: specErrorResponseSchema,
+        503: specErrorResponseSchema,
         404: specErrorResponseSchema,
       },
     },
@@ -204,21 +224,21 @@ export async function registerFederateRoutes(app: FastifyInstance, deps: Federat
       return;
     }
 
-    const created = await deps.insertLoopEvent({
-      event_type: 'federation.offer_received',
-      entity_type: 'material',
-      entity_id: payload.material,
-      payload: { ...payload, source_node: sourceNode },
-    });
-
-    deps.broadcastLoopEvent({
+    const eventPayload = {
       type: 'federation.offer_received',
       entity: 'material',
       entity_id: payload.material,
       data: payload,
       source_node: sourceNode,
-      created_at: created.created_at,
+    };
+    const created = await deps.insertLoopEvent({
+      event_type: 'federation.offer_received',
+      entity_type: 'material',
+      entity_id: payload.material,
+      payload: eventPayload,
     });
+
+    deps.broadcastLoopEvent({ ...eventPayload, created_at: created.created_at });
     incrementMetric('federation_offer_received');
     incrementMetric('loop_event_emitted');
     request.log.info({ material: payload.material, from: payload.from, sourceNode }, 'Federation offer received');

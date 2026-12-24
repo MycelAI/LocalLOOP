@@ -146,7 +146,8 @@ export async function registerInterestRoutes(app: FastifyInstance, deps: Interes
     reply.code(201).send(payload);
   });
 
-  app.get('/api/interest/stream', async (request, reply) => {
+  // HEAD would run the handler too and hold a stream slot without ending.
+  app.get('/api/interest/stream', { exposeHeadRoute: false }, async (request, reply) => {
     registerInterestStream(request, reply);
   });
 }

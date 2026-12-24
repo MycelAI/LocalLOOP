@@ -77,6 +77,7 @@ describe('transferToDiwassMovementDocument', () => {
     const movement = transferToDiwassMovementDocument(shipmentTransfer);
 
     expect(movement.documentType).toBe('movement_document');
+    expect(movement.sourceDocRef).toBe(shipmentTransfer.waste_shipment_doc_ref);
     expect(movement.handoffAt).toBe('2026-08-14T06:00:00Z');
     expect(movement.receivedAt).toBe('2026-08-16T09:00:00Z');
     expect(movement.parties).toEqual([
@@ -125,6 +126,12 @@ describe('validateDiwassAttachment', () => {
       reference: 'https://example.com/docs/ok.pdf',
     });
     expect(failures).toEqual([]);
+  });
+
+  it('rejects a file type other than PDF or JPEG', () => {
+    const failures = validateDiwassAttachment({ mimeType: 'image/png' as never, sizeBytes: 1, reference: 'https://example.com/docs/scan.png' });
+    expect(failures).toHaveLength(1);
+    expect(failures[0]).toContain('image/png');
   });
 
   it('rejects an attachment over the 32MB Art. 13 cap', () => {

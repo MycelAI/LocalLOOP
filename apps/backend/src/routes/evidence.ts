@@ -11,6 +11,8 @@ import {
 } from '../db/evidence';
 import { CoreDpError, sendCoreDpError, toCoreDpError } from '../errors';
 import { requireApiKey } from '../security/apiKey';
+import { specErrorResponseSchema } from '../specErrors';
+import { useStrictBodyValidation } from '../strictBody';
 
 const EVIDENCE_SUBJECT_TYPES: readonly EvidenceSubjectType[] = [
   'material', 'product', 'offer', 'match', 'transfer', 'envelope', 'transaction',
@@ -27,6 +29,10 @@ const EVIDENCE_EVENT_TYPES: readonly EvidenceEventType[] = [
 
 const evidenceResponseSchema = { type: 'object', additionalProperties: true };
 const evidenceListResponseSchema = { type: 'object', additionalProperties: true };
+// 400 and 404 carry the Core-DP error body; the API-key guard answers with the
+// §8.3 envelope.
+const coreDpErrorResponseSchema = { type: 'object', additionalProperties: true };
+const apiKeyErrorResponses = { 401: specErrorResponseSchema, 503: specErrorResponseSchema };
 
 function isSubjectType(value: unknown): value is EvidenceSubjectType {
   return typeof value === 'string' && (EVIDENCE_SUBJECT_TYPES as readonly string[]).includes(value);
@@ -87,9 +93,10 @@ export async function registerEvidenceRoutes(
   deps: EvidenceDeps = defaultDeps,
 ) {
   app.addHook('onRequest', async (_req, reply) => { setNoStore(reply); });
+  useStrictBodyValidation(app);
 
   app.get('/api/v1/evidence/:event_id', {
-    schema: { response: { 200: evidenceResponseSchema } },
+    schema: { response: { 200: evidenceResponseSchema, 404: coreDpErrorResponseSchema, ...apiKeyErrorResponses } },
   }, async (request, reply) => {
     if (!requireApiKey(request, reply)) {
       return;
@@ -117,7 +124,7 @@ export async function registerEvidenceRoutes(
           cursor: { type: 'string' },
         },
       },
-      response: { 200: evidenceListResponseSchema },
+      response: { 200: evidenceListResponseSchema, 400: coreDpErrorResponseSchema, ...apiKeyErrorResponses },
     },
   }, async (request, reply) => {
     if (!requireApiKey(request, reply)) {
@@ -162,7 +169,7 @@ export async function registerEvidenceRoutes(
           cursor: { type: 'string' },
         },
       },
-      response: { 200: evidenceListResponseSchema },
+      response: { 200: evidenceListResponseSchema, 400: coreDpErrorResponseSchema, ...apiKeyErrorResponses },
     },
   }, async (request, reply) => {
     if (!requireApiKey(request, reply)) {

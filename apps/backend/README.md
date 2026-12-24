@@ -133,6 +133,10 @@ endpoint required by SPECIFICATION.md §8 and `openapi.json` is implemented and
 validated against the canonical JSON schemas (synced byte-identical into
 `src/schemas/`).
 
+Required components outside §8 (LoopCost routing, LoopCoin engine, signal voting,
+announcement propagation) are not implemented; see the boundaries in the
+compliance matrix.
+
 - Compliance matrix: [docs/SPEC-COMPLIANCE.md](docs/SPEC-COMPLIANCE.md)
 - `bun run check:conformance` — three-way drift gate (backend ↔ `protocol/`
   ↔ docs-hub mirror at `apps/site/public/projects/loop-protocol/`):

@@ -20,6 +20,7 @@ process.env.BETTER_AUTH_SECRET = 'test-only-fixture-secret-do-not-use-in-prod-32
 
 let app: FastifyInstance;
 let cleanupPool: Pool | undefined;
+let authPool: Pool | undefined;
 const createdUserIds: string[] = [];
 const email = `auth-enabled-test-${Date.now()}@example.com`;
 const password = 'CorrectHorseBatteryStaple1!';
@@ -57,7 +58,8 @@ beforeAll(async () => {
   }
   cleanupPool = new Pool({ connectionString: process.env.DATABASE_URL });
 
-  const { handleAuth } = await import(`../src/auth.ts?case=${Math.random()}`);
+  const { handleAuth, authPool: loadedPool } = await import(`../src/auth.ts?case=${Math.random()}`);
+  authPool = loadedPool;
   const { registerAuthStatusRoutes } = await import(`../src/routes/auth.ts?case=${Math.random()}`);
 
   app = Fastify({ logger: false });
@@ -89,6 +91,10 @@ describe('AUTH_ENABLED end-to-end (better-auth wired and live)', () => {
     expect(body.active).toBe(true);
     expect(body.provider).toBe('better-auth');
     expect(body.methods).toContain('email+password');
+  });
+
+  it.skipIf(!dbReady)('survives a dropped idle connection on the auth pool', () => {
+    expect(() => authPool!.emit('error', new Error('synthetic connection loss'), undefined as never)).not.toThrow();
   });
 
   it.skipIf(!dbReady)('signs up a new user and returns a session token + cookie', async () => {

@@ -86,6 +86,18 @@ export function sendCoreDpError(reply: FastifyReply, error: CoreDpError) {
   reply.code(error.httpStatus).send(error.toBody());
 }
 
+export const DATA_EXCEPTION_MESSAGE = 'Request contains a value that cannot be processed';
+
+/**
+ * SQLSTATE class 22 (data exception): Postgres could not represent a value the
+ * client sent, such as a NUL character or a year-0000 date. That is bad input,
+ * not a server fault.
+ */
+export function isDataException(error: unknown): boolean {
+  const code = (error as { code?: unknown } | null | undefined)?.code;
+  return typeof code === 'string' && /^22[0-9A-Z]{3}$/.test(code);
+}
+
 /**
  * Wrap an unknown caught value as an internal_error CoreDpError, preserving a
  * CoreDpError as-is. The client gets a generic message: an engine error's own
@@ -95,6 +107,9 @@ export function sendCoreDpError(reply: FastifyReply, error: CoreDpError) {
 export function toCoreDpError(error: unknown, log?: { error: (obj: object, msg: string) => void }): CoreDpError {
   if (error instanceof CoreDpError) {
     return error;
+  }
+  if (isDataException(error)) {
+    return new CoreDpError('invalid_request', DATA_EXCEPTION_MESSAGE);
   }
   log?.error({ err: error }, 'Unhandled Core-DP error');
   return new CoreDpError('internal_error', 'Internal server error');

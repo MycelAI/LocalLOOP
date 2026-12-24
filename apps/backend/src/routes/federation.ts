@@ -8,8 +8,10 @@ import { incrementMetric } from '../metrics';
 import { getLocalNode, listNodes, resolveNodeApiEndpoint, upsertNode, type NodeRecord } from '../federation/registry';
 import { requireApiKey } from '../security/apiKey';
 import { federationSchemaIds, registerFederationSchemas } from '../schemas/federationSchemas';
-import { loopContentType } from '../protocol';
-import { VERSION } from '../version';
+import { jsonLdResponse, loopContentType } from '../protocol';
+import { specErrorResponseSchema } from '../specErrors';
+import { useStrictBodyValidation } from '../strictBody';
+import { PROTOCOL_VERSION } from '../version';
 
 const listResponseSchema = {
   type: 'object',
@@ -80,15 +82,17 @@ const defaultDeps: FederationDeps = {
 
 export async function registerFederationRoutes(app: FastifyInstance, deps: FederationDeps = defaultDeps) {
   registerFederationSchemas(app);
+  useStrictBodyValidation(app);
 
   app.get('/api/v1/node/info', {
     schema: {
       response: {
-        200: nodeInfoResponseSchema,
+        200: jsonLdResponse('Identity and capabilities of this node', nodeInfoResponseSchema),
       },
     },
   }, async (_request, reply) => {
     setPublicShortCache(reply, 30);
+    reply.type(loopContentType);
     const local = deps.getLocalNode();
     return {
       '@context': 'https://loop.urbnia.com/projects/loop-protocol/contexts/loop-v0.2.0.jsonld',
@@ -96,7 +100,7 @@ export async function registerFederationRoutes(app: FastifyInstance, deps: Feder
       schema_version: '0.2.0',
       id: local.node_id,
       name: local.name,
-      version: VERSION,
+      version: PROTOCOL_VERSION,
       location: config.node.location,
       endpoint: resolveNodeApiEndpoint(config.publicBaseUrl),
       capabilities: local.capabilities,
@@ -127,6 +131,9 @@ export async function registerFederationRoutes(app: FastifyInstance, deps: Feder
       body: { $ref: federationSchemaIds.handshakeRequest },
       response: {
         202: { $ref: federationSchemaIds.handshakeResponse },
+        400: specErrorResponseSchema,
+        401: specErrorResponseSchema,
+        503: specErrorResponseSchema,
       },
     },
   }, async (request, reply) => {

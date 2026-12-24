@@ -4,10 +4,11 @@
 import { buildServer } from '../src/server';
 import { waitForDatabase } from '../src/db/wait';
 import { seedLab } from './seed-lab';
-import { runFederationSimulation } from './simulate-federation';
+import { requireFederationApiKey, runFederationSimulation } from './simulate-federation';
 import { pool } from '../src/db/pool';
 
 async function runFederationDemo() {
+  requireFederationApiKey(); // before the seed empties the lab tables
   await waitForDatabase();
   await seedLab();
 

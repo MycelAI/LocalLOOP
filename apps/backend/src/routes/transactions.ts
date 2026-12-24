@@ -15,10 +15,11 @@ import { broadcastLoopEvent } from '../realtime/loopStream';
 import { incrementMetric } from '../metrics';
 import { loopSchemaIds } from '../schemas/loopSchemas';
 import { requireApiKey } from '../security/apiKey';
-import { loopContentType } from '../protocol';
+import { jsonLdResponse, loopContentType } from '../protocol';
 import { sendSpecError, specErrorResponseSchema } from '../specErrors';
 import { CoreDpError, sendCoreDpError } from '../errors';
-import { withIdempotency } from '../idempotency';
+import { idempotencyHeaderSchema, withIdempotency } from '../idempotency';
+import { useStrictBodyValidation } from '../strictBody';
 import { LOOP_V0_2_CONTEXT } from './signals';
 
 const transactionStatusResponseSchema = {
@@ -76,6 +77,7 @@ function transactionStatusBody(transactionId: string, status: string, updatedAt:
 
 export async function registerTransactionRoutes(app: FastifyInstance, deps: TransactionDeps = defaultDeps) {
   app.addHook('onRequest', async (_req, reply) => { setNoStore(reply); });
+  useStrictBodyValidation(app);
 
   // SPEC §8.1: create a transaction. The request body is validated against the
   // canonical transaction schema (MaterialTransaction | Settlement |
@@ -86,11 +88,14 @@ export async function registerTransactionRoutes(app: FastifyInstance, deps: Tran
       consumes: ['application/json', loopContentType],
       security: apiKeySecurity,
       body: { $ref: `${loopSchemaIds.transaction}#` },
+      headers: idempotencyHeaderSchema,
       response: {
-        201: transactionStatusResponseSchema,
+        201: jsonLdResponse('The transaction status after this request', transactionStatusResponseSchema),
         400: specErrorResponseSchema,
+        401: specErrorResponseSchema,
         404: specErrorResponseSchema,
         409: mixedWriteErrorResponseSchema,
+        503: specErrorResponseSchema,
       },
     },
   }, async (request, reply) => {
@@ -105,13 +110,17 @@ export async function registerTransactionRoutes(app: FastifyInstance, deps: Tran
     try {
       outcome = await withIdempotency('transaction.create', idempotencyKey, payload, async (client) => {
         const created = await deps.createLoopTransaction(payload, client);
-        deps.broadcastLoopEvent(created.event);
-        incrementMetric('loop_transaction_created');
-        incrementMetric('loop_event_emitted');
-        request.log.info({ transactionId: created.id }, 'Loop transaction created');
         return {
           status: 201,
           body: transactionStatusBody(created.id, transactionIdentity(payload).status, created.created_at),
+          afterCommit: () => {
+            // Settlement and TransactionStatus update an existing transaction.
+            const isCreate = payload['@type'] === 'MaterialTransaction';
+            deps.broadcastLoopEvent(created.event);
+            incrementMetric(isCreate ? 'loop_transaction_created' : 'loop_transaction_updated');
+            incrementMetric('loop_event_emitted');
+            request.log.info({ transactionId: created.id }, isCreate ? 'Loop transaction created' : 'Loop transaction updated');
+          },
         };
       }) as { status: 201; body: Record<string, unknown> };
     } catch (error) {
@@ -142,7 +151,7 @@ export async function registerTransactionRoutes(app: FastifyInstance, deps: Tran
   app.get('/api/v1/transaction/:id', {
     schema: {
       response: {
-        200: transactionStatusResponseSchema,
+        200: jsonLdResponse('The current transaction status', transactionStatusResponseSchema),
         404: specErrorResponseSchema,
       },
     },

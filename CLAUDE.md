@@ -64,7 +64,7 @@ bun run check:conformance     # backend <-> protocol <-> site-mirror drift gate
 bun test                      # Run all tests (see warning below)
 bun test tests/interest.routes.test.ts  # Run single test file
 bun run lab:demo              # Full lab demo (migrate, seed, simulate)
-bun run lab:federation        # Two-node federation demo
+bun run lab:federation        # Two-node federation demo (needs API_KEY)
 ```
 `lab:demo`, `lab:federation` and `seed:lab` TRUNCATE all `loop_*` entity and event tables of the database `DATABASE_URL` points at. They refuse to run on a non-empty database unless `LAB_RESET=1` is set, so repeat runs on a scratch database need `LAB_RESET=1`.
 
