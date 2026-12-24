@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.14.0] - 2026-12-24
+
 ### Changed
 - The lab-demo guide says that the `lab:*` commands empty the lab tables and
   need `LAB_RESET=1` on a database that already holds records.
@@ -852,7 +854,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
-[Unreleased]: https://github.com/MycelAI/LocalLOOP/compare/site/v0.13.1...HEAD
+[Unreleased]: https://github.com/MycelAI/LocalLOOP/compare/site/v0.14.0...HEAD
+[0.14.0]: https://github.com/MycelAI/LocalLOOP/compare/site/v0.13.1...site/v0.14.0
 [0.13.1]: https://github.com/MycelAI/LocalLOOP/compare/site/v0.13.0...site/v0.13.1
 [0.13.0]: https://github.com/MycelAI/LocalLOOP/compare/site/v0.12.0...site/v0.13.0
 [0.12.0]: https://github.com/MycelAI/LocalLOOP/compare/site/v0.11.2...site/v0.12.0

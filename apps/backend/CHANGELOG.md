@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.12.0] - 2026-12-24
+
 ### Security
 - Dependencies with open advisories are updated: `better-auth` 1.7.12 → 1.7.32,
   and `fast-uri` (≥ 4.2.3) and `semver` (≥ 7.8.6) through `overrides`.
@@ -804,7 +806,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Lab demo scripts (seed + simulate + one-command runner).
 - Privacy notice endpoint and in-memory metrics snapshot.
 
-[Unreleased]: https://github.com/MycelAI/LocalLOOP/compare/backend/v0.11.2...HEAD
+[Unreleased]: https://github.com/MycelAI/LocalLOOP/compare/backend/v0.12.0...HEAD
+[0.12.0]: https://github.com/MycelAI/LocalLOOP/compare/backend/v0.11.2...backend/v0.12.0
 [0.11.2]: https://github.com/MycelAI/LocalLOOP/compare/backend/v0.11.1...backend/v0.11.2
 [0.11.1]: https://github.com/MycelAI/LocalLOOP/compare/backend/v0.11.0...backend/v0.11.1
 [0.11.0]: https://github.com/MycelAI/LocalLOOP/compare/backend/v0.10.0...backend/v0.11.0
