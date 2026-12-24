@@ -15,7 +15,7 @@ Home: **https://loop.urbnia.com** (site) with the API same-origin under **https:
 
 ## Architecture
 - **Docs hub (`apps/site`)** serves static protocol docs, examples, and a public interest form. Static Next.js export served by nginx in Docker behind Traefik at `https://loop.urbnia.com`. nginx only serves files; it does not proxy the API.
-- **Backend API (`apps/backend`)** handles interest submissions, lab demo flows, SSE streams, and metrics. It has no public Traefik router; it is reached only through the site's `/api/` proxy (`/health`, `/docs`, `/openapi.json` also answer under `/api/`).
+- **Backend API (`apps/backend`)** handles interest submissions, lab demo flows, SSE streams, and metrics. It has its own Traefik router (`localloop-api`, `Host(loop.urbnia.com) && PathPrefix(/api/)`) over the `localloop-edge` network (`/health`, `/docs`, `/openapi.json` also answer under `/api/`).
 - **Protocol (`protocol/`)** is the source of truth for schemas, spec, and RFCs.
 
 ## Directory Structure
@@ -55,8 +55,10 @@ Home: **https://loop.urbnia.com** (site) with the API same-origin under **https:
 ### Backend (apps/backend)
 ```bash
 bun install
-cp .env.example .env          # First time setup (production .env already present on the VPS)
-docker compose up -d          # Postgres, Valkey, SeaweedFS and the api container
+cp .env.example .env          # development machines only (production .env already present on the VPS)
+cp .env.docker.example .env.docker    # development machines only; compose needs the file to exist
+docker network create --subnet 10.250.250.0/29 localloop-edge   # development machines only, once
+docker compose up -d postgres redis seaweedfs   # never on the VPS for development
 bun run dev                   # Start API server (port 8088)
 bun run typecheck             # TypeScript validation
 bun run lint                  # Biome
@@ -172,7 +174,7 @@ Authoritative list: `apps/backend/README.md` and `apps/backend/docs/SPEC-COMPLIA
 - Site: Node smoke tests + Playwright E2E
 - Protocol: AJV schema validation + profile conformance vectors
 - CI: GitHub Actions runs again since the repo went public (2026-10-15; free for public repos). `gate.yml` runs `scripts/ci-local.sh` and the backend tests (Postgres/Valkey services) on every PR and push and is the only required status check on `main` (path-filtered checks can't be required: they never report on PRs outside their paths). `site.yml` (build, Playwright), `protocol.yml`, `conformance.yml` and `org-profile.yml` run on their paths; `audit.yml` checks dependencies weekly. Still run `scripts/ci-local.sh` before pushing.
-- `main` is protected: changes land through a PR whose `gate` check passes (linear history, no force pushes or deletion; applies to admins too). Merge with `gh pr merge <n> --rebase --delete-branch`, then tag the merged commit.
+- `main` is protected: changes land through a PR whose `gate` check passes (linear history, no force pushes or deletion; applies to admins too). When the owner has asked for the merge: `gh pr merge <n> --rebase --delete-branch`, then tag the merged commit.
 
 ## Known Issues & Technical Debt (Top)
 - Protocol §8 endpoint implementation status: `apps/backend/docs/SPEC-COMPLIANCE.md`.
@@ -181,6 +183,7 @@ Authoritative list: `apps/backend/README.md` and `apps/backend/docs/SPEC-COMPLIA
 
 ## Claims Policy
 No public pilots or deployments. Use “lab demo only” language for all outward-facing content.
+What an agent may do without the owner: see `AGENTS.md`, "What an agent may do alone".
 
 ## Release / Tag Convention
 Per-tree releases keep their own `package.json` versions; tag as `<tree>/vX.Y.Z` (e.g. `backend/v0.6.5`) with an annotated tag.

@@ -59,19 +59,20 @@ bash scripts/ci-local.sh                     # all targets
 bash scripts/ci-local.sh protocol site       # selected targets
 ```
 
-The targets are `protocol`, `conformance`, `backend`, `site`, `org-profile`,
-`reuse`, `links`, `domains` and `notices`. If `notices` fails after a dependency
-change, run `node scripts/third-party-notices.mjs` and `bash scripts/sync-legal.sh`
-and commit the result.
-`conformance` re-runs `apps/site/scripts/aggregate-docs.sh` and fails if the
-site mirror differs from the committed copy. Commit the regenerated mirror
-together with the `protocol/` change that caused it.
+The targets are `protocol`, `simulations`, `conformance`, `backend`, `site`,
+`org-profile`, `reuse`, `links`, `domains` and `notices`. If `notices` fails
+after a dependency change, run `node scripts/third-party-notices.mjs` and
+`bash scripts/sync-legal.sh` and commit the result. `links` also checks that the
+README badges show the versions in the `package.json` files.
+`conformance` re-runs `apps/site/scripts/aggregate-docs.sh` and fails if that
+changes the site mirror. Commit the regenerated mirror together with the
+`protocol/` change that caused it.
 
 Per tree (all of these scripts exist in the tree's `package.json`):
 
 | Tree | Install | Fast checks | Full checks |
 | --- | --- | --- | --- |
-| `protocol` | `npm ci` | `npm test` (schemas, schemas README, doc markers) | plus `npm run check:domains` and `npm run conformance:core-dp` (or `:battery`, `:packaging`, `:waste-shipment`) |
+| `protocol` | `npm ci` | `npm run test` (schemas, schemas README, doc markers) | plus `npm run check:domains` and `npm run conformance:core-dp` (or `:battery`, `:packaging`, `:waste-shipment`) |
 | `apps/site` | `bun install` | `bun run lint && bun run typecheck` | `bun run build && bun run test`, then `bun run test:e2e` (Playwright) |
 | `apps/backend` | `bun install` | `bun run typecheck && bun run lint` | `bun run check:conformance` and `bun run test` (see below) |
 | `ops/org-profile` | none | `bash scripts/check-policy.sh && bash scripts/check-security-pointer.sh` | same |
@@ -157,7 +158,8 @@ configuration. See each tree's `DOMAIN-POLICY.md`.
 - Each tree is versioned independently with [Semantic Versioning](https://semver.org/)
   in its own `package.json`.
 - A release moves the Unreleased entries to a dated version section, bumps
-  `package.json`, is committed as `chore(<tree>): release X.Y.Z` and gets an
+  `package.json` and the README badge (`node scripts/check-versions.mjs --write`),
+  is committed as `chore(<tree>): release X.Y.Z` and gets an
   annotated tag `<tree>/vX.Y.Z` (for example `backend/v0.6.5`). Releases are
   cut by the steward and follow
   [RELEASE-CHECKLIST.md](protocol/docs/governance/RELEASE-CHECKLIST.md).

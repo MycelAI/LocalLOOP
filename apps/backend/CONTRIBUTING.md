@@ -16,10 +16,16 @@ backend-specific guidance.
 ## Development Setup
 ```bash
 bun install
-cp .env.example .env          # local development machines only
-docker compose up -d          # local Postgres, Valkey and SeaweedFS (development only)
-bun run dev
+cp .env.example .env                  # development machines only
+cp .env.docker.example .env.docker    # compose needs the file to exist
+docker network create --subnet 10.250.250.0/29 localloop-edge   # once per machine
+docker compose up -d postgres redis seaweedfs
+bun run lab:demo                      # migrate, seed and simulate the lab flow
+bun run dev                           # API on :8088
 ```
+
+To run the `api` container as well, set the passwords in `.env.docker` to the
+values in `.env`.
 
 On the production host, `.env` already holds production settings and the
 compose stack serves the live site. Don't copy over it, and don't start or stop

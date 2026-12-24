@@ -62,7 +62,7 @@ Three earlier releases did not keep these guarantees. The guarantees apply from 
 
 - 0.2.2 made the `MAT-` prefix mandatory in MaterialDNA ids.
 - 0.5.1 added the terms `visible_to`, `terms` and `contact` to `loop-v0.2.0.jsonld` in place. Expansion did not change, because they already resolved through `@vocab`.
-- 0.6.0 (2026-10-14) moved every context, `$id` and term IRI to `loop.urbnia.com`, edited both context files and removed the former context URLs from the enums.
+- 0.6.0 (2026-10-14) moved every context, `$id` and term IRI to `loop.urbnia.com`, edited both context files and removed the former context URLs from the enums. [RFC-0009](0009-identifier-move-0-6-0.md) records it.
 
 This section was added on 2026-12-24 as a solo-operator decision under RFC-0005.
 

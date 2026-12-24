@@ -57,11 +57,6 @@ if ! printf '%s\n' 'local-loop-io.github.io' | grep -Eq "$banned_pattern"; then
   exit 2
 fi
 
-if grep -n '/api/health' AGENTS.md CLAUDE.md "${content_files[@]}"; then
-  echo "Found stale /api/health reference; use /health." >&2
-  fail=1
-fi
-
 if grep -n -E "$banned_pattern" AGENTS.md CLAUDE.md "${content_files[@]}" | grep -Evi 'not.*exist|does[[:space:]]+not[[:space:]]+exist'; then
   echo "Found a non-canonical domain (see loop-protocol/DOMAIN-POLICY.md)." >&2
   fail=1

@@ -29,7 +29,7 @@ export default function LabDemoPage() {
         <ol className="table-list">
           <li>
             <span>Start infrastructure</span>
-            <div>Bring up Postgres + Redis + MinIO with docker compose.</div>
+            <div>Bring up PostgreSQL, Valkey (Redis-compatible) and SeaweedFS with docker compose.</div>
           </li>
           <li>
             <span>Execute the demo</span>
@@ -41,8 +41,12 @@ export default function LabDemoPage() {
           </li>
         </ol>
         <div className="code-block">
-          <pre><code>{`cp .env.docker.example .env.docker
-docker compose --env-file .env.docker up -d
+          <pre><code>{`cd apps/backend
+bun install
+cp .env.example .env
+cp .env.docker.example .env.docker
+docker network create --subnet 10.250.250.0/29 localloop-edge
+docker compose up -d postgres redis seaweedfs
 bun run lab:demo`}</code></pre>
         </div>
         <p>

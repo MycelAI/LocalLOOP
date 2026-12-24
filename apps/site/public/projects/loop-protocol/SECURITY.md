@@ -10,8 +10,9 @@ LOOP is an early-stage (low TRL) protocol with a lab demo only; there are no pub
 
 **DO NOT** create public GitHub issues for security vulnerabilities.
 
-Please report security vulnerabilities by emailing:
-- **dev@mycel-ai.de** (GitHub: @alpha912)
+Please report security vulnerabilities through either private channel:
+- [GitHub private vulnerability reporting](https://github.com/MycelAI/LocalLOOP/security/advisories/new)
+- email **dev@mycel-ai.de** (GitHub: @alpha912)
 
 ### What to Include
 

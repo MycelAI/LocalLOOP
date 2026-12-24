@@ -313,6 +313,7 @@ test('nginx static server declares baseline security headers', () => {
 test('security.txt is published under .well-known', () => {
   const content = read(['public', '.well-known', 'security.txt']);
   assert.ok(content.includes('Contact: mailto:dev@mycel-ai.de'));
+  assert.ok(content.includes('Policy: https://loop.urbnia.com/protocol/security/'));
   assert.ok(content.includes('https://loop.urbnia.com'));
 });
 

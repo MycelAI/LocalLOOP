@@ -14,8 +14,8 @@ This monorepo holds the LOOP specification and schemas, the public documentation
 [![Status: lab demo only](https://img.shields.io/badge/status-lab%20demo%20only-c2410c)](#limitations-and-status)
 [![Spec v0.2.0](https://img.shields.io/badge/spec-v0.2.0-0d9488)](protocol/SPECIFICATION.md)
 [![protocol 0.6.1](https://img.shields.io/badge/protocol-0.6.1-475569)](protocol/CHANGELOG.md)
-[![backend 0.10.0](https://img.shields.io/badge/backend-0.10.0-475569)](apps/backend/CHANGELOG.md)
-[![site 0.12.0](https://img.shields.io/badge/site-0.12.0-475569)](apps/site/CHANGELOG.md)
+[![backend 0.13.0](https://img.shields.io/badge/backend-0.13.0-475569)](apps/backend/CHANGELOG.md)
+[![site 0.16.0](https://img.shields.io/badge/site-0.16.0-475569)](apps/site/CHANGELOG.md)
 [![Licences: MIT, CC BY-SA 4.0](https://img.shields.io/badge/licences-MIT%20%C2%B7%20CC%20BY--SA%204.0-1d4ed8)](#licensing)
 
 [**Live site**](https://loop.urbnia.com) ·
@@ -228,16 +228,23 @@ bun install
 bun run typecheck && bun run lint
 ```
 
-Running the API needs Postgres, Valkey and SeaweedFS. The compose file starts
-them (and an `api` container) on `127.0.0.1` ports 55432, 6381, 9200 and 8088
-(not run here):
+Running the API needs Postgres, Valkey and SeaweedFS. Compose starts them on
+`127.0.0.1` ports 55432, 6381 and 9200. Do this on a development machine, never
+on the production host:
 
 ```bash
-cp .env.example .env          # host-side development values
-docker compose up -d          # postgres, redis (Valkey), seaweedfs, api
-bun run dev                   # API on :8088 (stop the compose api service first)
-bun run lab:demo              # migrate, seed and simulate the lab flow
+cd apps/backend
+bun install
+cp .env.example .env                  # development machines only
+cp .env.docker.example .env.docker    # compose needs the file to exist
+docker network create --subnet 10.250.250.0/29 localloop-edge   # once per machine
+docker compose up -d postgres redis seaweedfs
+bun run lab:demo                      # migrate, seed and simulate the lab flow
+bun run dev                           # API on :8088
 ```
+
+To run the `api` container as well, set the passwords in `.env.docker` to the
+values in `.env`.
 
 > [!WARNING]
 > `bun test` applies migrations to whatever `DATABASE_URL` points at. Point it
@@ -307,7 +314,7 @@ against [`offer.schema.json`](protocol/schemas/offer.schema.json):
 ```
 
 JSON-LD contexts and schema `$id`s are published under
-`https://loop.urbnia.com/projects/loop-protocol/` (since protocol 0.6.0).
+`https://loop.urbnia.com/projects/loop-protocol/` (since protocol 0.6.1).
 More payloads: [`protocol/examples/`](protocol/examples/README.md). The full
 endpoint list is in [`apps/backend/README.md`](apps/backend/README.md#api).
 
@@ -318,8 +325,7 @@ endpoint list is in [`apps/backend/README.md`](apps/backend/README.md#api).
   protocol artifacts into `apps/site/public/projects/loop-protocol/`
   (`bash apps/site/scripts/aggregate-docs.sh`). The mirror keeps its public
   URL path, so JSON-LD contexts stay at
-  `https://loop.urbnia.com/projects/loop-protocol/contexts/…` (served via
-  the redirect to `loop.urbnia.com`).
+  `https://loop.urbnia.com/projects/loop-protocol/contexts/…`.
 - `bun run check:conformance` (in `apps/backend`) fails on any drift between
   the three, and on spec endpoints missing from the API.
 - Adding RFC 2119 clauses to `protocol/SPECIFICATION.md` requires re-pinning
@@ -447,4 +453,4 @@ full history (each rewritten into its subdirectory):
 | `local-loop-io/.github` | `ops/org-profile` | `org-profile/` |
 | `localloop-agent` (local only) | `ops/ledger` | — |
 
-The originals are archived. Unmerged work survives as `legacy/*` branches.
+The originals are archived; their unmerged branches remain readable there.

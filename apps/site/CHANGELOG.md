@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+- Governance pages for the charter, the claims policy and the solo-operator
+  addendum, linked from the navigation.
+- Every page has its own meta description.
+- An automated accessibility check (axe) runs on every page in the browser tests.
+
 ### Changed
 - Darker accent colours, so text and buttons meet WCAG AA contrast, and one
   visible focus outline for all controls.
@@ -23,12 +29,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   key-concepts section are skipped by keyboard and screen readers.
 - Text files are served with a UTF-8 charset, and mirrored documents are
   revalidated instead of cached for an unspecified time.
-
-### Added
-- Governance pages for the charter, the claims policy and the solo-operator
-  addendum, linked from the navigation.
-- Every page has its own meta description.
-- An automated accessibility check (axe) runs on every page in the browser tests.
+- The Lab Demo page names the current services and lists commands that work on a fresh checkout. `security.txt` points to the disclosure policy and to GitHub private vulnerability reporting. Pages about the RFC process say that the project has one maintainer, who decides. The image exposes port 8080, on which nginx listens.
 
 ## [0.16.0] - 2026-12-24
 

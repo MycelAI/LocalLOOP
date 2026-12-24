@@ -17,6 +17,11 @@
 - Never commit secrets or `.env` files.
 - Commit messages must not mention Claude/Anthropic/AI tools and carry no co-author trailers.
 
+## What an agent may do alone
+- **Alone, as a branch and a pull request:** remove or downgrade expired or unsupported claims; factual corrections that do not strengthen a claim; code, tests and CI checks; drafts of RFCs, reviews and checklists.
+- **Only when the owner (`alpha912`) has asked for it:** merge, tag, deploy.
+- **Only the owner:** approve a release review; publish a new or stronger outward claim; enact RFCs or governance rules; sign the review date of the data-protection assessment or the threat model; appoint maintainers; delete production data; contact municipalities or counsel.
+
 ## Checks
 - Fast, all trees: `scripts/ci-local.sh`
 - Backend: `bun run typecheck && bun run lint && bun run check:conformance`

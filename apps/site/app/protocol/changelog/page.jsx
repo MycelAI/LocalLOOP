@@ -25,9 +25,9 @@ export default function ProtocolChangelogPage() {
       </div>
       <div className="content-panel">
         <h2>How updates ship</h2>
-        <p>Changes follow the RFC process and are communicated in releases.</p>
+        <p>Changes are published in the changelog. The RFC process applies to protocol, compatibility and governance changes; not every past change went through it.</p>
         <div className="table-list">
-          <div><span>RFC review</span><div>Proposals are reviewed before adoption</div></div>
+          <div><span>RFC review</span><div>Proposals are published for comment; the project currently has one maintainer</div></div>
           <div><span>Versioning</span><div>Tracked by semantic changelog entries</div></div>
         </div>
       </div>

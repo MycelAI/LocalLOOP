@@ -5,7 +5,9 @@ of localLOOP are in the [root security policy](../../SECURITY.md).
 
 ## Reporting a vulnerability
 
-Please report security issues by emailing **dev@mycel-ai.de** (GitHub: @alpha912).
+Please report security issues through
+[GitHub private vulnerability reporting](https://github.com/MycelAI/LocalLOOP/security/advisories/new)
+or by emailing **dev@mycel-ai.de** (GitHub: @alpha912).
 Do not open public issues for security-sensitive reports.
 
 ## Scope

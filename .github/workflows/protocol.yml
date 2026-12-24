@@ -10,6 +10,10 @@ on:
   pull_request:
     paths: ['protocol/**', '.github/workflows/protocol.yml']
 
+  schedule:
+    - cron: '17 6 * * 1'   # weekly: review and expiry dates pass without a change
+  workflow_dispatch:
+
 defaults:
   run:
     working-directory: protocol
@@ -41,3 +45,6 @@ jobs:
         run: npm run conformance:packaging
       - name: Run waste-shipment extension-guidance conformance vectors
         run: npm run conformance:waste-shipment
+      # Last, and only here: a date that passes must not block other work.
+      - name: Expired claims and overdue reviews
+        run: node scripts/check-review-dates.js

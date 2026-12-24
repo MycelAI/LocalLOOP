@@ -28,5 +28,5 @@ Facts worth quoting accurately:
 ## Optional
 
 - [Governance](https://loop.urbnia.com/governance/): RFC process and decision rules
-- [Security](https://loop.urbnia.com/docs/security/): reporting and lab security posture
+- [Security policy](https://loop.urbnia.com/protocol/security/): how to report a vulnerability
 - [Licences](https://loop.urbnia.com/docs/licenses/): what applies to code, prose and brand assets
