@@ -32,6 +32,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   the schema and example citations name the repository, and `package.json`
   records `repository`, `homepage` and `bugs`.
 
+### Security
+- Development dependency `fast-uri` is held at ≥ 4.2.3 (open advisories).
+
 ## [0.6.0] - 2026-10-14
 
 ### Changed
