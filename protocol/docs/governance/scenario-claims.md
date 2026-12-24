@@ -2,19 +2,26 @@
 
 Record for the page [Modelled scenarios](https://loop.urbnia.com/platform/scenarios/), as required by the [Claims and Maturity Policy](CLAIMS-AND-MATURITY.md), section 3. The page goes live only once this record is signed.
 
+> This claim was reviewed under the Solo-Operator Addendum
+> ([RFC-0005](../../rfcs/0005-solo-operator-governance-override.md)):
+> the project currently has one active maintainer, so no independent
+> two-person governance review (as GOVERNANCE.md normally requires) has
+> occurred. The evidence linked below is real and current as of the review
+> date; the review itself is self-review only.
+
 | Field | Value |
 | --- | --- |
-| Status | Prepared, not signed |
+| Status | Approved by the owner on 2026-12-24, for publication from 2026-12-25 |
 | Scope | The five scenario texts and charts on the page. They are generated from `simulations/scenarios/*/result.json` |
 | Claim | Published figures are quoted from the named public sources. Everything else is the output of a model with listed assumptions |
 | Not claimed | Any saving, reuse or emission reduction achieved by LOOP, any participating city or company, any compliance with a law |
 | Evidence status | Demonstrated in a lab model; no operational evidence |
 | Evidence | `simulations/`: data extracts with source hashes, model code, tests. `node simulations/run-all.mjs --check` reproduces every result |
-| Evidence commit | To be entered at signature |
-| Claim owner | To be entered at signature |
-| Reviewer | To be entered at signature. A sole maintainer adds a written self-review and the public disclosure of the solo-operator addendum |
-| Review date | To be entered at signature |
-| Expiry | 90 days after the review date |
+| Evidence revision | Git tree `418cea11ddf30c7461a49825cf6caabce1d72245` of `simulations/` (`git rev-parse HEAD:simulations`) |
+| Claim owner | `alpha912` |
+| Reviewer | `alpha912`, as sole maintainer. See "What was reviewed" |
+| Review date | 2026-12-24 |
+| Expiry | 2027-03-24 |
 
 ## What the reviewer checks
 
@@ -23,5 +30,10 @@ Record for the page [Modelled scenarios](https://loop.urbnia.com/platform/scenar
 3. The label "Lab demo only. No city takes part." is at the top of the page.
 4. The legal status lines are still correct on the review date, above all the start date of the EU system for waste shipment documents (DIWASS) and the state of the Circular Economy Act proposal.
 5. No sentence attributes a saving to LOOP.
+
+## What was reviewed
+
+- The owner received a written summary of the five scenarios with their data sources and main assumptions, the location of screenshots of the whole page, and two passages marked for their judgement: LoopCoin as possible e-money, and the DIWASS date. The owner answered "approved for all". They did not say whether they had read the full page, and they added no review text of their own.
+- An automated agent prepared the page and checked points 1, 2, 3 and 5 against the built page. For point 4 it looked up the DIWASS date and the state of the Circular Economy Act proposal again on 2026-12-24; the other legal lines date from 2026-12-23. These checks are preparation, not a review by a second person.
 
 On expiry, renew the review or remove the page.
