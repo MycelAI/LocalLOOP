@@ -151,6 +151,7 @@ loop-protocol/
 │   ├── 0004-smart-contract-integration.md
 │   ├── 0005-solo-operator-governance-override.md
 │   ├── 0006-solo-operator-override-scope.md
+│   ├── 0007-schema-0-3-0-optional-fields.md
 │   ├── 0009-identifier-move-0-6-0.md
 │   └── README.md
 └── scripts/
