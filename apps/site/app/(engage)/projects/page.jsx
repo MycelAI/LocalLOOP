@@ -1,8 +1,8 @@
 // SPDX-FileCopyrightText: 2025-2026 Alphin Tom / Mycel UG (haftungsbeschränkt)
 // SPDX-License-Identifier: MIT
 
-import MarkdownDoc from '@/app/components/docs/MarkdownDoc'
-import { createMetadata } from '@/app/config/metadata'
+import { LinkRows, PageOpening, Section, StatusLine } from '@/app/components/marketing/PageKit';
+import { REPOSITORY_URL, createMetadata } from '@/app/config/metadata';
 
 export const metadata = createMetadata({
   title: 'Project hub',
@@ -12,76 +12,50 @@ export const metadata = createMetadata({
 
 export default function ProjectsPage() {
   return (
-    <div className="content-stack">
-      <div className="content-panel">
-        <h1 className="hub-heading">Repository references and living artifacts</h1>
+    <div className="mk">
+      <PageOpening
+        actions={[['Open the repository', REPOSITORY_URL], ['How to contribute', '/contribute/']]}
+        alt="The model island seen from above, like a map."
+        picture="projects"
+        status={<StatusLine tag="Early stage">Code under MIT, specification text under CC BY-SA 4.0. Lab demo only.</StatusLine>}
+        tagline="Everything in one open repository"
+        title="Project hub"
+      >
         <p>
-          Direct access to protocol assets, governance docs, and contribution
-          guidelines hosted in the protocol repository.
+          The protocol, this website, the lab API and the models behind the scenarios are developed
+          in public. Read them, run them, or tell us what is wrong.
         </p>
-        <div className="cta-row">
-          <a className="button secondary" href="/contribute/">Contribution guide</a>
-        </div>
-      </div>
+      </PageOpening>
 
-      <div className="content-panel">
-        <h2>Quick links</h2>
-        <div className="table-list">
-          <div>
-            <span><a href="/protocol/spec/">Specification</a></span>
-            <div>Canonical protocol requirements</div>
-          </div>
-          <div>
-            <span><a href="/protocol/security/">Security</a></span>
-            <div>Disclosure process and playbooks</div>
-          </div>
-          <div>
-            <span><a href="/governance/rfcs/">RFCs</a></span>
-            <div>Governance documentation</div>
-          </div>
-        </div>
-      </div>
+      <Section intro="What LOOP says." title="Protocol">
+        <LinkRows
+          links={[
+            ['Specification', 'The draft rules, endpoints and flows.', '/protocol/spec/', 'ph-scroll'],
+            ['Schemas and examples', 'Files to check your own records against.', '/library/', 'ph-brackets-curly'],
+            ['Changelog', 'What changed in each version.', '/protocol/changelog/', 'ph-archive-box'],
+          ]}
+        />
+      </Section>
 
-      <div className="content-panel">
-        <h2>Project resources</h2>
-        <div className="grid">
-          <div className="card has-icon">
-            <span className="card-icon" aria-hidden="true">
-              <i className="ph-bold ph-scroll"></i>
-            </span>
-            <h3>Specification</h3>
-            <p>Normative requirements and endpoint flows.</p>
-            <a href="/protocol/spec/">Open spec</a>
-          </div>
-          <div className="card has-icon">
-            <span className="card-icon" aria-hidden="true">
-              <i className="ph-bold ph-shield-check"></i>
-            </span>
-            <h3>Security Policy</h3>
-            <p>Disclosure and operator requirements.</p>
-            <a href="/protocol/security/">Open policy</a>
-          </div>
-          <div className="card has-icon">
-            <span className="card-icon" aria-hidden="true">
-              <i className="ph-bold ph-git-pull-request"></i>
-            </span>
-            <h3>Contribution Guide</h3>
-            <p>How to contribute and collaborate.</p>
-            <a href="/contribute/">Open guide</a>
-          </div>
-          <div className="card has-icon">
-            <span className="card-icon" aria-hidden="true">
-              <i className="ph-bold ph-handshake"></i>
-            </span>
-            <h3>Code of Conduct</h3>
-            <p>Community expectations for collaboration.</p>
-            <a href="/contribute/#code-of-conduct">Open policy</a>
-          </div>
-        </div>
-      </div>
-      <div className="content-panel">
-        <MarkdownDoc filePath="projects/loop-protocol/README.md" />
-      </div>
+      <Section intro="What runs." title="Code">
+        <LinkRows
+          links={[
+            ['Lab API', 'The reference backend and its live documentation.', '/docs/api/', 'ph-file-doc'],
+            ['Lab demo', 'Run the whole flow on your own machine.', '/docs/lab-demo/', 'ph-activity'],
+            ['Simulations', 'Data extracts, models and tests of the five scenarios.', `${REPOSITORY_URL}/tree/main/simulations`, 'ph-chart-bar'],
+          ]}
+        />
+      </Section>
+
+      <Section intro="How we work." title="Rules">
+        <LinkRows
+          links={[
+            ['Proposals (RFCs)', 'How the protocol changes, in public.', '/governance/rfcs/', 'ph-git-pull-request'],
+            ['Security policy', 'How to report a weakness.', '/protocol/security/', 'ph-shield-check'],
+            ['Code of conduct', 'How we treat each other.', '/contribute/#code-of-conduct', 'ph-handshake'],
+          ]}
+        />
+      </Section>
     </div>
   );
 }

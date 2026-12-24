@@ -7,6 +7,7 @@ import Script from 'next/script';
 import '../public/assets/css/fonts.css';
 import '../public/assets/icons/phosphor/bold/style.css';
 import '../public/assets/css/site.css';
+import '../public/assets/css/marketing.css';
 import { JsonLd } from './components/JsonLd';
 import { RouteScripts } from './components/RouteScripts';
 import { SITE_URL, websiteJsonLd } from './config/metadata';

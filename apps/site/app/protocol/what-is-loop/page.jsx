@@ -2,10 +2,13 @@
 // SPDX-License-Identifier: MIT
 
 import { Fragment } from 'react';
-import { LoopCostCalculator } from '@/app/components/LoopCostCalculator';
 import { JsonLd } from '@/app/components/JsonLd';
-import { MaturityStatus } from '@/app/components/MaturityStatus';
+import { ExistsLists } from '@/app/components/marketing/ExistsLists';
+import { IdentifierParts } from '@/app/components/marketing/IdentifierParts';
+import { PageOpening, StatusLine } from '@/app/components/marketing/PageKit';
+import { PictureCards } from '@/app/components/marketing/PictureCards';
 import { SITE_URL, createMetadata } from '@/app/config/metadata';
+import { concepts } from '@/app/data/concepts';
 
 const PAGE_URL = `${SITE_URL}/protocol/what-is-loop/`;
 const PUBLISHED = '2026-09-06';
@@ -19,19 +22,11 @@ export const metadata = createMetadata({
   path: '/protocol/what-is-loop',
 });
 
-const stats = [
-  { value: 'v0.3.0', label: 'Draft specification' },
-  { value: '4 steps', label: 'Core exchange flow' },
-  { value: '12', label: 'Published schemas' },
-  { value: 'Lab only', label: 'No public pilots' },
-];
-
 const sections = [
   { id: 'why', label: 'Why this exists' },
   { id: 'how-it-works', label: 'How LOOP works' },
   { id: 'concepts', label: 'The six core concepts' },
   { id: 'identifiers', label: 'Anatomy of an identifier' },
-  { id: 'glossary', label: 'Key terms' },
   { id: 'node', label: 'What a node is' },
   { id: 'data', label: 'Data, privacy, residency' },
   { id: 'architecture', label: 'How the pieces fit' },
@@ -62,70 +57,13 @@ const invariants = [
   'An offer can never promise more than the batch contains.',
 ];
 
-const concepts = [
-  {
-    name: 'MaterialDNA',
-    role: 'Material identity',
-    icon: 'ph-atom',
-    href: '/platform/materialdna/',
-    body: 'The digital identity of a physical material or batch: what it is made of, its category, quantity, quality, where it came from, and optional custody references.',
-    tag: 'Implemented',
-    tone: 'live',
-  },
-  {
-    name: 'ProductDNA',
-    role: 'Product identity',
-    icon: 'ph-package',
-    href: '/platform/productdna/',
-    body: 'The same idea one layer up: category, condition, manufacturer, lifecycle stage, and a link to the material records a product is composed of.',
-    tag: 'Implemented',
-    tone: 'live',
-  },
-  {
-    name: 'Node and federation',
-    role: 'The network shape',
-    icon: 'ph-share-network',
-    href: '/docs/federation/',
-    body: 'One node per city, holding its own records and choosing its own peers. Announcements travel a limited number of hops in the draft design.',
-    tag: 'Two-node demo',
-    tone: 'soon',
-  },
-  {
-    name: 'LoopCoin',
-    role: 'Local unit of account',
-    icon: 'ph-coins',
-    href: '/platform/loopcoin/',
-    body: 'A design for a node-issued local unit with expiry and decay built in, so value circulates rather than accumulates.',
-    tag: 'Design only',
-    tone: 'draft',
-  },
-  {
-    name: 'LoopSignal',
-    role: 'Community preference',
-    icon: 'ph-broadcast',
-    href: '/platform/loopsignal/',
-    body: 'A number between zero and one per material category, expressing how strongly a community wants that material to circulate locally.',
-    tag: 'Read-only demo data',
-    tone: 'soon',
-  },
-  {
-    name: 'LoopCost',
-    role: 'Routing metric',
-    icon: 'ph-path',
-    href: '/platform/loopcost/',
-    body: 'The figure derived from those signals: a base price plus export and import penalties and a distance component.',
-    tag: 'Design only',
-    tone: 'draft',
-  },
-];
-
 const identifierParts = [
-  { value: 'MAT', label: 'Record type' },
-  { value: 'DE', label: 'Country' },
-  { value: 'MUC', label: 'City' },
-  { value: '2025', label: 'Year' },
-  { value: 'PLASTIC', label: 'Category' },
-  { value: 'B847F3', label: 'Unique suffix' },
+  ['MAT', 'Record type'],
+  ['DE', 'Country'],
+  ['MUC', 'City'],
+  ['2025', 'Year'],
+  ['PLASTIC', 'Category'],
+  ['B847F3', 'Unique suffix'],
 ];
 
 const nodeComponents = [
@@ -175,31 +113,6 @@ const layers = [
   { name: 'This documentation hub', note: 'Mirrors the spec, schemas, and examples', owner: 'city', ownedBy: 'Your choice' },
 ];
 
-
-const glossary = [
-  ['LOOP', 'Short for Local Optimization with Overflow Protocol. An open, federated protocol for describing material and product flows between municipal nodes.'],
-  ['Node', 'One autonomous LOOP implementation, typically run by a municipality.'],
-  ['Node operator', 'The municipality, cooperative, or authorised entity accountable for running a node and its data governance.'],
-  ['Federation', 'The peer-to-peer arrangement by which nodes discover each other and exchange metadata, with no central authority.'],
-  ['MaterialDNA', 'The digital identity of a physical material or batch.'],
-  ['ProductDNA', 'The digital identity of a finished or semi-finished product.'],
-  ['Offer', 'A published statement that a material or product is available, in a stated quantity, until a stated date.'],
-  ['Match', 'A proposed and then accepted pairing between an offer and a receiving party.'],
-  ['Transfer', 'The record of the material actually moving: scheduled, in transit, then completed or cancelled.'],
-  ['LoopCoin', 'A draft model for a node-issued local unit of account with expiry and decay properties.'],
-  ['LoopSignal', 'A draft model for a community preference value between 0 and 1 for a material category.'],
-  ['LoopCost', 'A draft routing-cost formula combining base price, export and import penalties, and distance.'],
-  ['Overflow', 'The routing idea the protocol is named after: what happens to surplus when local demand cannot absorb it.'],
-  ['Settlement', 'The step confirming a transfer and its payment. Modelled in the specification; the lab API only records it.'],
-  ['Audit trail', 'The recorded sequence of registration, offer, match, and transfer events held by a node.'],
-  ['Evidence log', 'An append-only record of protocol events, each with a hash and a retention date.'],
-  ['Data residency', 'The property that a city keeps its own records in its own infrastructure.'],
-  ['Access-scope tier', 'One of public, operator, or regulator: who a given passport field is meant to be visible to.'],
-  ['Digital Product Passport', 'The EU concept of a machine-readable record that travels with a product. Usually shortened to DPP.'],
-  ['Core-DP', 'The smallest machine-checkable LOOP profile: two lab nodes, registry and search, the offer-to-transfer sequence, and an evidence log.'],
-  ['Profile', 'A document narrowing the protocol for one interoperability target without changing the base schemas.'],
-  ['RFC', 'Request for Comments. The written proposal format used to change the protocol in public.'],
-];
 
 const timeline = [
   { date: '21 May 2026', title: 'DIWASS is live', state: 'done', note: 'Notified waste shipments are filed electronically. For green-listed waste (Annex VII documents) DIWASS stays voluntary until 1 September 2027.' },
@@ -259,24 +172,6 @@ const regulations = [
     action: 'Framing for municipal reuse and repair programmes and cross-boundary material data.',
     loop: 'Municipal node interoperability and reusable material identity as design goals.',
   },
-];
-
-const exists = [
-  'A versioned written specification, published schemas, and JSON-LD contexts.',
-  'Worked example payloads for every record type.',
-  'A reference backend implementing the specification endpoints.',
-  'A scripted lab demonstration of the register-to-transfer flow.',
-  'A two-node federation handshake and exchange.',
-  'Public governance, security, and data-protection documents.',
-];
-
-const doesNotExist = [
-  'Any public pilot or production deployment.',
-  'Any executed settlement, currency, or payment behaviour.',
-  'Collection of community preferences, or routing decided from them.',
-  'Generalised federation beyond two nodes.',
-  'Any certification, conformity assessment, or regulatory approval.',
-  'Blockchain-style permanence. The evidence log is append-only storage.',
 ];
 
 const faqs = [
@@ -352,57 +247,47 @@ export default function WhatIsLoopPage() {
   };
 
   return (
-    <div className="content-stack">
+    <div className="mk mk--guide">
       <JsonLd data={jsonLd} />
 
-      <div className="content-panel">
-        <span className="chip chip--teal">Executive introduction</span>
-        <h1 className="hub-heading">What is LOOP?</h1>
+      <PageOpening
+        actions={[['Read the specification', '/protocol/spec/'], ['Express interest', '/interest/']]}
+        alt="Model landscape of central Europe with bids from Vienna, Berlin and a farm meeting above Munich."
+        picture="what-is-loop"
+        status={
+          <StatusLine tag="Lab demo only">
+            Everything described here exists as a specification, published schemas, and a reference
+            implementation running a scripted demonstration. There are no public pilots, no
+            deployments, and no compliance claims.
+          </StatusLine>
+        }
+        tagline="A shared language for surplus material"
+        title="What is LOOP?"
+      >
         <p>
           LOOP is an open, draft protocol that lets cities describe the materials and products
           they hold, publish what is surplus, and record transfers to other cities in one shared
           machine-readable format. Each city keeps its own records in its own infrastructure. The
           name stands for Local Optimization with Overflow Protocol.
         </p>
+      </PageOpening>
+
+      <nav aria-label="On this page" className="mk-jump">
+        <ol>
+          {sections.map((section) => (
+            <li key={section.id}><a href={`#${section.id}`}>{section.label}</a></li>
+          ))}
+        </ol>
+      </nav>
+
+      <div className="content-panel">
+        <h2 id="why">Why this exists</h2>
         <p>
           Cities already hold the data. What they lack is a common way to express it, so surplus in
           one district and demand in the next stay invisible to each other. LOOP supplies that
           common expression, and nothing else: no platform to join, no operator in the middle, and
           no obligation to move records off municipal infrastructure.
         </p>
-        <div className="wil-stats">
-          {stats.map((stat) => (
-            <div className="wil-stat" key={stat.label}>
-              <span className="wil-stat-value">{stat.value}</span>
-              <span className="wil-stat-label">{stat.label}</span>
-            </div>
-          ))}
-        </div>
-        <MaturityStatus>
-          Everything described here exists as a specification, published schemas, and a reference
-          implementation running a scripted demonstration. There are no public pilots, no
-          deployments, and no compliance claims.
-        </MaturityStatus>
-        <div className="cta-row">
-          <a className="button primary" href="/protocol/spec/">Read the specification</a>
-          <a className="button secondary" href="/docs/regulatory-alignment/">Regulatory alignment</a>
-          <a className="button secondary" href="/interest/">Register interest</a>
-        </div>
-      </div>
-
-      <div className="content-panel">
-        <h2 className="section-title">On this page</h2>
-        <div className="wil-toc">
-          {sections.map((section) => (
-            <a href={`#${section.id}`} key={section.id}>
-              {section.label}
-            </a>
-          ))}
-        </div>
-      </div>
-
-      <div className="content-panel">
-        <h2 id="why">Why this exists</h2>
         <p>
           Material recovery today runs as a set of islands. A city knows, more or less, what enters
           and leaves its own facilities. It usually has no practical way to know that the district
@@ -561,48 +446,30 @@ export default function WhatIsLoopPage() {
           federation has a two-node lab script. LoopSignal exists only as seeded, read-only demo data; LoopCoin and
           LoopCost are design models on paper. Each card below states which.
         </p>
-        <div className="concepts-grid">
-          {concepts.map((concept) => (
-            <div className="concept-card" key={concept.name}>
-              <div className="concept-icon">
-                <i className={`ph-bold ${concept.icon}`} aria-hidden="true" />
-              </div>
-              <h3>{concept.name}</h3>
-              <p className="wil-role">
-                <span>{concept.role}</span>
-                <span className={`wil-tag wil-tag--${concept.tone}`}>{concept.tag}</span>
-              </p>
-              <p>{concept.body}</p>
-              <a href={concept.href}>Explore {concept.name} →</a>
-            </div>
-          ))}
-        </div>
+        <PictureCards cards={concepts} />
       </div>
 
       <div className="content-panel">
-        <h3>How the economic concepts fit together, on paper</h3>
+        <h2>How signal, cost and coin fit together, on paper</h2>
         <p>
           LoopSignal is the input and LoopCost is the output. A city expresses, as a number between
           zero and one, how strongly it wants a material category to circulate locally. That number
           becomes a penalty on the calculated cost of moving the material across the boundary, in
           both directions equally.
         </p>
-        <h3 className="wil-sub">Try the model</h3>
-        <p>
-          Move the inputs and watch the cost change. A city that badly wants to keep a material
-          raises its own signal, which raises the penalty on sending it away.
-        </p>
-        <LoopCostCalculator />
         <p>
           A transfer inside one city incurs only the base price, so short local loops come out
           structurally cheaper than long ones, without anybody being forbidden from trading further
           afield when it genuinely makes sense. LoopCoin is the proposed unit those figures would be
           denominated in, with expiry and decay built in to discourage hoarding.
         </p>
+        <div className="cta-row">
+          <a className="button secondary" href="/platform/loopcost/#calculator">Try the LoopCost calculator</a>
+        </div>
         <div className="notice">
           <strong>The economic layer is not implemented.</strong> The lab backend has no currency
           engine, wallet, signal voting, LoopCost computation, or settlement execution; the
-          calculator above runs only in your browser. The backend serves one seeded, read-only
+          calculator runs only in your browser. The backend serves one seeded, read-only
           signal configuration and stores transaction and settlement messages as records. Treat
           the rest as published design intent, not as behaviour you could rely on.
         </div>
@@ -615,14 +482,7 @@ export default function WhatIsLoopPage() {
           category, and a unique suffix; a product identifier follows the same shape with a
           different prefix.
         </p>
-        <div className="wil-id">
-          {identifierParts.map((part) => (
-            <div className="wil-id-part" key={part.label}>
-              <span className="wil-id-value">{part.value}</span>
-              <span className="wil-id-label">{part.label}</span>
-            </div>
-          ))}
-        </div>
+        <IdentifierParts parts={identifierParts} />
         <p className="text-soft">
           A product record for a desk from the same city and year reads PRD-DE-MUC-2025-DESK-F4A7B2.
         </p>
@@ -644,22 +504,7 @@ export default function WhatIsLoopPage() {
         <div className="cta-row">
           <a className="button secondary" href="/library/schemas/">Published schemas</a>
           <a className="button secondary" href="/library/examples/">Worked examples</a>
-        </div>
-      </div>
-
-      <div className="content-panel">
-        <h2 id="glossary">Key terms</h2>
-        <p>Canonical definitions live in the specification. These are the short forms.</p>
-        <dl className="wil-glossary">
-          {glossary.map(([term, definition]) => (
-            <div key={term}>
-              <dt>{term}</dt>
-              <dd>{definition}</dd>
-            </div>
-          ))}
-        </dl>
-        <div className="cta-row">
-          <a className="button secondary" href="/docs/glossary/">Full glossary</a>
+          <a className="button secondary" href="/docs/glossary/">All terms explained</a>
         </div>
       </div>
 
@@ -941,34 +786,7 @@ export default function WhatIsLoopPage() {
           The protocol is at an early stage. The line between what runs and what is still on paper
           is drawn below.
         </p>
-        <div className="wil-split">
-          <div className="wil-panel wil-panel--cool">
-            <p className="wil-panel-head">
-              <i className="ph-bold ph-check-circle" aria-hidden="true" /> Exists today
-            </p>
-            <ul className="wil-marks wil-marks--yes">
-              {exists.map((item) => (
-                <li key={item}>
-                  <i className="ph-bold ph-check" aria-hidden="true" />
-                  <span>{item}</span>
-                </li>
-              ))}
-            </ul>
-          </div>
-          <div className="wil-panel">
-            <p className="wil-panel-head">
-              <i className="ph-bold ph-prohibit" aria-hidden="true" /> Does not exist
-            </p>
-            <ul className="wil-marks wil-marks--no">
-              {doesNotExist.map((item) => (
-                <li key={item}>
-                  <i className="ph-bold ph-x" aria-hidden="true" />
-                  <span>{item}</span>
-                </li>
-              ))}
-            </ul>
-          </div>
-        </div>
+        <ExistsLists />
         <p className="wil-lead">
           <i className="ph-bold ph-flask" aria-hidden="true" />
           <span>
@@ -1042,7 +860,7 @@ export default function WhatIsLoopPage() {
       </div>
 
       <div className="content-panel">
-        <h2 className="section-title">Where to go next</h2>
+        <h2>Where to go next</h2>
         <div className="quick-start">
           <a className="quick-start-card" href="/protocol/spec/">
             <span className="card-icon" aria-hidden="true"><i className="ph-bold ph-scroll" /></span>

@@ -86,12 +86,17 @@ export function cameraAt(time, tilt = [0, 0]) {
   for (const key of Object.keys(to)) shot[key] = lerp(from[key], to[key], p);
   const yaw = shot.yaw + Math.sin((time / TOTAL) * TAU) * 0.05 + tilt[0] * 0.09;
   const pitch = shot.pitch + Math.cos((time / TOTAL) * TAU) * 0.012 + tilt[1] * 0.05;
+  return cameraFrom({ ...shot, yaw, pitch });
+}
+
+/** A camera that looks at x, y, z. The page pictures use it with their own views. */
+export function cameraFrom({ x, y, z, yaw, pitch, dist }, aspect = ASPECT) {
   const eye = [
-    shot.x + Math.sin(yaw) * Math.cos(pitch) * shot.dist,
-    shot.y + Math.sin(pitch) * shot.dist,
-    shot.z + Math.cos(yaw) * Math.cos(pitch) * shot.dist,
+    x + Math.sin(yaw) * Math.cos(pitch) * dist,
+    y + Math.sin(pitch) * dist,
+    z + Math.cos(yaw) * Math.cos(pitch) * dist,
   ];
-  return { eye, matrix: multiply(perspective(FOV, ASPECT, 4, 60), lookAt(eye, [shot.x, shot.y, shot.z])) };
+  return { eye, matrix: multiply(perspective(FOV, aspect, 4, 60), lookAt(eye, [x, y, z])) };
 }
 
 export function perspective(fov, aspect, near, far) {

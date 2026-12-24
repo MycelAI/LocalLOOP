@@ -176,7 +176,6 @@ path = [
   "apps/site/public/assets/og-image.png",
   "apps/site/public/favicon.ico",
   "apps/site/public/favicon.svg",
-  "apps/site/public/assets/images/localloop-0*-16x9.webp",
   "docs/assets/brand/**",
   "docs/assets/screenshots/**",
 ]

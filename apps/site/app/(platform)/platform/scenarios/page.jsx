@@ -2,6 +2,7 @@
 // SPDX-License-Identifier: MIT
 
 import { ScenarioChart, chartTable, formatNumber } from '@/app/components/ScenarioChart';
+import { PageOpening } from '@/app/components/marketing/PageKit';
 import { createMetadata } from '@/app/config/metadata';
 import data from '@/app/data/scenarios.json';
 
@@ -45,15 +46,20 @@ function Scenario({ scenario }) {
       <h2 id={`${id}-title`}>{title}</h2>
       <p className="scenario-question">{question}</p>
 
-      <figure className="scenario-figure">
-        <figcaption><strong>{chart.title}</strong> ({chart.unit})</figcaption>
-        <ScenarioChart chart={chart} />
-      </figure>
-      <Table head={table.head} rows={table.rows} caption={`Numbers of the chart: ${chart.title}`} />
-      {table.note && <p className="text-soft">{table.note.label}: {formatNumber(table.note.value)} {chart.unit}</p>}
-
-      <h3>What the model suggests</h3>
-      <p data-scenario-finding={id}>{finding}</p>
+      <div className="scenario-top">
+        <div>
+          <figure className="scenario-figure">
+            <figcaption><strong>{chart.title}</strong> ({chart.unit})</figcaption>
+            <ScenarioChart chart={chart} />
+          </figure>
+          <Table head={table.head} rows={table.rows} caption={`Numbers of the chart: ${chart.title}`} />
+          {table.note && <p className="text-soft">{table.note.label}: {formatNumber(table.note.value)} {chart.unit}</p>}
+        </div>
+        <div>
+          <h3>What the model suggests</h3>
+          <p data-scenario-finding={id}>{finding}</p>
+        </div>
+      </div>
 
       {changes.length > 0 && (
         <>
@@ -106,22 +112,32 @@ function Scenario({ scenario }) {
 export default function ScenariosPage() {
   const sources = new Map(data.scenarios.flatMap((s) => s.sources).map((s) => [s.attribution, s]));
   return (
-    <div className="content-stack">
-      <div className="content-panel">
-        <h1 className="hub-heading">Modelled scenarios</h1>
-        <div className="status-notice">
-          <strong>Modelled scenarios on public statistics. Lab demo only. No city takes part.</strong>
-          The published figures are real. Everything that depends on LOOP is a model with assumptions, and no
-          result is a saving achieved by LOOP.
-        </div>
+    <div className="mk">
+      <PageOpening
+        actions={[['Data sources', '#sources'], ['Model code', `${SOURCE}/tree/main/simulations`]]}
+        alt="Model landscape: a tractor takes a load of spent grain from a Munich brewery to a farm."
+        picture="scenarios"
+        status={
+          <div className="status-notice">
+            <strong>Modelled scenarios on public statistics. Lab demo only. No city takes part.</strong>
+            The published figures are real. Everything that depends on LOOP is a model with assumptions, and no
+            result is a saving achieved by LOOP.
+          </div>
+        }
+        tagline="Five questions, five models, open data"
+        title="Modelled scenarios"
+      >
         <p>
-          Five questions about material that a city could keep in use. Each scenario starts from open data, states
+          Each one is about material that a city could keep in use. It starts from open data, states
           what we had to assume and says where LOOP falls short today.
         </p>
+      </PageOpening>
+
+      <nav aria-label="Scenarios on this page" className="mk-jump">
         <ol>
           {data.scenarios.map((s) => <li key={s.id}><a href={`#${s.id}`}>{s.title}</a></li>)}
         </ol>
-      </div>
+      </nav>
 
       {data.scenarios.map((s) => <Scenario key={s.id} scenario={s} />)}
 

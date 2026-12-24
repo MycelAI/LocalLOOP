@@ -1,9 +1,9 @@
 // SPDX-FileCopyrightText: 2025-2026 Alphin Tom / Mycel UG (haftungsbeschränkt)
 // SPDX-License-Identifier: MIT
 
-import MarkdownDoc from '@/app/components/docs/MarkdownDoc'
-import { MaturityStatus } from '@/app/components/MaturityStatus'
-import { createMetadata } from '@/app/config/metadata'
+import { Facts, Limits, LinkRows, PageOpening, Section, StatusLine } from '@/app/components/marketing/PageKit';
+import { RecordExample } from '@/app/components/marketing/RecordExample';
+import { createMetadata } from '@/app/config/metadata';
 
 export const metadata = createMetadata({
   title: 'ProductDNA',
@@ -13,115 +13,69 @@ export const metadata = createMetadata({
 
 export default function ProductDNAPage() {
   return (
-    <div className="content-stack">
-      <div className="content-panel">
-        <h1 className="hub-heading">ProductDNA</h1>
+    <div className="mk">
+      <PageOpening
+        actions={[['Open the schema', '/library/schemas/product-dna/'], ['See the EU timeline', '/docs/regulatory-alignment/']]}
+        alt="Model of a red Ferris wheel in Vienna: a product made of many parts."
+        picture="productdna"
+        status={<StatusLine tag="In the lab demo" tone="live">The lab demo registers and offers ProductDNA records.</StatusLine>}
+        tagline="An ID card for a used product"
+        title="ProductDNA"
+      >
         <p>
-          ProductDNA is the product-level identity layer for the localLOOP platform. It references
-          constituent MaterialDNA entries and explores fields that may be relevant to EU Digital
-          Product Passport discussions. This is an early-stage lab concept, not a DPP-ready system.
+          A desk, a battery, a crate that is used again and again. ProductDNA is a draft record of
+          what a product is, what state it is in and which materials it is made of.
         </p>
-        <MaturityStatus />
-        <div className="cta-row">
-          <a className="button secondary" href="/platform/materialdna/">
-            MaterialDNA
-          </a>
-        </div>
-      </div>
+      </PageOpening>
 
-      <div className="content-panel">
-        <h2>Scope & boundaries</h2>
-        <div className="table-list">
-          <div><span>In scope</span><div>Draft product identifiers, passport-style fields, material-composition links, and lifecycle stage.</div></div>
-          <div><span>Out of scope</span><div>Live inventory tracking, financial settlement, or verified carbon accounting.</div></div>
-          <div><span>Status</span><div>Lab-demo concept only — no public pilots or deployments yet.</div></div>
-        </div>
-      </div>
+      <Section intro="A published example: desks from an office clearance." title="What a record looks like">
+        <RecordExample of="product" />
+      </Section>
 
-      <div className="content-panel">
-        <h2>What ProductDNA is meant to explore</h2>
-        <div className="table-list">
-          <div><span>DPP research</span><div>Explore data fields that may be relevant to ESPR Art. 9-10; no readiness, mandate coverage, or compliance outcome is claimed.</div></div>
-          <div><span>Circular procurement</span><div>Use lab examples to discuss product condition, composition, and lifecycle fields; they do not verify procurement requirements.</div></div>
-          <div><span>Reuse scenarios</span><div>Model potential exchange scenarios for research; provenance data is illustrative and not independently verified.</div></div>
-          <div><span>Evidence fields</span><div>References to certifications can support review; they do not prevent false claims or establish conformity.</div></div>
-          <div><span>Data control</span><div>Data-control patterns are under exploration; deployments must define their own access, retention, and governance controls.</div></div>
-        </div>
-      </div>
+      <Section title="What it holds">
+        <Facts
+          rows={[
+            ['Identity', 'An ID, a category and a name.'],
+            ['State', 'Condition, whether it still works, and the stage of life it is in.'],
+            ['Materials', 'Links to the MaterialDNA records of its parts, through the field material_ids.'],
+            ['Passport-style fields', 'Draft fields for certificates and rules that may apply. They are there to discuss, not to comply.'],
+            ['Offer, match, transfer', 'Products move through the same steps as materials.'],
+          ]}
+        />
+      </Section>
 
-      <div className="content-panel">
-        <h2>What we aim to enable</h2>
-        <p>
-          A draft product-identity model with example passport-style fields, provenance metadata,
-          material composition references, and lifecycle information.
-        </p>
-        <div className="table-list">
-          <div><span>Identity</span><div>Example product identifiers referencing constituent MaterialDNA entries via material_ids</div></div>
-          <div><span>Passport fields</span><div>Draft fields for discussing product, certification, and regulatory metadata; no ESPR alignment is claimed.</div></div>
-          <div><span>Lifecycle stage</span><div>Condition, functional status, and lifecycle stage</div></div>
-          <div><span>Interoperability</span><div>Compatible with Offer/Match/Transfer flows across city nodes</div></div>
-        </div>
-      </div>
+      <Section intro="Questions we want to explore with it in the lab." title="What it could help with">
+        <Facts
+          rows={[
+            ['Reuse between cities', 'Would a depot find a new user more often if other cities saw its offers? We modelled this for used IT devices.'],
+            ['Product passports', 'Which fields matter for the EU Digital Product Passport (ESPR Art. 9-10)?'],
+            ['Buying second-hand', 'Are condition, composition and stage of life enough to decide on a purchase?'],
+          ]}
+        />
+      </Section>
 
-      <div className="content-panel">
-        <h2>Data model snapshot</h2>
-        <div className="grid">
-          <div className="card has-icon">
-            <span className="card-icon" aria-hidden="true">
-              <i className="ph-bold ph-cube"></i>
-            </span>
-            <h3>ProductDNA schema</h3>
-            <p>Product ID, category, condition, lifecycle stage, and material composition links.</p>
-          </div>
-          <div className="card has-icon">
-            <span className="card-icon" aria-hidden="true">
-              <i className="ph-bold ph-clipboard-text"></i>
-            </span>
-            <h3>Provenance & DPP</h3>
-            <p>Example origin, passport-style, certification, and regulatory metadata fields.</p>
-          </div>
-          <div className="card has-icon">
-            <span className="card-icon" aria-hidden="true">
-              <i className="ph-bold ph-recycle"></i>
-            </span>
-            <h3>Lifecycle stage</h3>
-            <p>Condition, functional status, and lifecycle-stage fields.</p>
-          </div>
-        </div>
-      </div>
+      <Section title="What it does not do">
+        <Limits
+          items={[
+            'It is not a Digital Product Passport, and we claim no alignment with or readiness for the EU rules (ESPR).',
+            'It does not verify anything. Origin data in the examples is illustrative, and references to certificates neither prevent false claims nor establish conformity.',
+            'It does not check whether a product meets the requirements of a purchase.',
+            'It does not decide who may see data. A real deployment must set its own rules for access, retention and governance.',
+            'It does not track stock live, settle payments or account for carbon.',
+            'No public pilots or deployments yet.',
+          ]}
+        />
+      </Section>
 
-      <div className="content-panel">
-        <h2>Current status</h2>
-        <div className="grid">
-          <div className="card has-icon">
-            <span className="card-icon" aria-hidden="true">
-              <i className="ph-bold ph-scroll"></i>
-            </span>
-            <h3>Specification</h3>
-            <p>Draft schemas are available in the LOOP repository.</p>
-            <a href="/library/schemas/">Browse schemas</a>
-          </div>
-          <div className="card has-icon">
-            <span className="card-icon" aria-hidden="true">
-              <i className="ph-bold ph-map-pin"></i>
-            </span>
-            <h3>Status</h3>
-            <p>No public pilots or deployments yet.</p>
-            <a href="/interest/">Register interest</a>
-          </div>
-          <div className="card has-icon">
-            <span className="card-icon" aria-hidden="true">
-              <i className="ph-bold ph-plug"></i>
-            </span>
-            <h3>Integration</h3>
-            <p>Implementation guidance will be published as the spec matures.</p>
-            <a href="/docs/implementation/">Read the guide</a>
-          </div>
-        </div>
-      </div>
-      <div className="content-panel">
-        <MarkdownDoc filePath="projects/loop-protocol/schemas/product-dna.schema.json" />
-      </div>
+      <Section title="Read on">
+        <LinkRows
+          links={[
+            ['MaterialDNA', 'The record for a batch of raw or processed material.', '/platform/materialdna/', 'ph-fingerprint'],
+            ['Used IT devices, modelled', 'Does it help if other cities can see the offer?', '/platform/scenarios/#it-equipment-reuse', 'ph-chart-bar'],
+            ['Express interest', 'Tell us which products your city would start with.', '/interest/', 'ph-paper-plane-tilt'],
+          ]}
+        />
+      </Section>
     </div>
   );
 }

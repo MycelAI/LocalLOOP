@@ -11,6 +11,7 @@ test('site styles are applied', async ({ page }) => {
   );
   expect(background).toContain('linear-gradient');
 
+  await page.goto('/protocol/what-is-loop/');
   const flowStep = page.locator('.flow-step').first();
   await expect(flowStep).toBeVisible();
   const padding = await flowStep.evaluate((el) =>

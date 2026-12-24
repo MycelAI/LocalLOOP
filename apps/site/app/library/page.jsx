@@ -1,6 +1,8 @@
 // SPDX-FileCopyrightText: 2025-2026 Alphin Tom / Mycel UG (haftungsbeschränkt)
 // SPDX-License-Identifier: MIT
 
+import { LinkRows, PageOpening, Section, StatusLine } from '@/app/components/marketing/PageKit';
+import { RecordExample } from '@/app/components/marketing/RecordExample';
 import { createMetadata } from '@/app/config/metadata';
 
 export const metadata = createMetadata({
@@ -11,34 +13,33 @@ export const metadata = createMetadata({
 
 export default function LibraryPage() {
   return (
-    <div className="content-stack">
-      <div className="content-panel">
-        <h1 className="hub-heading">Library</h1>
+    <div className="mk">
+      <PageOpening
+        actions={[['Browse schemas', '/library/schemas/'], ['Browse examples', '/library/examples/']]}
+        alt="Model of a Munich brewery from above, with a marked crate of spent grain."
+        picture="library"
+        status={<StatusLine tag="Early concept">12 published schemas, version 0.3.0.</StatusLine>}
+        tagline="Files you can build on"
+        title="Library"
+      >
         <p>
-          Browse the schema library and validated example payloads used by implementers
-          and node operators. Early concept stage.
+          A schema says which fields a record must have. An example shows one filled in. Together
+          they let your software check a record before it leaves the building.
         </p>
-      </div>
+      </PageOpening>
 
-      <div className="content-panel">
-        <h2 className="visually-hidden">Library sections</h2>
-        <div className="grid">
-          <a className="card has-icon" href="/library/schemas/">
-            <span className="card-icon" aria-hidden="true">
-              <i className="ph-bold ph-brackets-curly"></i>
-            </span>
-            <h3>Schemas</h3>
-            <p>MaterialDNA, ProductDNA, Offer, Match, Transfer, and more.</p>
-          </a>
-          <a className="card has-icon" href="/library/examples/">
-            <span className="card-icon" aria-hidden="true">
-              <i className="ph-bold ph-file-code"></i>
-            </span>
-            <h3>Examples</h3>
-            <p>Validated payload flows and transactions.</p>
-          </a>
-        </div>
-      </div>
+      <Section title="Two shelves">
+        <LinkRows
+          links={[
+            ['Schemas', 'MaterialDNA, ProductDNA, Offer, Match, Transfer, and more.', '/library/schemas/', 'ph-brackets-curly'],
+            ['Examples', 'Validated records and complete flows.', '/library/examples/', 'ph-file-code'],
+          ]}
+        />
+      </Section>
+
+      <Section intro="From the shelf with the examples." title="One record, two views">
+        <RecordExample />
+      </Section>
     </div>
   );
 }

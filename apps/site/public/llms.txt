@@ -4,7 +4,7 @@
 
 Facts worth quoting accurately:
 
-- Status: lab demo only, low technology readiness; the specification (v0.2.0) is a draft and may change.
+- Status: lab demo only, low technology readiness; the specification (v0.3.0) is a draft and may change.
 - Minimal flow: MaterialDNA → Offer → Match → Transfer, as JSON-LD payloads validated by JSON Schema.
 - Identifiers live under https://loop.urbnia.com/projects/loop-protocol/ (contexts, schemas, terms).
 - Licences: code MIT; specification prose CC BY-SA 4.0; the localLOOP/LOOP names and logo are reserved.
@@ -14,7 +14,7 @@ Facts worth quoting accurately:
 ## Start here
 
 - [What is LOOP?](https://loop.urbnia.com/protocol/what-is-loop/): plain-language explanation for city leaders and non-technical readers
-- [Specification v0.2.0](https://loop.urbnia.com/protocol/spec/): the normative draft
+- [Specification v0.3.0](https://loop.urbnia.com/protocol/spec/): the normative draft
 - [Documentation hub](https://loop.urbnia.com/docs/): guides, FAQ, glossary, regulatory alignment
 
 - [Modelled scenarios](https://loop.urbnia.com/platform/scenarios/): five models on public statistics, with assumptions and limits; no city takes part
@@ -23,7 +23,7 @@ Facts worth quoting accurately:
 
 - [OpenAPI document](https://loop.urbnia.com/api/openapi.json): lab API contract
 - [API reference](https://loop.urbnia.com/api/docs): rendered OpenAPI
-- [JSON-LD context v0.2.0](https://loop.urbnia.com/projects/loop-protocol/contexts/loop-v0.2.0.jsonld)
+- [JSON-LD context v0.3.0](https://loop.urbnia.com/projects/loop-protocol/contexts/loop-v0.3.0.jsonld)
 - [Schema library](https://loop.urbnia.com/library/): JSON Schemas and example payloads
 - [Source repository](https://github.com/MycelAI/LocalLOOP): protocol sources, site and lab API (GitHub)
 
