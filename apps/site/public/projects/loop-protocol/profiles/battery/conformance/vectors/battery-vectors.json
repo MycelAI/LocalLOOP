@@ -25,10 +25,10 @@
         "quantity": { "value": 12, "unit": "piece" },
         "origin_city": "Munich",
         "current_city": "Munich",
-        "available_from": "2026-08-10T08:00:00Z",
+        "available_from": "2026-12-10T08:00:00Z",
         "classification": {
           "battery_category": "industrial",
-          "ewc_code": "16 06 05"
+          "ewc_code": "16 06 07"
         },
         "passport": {
           "passport_id": "BATT-DPP-DE-MUC-2026-0007",
@@ -134,10 +134,10 @@
         "quantity": { "value": 80, "unit": "piece" },
         "origin_city": "Munich",
         "current_city": "Munich",
-        "available_from": "2026-08-12T09:00:00Z",
+        "available_from": "2026-12-10T09:00:00Z",
         "classification": {
           "battery_category": "lmt",
-          "ewc_code": "16 06 05"
+          "ewc_code": "16 06 07"
         },
         "passport": {
           "supported_regimes": ["battery-passport"],

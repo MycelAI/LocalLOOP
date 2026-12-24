@@ -202,7 +202,7 @@ const glossary = [
 ];
 
 const timeline = [
-  { date: '21 May 2026', title: 'DIWASS is live', state: 'done', note: 'Cross-border waste shipment documents move electronically. Green-list paper allowed until 31 December 2026.' },
+  { date: '21 May 2026', title: 'DIWASS is live', state: 'done', note: 'Notified waste shipments are filed electronically. For green-listed waste (Annex VII documents) DIWASS stays voluntary until 1 September 2027.' },
   { date: '20 Jul 2026', title: 'EU DPP Registry live', state: 'done', note: 'Indexes identifiers and metadata only. Passport content stays with whoever holds it.' },
   { date: '12 Aug 2026', title: 'PPWR applies', state: 'done', note: 'Packaging identification and conformity documentation. The harmonised data-carrier format is still unadopted.' },
   { date: '27 Sep 2026', title: 'Green claims rules bind', state: 'done', note: 'Tightened substantiation for sustainability claims shown to consumers.' },
@@ -216,7 +216,7 @@ const regulations = [
     ref: '(EU) 2024/1157',
     date: 'Live since 21 May 2026',
     tone: 'live',
-    action: 'Confirm contractors can file shipment documents electronically. Keep records at least five years.',
+    action: 'Confirm contractors can file shipment documents electronically. Keep records at least five years (Art. 20).',
     loop: 'Shipment document reference, facility and operator identifiers, retention date on the transfer record.',
   },
   {

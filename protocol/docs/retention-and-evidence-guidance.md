@@ -80,7 +80,7 @@ it means the mechanics are not yet published.
 
 | Regime | Retention figure | Basis | Status |
 |:-------|:------------------|:------|:-------|
-| Waste Shipment Regulation / DIWASS | Minimum 5 years from the date the recovery/disposal completion certificate is issued | Regulation (EU) 2024/1157 (article number commonly cited as Art. 33; verify against the consolidated text before relying on it) | Confirmed in force since May 21, 2026. A paper-parallel transition for Annex VII (Green List) shipments runs through December 31, 2026. |
+| Waste Shipment Regulation / DIWASS | Minimum 5 years from the date the recovery/disposal completion certificate is issued | Regulation (EU) 2024/1157, Art. 20 (certificate under Art. 15(4) or 16(6) for notified shipments, Art. 18(9) for Annex VII shipments) | Confirmed in force since May 21, 2026. DIWASS stays voluntary for Annex VII (Green List) shipments until September 1, 2027; the retention duty does not depend on it. |
 | EU Battery Passport due diligence | Not yet fixed in a published retention figure | Regulation (EU) 2023/1542, Art. 77 (format/access/content) | The due-diligence-specific postponement moved that obligation's own start to August 18, 2027 (Regulation (EU) 2025/1561); Art. 77's implementing/delegated acts, which would set retention mechanics for the passport itself, missed their own August 18, 2026 statutory deadline and are now expected around Q4 2026. |
 | PPWR reusable-packaging records | Not yet fixed | Regulation (EU) 2025/40, Art. 12 (data carrier) | PPWR applies from August 12, 2026, but the Art. 12 implementing act was due that same date and had not been adopted as of this writing; Commission Guidance Notice C/2026/3084 (OJ June 10, 2026) is interpretive only. |
 | ESPR / Digital Product Passport | Not centrally fixed — DPP Registry stores identifiers/metadata only | Regulation (EU) 2024/1781; Commission Implementing Regulation (EU) 2026/1778 | DPP Registry live since July 20, 2026. Full passport content and its retention stay with the decentralized holder under whichever product-specific delegated act eventually applies; none has been adopted yet for any product group as of this writing. |
@@ -97,6 +97,7 @@ revisit per-deployment, not as guidance.
 ## Sources
 
 - Waste Shipment Regulation (EU) 2024/1157: https://eur-lex.europa.eu/eli/reg/2024/1157/oj/eng
+- DIWASS transition for green-listed waste (November 25, 2026): https://environment.ec.europa.eu/news/eu-extends-digital-transition-waste-shipment-documents-2026-11-25_en
 - DIWASS: https://green-forum.ec.europa.eu/green-business/digital-waste-shipment-system-diwass_en
 - Batteries Regulation (EU) 2023/1542: https://eur-lex.europa.eu/eli/reg/2023/1542/oj/eng
 - Critical raw materials due-diligence postponement, Regulation (EU) 2025/1561: https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32025R1561

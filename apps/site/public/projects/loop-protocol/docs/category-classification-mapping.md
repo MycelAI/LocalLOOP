@@ -23,12 +23,14 @@ fields by hand, not a lookup table to automate against.
 ## MaterialDNA categories → waste and customs classification
 
 EWC chapters below reference the List of Waste under Commission Decision 2000/532/EC (as
-amended), which is what `waste_framework_code`/`ewc_code` ultimately trace back to. A
+last amended by Commission Delegated Decision (EU) 2025/934), which is what `waste_framework_code`/`ewc_code` ultimately trace back to. A
 material's exact 6-digit EWC entry depends on its source stream (e.g., separately
 collected municipal fraction under chapter 20, construction/demolition waste under chapter
 17, or waste from mechanical treatment under chapter 19) — the chapters below are
 candidates to check, not a single right answer. HS chapters are the customs Harmonized
-System; `hs_code`/`cn_code`/`taric_code` are EU-specific refinements of the same tree.
+System; `hs_code`/`cn_code`/`taric_code` are EU-specific refinements of the same tree. An
+asterisk marks hazardous List of Waste entries; `ewc_code` is written without it, so record
+hazard status in `passport.hazardous`.
 
 | LOOP `category` | Candidate EWC chapters | Candidate HS chapter/heading | Notes |
 |:-----------------|:------------------------|:-------------------------------|:------|
@@ -43,7 +45,7 @@ System; `hs_code`/`cn_code`/`taric_code` are EU-specific refinements of the same
 | `paper-clean`, `paper-newsprint`, `cardboard`, `paper-mixed` | 15 01 01 (paper/cardboard packaging) or 20 01 01 | 48 (paper and paperboard); recovered paper/paperboard typically HS 4707 | |
 | `textile-cotton`, `textile-wool`, `textile-synthetic`, `textile-mixed` | 20 01 11 (separately collected textiles) or 04 02 (textile industry process waste) | Chapters 50–63 (raw/manufactured textiles by fiber); worn clothing/textile waste typically HS 6309/6310 | |
 | `ewaste-computers`, `ewaste-phones`, `ewaste-mixed` | 16 02 (waste electrical/electronic equipment) or 20 01 21/35/36 | 84/85 (machinery, electrical equipment); electronic waste and scrap specifically HS 8549 (introduced in the HS2022 nomenclature) | Falls under the WEEE Directive (2012/19/EU) chain, tracked separately from this roadmap's current regulatory-signal scope. |
-| `ewaste-batteries` | 16 06 (batteries and accumulators) or 20 01 33/34 | 8548/8549 region; see also `classification.battery_category` | See [battery extension guidance](../profiles/battery/README.md) — `ewaste-batteries` at end-of-life is the same physical object the Battery Passport tracks from placing-on-market. |
+| `ewaste-batteries` | 16 06 (since December 9, 2026: chemistry-specific entries, e.g. 16 06 07* lithium-based) or, for separately collected municipal batteries, the new 20 01 entries, e.g. 20 01 43* lithium (the former entries 20 01 33* and 20 01 34 were deleted) | 8548/8549 region; see also `classification.battery_category` | See [battery extension guidance](../profiles/battery/README.md) — `ewaste-batteries` at end-of-life is the same physical object the Battery Passport tracks from placing-on-market. |
 
 `nace_code` classifies the *reporting operator's economic activity* (e.g., NACE 38.32
 "recovery of sorted materials"), not the material itself — there is no sound 1:1
@@ -68,6 +70,7 @@ per-item rather than by category.
 ## Sources
 
 - List of Waste, Commission Decision 2000/532/EC (as amended): https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32000D0532
+- Battery-related waste codes, Commission Delegated Decision (EU) 2025/934: https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32025D0934 (applies from December 9, 2026 per the corrigendum https://eur-lex.europa.eu/eli/dec_del/2025/934/corrigendum/2025-08-19/oj/eng)
 - Waste Framework Directive 2008/98/EC: https://eur-lex.europa.eu/eli/dir/2008/98/oj/eng
 - WEEE Directive 2012/19/EU: https://eur-lex.europa.eu/eli/dir/2012/19/oj/eng
 - ESPR Regulation (EU) 2024/1781: https://eur-lex.europa.eu/eli/reg/2024/1781/oj/eng

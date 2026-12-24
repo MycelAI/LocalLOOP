@@ -9,7 +9,7 @@ import {
   transferToDiwassMovementDocument,
   validateDiwassAttachment,
 } from '../src/adapters/diwass/mapper';
-import { DIWASS_MAX_ATTACHMENT_BYTES } from '../src/adapters/diwass/types';
+import { DIWASS_MAX_ATTACHMENT_BYTES, isGreenListPaperEligible } from '../src/adapters/diwass/types';
 
 describe('materialToDiwassNotification', () => {
   const wasteShipmentMaterial = {
@@ -54,6 +54,13 @@ describe('materialToDiwassNotification', () => {
     const notification = materialToDiwassNotification(minimal);
     expect(notification.parties).toEqual([]);
     expect(notification.attachments).toEqual([]);
+  });
+});
+
+describe('isGreenListPaperEligible', () => {
+  it('allows paper for green-listed waste until DIWASS becomes mandatory on 1 September 2027', () => {
+    expect(isGreenListPaperEligible('2027-08-31')).toBe(true);
+    expect(isGreenListPaperEligible('2027-09-01')).toBe(false);
   });
 });
 

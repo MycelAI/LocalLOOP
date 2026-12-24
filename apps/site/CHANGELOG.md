@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+- The LOOP overview gives 1 September 2027 as the end of the voluntary DIWASS
+  phase for green-listed waste, and the threat-model page no longer calls the
+  document continuously reviewed. The mirrored docs mark the pilot-readiness
+  claim as expired.
+
 ## [0.14.0] - 2026-12-24
 
 ### Changed

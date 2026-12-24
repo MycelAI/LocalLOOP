@@ -375,7 +375,7 @@ secrets live in the git-ignored `apps/backend/.env` / `.env.docker`; data in
   off-host yet) and a periodic restore drill is still an open follow-up. The
   pilot-readiness claim in
   [`protocol/docs/governance/pilot-readiness/`](protocol/docs/governance/pilot-readiness/README.md)
-  expires on 2026-12-04.
+  expired on 2026-12-04 and has not been renewed.
 
 ## Documentation map
 

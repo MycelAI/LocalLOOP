@@ -176,7 +176,7 @@ Authoritative list: `apps/backend/README.md` and `apps/backend/docs/SPEC-COMPLIA
 
 ## Known Issues & Technical Debt (Top)
 - Protocol §8 endpoint implementation status: `apps/backend/docs/SPEC-COMPLIANCE.md`.
-- Pilot-readiness claim (`protocol/docs/governance/pilot-readiness/`) expires 2026-12-04; renew by ~2026-11-20 (24 h cooling-off).
+- Pilot-readiness claim (`protocol/docs/governance/pilot-readiness/`) expired 2026-12-04; not renewed (renewal is an owner decision). Do not cite it.
 - Open follow-up: periodic backup **restore** drill; nothing is copied off-host.
 
 ## Claims Policy

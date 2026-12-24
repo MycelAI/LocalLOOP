@@ -7,10 +7,10 @@
   "quantity": { "value": 12, "unit": "piece" },
   "origin_city": "Munich",
   "current_city": "Munich",
-  "available_from": "2026-08-10T08:00:00Z",
+  "available_from": "2026-12-10T08:00:00Z",
   "classification": {
     "battery_category": "industrial",
-    "ewc_code": "16 06 05"
+    "ewc_code": "16 06 07"
   },
   "passport": {
     "passport_id": "BATT-DPP-DE-MUC-2026-0007",
@@ -31,11 +31,11 @@
     "verification_evidence_url": "https://example.com/verification/battery-2026-0007"
   },
   "traceability": {
-    "batch_id": "BATCH-2026-W32-IND-BAT-007",
+    "batch_id": "BATCH-2026-W50-IND-BAT-007",
     "facility_id": "FAC-DE-MUC-BAT-02",
     "source_operator_id": "OP-DE-MUC-BAT-002",
     "due_diligence_ref": "DD-DE-MUC-2026-BAT-0007",
-    "retention_until": "2033-08-10T00:00:00Z",
+    "retention_until": "2033-12-10T00:00:00Z",
     "document_refs": ["https://example.com/docs/battery-due-diligence-2026-0007.pdf"]
   },
   "conformity_claims": [
@@ -50,12 +50,12 @@
         "unit": "percent"
       },
       "conformance": false,
-      "assessment_date": "2026-08-10T09:00:00Z",
+      "assessment_date": "2026-12-10T09:00:00Z",
       "conformity_evidence_url": "https://example.com/conformity/battery-2026-0007"
     }
   ],
   "metadata": {
     "source": "industrial",
-    "notes": "Lab-demo example for profiles/battery/README.md — Article 77 acts not yet adopted; see roadmap."
+    "notes": "Lab-demo example for profiles/battery/README.md — Article 77 acts not yet adopted; see roadmap. Lithium-based pack: List of Waste entry 16 06 07* (hazardous; ewc_code is written without the asterisk)."
   }
 }

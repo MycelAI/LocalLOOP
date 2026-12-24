@@ -39,7 +39,7 @@ Protocol changes follow a public RFC process. Any participant can open a discuss
 
 Several regulations are already applying or beginning in 2026:
 
-- **DIWASS** (Digital Waste Shipment System, WSR Art. 26) applies from **May 2026** — electronic documentation is now required for cross-border waste shipments.
+- **DIWASS** (Digital Waste Shipment System, WSR Art. 27) applies since **21 May 2026**: electronic documentation is required for notified shipments; for green-listed waste (Annex VII) it stays voluntary until **1 September 2027**.
 - **PPWR** (Packaging Regulation (EU) 2025/40) applies from **August 2026** — harmonised packaging identification and reusable packaging tracking begin.
 - **Battery Passport** (Regulation (EU) 2023/1542) obligations start **February 2027** — city fleets managing EV or industrial batteries should plan now.
 - **ESPR/DPP** delegated acts covering textiles and furniture are expected **2026–2027**.
