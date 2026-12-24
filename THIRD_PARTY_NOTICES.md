@@ -186,9 +186,9 @@ split into chunks that load only on pages that need them.
 | delaunator | 5.1.0 | ISC | Copyright (c) 2026, Mapbox | https://github.com/mapbox/delaunator |
 | dequal | 2.0.3 | MIT | Copyright (c) Luke Edwards &lt;luke.edwards05@gmail.com> (lukeed.com) | https://github.com/lukeed/dequal |
 | devlop | 1.1.0 | MIT | Copyright (c) 2023 Titus Wormer &lt;tituswormer@gmail.com> | https://github.com/wooorm/devlop |
-| dompurify | 3.4.17 | (MPL-2.0 OR Apache-2.0) | (no copyright line in the licence file; author: Dr.-Ing. Mario Heiderich, Cure53) | https://github.com/cure53/DOMPurify |
+| dompurify | 3.5.0 | (MPL-2.0 OR Apache-2.0) | (no copyright line in the licence file; author: Dr.-Ing. Mario Heiderich, Cure53) | https://github.com/cure53/DOMPurify |
 | elkjs | 0.9.3 | EPL-2.0 | Copyright (c) 2017 Kiel University and others | https://github.com/kieler/elkjs |
-| es-toolkit | 1.52.0 | MIT | Copyright (c) 2024 Viva Republica, Inc. | https://github.com/toss/es-toolkit |
+| es-toolkit | 1.53.1 | MIT | Copyright (c) 2024 Viva Republica, Inc. | https://github.com/toss/es-toolkit |
 | escape-string-regexp | 5.0.0 | MIT | Copyright (c) Sindre Sorhus &lt;sindresorhus@gmail.com> (https://sindresorhus.com) | https://github.com/sindresorhus/escape-string-regexp |
 | estree-util-is-identifier-name | 3.0.0 | MIT | Copyright (c) 2020 Titus Wormer &lt;tituswormer@gmail.com> | https://github.com/syntax-tree/estree-util-is-identifier-name |
 | extend | 3.0.2 | MIT | Copyright (c) 2014 Stefan Thomas | https://github.com/justmoon/node-extend |
@@ -267,7 +267,7 @@ split into chunks that load only on pages that need them.
 | micromark-util-symbol | 2.0.1 | MIT | Copyright (c) Titus Wormer &lt;tituswormer@gmail.com> | https://github.com/micromark/micromark/tree/main/packages/micromark-util-symbol |
 | micromark-util-types | 2.0.3 | MIT | Copyright (c) Titus Wormer &lt;tituswormer@gmail.com> | https://github.com/micromark/micromark/tree/main/packages/micromark-util-types |
 | ms | 2.1.3 | MIT | Copyright (c) 2020 Vercel, Inc. | https://github.com/vercel/ms |
-| next | 16.4.1 | MIT | Copyright (c) 2025 Vercel, Inc. | https://github.com/vercel/next.js |
+| next | 16.4.5 | MIT | Copyright (c) 2025 Vercel, Inc. | https://github.com/vercel/next.js |
 | package-manager-detector | 1.9.0 | MIT | Copyright (c) 2020-PRESENT Anthony Fu &lt;https://github.com/antfu> | https://github.com/antfu-collective/package-manager-detector |
 | parse-entities | 4.0.2 | MIT | Copyright (c) Titus Wormer &lt;mailto:tituswormer@gmail.com> | https://github.com/wooorm/parse-entities |
 | path-data-parser | 0.1.0 | MIT | Copyright (c) 2020 Preet Shihn | https://github.com/pshihn/path-data-parser |
@@ -293,7 +293,7 @@ split into chunks that load only on pages that need them.
 | style-to-js | 1.1.21 | MIT | Copyright (c) 2020 Menglin "Mark" Xu &lt;mark@remarkablemark.org> | https://github.com/remarkablemark/style-to-js |
 | style-to-object | 1.0.14 | MIT | Copyright (c) 2017 Menglin "Mark" Xu &lt;mark@remarkablemark.org> | https://github.com/remarkablemark/style-to-object |
 | stylis | 4.4.0 | MIT | Copyright (c) 2016-present Sultan Tarimo | https://github.com/thysultan/stylis.js |
-| three | 0.186.1 | MIT | Copyright © 2010-2026 three.js authors | https://github.com/mrdoob/three.js |
+| three | 0.187.0 | MIT | Copyright © 2010-2026 three.js authors | https://github.com/mrdoob/three.js |
 | tinyexec | 1.3.1 | MIT | Copyright (c) 2024 Tinylibs | https://github.com/tinylibs/tinyexec |
 | trim-lines | 3.0.1 | MIT | Copyright (c) 2015 Titus Wormer &lt;mailto:tituswormer@gmail.com> | https://github.com/wooorm/trim-lines |
 | trough | 2.2.0 | MIT | Copyright (c) 2016 Titus Wormer &lt;tituswormer@gmail.com> | https://github.com/wooorm/trough |
@@ -320,9 +320,9 @@ split into chunks that load only on pages that need them.
 | @img/sharp-libvips-linuxmusl-x64 | 1.3.4 | LGPL-3.0-or-later | (no copyright line in the licence file; author: Lovell Fuller) | https://github.com/lovell/sharp-libvips |
 | @img/sharp-linux-x64 | 0.35.5 | Apache-2.0 | (no copyright line in the licence file; author: Lovell Fuller) | https://github.com/lovell/sharp |
 | @img/sharp-linuxmusl-x64 | 0.35.5 | Apache-2.0 | (no copyright line in the licence file; author: Lovell Fuller) | https://github.com/lovell/sharp |
-| @next/env | 16.4.1 | MIT | (no copyright line in the licence file; author: Next.js Team) | https://github.com/vercel/next.js |
-| @next/swc-linux-x64-gnu | 16.4.1 | MIT | (no copyright line in the licence file) | https://github.com/vercel/next.js |
-| @next/swc-linux-x64-musl | 16.4.1 | MIT | (no copyright line in the licence file) | https://github.com/vercel/next.js |
+| @next/env | 16.4.5 | MIT | (no copyright line in the licence file; author: Next.js Team) | https://github.com/vercel/next.js |
+| @next/swc-linux-x64-gnu | 16.4.5 | MIT | (no copyright line in the licence file) | https://github.com/vercel/next.js |
+| @next/swc-linux-x64-musl | 16.4.5 | MIT | (no copyright line in the licence file) | https://github.com/vercel/next.js |
 | baseline-browser-mapping | 2.11.28 | Apache-2.0 | (no copyright line in the licence file) | https://github.com/web-platform-dx/baseline-browser-mapping |
 | caniuse-lite | 1.0.30001816 | CC-BY-4.0 | (no copyright line in the licence file; author: Ben Briggs) | https://github.com/browserslist/caniuse-lite |
 | client-only | 0.0.1 | MIT | (no copyright line in the licence file) | https://reactjs.org/ |
@@ -330,7 +330,7 @@ split into chunks that load only on pages that need them.
 | nanoid | 3.3.20 | MIT | Copyright 2017 Andrey Sitnik &lt;andrey@sitnik.ru> | https://github.com/ai/nanoid |
 | picocolors | 1.1.1 | ISC | Copyright (c) 2021-2024 Oleksii Raspopov, Kostiantyn Denysov, Anton Verinov | https://github.com/alexeyraspopov/picocolors |
 | postcss | 8.5.30 | MIT | Copyright 2013 Andrey Sitnik &lt;andrey@sitnik.es> | https://github.com/postcss/postcss |
-| semver | 7.8.5 | ISC | Copyright (c) Isaac Z. Schlueter and Contributors | https://github.com/npm/node-semver |
+| semver | 7.8.6 | ISC | Copyright (c) Isaac Z. Schlueter and Contributors | https://github.com/npm/node-semver |
 | sharp | 0.35.5 | Apache-2.0 | (no copyright line in the licence file; author: Lovell Fuller) | https://github.com/lovell/sharp |
 | source-map-js | 1.2.2 | BSD-3-Clause | Copyright (c) 2009-2011, Mozilla Foundation and contributors | https://github.com/7rulnik/source-map-js |
 | styled-jsx | 5.1.6 | MIT | Copyright (c) 2016-present Vercel, Inc. | https://github.com/vercel/styled-jsx |
@@ -342,15 +342,15 @@ Production dependency closure of `apps/backend/package.json`
 
 | Package | Version | Licence | Copyright | Source |
 | --- | --- | --- | --- | --- |
-| @better-auth/core | 1.7.8 | MIT | Copyright (c) 2024 - present, Bereket Engida | https://github.com/better-auth/better-auth |
-| @better-auth/drizzle-adapter | 1.7.8 | MIT | Copyright (c) 2024 - present, Bereket Engida | https://github.com/better-auth/better-auth |
-| @better-auth/kysely-adapter | 1.7.8 | MIT | Copyright (c) 2024 - present, Bereket Engida | https://github.com/better-auth/better-auth |
-| @better-auth/memory-adapter | 1.7.8 | MIT | Copyright (c) 2024 - present, Bereket Engida | https://github.com/better-auth/better-auth |
-| @better-auth/mongo-adapter | 1.7.8 | MIT | Copyright (c) 2024 - present, Bereket Engida | https://github.com/better-auth/better-auth |
-| @better-auth/prisma-adapter | 1.7.8 | MIT | Copyright (c) 2024 - present, Bereket Engida | https://github.com/better-auth/better-auth |
-| @better-auth/telemetry | 1.7.8 | MIT | Copyright (c) 2024 - present, Bereket Engida | https://github.com/better-auth/better-auth |
-| @better-auth/utils | 0.5.0 | MIT | (no copyright line in the licence file; author: Bereket Engida) | https://github.com/better-auth/utils |
-| @better-fetch/fetch | 1.3.2 | MIT | Copyright (c) Bereket Engida | https://github.com/better-auth/better-fetch |
+| @better-auth/core | 1.7.32 | MIT | Copyright (c) 2024 - present, Bereket Engida | https://github.com/better-auth/better-auth |
+| @better-auth/drizzle-adapter | 1.7.32 | MIT | Copyright (c) 2024 - present, Bereket Engida | https://github.com/better-auth/better-auth |
+| @better-auth/kysely-adapter | 1.7.32 | MIT | Copyright (c) 2024 - present, Bereket Engida | https://github.com/better-auth/better-auth |
+| @better-auth/memory-adapter | 1.7.32 | MIT | Copyright (c) 2024 - present, Bereket Engida | https://github.com/better-auth/better-auth |
+| @better-auth/mongo-adapter | 1.7.32 | MIT | Copyright (c) 2024 - present, Bereket Engida | https://github.com/better-auth/better-auth |
+| @better-auth/prisma-adapter | 1.7.32 | MIT | Copyright (c) 2024 - present, Bereket Engida | https://github.com/better-auth/better-auth |
+| @better-auth/telemetry | 1.7.32 | MIT | Copyright (c) 2024 - present, Bereket Engida | https://github.com/better-auth/better-auth |
+| @better-auth/utils | 0.5.3 | MIT | Copyright (c) 2024 - present, Bereket Engida | https://github.com/better-auth/utils |
+| @better-fetch/fetch | 1.3.3 | MIT | Copyright (c) Bereket Engida | https://github.com/better-auth/better-fetch |
 | @fastify/ajv-compiler | 4.0.7 | MIT | Copyright (c) 2022-present The Fastify team &lt;https://github.com/fastify/fastify#team> | https://github.com/fastify/ajv-compiler |
 | @fastify/cors | 11.3.1 | MIT | Copyright (c) 2018-present The Fastify team &lt;https://github.com/fastify/fastify#team> | https://github.com/fastify/fastify-cors |
 | @fastify/deepmerge | 3.2.2 | MIT | Copyright (c) 2022-present The Fastify team &lt;https://github.com/fastify/fastify#team> | https://github.com/fastify/deepmerge |
@@ -364,10 +364,9 @@ Production dependency closure of `apps/backend/package.json`
 | @fastify/swagger | 9.9.2 | MIT | Copyright (c) 2017-present The Fastify team &lt;https://github.com/fastify/fastify#team> | https://github.com/fastify/fastify-swagger |
 | @ioredis/commands | 2.0.0 | MIT | Copyright (c) 2022 Zihua Li<br>Copyright (c) 2015 NodeRedis | https://github.com/ioredis/commands |
 | @lukeed/ms | 2.0.2 | MIT | Copyright (c) Luke Edwards &lt;luke.edwards05@gmail.com> (lukeed.com) | https://github.com/lukeed/ms |
-| @msgpackr-extract/msgpackr-extract-linux-x64 | 3.0.4 | MIT | (no copyright line in the licence file; author: Kris Zyp) | http://github.com/kriszyp/msgpackr-extract |
+| @msgpackr-extract/msgpackr-extract-linux-x64 | 3.0.7 | MIT | (no copyright line in the licence file; author: Kris Zyp) | http://github.com/kriszyp/msgpackr-extract |
 | @noble/ciphers | 2.4.0 | MIT | Copyright (c) 2022 Paul Miller (https://paulmillr.com)<br>Copyright (c) 2016 Thomas Pornin &lt;pornin@bolet.org> | https://github.com/paulmillr/noble-ciphers |
 | @noble/hashes | 2.4.0 | MIT | Copyright (c) 2022 Paul Miller (https://paulmillr.com) | https://github.com/paulmillr/noble-hashes |
-| @opentelemetry/semantic-conventions | 1.43.0 | Apache-2.0 | (no copyright line in the licence file; author: OpenTelemetry Authors) | https://github.com/open-telemetry/opentelemetry-js |
 | @pinojs/redact | 0.4.0 | MIT | Copyright (c) 2025 pinojs contributors | https://github.com/pinojs/redact |
 | @standard-schema/spec | 1.1.0 | MIT | Copyright (c) 2024 Colin McDonnell | https://github.com/standard-schema/standard-schema |
 | abstract-logging | 2.0.1 | MIT | (no copyright line in the licence file; author: James Sumners) | https://github.com/jsumners/abstract-logging |
@@ -375,9 +374,9 @@ Production dependency closure of `apps/backend/package.json`
 | ajv-formats | 3.0.1 | MIT | Copyright (c) 2020 Evgeny Poberezkin | https://github.com/ajv-validator/ajv-formats |
 | atomic-sleep | 1.0.0 | MIT | Copyright (c) 2020 David Mark Clements | https://github.com/davidmarkclements/atomic-sleep |
 | avvio | 9.3.1 | MIT | Copyright (c) 2016-2020 Matteo Collina<br>Copyright (c) 2020-present The Fastify team &lt;https://github.com/fastify/fastify#team> | https://github.com/fastify/avvio |
-| better-auth | 1.7.8 | MIT | Copyright (c) 2024 - present, Bereket Engida | https://github.com/better-auth/better-auth |
-| better-call | 1.4.2 | MIT | Copyright (c) 2025 Bereket Engida | https://github.com/better-auth/better-call |
-| bullmq | 6.3.15 | MIT | Copyright (c) 2018 BullForce Labs AB and contributors. | https://github.com/taskforcesh/bullmq |
+| better-auth | 1.7.32 | MIT | Copyright (c) 2024 - present, Bereket Engida | https://github.com/better-auth/better-auth |
+| better-call | 1.4.6 | MIT | Copyright (c) 2025 Bereket Engida | https://github.com/better-auth/better-call |
+| bullmq | 6.5.3 | MIT | Copyright (c) 2018 BullForce Labs AB and contributors. | https://github.com/taskforcesh/bullmq |
 | cluster-key-slot | 1.1.1 | Apache-2.0 | Copyright (c) 2018 Mike Diarmid (Salakar) &lt;mike.diarmid@gmail.com> | https://github.com/Salakar/cluster-key-slot |
 | cookie | 2.0.1 | MIT | Copyright (c) 2012-2014 Roman Shtylman &lt;shtylman@gmail.com><br>Copyright (c) 2015 Douglas Christopher Wilson &lt;doug@somethingdoug.com> | https://github.com/jshttp/cookie |
 | cron-parser | 5.10.2 | MIT | Copyright (c) 2014-2023 Harri Siirak | https://github.com/harrisiirak/cron-parser |
@@ -390,7 +389,7 @@ Production dependency closure of `apps/backend/package.json`
 | fast-deep-equal | 3.1.3 | MIT | Copyright (c) 2017 Evgeny Poberezkin | https://github.com/epoberezkin/fast-deep-equal |
 | fast-json-stringify | 7.1.0 | MIT | Copyright (c) 2016-present Matteo Collina<br>Copyright (c) 2016-present The Fastify team &lt;https://github.com/fastify/fastify#team> | https://github.com/fastify/fast-json-stringify |
 | fast-querystring | 1.1.2 | MIT | Copyright (c) 2022 Yagiz Nizipli | https://github.com/anonrig/fast-querystring |
-| fast-uri | 4.2.2 | BSD-3-Clause | Copyright (c) 2011-2021, Gary Court until https://github.com/garycourt/uri-js/commit/a1acf730b4bba3f1097c9f52e7d9d3aba8cdcaae<br>Copyright (c) 2021-present The Fastify team &lt;https://github.com/fastify/fastify#team> | https://github.com/fastify/fast-uri |
+| fast-uri | 4.2.4 | BSD-3-Clause | Copyright (c) 2011-2021, Gary Court until https://github.com/garycourt/uri-js/commit/a1acf730b4bba3f1097c9f52e7d9d3aba8cdcaae<br>Copyright (c) 2021-present The Fastify team &lt;https://github.com/fastify/fastify#team> | https://github.com/fastify/fast-uri |
 | fastify | 5.12.7 | MIT | Copyright (c) 2016-present The Fastify team &lt;https://github.com/fastify/fastify#team> | https://github.com/fastify/fastify |
 | fastify-plugin | 6.0.1 | MIT | Copyright (c) 2017-present The Fastify team &lt;https://github.com/fastify/fastify#team> | https://github.com/fastify/fastify-plugin |
 | fastq | 1.20.3 | ISC | Copyright (c) 2015-2020, Matteo Collina &lt;matteo.collina@gmail.com> | https://github.com/mcollina/fastq |
@@ -407,8 +406,8 @@ Production dependency closure of `apps/backend/package.json`
 | light-my-request | 6.8.0 | BSD-3-Clause | Copyright (c) 2012-2014, Walmart<br>Copyright (c) 2012-2017, Project contributors<br>Copyright (c) 2017-present The Fastify team &lt;https://github.com/fastify/fastify#team> | https://github.com/fastify/light-my-request |
 | luxon | 3.7.2 | MIT | Copyright 2019 JS Foundation and other contributors | https://github.com/moment/luxon |
 | ms | 2.1.3 | MIT | Copyright (c) 2020 Vercel, Inc. | https://github.com/vercel/ms |
-| msgpackr | 2.1.0 | MIT | Copyright (c) 2020 Kris Zyp | http://github.com/kriszyp/msgpackr |
-| msgpackr-extract | 3.0.4 | MIT | Copyright (c) 2020 Kris Zyp | http://github.com/kriszyp/msgpackr-extract |
+| msgpackr | 2.1.2 | MIT | Copyright (c) 2020 Kris Zyp | http://github.com/kriszyp/msgpackr |
+| msgpackr-extract | 3.0.7 | MIT | Copyright (c) 2020 Kris Zyp | http://github.com/kriszyp/msgpackr-extract |
 | nanostores | 1.5.5 | MIT | Copyright 2020 Andrey Sitnik &lt;andrey@sitnik.es> | https://github.com/nanostores/nanostores |
 | node-abort-controller | 3.1.1 | MIT | Copyright (c) 2019 Steve Faulkner | https://github.com/southpolesteve/node-abort-controller |
 | node-gyp-build-optional-packages | 5.2.2 | MIT | Copyright (c) 2017 Mathias Buus | https://github.com/prebuild/node-gyp-build |
@@ -441,7 +440,7 @@ Production dependency closure of `apps/backend/package.json`
 | safe-regex2 | 5.1.2 | MIT | Copyright (c) 2019-present The Fastify team &lt;https://github.com/fastify/fastify#team> | https://github.com/fastify/safe-regex2 |
 | safe-stable-stringify | 2.5.0 | MIT | Copyright (c) Ruben Bridgewater | https://github.com/BridgeAR/safe-stable-stringify |
 | secure-json-parse | 4.1.1 | BSD-3-Clause | Copyright (c) 2019, Sideway Inc, and project contributors<br>Copyright (c) 2019-present The Fastify team &lt;https://github.com/fastify/fastify#team> | https://github.com/fastify/secure-json-parse |
-| semver | 7.8.5 | ISC | Copyright (c) Isaac Z. Schlueter and Contributors | https://github.com/npm/node-semver |
+| semver | 7.8.6 | ISC | Copyright (c) Isaac Z. Schlueter and Contributors | https://github.com/npm/node-semver |
 | set-cookie-parser | 3.1.3 | MIT | Copyright (c) 2015 Nathan Friedly &lt;nathan@nfriedly.com> (http://nfriedly.com/) | https://github.com/nfriedly/set-cookie-parser |
 | sonic-boom | 4.2.1 | MIT | Copyright (c) 2017 Matteo Collina | https://github.com/pinojs/sonic-boom |
 | split2 | 4.2.0 | ISC | Copyright (c) 2014-2018, Matteo Collina &lt;hello@matteocollina.com> | https://github.com/mcollina/split2 |
@@ -455,7 +454,7 @@ Production dependency closure of `apps/backend/package.json`
 
 ## 4. NOTICE files of shipped Apache-2.0 components
 
-### es-toolkit 1.52.0
+### es-toolkit 1.53.1
 
 ```text
 es-toolkit
