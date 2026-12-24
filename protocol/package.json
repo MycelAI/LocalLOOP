@@ -33,6 +33,6 @@
     "ajv-formats": "^3.0.1"
   },
   "overrides": {
-    "fast-uri": "^4.1.5"
+    "fast-uri": "^4.2.3"
   }
 }
