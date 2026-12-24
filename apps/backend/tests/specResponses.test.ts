@@ -17,6 +17,7 @@ import { registerFederationSchemas } from '../src/schemas/federationSchemas';
 import { registerFederationRoutes } from '../src/routes/federation';
 import { registerFederateRoutes } from '../src/routes/federate';
 import { registerSignalsRoutes } from '../src/routes/signals';
+import { PROTOCOL_VERSION } from '../src/version';
 import { registerTransactionRoutes } from '../src/routes/transactions';
 import { registerLoopRoutes } from '../src/routes/loop';
 import { fakeInsertLoopEvidence, fakeWithTransaction } from './testEvidence';
@@ -130,6 +131,7 @@ const buildLoopAppWithDocs = async () => {
     createLoopTransfer: async () => ({ ...record, event: {} }),
     insertLoopEvent: async () => ({ id: 1, created_at: record.created_at }),
     insertLoopEvidence: fakeInsertLoopEvidence,
+    assertMaterialStatusTransition: async () => undefined,
     withTransaction: fakeWithTransaction,
     listLoopEvents: async () => [],
     getLoopMaterial: async () => undefined,
@@ -168,6 +170,8 @@ describe('canonical schema conformance of protocol responses', () => {
 
     const response = await app.inject({ method: 'GET', url: '/api/v1/node/info' });
     expect(response.statusCode).toBe(200);
+    expect(response.headers['content-type']).toContain('application/ld+json');
+    expect(response.json().version).toBe(PROTOCOL_VERSION);
     const valid = validateNodeInfo(response.json());
     expect(validateNodeInfo.errors ?? []).toEqual([]);
     expect(valid).toBe(true);

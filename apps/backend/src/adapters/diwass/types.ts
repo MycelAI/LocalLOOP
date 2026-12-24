@@ -71,6 +71,8 @@ export interface DiwassMovementDocument {
   documentType: 'movement_document';
   documentNumber?: string;
   notificationDocumentNumber?: string;
+  /** LOOP waste_shipment_doc_ref, unchanged. */
+  sourceDocRef: string;
   parties: DiwassParty[];
   handoffAt: string;
   receivedAt?: string;

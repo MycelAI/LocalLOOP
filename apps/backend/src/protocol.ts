@@ -15,3 +15,12 @@ export function registerLoopProtocolParsers(app: FastifyInstance) {
     app.getDefaultJsonParser('error', 'error'),
   );
 }
+
+/**
+ * Response-schema entry for a JSON-LD answer. The live OpenAPI document then
+ * shows application/ld+json; the handler must also call
+ * `reply.type(loopContentType)`, because the content type selects the serializer.
+ */
+export function jsonLdResponse(description: string, schema: Record<string, unknown>) {
+  return { description, content: { [loopContentType]: { schema } } };
+}

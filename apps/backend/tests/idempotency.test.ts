@@ -131,6 +131,35 @@ describe('REST idempotency (Idempotency-Key)', () => {
     expect(results.map((r) => (r.body as { key: string }).key).sort()).toEqual([...keys].sort());
   });
 
+  it.skipIf(!dbReady)('keeps neither the entity nor its side effects when the cached response cannot be stored', async () => {
+    const key = `idem-atomic-${suffix()}`;
+    createdKeys.push(key);
+    let sideEffects = 0;
+    const attempt = withIdempotency('test.route', key, { a: 1 }, async (client) => {
+      await client!.query(
+        "INSERT INTO loop_events (event_type, entity_type, entity_id, payload) VALUES ('test.atomic', 'material', $1, '{}')",
+        [key],
+      );
+      return { status: null as unknown as number, body: {}, afterCommit: () => { sideEffects += 1; } };
+    });
+    expect(await attempt.then(() => 'stored', () => 'failed')).toBe('failed');
+    const { rows } = await pool.query('SELECT 1 FROM loop_events WHERE entity_id = $1', [key]);
+    expect(rows).toHaveLength(0);
+    expect(sideEffects).toBe(0);
+  });
+
+  it.skipIf(!dbReady)('runs afterCommit once, not on a replay, and never returns it', async () => {
+    const key = `idem-after-${suffix()}`;
+    createdKeys.push(key);
+    let sideEffects = 0;
+    const handler = async () => ({ status: 201, body: { id: 'x' }, afterCommit: () => { sideEffects += 1; } });
+    expect(await withIdempotency('test.route', key, { a: 1 }, handler)).toEqual({ status: 201, body: { id: 'x' } });
+    expect(await withIdempotency('test.route', key, { a: 1 }, handler)).toEqual({ status: 201, body: { id: 'x' } });
+    expect(sideEffects).toBe(1);
+    await withIdempotency('test.route', undefined, { a: 1 }, handler);
+    expect(sideEffects).toBe(2);
+  });
+
   it('passes through directly (runs every time) when no key is supplied', async () => {
     let calls = 0;
     const handler = async () => {

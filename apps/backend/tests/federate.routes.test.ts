@@ -107,6 +107,22 @@ describe('POST /api/v1/federate/announce', () => {
   });
 });
 
+describe('federation event log', () => {
+  for (const [name, payload] of [['announce', announcementPayload], ['offer', offerPayload]] as const) {
+    it(`${name}: stores the event in the shape it broadcasts`, async () => {
+      const { app, deps, events } = buildApp();
+      let sent: Record<string, unknown> = {};
+      await registerFederateRoutes(app, { ...deps, broadcastLoopEvent: (event) => { sent = event as Record<string, unknown>; } });
+      const response = await app.inject({ method: 'POST', url: `/api/v1/federate/${name}`, headers: nodeHeaders(), payload });
+      expect(response.statusCode).toBe(202);
+      const { created_at, ...rest } = sent;
+      expect(typeof created_at).toBe('string');
+      expect(events[0].payload).toEqual(rest);
+      expect(rest).toMatchObject({ data: payload, source_node: 'munich.loop' });
+    });
+  }
+});
+
 describe('§9.2 empty header rejection (SPEC-COMPLIANCE §9.2)', () => {
   it('rejects empty X-Node-Signature on announce with §8.3 envelope', async () => {
     const { app, deps } = buildApp();
@@ -358,7 +374,7 @@ describe('POST /api/v1/federate/offer', () => {
     });
     expect(response.statusCode).toBe(202);
     expect(events[0].event_type).toBe('federation.offer_received');
-    expect((events[0].payload as { from: string }).from).toBe('vienna.loop');
+    expect((events[0].payload as { data: { from: string } }).data.from).toBe('vienna.loop');
   });
 
   it('returns NOT_FOUND for offers targeting materials not hosted here', async () => {

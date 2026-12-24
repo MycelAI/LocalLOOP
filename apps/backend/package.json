@@ -42,6 +42,7 @@
     "lint": "biome lint ."
   },
   "dependencies": {
+    "@fastify/ajv-compiler": "4.0.7",
     "@fastify/cors": "^11.3.1",
     "@fastify/helmet": "^13.2.0",
     "@fastify/rate-limit": "^11.2.1",

@@ -15,7 +15,7 @@ const buildId = (prefix: string) =>
 
 const buildMaterialId = (year: number) => {
   const unique = crypto.randomUUID().replace(/-/g, '').slice(0, 8).toUpperCase();
-  return `DE-MUC-${year}-PLASTIC-${unique}`;
+  return `MAT-DE-MUC-${year}-PLASTIC-${unique}`;
 };
 
 const postJson = async (url: string, payload: unknown) => {
@@ -40,10 +40,18 @@ const relayEvent = async (
   sourceNode: string,
 ) => postJson(`${baseUrl}/api/v1/relay`, { ...event, source_node: sourceNode });
 
+/** POST /api/v1/relay always needs a key, whatever API_KEY_ENABLED says. */
+export function requireFederationApiKey() {
+  if (!config.auth.apiKey) {
+    throw new Error('lab:federation needs API_KEY to be set (the relay route always requires it)');
+  }
+}
+
 export async function runFederationSimulation(
   nodeAUrl = process.env.LOOP_NODE_A_URL ?? `http://localhost:${config.port}`,
   nodeBUrl = process.env.LOOP_NODE_B_URL ?? 'http://localhost:8089',
 ) {
+  requireFederationApiKey();
   const timeline: TimelineEvent[] = [];
   const now = new Date();
 

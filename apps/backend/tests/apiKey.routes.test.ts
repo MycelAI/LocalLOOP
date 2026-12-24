@@ -219,6 +219,7 @@ const buildLoopApp = async () => {
     createLoopTransfer: async () => ({ id: 'transfer', created_at: now, event: {} }),
     insertLoopEvent: async () => ({ id: 1, created_at: now }),
     insertLoopEvidence: fakeInsertLoopEvidence,
+    assertMaterialStatusTransition: async () => undefined,
     withTransaction: fakeWithTransaction,
     listLoopEvents: async () => ([]),
     getLoopMaterial: async () => ({ id: materialPayload.id }),

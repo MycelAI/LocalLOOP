@@ -165,6 +165,7 @@ const buildApp = () => {
     createLoopTransfer: async (_p: { id: string }) => ({ id: _p.id, created_at: new Date().toISOString(), event: eventFor('transfer.created', 'transfer', _p.id, _p) }),
     insertLoopEvent: async () => ({ id: 1, created_at: new Date().toISOString() }),
     insertLoopEvidence: fakeInsertLoopEvidence,
+    assertMaterialStatusTransition: async () => undefined,
     withTransaction: fakeWithTransaction,
     listLoopEvents: async () => ([{ id: 1, event_type: 'material.created', entity_type: 'material', entity_id: materialPayload.id, payload: {}, created_at: new Date().toISOString() }]),
     getLoopMaterial: async (id: string) => (id === materialPayload.id ? { id } : undefined),
@@ -372,6 +373,83 @@ describe('loop routes', () => {
 
     expect(response.statusCode).toBe(202);
     expect(calls.event?.event_type).toBe('material.created');
+  });
+
+  it('stores a relayed event in the shape it broadcasts', async () => {
+    const { app, deps } = buildApp();
+    const seen: { stored?: unknown; sent?: Record<string, unknown> } = {};
+    await registerLoopRoutes(app, {
+      ...deps,
+      insertLoopEvent: async (input) => { seen.stored = input.payload; return { id: 2, created_at: 'now' }; },
+      broadcastLoopEvent: (event) => { seen.sent = event as Record<string, unknown>; },
+    });
+    await app.inject({
+      method: 'POST',
+      url: '/api/v1/relay',
+      headers: apiKeyHeader,
+      payload: { event_type: 'material.created', entity_type: 'material', entity_id: materialPayload.id, payload: { source_node: 'inner' }, source_node: 'node-a' },
+    });
+    const { created_at, ...sent } = seen.sent!;
+    expect(created_at).toBe('now');
+    expect(seen.stored).toEqual(sent);
+    expect(sent).toMatchObject({ type: 'material.created', source_node: 'node-a', data: { source_node: 'inner' } });
+  });
+
+  it('answers 404 for a match on an unknown offer and a transfer on an unknown match', async () => {
+    const { app, deps } = buildApp();
+    await registerLoopRoutes(app, { ...deps, getLoopOffer: async () => undefined, getLoopMatch: async () => undefined });
+    const match = await app.inject({ method: 'POST', url: '/api/v1/match', payload: matchPayload });
+    expect(match.statusCode).toBe(404);
+    expect(match.json().error).toMatchObject({ code: 'NOT_FOUND', details: { searched_id: offerPayload.id } });
+    const transfer = await app.inject({ method: 'POST', url: '/api/v1/transfer', payload: transferPayload });
+    expect(transfer.statusCode).toBe(404);
+    expect(transfer.json().error).toMatchObject({ code: 'NOT_FOUND', details: { searched_id: matchPayload.id } });
+  });
+
+  it('checks both subject ids of a match and a transfer against the offer or match', async () => {
+    const { app, deps } = buildApp();
+    const both = { material_id: materialPayload.id, product_id: productPayload.id };
+    const materialOnly = { material_id: materialPayload.id, product_id: null };
+    let upstream: { material_id: string | null; product_id: string | null } = materialOnly;
+    await registerLoopRoutes(app, {
+      ...deps,
+      getLoopOffer: async (id: string) => ({ id, ...upstream, status: 'open' }),
+      getLoopMatch: async (id: string) => ({ id, ...upstream, offer_id: offerPayload.id, status: 'accepted' }),
+    });
+    const { material_id: _m, ...productMatch } = { ...matchPayload, product_id: productPayload.id };
+    const { material_id: _t, ...productTransfer } = { ...transferPayload, product_id: productPayload.id };
+    const post = async (url: string, payload: object) => (await app.inject({ method: 'POST', url, payload })).statusCode;
+
+    // An unrelated product alongside the right material.
+    expect(await post('/api/v1/match', { ...matchPayload, ...both })).toBe(400);
+    expect(await post('/api/v1/transfer', { ...transferPayload, ...both })).toBe(400);
+    // One of the two subjects the offer or match carries.
+    upstream = both;
+    expect(await post('/api/v1/match', productMatch)).toBe(201);
+    expect(await post('/api/v1/transfer', productTransfer)).toBe(201);
+  });
+
+  it('validates bodies as sent: no coercion', async () => {
+    const { app, deps } = buildApp();
+    await registerLoopRoutes(app, deps);
+    for (const quantity of [{ value: null, unit: 'kg' }, { value: '7', unit: 'kg' }, { value: [7], unit: ['kg'] }]) {
+      const response = await app.inject({ method: 'POST', url: '/api/v1/material', payload: { ...materialPayload, quantity } });
+      expect(response.statusCode).toBe(400);
+    }
+  });
+
+  it('answers 409 when a withdrawn material would become available again, and writes nothing', async () => {
+    const { app, deps } = buildApp();
+    let writes = 0;
+    await registerLoopRoutes(app, {
+      ...deps,
+      assertMaterialStatusTransition: async () => { throw new LoopStateError('conflict', 'withdrawn is terminal'); },
+      insertLoopEvent: async () => { writes += 1; return { id: 1, created_at: '' }; },
+    });
+    const response = await app.inject({ method: 'POST', url: '/api/v1/material-status', payload: { ...materialStatusPayload, status: 'available' } });
+    expect(response.statusCode).toBe(409);
+    expect(response.json().error.code).toBe('CONFLICT');
+    expect(writes).toBe(0);
   });
 
   it('rejects unsupported relay event types', async () => {

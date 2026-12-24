@@ -28,6 +28,7 @@ const fullDeps = () => ({
   createLoopTransfer: async (p: { id: string }) => ({ id: p.id, created_at: new Date().toISOString(), event: {} }),
   insertLoopEvent: async () => ({ id: 1, created_at: new Date().toISOString() }),
   insertLoopEvidence: fakeInsertLoopEvidence,
+  assertMaterialStatusTransition: async () => undefined,
   withTransaction: fakeWithTransaction,
   listLoopEvents: async () => [],
   getLoopMaterial: async () => ({ id: 'material' }),

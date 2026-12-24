@@ -1,12 +1,12 @@
 // SPDX-FileCopyrightText: 2025-2026 Alphin Tom / Mycel UG (haftungsbeschränkt)
 // SPDX-License-Identifier: MIT
 
-import { setPublicShortCache } from '../httpCache';
+import { setNoStore, setPublicShortCache } from '../httpCache';
 import type { FastifyInstance } from 'fastify';
 import { config } from '../config';
 import { getLoopSignalConfig } from '../db/loop';
 import { sendSpecError, specErrorResponseSchema } from '../specErrors';
-import { loopContentType } from '../protocol';
+import { jsonLdResponse, loopContentType } from '../protocol';
 
 export const LOOP_V0_2_CONTEXT = 'https://loop.urbnia.com/projects/loop-protocol/contexts/loop-v0.2.0.jsonld';
 
@@ -37,18 +37,20 @@ export async function registerSignalsRoutes(app: FastifyInstance, deps: SignalsD
   app.get('/api/v1/signals', {
     schema: {
       response: {
-        200: signalConfigResponseSchema,
+        200: jsonLdResponse('Published LoopSignal configuration', signalConfigResponseSchema),
         404: specErrorResponseSchema,
       },
     },
   }, async (_request, reply) => {
-    setPublicShortCache(reply, 30);
+    // Only the successful answer may be cached, not a 404 or 500.
+    setNoStore(reply);
     const row = await deps.getLoopSignalConfig();
     if (!row) {
       sendSpecError(reply, 'NOT_FOUND', 'No LoopSignal configuration is published by this node');
       return;
     }
 
+    setPublicShortCache(reply, 30);
     reply.type(loopContentType).send({
       '@context': LOOP_V0_2_CONTEXT,
       '@type': 'LoopSignalConfig',

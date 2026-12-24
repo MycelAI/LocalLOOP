@@ -61,6 +61,7 @@ const buildLoopApp = () => {
     createLoopTransfer: async () => ({ ...record, event: { type: 'transfer.created', entity: 'transfer', entity_id: 'x', data: {}, created_at: record.created_at } }),
     insertLoopEvent: async () => ({ id: 1, created_at: record.created_at }),
     insertLoopEvidence: fakeInsertLoopEvidence,
+    assertMaterialStatusTransition: async () => undefined,
     withTransaction: fakeWithTransaction,
     listLoopEvents: async () => [],
     getLoopMaterial: async () => undefined,

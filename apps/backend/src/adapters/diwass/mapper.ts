@@ -2,6 +2,7 @@
 // SPDX-License-Identifier: MIT
 
 import {
+  DIWASS_ATTACHMENT_MIME_TYPES,
   DIWASS_MAX_ATTACHMENT_BYTES,
   type DiwassAttachment,
   type DiwassAttachmentMimeType,
@@ -108,6 +109,7 @@ export function transferToDiwassMovementDocument(transfer: LoopTransferForDiwass
 
   return {
     documentType: 'movement_document',
+    sourceDocRef: transfer.waste_shipment_doc_ref,
     parties,
     handoffAt: transfer.handoff_at,
     receivedAt: transfer.received_at,
@@ -128,6 +130,9 @@ export function diwassDocumentReferenceToDocRef(nodeBaseUrl: string, reference: 
 /** Art. 13: attachments must be PDF or JPEG and no larger than 32MB. */
 export function validateDiwassAttachment(attachment: DiwassAttachment): string[] {
   const failures: string[] = [];
+  if (!(DIWASS_ATTACHMENT_MIME_TYPES as readonly string[]).includes(attachment.mimeType)) {
+    failures.push(`attachment "${attachment.reference}" has type ${attachment.mimeType}; Art. 13 allows only PDF or JPEG.`);
+  }
   if (attachment.sizeBytes > DIWASS_MAX_ATTACHMENT_BYTES) {
     failures.push(`attachment "${attachment.reference}" is ${attachment.sizeBytes} bytes, over the ${DIWASS_MAX_ATTACHMENT_BYTES}-byte (32MB) Art. 13 cap.`);
   }

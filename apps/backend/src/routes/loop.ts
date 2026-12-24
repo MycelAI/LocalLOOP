@@ -30,6 +30,7 @@ import {
   searchLoopMaterials,
   searchLoopProducts,
   searchLoopMaterialsProtocol,
+  assertMaterialStatusTransition,
   LoopStateError,
   type LoopMaterialPayload,
   type LoopProductPayload,
@@ -45,11 +46,12 @@ import { broadcastLoopEvent, registerLoopStream } from '../realtime/loopStream';
 import { incrementMetric } from '../metrics';
 import { loopSchemaIds } from '../schemas/loopSchemas';
 import { requireApiKey } from '../security/apiKey';
-import { loopContentType } from '../protocol';
-import { CoreDpError, sendCoreDpError, toCoreDpError } from '../errors';
+import { jsonLdResponse, loopContentType } from '../protocol';
+import { CoreDpError, isDataException, sendCoreDpError, toCoreDpError } from '../errors';
 import { sendSpecError, specErrorResponseSchema } from '../specErrors';
-import { withIdempotency } from '../idempotency';
+import { idempotencyHeaderSchema, withIdempotency } from '../idempotency';
 import { withTransaction } from '../db/pool';
+import { useStrictBodyValidation } from '../strictBody';
 
 // The material and product creates answer with the registered document.
 const registeredDocumentSchema = { type: 'object', additionalProperties: true };
@@ -67,6 +69,10 @@ const createResponseSchema = {
 // sendStateError) or the Core-DP error body (Idempotency-Key conflicts via
 // withIdempotency), so that status cannot use a strict single-envelope schema.
 const mixedWriteErrorResponseSchema = { type: 'object', additionalProperties: true };
+
+// Routes that call requireApiKey answer 401 without a valid key and 503 when
+// none is configured.
+const apiKeyErrorResponses = { 401: specErrorResponseSchema, 503: specErrorResponseSchema };
 
 const relayBodySchema = {
   type: 'object',
@@ -152,6 +158,7 @@ type LoopDeps = {
   createLoopTransfer: typeof createLoopTransfer;
   insertLoopEvent: typeof insertLoopEvent;
   insertLoopEvidence: typeof insertLoopEvidence;
+  assertMaterialStatusTransition: typeof assertMaterialStatusTransition;
   withTransaction: typeof withTransaction;
   listLoopEvents: typeof listLoopEvents;
   getLoopMaterial: typeof getLoopMaterial;
@@ -182,6 +189,7 @@ const defaultDeps: LoopDeps = {
   createLoopTransfer,
   insertLoopEvent,
   insertLoopEvidence,
+  assertMaterialStatusTransition,
   withTransaction,
   listLoopEvents,
   getLoopMaterial,
@@ -237,6 +245,13 @@ function sendStateError(error: unknown, reply: FastifyReply) {
   return false;
 }
 
+type SubjectIds = { material_id?: string | null; product_id?: string | null };
+
+/** True when the payload names a material or product its offer or match does not carry. */
+function hasForeignSubject(payload: SubjectIds, upstream: SubjectIds) {
+  return (['material_id', 'product_id'] as const).some((key) => payload[key] && payload[key] !== upstream[key]);
+}
+
 function isAllowedRelayEvent(entityType: string, eventType: string) {
   if (!Object.hasOwn(allowedRelayEvents, entityType)) {
     return false;
@@ -247,6 +262,7 @@ function isAllowedRelayEvent(entityType: string, eventType: string) {
 
 export async function registerLoopRoutes(app: FastifyInstance, deps: LoopDeps = defaultDeps) {
   app.addHook('onRequest', async (_req, reply) => { setNoStore(reply); });
+  useStrictBodyValidation(app);
 
   app.post('/api/v1/material', {
     config: { rateLimit: writeRateLimit },
@@ -254,7 +270,13 @@ export async function registerLoopRoutes(app: FastifyInstance, deps: LoopDeps = 
       consumes: ['application/json', loopContentType],
       security: apiKeySecurity,
       body: { $ref: `${loopSchemaIds.material}#` },
-      response: { 201: registeredDocumentSchema, 400: specErrorResponseSchema, 409: mixedWriteErrorResponseSchema },
+      headers: idempotencyHeaderSchema,
+      response: {
+        201: jsonLdResponse('The registered MaterialDNA document', registeredDocumentSchema),
+        400: specErrorResponseSchema,
+        409: mixedWriteErrorResponseSchema,
+        ...apiKeyErrorResponses,
+      },
     },
   }, async (request, reply) => {
     if (!requireApiKey(request, reply)) {
@@ -267,11 +289,16 @@ export async function registerLoopRoutes(app: FastifyInstance, deps: LoopDeps = 
     try {
       outcome = await withIdempotency('material.create', idempotencyKey, payload, async (client) => {
         const created = await deps.createLoopMaterial(payload, client);
-        deps.broadcastLoopEvent(created.event);
-        incrementMetric('loop_material_created');
-        incrementMetric('loop_event_emitted');
-        request.log.info({ materialId: created.id }, 'Loop material created');
-        return { status: 201, body: { ...payload, status: 'registered', created_at: created.created_at } };
+        return {
+          status: 201,
+          body: { ...payload, status: 'registered', created_at: created.created_at },
+          afterCommit: () => {
+            deps.broadcastLoopEvent(created.event);
+            incrementMetric('loop_material_created');
+            incrementMetric('loop_event_emitted');
+            request.log.info({ materialId: created.id }, 'Loop material created');
+          },
+        };
       }) as { status: 201; body: Record<string, unknown> };
     } catch (error) {
       if (error instanceof CoreDpError) {
@@ -296,7 +323,13 @@ export async function registerLoopRoutes(app: FastifyInstance, deps: LoopDeps = 
       consumes: ['application/json', loopContentType],
       security: apiKeySecurity,
       body: { $ref: `${loopSchemaIds.product}#` },
-      response: { 201: registeredDocumentSchema, 400: specErrorResponseSchema, 409: mixedWriteErrorResponseSchema },
+      headers: idempotencyHeaderSchema,
+      response: {
+        201: jsonLdResponse('The registered ProductDNA document', registeredDocumentSchema),
+        400: specErrorResponseSchema,
+        409: mixedWriteErrorResponseSchema,
+        ...apiKeyErrorResponses,
+      },
     },
   }, async (request, reply) => {
     if (!requireApiKey(request, reply)) {
@@ -309,11 +342,16 @@ export async function registerLoopRoutes(app: FastifyInstance, deps: LoopDeps = 
     try {
       outcome = await withIdempotency('product.create', idempotencyKey, payload, async (client) => {
         const created = await deps.createLoopProduct(payload, client);
-        deps.broadcastLoopEvent(created.event);
-        incrementMetric('loop_product_created');
-        incrementMetric('loop_event_emitted');
-        request.log.info({ productId: created.id }, 'Loop product created');
-        return { status: 201, body: { ...payload, status: 'registered', created_at: created.created_at } };
+        return {
+          status: 201,
+          body: { ...payload, status: 'registered', created_at: created.created_at },
+          afterCommit: () => {
+            deps.broadcastLoopEvent(created.event);
+            incrementMetric('loop_product_created');
+            incrementMetric('loop_event_emitted');
+            request.log.info({ productId: created.id }, 'Loop product created');
+          },
+        };
       }) as { status: 201; body: Record<string, unknown> };
     } catch (error) {
       if (error instanceof CoreDpError) {
@@ -338,7 +376,13 @@ export async function registerLoopRoutes(app: FastifyInstance, deps: LoopDeps = 
       consumes: ['application/json', loopContentType],
       security: apiKeySecurity,
       body: { $ref: `${loopSchemaIds.offer}#` },
-      response: { 201: createResponseSchema, 400: specErrorResponseSchema, 409: mixedWriteErrorResponseSchema },
+      headers: idempotencyHeaderSchema,
+      response: {
+        201: createResponseSchema,
+        400: specErrorResponseSchema,
+        409: mixedWriteErrorResponseSchema,
+        ...apiKeyErrorResponses,
+      },
     },
   }, async (request, reply) => {
     if (!requireApiKey(request, reply)) {
@@ -366,11 +410,16 @@ export async function registerLoopRoutes(app: FastifyInstance, deps: LoopDeps = 
     try {
       outcome = await withIdempotency('offer.create', idempotencyKey, payload, async (client) => {
         const created = await deps.createLoopOffer(payload, client);
-        deps.broadcastLoopEvent(created.event);
-        incrementMetric('loop_offer_created');
-        incrementMetric('loop_event_emitted');
-        request.log.info({ offerId: created.id, materialId: payload.material_id, productId: payload.product_id }, 'Loop offer created');
-        return { status: 201, body: { id: created.id, created_at: created.created_at } };
+        return {
+          status: 201,
+          body: { id: created.id, created_at: created.created_at },
+          afterCommit: () => {
+            deps.broadcastLoopEvent(created.event);
+            incrementMetric('loop_offer_created');
+            incrementMetric('loop_event_emitted');
+            request.log.info({ offerId: created.id, materialId: payload.material_id, productId: payload.product_id }, 'Loop offer created');
+          },
+        };
       }) as { status: 201; body: { id: string; created_at: string } };
     } catch (error) {
       if (error instanceof CoreDpError) {
@@ -395,7 +444,14 @@ export async function registerLoopRoutes(app: FastifyInstance, deps: LoopDeps = 
       consumes: ['application/json', loopContentType],
       security: apiKeySecurity,
       body: { $ref: `${loopSchemaIds.match}#` },
-      response: { 201: createResponseSchema, 400: specErrorResponseSchema, 409: mixedWriteErrorResponseSchema },
+      headers: idempotencyHeaderSchema,
+      response: {
+        201: createResponseSchema,
+        400: specErrorResponseSchema,
+        404: specErrorResponseSchema,
+        409: mixedWriteErrorResponseSchema,
+        ...apiKeyErrorResponses,
+      },
     },
   }, async (request, reply) => {
     if (!requireApiKey(request, reply)) {
@@ -419,12 +475,10 @@ export async function registerLoopRoutes(app: FastifyInstance, deps: LoopDeps = 
     }
     const offer = await deps.getLoopOffer(payload.offer_id);
     if (!offer) {
-      sendSpecError(reply, 'INVALID_REQUEST', 'Unknown offer_id');
+      sendSpecError(reply, 'NOT_FOUND', 'Unknown offer_id', { searched_id: payload.offer_id });
       return;
     }
-    const subjectId = payload.material_id || payload.product_id;
-    const offerSubjectId = offer.material_id || offer.product_id;
-    if (subjectId && offerSubjectId && offerSubjectId !== subjectId) {
+    if (hasForeignSubject(payload, offer)) {
       sendSpecError(reply, 'INVALID_REQUEST', 'Offer does not belong to the given material/product');
       return;
     }
@@ -434,11 +488,16 @@ export async function registerLoopRoutes(app: FastifyInstance, deps: LoopDeps = 
     try {
       outcome = await withIdempotency('match.create', idempotencyKey, payload, async (client) => {
         const created = await deps.createLoopMatch(payload, client);
-        deps.broadcastLoopEvent(created.event);
-        incrementMetric('loop_match_created');
-        incrementMetric('loop_event_emitted');
-        request.log.info({ matchId: created.id, offerId: payload.offer_id }, 'Loop match created');
-        return { status: 201, body: { id: created.id, created_at: created.created_at } };
+        return {
+          status: 201,
+          body: { id: created.id, created_at: created.created_at },
+          afterCommit: () => {
+            deps.broadcastLoopEvent(created.event);
+            incrementMetric('loop_match_created');
+            incrementMetric('loop_event_emitted');
+            request.log.info({ matchId: created.id, offerId: payload.offer_id }, 'Loop match created');
+          },
+        };
       }) as { status: 201; body: { id: string; created_at: string } };
     } catch (error) {
       if (error instanceof CoreDpError) {
@@ -463,7 +522,14 @@ export async function registerLoopRoutes(app: FastifyInstance, deps: LoopDeps = 
       consumes: ['application/json', loopContentType],
       security: apiKeySecurity,
       body: { $ref: `${loopSchemaIds.transfer}#` },
-      response: { 201: createResponseSchema, 400: specErrorResponseSchema, 409: mixedWriteErrorResponseSchema },
+      headers: idempotencyHeaderSchema,
+      response: {
+        201: createResponseSchema,
+        400: specErrorResponseSchema,
+        404: specErrorResponseSchema,
+        409: mixedWriteErrorResponseSchema,
+        ...apiKeyErrorResponses,
+      },
     },
   }, async (request, reply) => {
     if (!requireApiKey(request, reply)) {
@@ -487,12 +553,10 @@ export async function registerLoopRoutes(app: FastifyInstance, deps: LoopDeps = 
     }
     const match = await deps.getLoopMatch(payload.match_id);
     if (!match) {
-      sendSpecError(reply, 'INVALID_REQUEST', 'Unknown match_id');
+      sendSpecError(reply, 'NOT_FOUND', 'Unknown match_id', { searched_id: payload.match_id });
       return;
     }
-    const subjectId = payload.material_id || payload.product_id;
-    const matchSubjectId = match.material_id || match.product_id;
-    if (subjectId && matchSubjectId && matchSubjectId !== subjectId) {
+    if (hasForeignSubject(payload, match)) {
       sendSpecError(reply, 'INVALID_REQUEST', 'Match does not belong to the given material/product');
       return;
     }
@@ -502,11 +566,16 @@ export async function registerLoopRoutes(app: FastifyInstance, deps: LoopDeps = 
     try {
       outcome = await withIdempotency('transfer.create', idempotencyKey, payload, async (client) => {
         const created = await deps.createLoopTransfer(payload, client);
-        deps.broadcastLoopEvent(created.event);
-        incrementMetric('loop_transfer_created');
-        incrementMetric('loop_event_emitted');
-        request.log.info({ transferId: created.id, matchId: payload.match_id }, 'Loop transfer created');
-        return { status: 201, body: { id: created.id, created_at: created.created_at } };
+        return {
+          status: 201,
+          body: { id: created.id, created_at: created.created_at },
+          afterCommit: () => {
+            deps.broadcastLoopEvent(created.event);
+            incrementMetric('loop_transfer_created');
+            incrementMetric('loop_event_emitted');
+            request.log.info({ transferId: created.id, matchId: payload.match_id }, 'Loop transfer created');
+          },
+        };
       }) as { status: 201; body: { id: string; created_at: string } };
     } catch (error) {
       if (error instanceof CoreDpError) {
@@ -531,7 +600,13 @@ export async function registerLoopRoutes(app: FastifyInstance, deps: LoopDeps = 
       consumes: ['application/json', loopContentType],
       security: apiKeySecurity,
       body: { $ref: `${loopSchemaIds.materialStatus}#` },
-      response: { 201: createResponseSchema, 400: specErrorResponseSchema, 409: mixedWriteErrorResponseSchema },
+      headers: idempotencyHeaderSchema,
+      response: {
+        201: createResponseSchema,
+        400: specErrorResponseSchema,
+        409: mixedWriteErrorResponseSchema,
+        ...apiKeyErrorResponses,
+      },
     },
   }, async (request, reply) => {
     if (!requireApiKey(request, reply)) {
@@ -559,11 +634,11 @@ export async function registerLoopRoutes(app: FastifyInstance, deps: LoopDeps = 
     let outcome: { status: 201; body: { id: string; created_at: string } };
     try {
       outcome = await withIdempotency('material.status_update', idempotencyKey, payload, async (lockClient) => {
-        // The event and its evidence row commit together, on the connection
-        // that holds the idempotency lock when there is one: two autocommit
-        // writes on other pool connections could leave an event without
-        // evidence, and needed a second connection per keyed request.
+        // The status check, the event and its evidence row commit together, in
+        // the idempotency transaction when there is one: separate writes could
+        // leave an event without evidence.
         const created = await deps.withTransaction(async (client) => {
+          await deps.assertMaterialStatusTransition(payload.material_id, payload.status, client);
           const event = await deps.insertLoopEvent({
             event_type: eventPayload.type,
             entity_type: eventPayload.entity,
@@ -578,14 +653,16 @@ export async function registerLoopRoutes(app: FastifyInstance, deps: LoopDeps = 
           return event;
         }, lockClient);
 
-        deps.broadcastLoopEvent({
-          ...eventPayload,
-          created_at: created.created_at,
-        });
-        incrementMetric('loop_material_status_updated');
-        incrementMetric('loop_event_emitted');
-        request.log.info({ materialId: payload.material_id, status: payload.status }, 'Loop material status updated');
-        return { status: 201, body: { id: payload.id, created_at: created.created_at } };
+        return {
+          status: 201,
+          body: { id: payload.id, created_at: created.created_at },
+          afterCommit: () => {
+            deps.broadcastLoopEvent({ ...eventPayload, created_at: created.created_at });
+            incrementMetric('loop_material_status_updated');
+            incrementMetric('loop_event_emitted');
+            request.log.info({ materialId: payload.material_id, status: payload.status }, 'Loop material status updated');
+          },
+        };
       }) as { status: 201; body: { id: string; created_at: string } };
     } catch (error) {
       if (error instanceof CoreDpError) {
@@ -622,27 +699,32 @@ export async function registerLoopRoutes(app: FastifyInstance, deps: LoopDeps = 
     return { results };
   });
 
-  app.get('/api/v1/stream', async (request, reply) => {
+  // HEAD would run the handler too and hold a stream slot without ending.
+  app.get('/api/v1/stream', { exposeHeadRoute: false }, async (request, reply) => {
     registerLoopStream(request, reply);
   });
 
   // `limit` below 1 is rejected here (400); values above the cap are clamped by
   // the db helpers (clampListLimit) rather than rejected, so lab clients that
   // ask for "everything" keep working.
-  const listQuerySchema = {
+  const limitParam = { type: 'integer', minimum: 1 };
+  const categoryListQuery = { type: 'object', properties: { limit: limitParam, category: { type: 'string' } } };
+  const offerListQuery = {
     type: 'object',
-    properties: {
-      limit: { type: 'integer', minimum: 1 },
-      category: { type: 'string' },
-      status: { type: 'string' },
-    },
+    properties: { limit: limitParam, status: { type: 'string', enum: ['open', 'reserved', 'withdrawn'] } },
   };
+  const limitListQuery = { type: 'object', properties: { limit: limitParam } };
 
   const entityResponseSchema = { type: 'object', additionalProperties: true };
   const entityListResponseSchema = { type: 'array', items: { type: 'object', additionalProperties: true } };
 
   app.get('/api/v1/material/:id', {
-    schema: { response: { 200: entityResponseSchema, 404: specErrorResponseSchema } },
+    schema: {
+      response: {
+        200: jsonLdResponse('The registered MaterialDNA document', entityResponseSchema),
+        404: specErrorResponseSchema,
+      },
+    },
   }, async (request, reply) => {
     const { id } = request.params as { id: string };
     const row = await deps.getLoopMaterialById(id);
@@ -654,14 +736,19 @@ export async function registerLoopRoutes(app: FastifyInstance, deps: LoopDeps = 
   });
 
   app.get('/api/v1/material', {
-    schema: { querystring: listQuerySchema, response: { 200: entityListResponseSchema } },
+    schema: { querystring: categoryListQuery, response: { 200: entityListResponseSchema } },
   }, async (request) => {
     const q = request.query as { limit?: number; category?: string };
     return deps.listLoopMaterials({ limit: q.limit, category: q.category });
   });
 
   app.get('/api/v1/product/:id', {
-    schema: { response: { 200: entityResponseSchema, 404: specErrorResponseSchema } },
+    schema: {
+      response: {
+        200: jsonLdResponse('The registered ProductDNA document', entityResponseSchema),
+        404: specErrorResponseSchema,
+      },
+    },
   }, async (request, reply) => {
     const { id } = request.params as { id: string };
     const row = await deps.getLoopProductById(id);
@@ -673,7 +760,7 @@ export async function registerLoopRoutes(app: FastifyInstance, deps: LoopDeps = 
   });
 
   app.get('/api/v1/product', {
-    schema: { querystring: listQuerySchema, response: { 200: entityListResponseSchema } },
+    schema: { querystring: categoryListQuery, response: { 200: entityListResponseSchema } },
   }, async (request) => {
     const q = request.query as { limit?: number; category?: string };
     return deps.listLoopProducts({ limit: q.limit, category: q.category });
@@ -689,7 +776,7 @@ export async function registerLoopRoutes(app: FastifyInstance, deps: LoopDeps = 
   });
 
   app.get('/api/v1/offer', {
-    schema: { querystring: listQuerySchema, response: { 200: entityListResponseSchema } },
+    schema: { querystring: offerListQuery, response: { 200: entityListResponseSchema } },
   }, async (request) => {
     const q = request.query as { limit?: number; status?: string };
     return deps.listLoopOffers({ limit: q.limit, status: q.status });
@@ -705,7 +792,7 @@ export async function registerLoopRoutes(app: FastifyInstance, deps: LoopDeps = 
   });
 
   app.get('/api/v1/match', {
-    schema: { querystring: listQuerySchema, response: { 200: entityListResponseSchema } },
+    schema: { querystring: limitListQuery, response: { 200: entityListResponseSchema } },
   }, async (request) => {
     const q = request.query as { limit?: number };
     return deps.listLoopMatches({ limit: q.limit });
@@ -721,7 +808,7 @@ export async function registerLoopRoutes(app: FastifyInstance, deps: LoopDeps = 
   });
 
   app.get('/api/v1/transfer', {
-    schema: { querystring: listQuerySchema, response: { 200: entityListResponseSchema } },
+    schema: { querystring: limitListQuery, response: { 200: entityListResponseSchema } },
   }, async (request) => {
     const q = request.query as { limit?: number };
     return deps.listLoopTransfers({ limit: q.limit });
@@ -736,6 +823,7 @@ export async function registerLoopRoutes(app: FastifyInstance, deps: LoopDeps = 
       response: {
         202: relayResponseSchema,
         400: specErrorResponseSchema,
+        ...apiKeyErrorResponses,
       },
     },
   }, async (request, reply) => {
@@ -756,8 +844,12 @@ export async function registerLoopRoutes(app: FastifyInstance, deps: LoopDeps = 
       return;
     }
 
-    const eventPayload = {
-      ...payload.payload,
+    // Stored in the same shape as it is broadcast, like every local event.
+    const event = {
+      type: payload.event_type,
+      entity: payload.entity_type,
+      entity_id: payload.entity_id,
+      data: payload.payload,
       source_node: payload.source_node ?? 'remote',
       relayed_at: new Date().toISOString(),
     };
@@ -766,18 +858,10 @@ export async function registerLoopRoutes(app: FastifyInstance, deps: LoopDeps = 
       event_type: payload.event_type,
       entity_type: payload.entity_type,
       entity_id: payload.entity_id,
-      payload: eventPayload,
+      payload: event,
     });
 
-    deps.broadcastLoopEvent({
-      type: payload.event_type,
-      entity: payload.entity_type,
-      entity_id: payload.entity_id,
-      data: payload.payload,
-      source_node: payload.source_node ?? 'remote',
-      relayed_at: eventPayload.relayed_at,
-      created_at: created.created_at,
-    });
+    deps.broadcastLoopEvent({ ...event, created_at: created.created_at });
     incrementMetric('loop_event_relayed');
 
     reply.code(202).send({ status: 'accepted', id: created.id });
@@ -812,6 +896,7 @@ export async function registerLoopRoutes(app: FastifyInstance, deps: LoopDeps = 
     required: ['limit'],
     additionalProperties: false,
     properties: {
+      entity_type: { type: 'string', enum: ['material', 'product'] },
       scope: { type: 'string', enum: ['local', 'cross-node'] },
       filters: searchFiltersSchema,
       auth: {
@@ -830,6 +915,12 @@ export async function registerLoopRoutes(app: FastifyInstance, deps: LoopDeps = 
   };
 
   const searchResponseSchema = { type: 'object', additionalProperties: true };
+  // The 400 body is the §8.3 envelope or the Core-DP error, by contract.
+  const searchResponses = {
+    200: searchResponseSchema,
+    400: { type: 'object', additionalProperties: true },
+    ...apiKeyErrorResponses,
+  };
 
   // SPEC §8.1 protocol contract for POST /api/v1/material/search, as published
   // in protocol/openapi.json (MaterialSearchRequest -> {results, total,
@@ -837,12 +928,10 @@ export async function registerLoopRoutes(app: FastifyInstance, deps: LoopDeps = 
   // The two contracts are disjoint on `limit` (required by Core-DP, absent
   // from the protocol contract).
   //
-  // NOTE: a oneOf of the two contracts is NOT expressible here — Fastify's
-  // AJV runs with `removeAdditional: true`, which strips undeclared keys
-  // instead of failing additionalProperties:false, so a Core-DP body would
-  // match BOTH oneOf branches. Instead the union of properties is declared
-  // once, and the handler rejects mixed bodies explicitly.
-  const CORE_DP_SEARCH_KEYS = ['scope', 'filters', 'auth', 'strict_filtering', 'limit', 'cursor', 'consistency'] as const;
+  // The union of both contracts' properties is declared once, so an unknown
+  // key is a 400, and the handler rejects mixed bodies with a message that
+  // says why; a oneOf would only report that no branch matched.
+  const CORE_DP_SEARCH_KEYS = ['entity_type', 'scope', 'filters', 'auth', 'strict_filtering', 'limit', 'cursor', 'consistency'] as const;
   const PROTOCOL_SEARCH_KEYS = ['category', 'radius_km', 'min_quantity', 'max_loop_cost'] as const;
 
   const materialSearchBodySchema = {
@@ -900,6 +989,9 @@ export async function registerLoopRoutes(app: FastifyInstance, deps: LoopDeps = 
         (page - 1) * PROTOCOL_SEARCH_PAGE_SIZE,
       );
     } catch (error) {
+      if (isDataException(error)) {
+        throw error; // bad input: the root error handler answers 400
+      }
       request.log.error({ err: error }, 'Protocol material search failed');
       sendSpecError(reply, 'INTERNAL_ERROR', 'Material search failed');
       return;
@@ -913,6 +1005,7 @@ export async function registerLoopRoutes(app: FastifyInstance, deps: LoopDeps = 
   }
 
   type LoopSearchRequestBody = {
+    entity_type?: 'material' | 'product';
     scope?: 'local' | 'cross-node';
     filters?: LoopSearchFilters;
     auth?: { mode?: 'public-lab' | 'bearer' | 'node-signature'; subject_node?: string };
@@ -934,6 +1027,14 @@ export async function registerLoopRoutes(app: FastifyInstance, deps: LoopDeps = 
     reply: FastifyReply,
   ) {
     const body = request.body as LoopSearchRequestBody;
+
+    if (body.entity_type !== undefined && body.entity_type !== entityType) {
+      sendCoreDpError(
+        reply,
+        new CoreDpError('invalid_request', `entity_type '${body.entity_type}' does not match this route, which searches ${entityType} records.`),
+      );
+      return;
+    }
 
     if (body.scope === 'cross-node') {
       sendCoreDpError(
@@ -1000,7 +1101,7 @@ export async function registerLoopRoutes(app: FastifyInstance, deps: LoopDeps = 
         properties: { page: { type: 'integer', minimum: 1, maximum: 10000, default: 1 } },
       },
       body: materialSearchBodySchema,
-      response: { 200: searchResponseSchema },
+      response: searchResponses,
     },
   }, async (request, reply) => {
     const body = request.body as LoopSearchRequestBody & ProtocolMaterialSearchRequestBody;
@@ -1025,7 +1126,7 @@ export async function registerLoopRoutes(app: FastifyInstance, deps: LoopDeps = 
   });
 
   app.post('/api/v1/product/search', {
-    schema: { body: searchRequestSchema, response: { 200: searchResponseSchema } },
+    schema: { body: searchRequestSchema, response: searchResponses },
   }, async (request, reply) => {
     await handleLoopSearch('product', deps.searchLoopProducts, request, reply);
   });

@@ -5,6 +5,9 @@ import type { FastifyReply, FastifyRequest } from 'fastify';
 import { config } from '../config';
 import { sendSpecErrorForStatus } from '../specErrors';
 
+// A subscriber that stops reading is dropped once this much is queued for it.
+const MAX_BUFFERED_BYTES = 4 * 1024 * 1024;
+
 const clients = new Set<FastifyReply>();
 const heartbeatTimers = new Map<FastifyReply, ReturnType<typeof setInterval>>();
 // Open streams per client IP, so one address cannot take every slot.
@@ -35,13 +38,23 @@ function dropClient(reply: FastifyReply) {
  * the entity was already committed — so the dead subscriber is dropped instead.
  */
 function safeWrite(reply: FastifyReply, message: string) {
-  const raw = reply.raw as { destroyed?: boolean; writable?: boolean; write: (chunk: string) => unknown };
+  const raw = reply.raw as {
+    destroyed?: boolean;
+    writable?: boolean;
+    writableLength?: number;
+    write: (chunk: string) => unknown;
+    destroy?: () => unknown;
+  };
   if (raw.destroyed || raw.writable === false) {
     dropClient(reply);
     return;
   }
   try {
     raw.write(message);
+    if ((raw.writableLength ?? 0) > MAX_BUFFERED_BYTES) {
+      dropClient(reply);
+      raw.destroy?.();
+    }
   } catch {
     dropClient(reply);
   }
@@ -105,6 +118,18 @@ export function broadcastLoopEvent(payload: unknown) {
   const message = `data: ${JSON.stringify(payload)}\n\n`;
   for (const reply of Array.from(clients)) {
     safeWrite(reply, message);
+  }
+}
+
+/** End every open stream, so the HTTP server can close without waiting for them. */
+export function closeLoopStreams() {
+  for (const reply of Array.from(clients)) {
+    dropClient(reply);
+    try {
+      reply.raw.end();
+    } catch {
+      // The socket is already gone.
+    }
   }
 }
 

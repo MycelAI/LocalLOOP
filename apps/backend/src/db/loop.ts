@@ -282,22 +282,75 @@ export async function createLoopProduct(payload: LoopProductPayload, db?: PoolCl
   }, db);
 }
 
+/** Quantity units with a common base: [dimension, factor to that dimension's base unit]. */
+const UNIT_BASE: Record<string, readonly [dimension: string, factor: number]> = {
+  g: ['mass', 0.001],
+  kg: ['mass', 1],
+  t: ['mass', 1000],
+  ml: ['volume', 0.001],
+  l: ['volume', 1],
+  m3: ['volume', 1000],
+  piece: ['piece', 1],
+  bundle: ['bundle', 1],
+};
+
+/**
+ * SPEC §3.6.1: an offer must not exceed the available quantity of the material
+ * or product it references, i.e. the subject's quantity less its reserved
+ * offers and its open offers that are still valid. Quantities are compared in
+ * the dimension's base unit. The subject row is locked, so concurrent offers
+ * for it are checked one after the other.
+ */
+async function assertOfferWithinSubject(payload: LoopOfferPayload, client: PoolClient) {
+  const subjects = [
+    { kind: 'material', table: 'loop_materials', column: 'material_id', id: payload.material_id },
+    { kind: 'product', table: 'loop_products', column: 'product_id', id: payload.product_id },
+  ] as const;
+
+  for (const { kind, table, column, id } of subjects) {
+    if (!id) continue;
+    const { rows } = await client.query(
+      `SELECT quantity_value, quantity_unit FROM ${table} WHERE id = $1 FOR UPDATE`,
+      [id],
+    );
+    const subject = rows[0] as { quantity_value: string; quantity_unit: string } | undefined;
+    if (!subject) continue; // the insert's foreign key rejects it
+
+    const offerUnit = UNIT_BASE[payload.quantity.unit];
+    const subjectUnit = UNIT_BASE[subject.quantity_unit];
+    if (!offerUnit || !subjectUnit || offerUnit[0] !== subjectUnit[0]) {
+      throw new LoopStateError('invalid_state', `Offer unit is not compatible with the ${kind} unit`);
+    }
+
+    const offered = Number(payload.quantity.value) * offerUnit[1];
+    // The tolerance absorbs floating-point error: 0.07 t is 70.00000000000001 kg.
+    const limit = Number(subject.quantity_value) * subjectUnit[1] * (1 + 1e-9);
+    if (offered > limit) {
+      throw new LoopStateError('invalid_state', `Offer quantity exceeds available ${kind} quantity`);
+    }
+    if (payload.status !== 'open' && payload.status !== 'reserved') continue;
+
+    const { rows: committed } = await client.query(
+      `SELECT quantity_unit, SUM(quantity_value) AS total
+       FROM loop_offers
+       WHERE ${column} = $1
+         AND (status = 'reserved' OR (status = 'open' AND available_until > NOW()))
+       GROUP BY quantity_unit`,
+      [id],
+    );
+    const committedBase = (committed as { quantity_unit: string; total: string }[]).reduce((sum, row) => {
+      const unit = UNIT_BASE[row.quantity_unit];
+      return unit && unit[0] === subjectUnit[0] ? sum + Number(row.total) * unit[1] : sum;
+    }, 0);
+    if (committedBase + offered > limit) {
+      throw new LoopStateError('invalid_state', `Open and reserved offers would exceed the available ${kind} quantity`);
+    }
+  }
+}
+
 export async function createLoopOffer(payload: LoopOfferPayload, db?: PoolClient): Promise<LoopCreateResult> {
   return withTransaction(async (client) => {
-    // Mass-balance sanity: an offer cannot promise more than its source material holds.
-    if (payload.material_id) {
-      const { rows } = await client.query(
-        'SELECT quantity_value FROM loop_materials WHERE id = $1',
-        [payload.material_id],
-      );
-      const material = rows[0] as { quantity_value: string | number } | undefined;
-      if (material && Number(payload.quantity.value) > Number(material.quantity_value)) {
-        throw new LoopStateError(
-          'invalid_state',
-          'Offer quantity exceeds available material quantity',
-        );
-      }
-    }
+    await assertOfferWithinSubject(payload, client);
     const created = await insertLoopOffer(payload, client);
     const event = buildLoopEvent('offer.created', 'offer', created.id, payload, created.created_at);
     await insertLoopEvent(
@@ -421,6 +474,32 @@ export async function createLoopTransfer(payload: LoopTransferPayload, db?: Pool
     );
     return { id: created.id, created_at: created.created_at, event };
   }, db);
+}
+
+/**
+ * SPEC §3.6: `withdrawn` is terminal for a material. Locks the material row so
+ * that concurrent updates are checked one after the other. Relayed events
+ * (`source_node` set) describe another node's record and do not count.
+ */
+export async function assertMaterialStatusTransition(
+  materialId: string,
+  nextStatus: string,
+  client: PoolClient,
+): Promise<void> {
+  await client.query('SELECT id FROM loop_materials WHERE id = $1 FOR UPDATE', [materialId]);
+  const { rows } = await client.query(
+    `SELECT payload->'data'->>'status' AS status
+     FROM loop_events
+     WHERE entity_type = 'material' AND entity_id = $1 AND event_type = 'material.status_updated'
+       AND payload ? 'data' AND NOT (payload ? 'source_node')
+     ORDER BY id DESC
+     LIMIT 1`,
+    [materialId],
+  );
+  const last = (rows[0] as { status: string | null } | undefined)?.status;
+  if (last === 'withdrawn' && nextStatus !== 'withdrawn') {
+    throw new LoopStateError('conflict', `Material ${materialId} is withdrawn (terminal) and cannot return to ${nextStatus}`);
+  }
 }
 
 /**

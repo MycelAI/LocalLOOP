@@ -16,6 +16,7 @@ export type MetricKey =
   | 'loop_match_created'
   | 'loop_transfer_created'
   | 'loop_transaction_created'
+  | 'loop_transaction_updated'
   | 'loop_event_emitted'
   | 'loop_event_relayed'
   | 'federation_handshake'
@@ -36,6 +37,7 @@ const ALL_METRIC_KEYS: MetricKey[] = [
   'loop_match_created',
   'loop_transfer_created',
   'loop_transaction_created',
+  'loop_transaction_updated',
   'loop_event_emitted',
   'loop_event_relayed',
   'federation_handshake',

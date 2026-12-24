@@ -26,30 +26,44 @@ export interface Queryable {
 
 /**
  * Run `fn` inside a single transaction.
- * Commits on success, rolls back on any throw. When `existing` is omitted a
- * client is checked out from the pool and always released afterwards; when a
- * caller already holds a client (e.g. `withIdempotency`, which keeps one for
- * its advisory lock) that client is reused so a single request never needs two
- * pool slots — with `DB_POOL_SIZE` concurrent keyed writes, holding one slot
- * per request while waiting for a second would exhaust the pool.
- * Mirrors the BEGIN/COMMIT/ROLLBACK pattern used by the migration runner.
+ * Commits on success, rolls back on any throw. With `existing`, the caller
+ * already has a transaction open on that client (e.g. `withIdempotency`) and
+ * owns its COMMIT or ROLLBACK, so `fn` just joins it. That also means a single
+ * request never needs two pool slots: with `DB_POOL_SIZE` concurrent keyed
+ * writes, holding one while waiting for a second would exhaust the pool.
  */
 export async function withTransaction<T>(
   fn: (client: PoolClient) => Promise<T>,
   existing?: PoolClient,
 ): Promise<T> {
-  const client = existing ?? await pool.connect();
+  if (existing) {
+    return fn(existing);
+  }
+
+  const client = await pool.connect();
+  let broken: Error | undefined;
   try {
     await client.query('BEGIN');
     const result = await fn(client);
     await client.query('COMMIT');
     return result;
   } catch (error) {
-    await client.query('ROLLBACK');
+    broken = await rollback(client);
     throw error;
   } finally {
-    if (!existing) {
-      client.release();
-    }
+    client.release(broken);
+  }
+}
+
+/**
+ * Roll back without masking the error that caused it. Returns the failure when
+ * the connection is unusable, so the caller can drop it from the pool.
+ */
+export async function rollback(client: PoolClient): Promise<Error | undefined> {
+  try {
+    await client.query('ROLLBACK');
+    return undefined;
+  } catch (error) {
+    return error as Error;
   }
 }

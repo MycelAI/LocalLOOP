@@ -31,12 +31,16 @@ export function decodeCursor<T = Record<string, string | number>>(cursor: string
   if (!cursor.startsWith('cur_')) {
     throw new CoreDpError('invalid_request', 'Invalid cursor: missing cur_ prefix');
   }
+  let payload: unknown;
   try {
-    const json = Buffer.from(cursor.slice('cur_'.length), 'base64url').toString('utf8');
-    return JSON.parse(json) as T;
+    payload = JSON.parse(Buffer.from(cursor.slice('cur_'.length), 'base64url').toString('utf8'));
   } catch {
+    payload = undefined;
+  }
+  if (payload === null || typeof payload !== 'object' || Array.isArray(payload)) {
     throw new CoreDpError('invalid_request', 'Invalid cursor: malformed cursor payload');
   }
+  return payload as T;
 }
 
 /** Escape a literal prefix for use in a LIKE pattern with ESCAPE '\'. */

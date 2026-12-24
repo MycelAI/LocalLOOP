@@ -9,6 +9,7 @@ import { registerLoopSchemas } from '../src/schemas/loopSchemas';
 import { registerTransactionRoutes } from '../src/routes/transactions';
 import { transactionIdentity } from '../src/db/loop';
 import { pool } from '../src/db/pool';
+import { getMetricsSnapshot } from '../src/metrics';
 
 const materialTransactionPayload = {
   '@context': 'https://loop.urbnia.com/projects/loop-protocol/contexts/loop-v0.2.0.jsonld',
@@ -114,6 +115,16 @@ describe('POST /api/v1/transaction', () => {
     const payload = response.json();
     expect(payload.transaction_id).toBe(settlementPayload.transaction_id);
     expect(payload.status).toBe('completed');
+  });
+
+  it('counts a Settlement as an update, not as a created transaction', async () => {
+    const { app, deps } = buildApp();
+    await registerTransactionRoutes(app, deps);
+    const before = getMetricsSnapshot().metrics;
+    await app.inject({ method: 'POST', url: '/api/v1/transaction', payload: settlementPayload });
+    const after = getMetricsSnapshot().metrics;
+    expect(after.loop_transaction_created).toBe(before.loop_transaction_created!);
+    expect(after.loop_transaction_updated).toBe(before.loop_transaction_updated! + 1);
   });
 
   it('rejects duplicates with the spec CONFLICT envelope', async () => {

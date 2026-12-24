@@ -10,25 +10,25 @@ end-to-end against the running lab node", not production readiness.
 
 ## Endpoint matrix
 
-Checked against loop-protocol **v0.5.1** (SPECIFICATION.md v0.2.0 baseline, `openapi.json` with 15 paths) on 2026-09-04; version tags in the Notes column record the backend release that first implemented or fixed a row.
+Checked against loop-protocol **v0.6.1** (SPECIFICATION.md v0.2.0 baseline, `openapi.json` with 15 paths) on 2026-12-24; version tags in the Notes column record the backend release that first implemented or fixed a row.
 
 | Spec endpoint | Requirement | Status | Notes |
 | --- | --- | --- | --- |
 | `POST /api/v1/material` | MUST (§8.1) | ✅ Implemented | Canonical material-dna schema validation; answers with the registered document plus `status` and `created_at` over `application/ld+json`, validated against the canonical schema in `tests/specResponses.test.ts` |
 | `GET /api/v1/material/{id}` | MUST (§8.1) | ✅ Implemented | Returns the stored canonical MaterialDNA document over `application/ld+json` (fixed v0.4.4: previously leaked the internal DB row); response validated against the canonical schema in `tests/specResponses.test.ts` |
-| `POST /api/v1/material/search` | MUST (§8.1) | ✅ Implemented | Dual contract: protocol shape `{category, radius_km, min_quantity, max_loop_cost}` → `{results, total, next?}` with a page size of 50 (`?page=N`) and additive Core-DP shape (`limit` + filters + cursor). `max_loop_cost` rejected with `400 INVALID_REQUEST` (LoopCost needs offer pricing; MaterialDNA carries none). `radius_km` measured from the node's published location (PostGIS). |
+| `POST /api/v1/material/search` | MUST (§8.1) | ✅ Implemented | Dual contract: protocol shape `{category, radius_km, min_quantity, max_loop_cost}` → `{results, total, next?}` with a page size of 50 (`?page=N`) and additive Core-DP shape (`limit` + filters + cursor). `max_loop_cost` rejected with `400 INVALID_REQUEST` (LoopCost needs offer pricing; MaterialDNA carries none). `radius_km` measured from the node's published location (PostGIS). `min_quantity` compares the numeric value only; units are not converted. |
 | `POST /api/v1/product` | MUST (§8.1, v0.2.0) | ✅ Implemented | Canonical product-dna schema validation; answers with the registered document plus `status` and `created_at` over `application/ld+json`, validated against the canonical schema in `tests/specResponses.test.ts` |
 | `GET /api/v1/product/{id}` | MUST (§8.1, v0.2.0) | ✅ Implemented | Returns the stored canonical ProductDNA document over `application/ld+json` (fixed v0.4.4); canonical-schema validated in `tests/specResponses.test.ts` |
-| `POST /api/v1/offer` | MUST (§8.1, §3.5 flow) | ✅ Implemented | Canonical offer schema; quantity bounded by the subject material (400 `INVALID_REQUEST`); `Idempotency-Key` honoured; duplicate id → 409 (v0.6.2: listed in §8.1/`openapi.json` since loop-protocol v0.5.1) |
-| `POST /api/v1/match` | MUST (§8.1, §3.5 flow) | ✅ Implemented | Canonical match schema; offer must be `open` and is moved to `reserved`; an already-reserved offer → 409 `CONFLICT`, withdrawn → 400; `Idempotency-Key` honoured |
-| `POST /api/v1/transfer` | MUST (§8.1, §3.5 flow) | ✅ Implemented | Canonical transfer schema; match must be `accepted`; a match that already has a non-cancelled transfer → 409 `CONFLICT` (v0.6.1 briefly answered 400; fixed v0.6.2); `Idempotency-Key` honoured |
+| `POST /api/v1/offer` | MUST (§8.1, §3.5 flow) | ✅ Implemented | Canonical offer schema; quantity bounded by the available quantity of the subject material or product (400 `INVALID_REQUEST`); `Idempotency-Key` honoured; duplicate id → 409 (v0.6.2: listed in §8.1/`openapi.json` since loop-protocol v0.5.1) |
+| `POST /api/v1/match` | MUST (§8.1, §3.5 flow) | ✅ Implemented | Canonical match schema; offer must be `open` and is moved to `reserved`; an unknown offer → 404 `NOT_FOUND`, an already-reserved one → 409 `CONFLICT`, withdrawn → 400; `Idempotency-Key` honoured |
+| `POST /api/v1/transfer` | MUST (§8.1, §3.5 flow) | ✅ Implemented | Canonical transfer schema; match must exist (404 `NOT_FOUND`) and be `accepted`; a match that already has a non-cancelled transfer → 409 `CONFLICT` (v0.6.1 briefly answered 400; fixed v0.6.2); `Idempotency-Key` honoured |
 | `POST /api/v1/product/search` | Core-DP (openapi tag) | ✅ Implemented | Additive lab profile endpoint |
-| `GET /api/v1/node/info` | MUST (§8.1) | ✅ Implemented | Validates against canonical node-info schema (location, capability enum enforced via config warning) |
+| `GET /api/v1/node/info` | MUST (§8.1) | ✅ Implemented | Validates against canonical node-info schema over `application/ld+json` (location, capability enum enforced via config warning); `version` is the LOOP version |
 | `GET /api/v1/signals` | MUST (§8.1) | ✅ Implemented (v0.4.0) | LoopSignalConfig from `loop_signal_config` table; seeded per §6.1 example |
 | `POST /api/v1/transaction` | MUST (§8.1) | ✅ Implemented (v0.4.0) | Canonical transaction schema (oneOf MaterialTransaction / Settlement / TransactionStatus); responds TransactionStatus with resolvable `settlement_url`; §3.6 status values enforced by DB CHECK; Settlement / TransactionStatus update the existing transaction (404 if unknown, 409 when leaving a terminal state or settling a terminal one; v0.11.1); Idempotency-Key conflicts answered with the Core-DP `conflict` body (fixed v0.4.3) |
 | `POST /api/v1/federate/announce` | MUST (§8.2) | ✅ Implemented (v0.4.0) | §9.2 headers enforced (see below) |
 | `POST /api/v1/federate/offer` | MUST (§8.2) | ✅ Implemented (v0.4.0) | §9.2 headers enforced; material must be hosted locally; expired offers rejected |
-| `POST /api/v1/material-status` | Optional (lab ext) | ✅ Implemented | Lab-only extension, excluded from protocol openapi.json |
+| `POST /api/v1/material-status` | Optional (lab ext) | ✅ Implemented | Lab-only extension, excluded from protocol openapi.json; `withdrawn` is terminal (409) |
 | `GET /api/v1/transaction/{id}` | MUST (§8.1) | ✅ Implemented (v0.4.0) | Makes `settlement_url` resolvable; in §8.1 and `openapi.json` since loop-protocol 0.6.1 |
 
 ## §9.2 node-to-node headers
@@ -60,7 +60,7 @@ presence and timestamp behavior, not production-grade node authentication.
 
 **Locked lab-scenario note (2026-08-14):** the locked scenario used for
 city-outreach conversations
-(`loop-protocol/docs/governance/pilot-readiness/PILOT-USE-CASE.md`, municipal
+(`protocol/docs/governance/pilot-readiness/PILOT-USE-CASE.md`, municipal
 reuse-depot flow — a lab demo, not a public pilot or deployment) runs against a
 single lab node and does not use `/api/v1/federate/*` at all — confirmed by
 direct read of `scripts/simulate-lab.ts`'s municipal-reuse block, which posts
@@ -87,11 +87,13 @@ LoopCoin wallet, currency engine, or settlement execution.
 | LoopCoin transfer / config HTTP routes | Not implemented (spec §5 schema types exist; no wallet engine) | ⚠️ Intentional lab boundary |
 | `GET /api/v1/node/info` `capabilities` | May include `loopcoin`; advertises intent only — no currency engine behind it | ⚠️ Intentional lab boundary |
 
-Status transitions and LoopCoin debits/credits are not enforced at
-runtime; `createLoopTransaction` in `src/db/loop.ts` inserts the payload
-and derives id/status per `@type` only. This is not a compliance gap
-for the lab demo: conformance validates the §8.1 transaction schema
-surface, not production-grade LoopCoin settlement.
+LoopCoin debits and credits are not executed. For transactions only the
+terminal-state rule of §3.6 is enforced (`updateLoopTransactionStatus` in
+`src/db/loop.ts`): a terminal transaction cannot return to a non-terminal
+status or be settled again (409). The order of non-terminal states is not
+enforced, and one terminal state may replace another. This is not a
+compliance gap for the lab demo: conformance validates the §8.1 transaction
+schema surface, not production-grade LoopCoin settlement.
 
 ### Signal governance lab boundary
 
@@ -144,7 +146,8 @@ optional lab intake path, not a protocol §8 requirement.
 ### Evidence lab boundary
 
 The Core-DP evidence log (`loop_evidence`, migration 013; `event_type` widened by
-migration 016 to add `status-updated`) is an
+migration 016 to add `status-updated`, `subject_type` by migration 020 to add
+`transaction`) is an
 **append-only audit trail**, not a general-purpose records API. Entries
 are written internally by other write routes (e.g. `createLoopMaterial`
 calling `insertLoopEvidence`, and — since migration 016 — the
@@ -212,11 +215,12 @@ management or trust.
 | --- | --- |
 | Match requires open Offer; matching reserves the Offer | ✅ DB-enforced (state machine + partial unique indexes, migration 011) |
 | One active Match per Offer | ✅ DB-enforced |
-| Transfer requires accepted Match | ✅ DB-enforced |
+| Transfer requires accepted Match | ✅ Enforced in the create transaction under a row lock on the match |
 | One live Transfer per Match | ✅ DB-enforced (partial unique index) and pre-checked under the match row lock → 409 `CONFLICT` |
-| Offer quantity bounded by subject material | ✅ DB-enforced |
+| Offer quantity bounded by the available quantity of its material or product | ✅ Enforced in the create transaction under a row lock on the subject (application check, unit-aware; no DB constraint). Reserved offers and unexpired open offers count; incompatible units → 400 |
+| Material status: `withdrawn` is terminal | ✅ Enforced in the status-update transaction (409) |
 | Offer/Match/Transfer status changes after creation (accept, reject, expire, withdraw, dispatch, cancel) and release of the Offer by a terminal Match | ⚠️ Not implemented: records are created in their stated status and never change, except Offer open → reserved. A `proposed` match keeps its offer reserved. The protocol defines no update operation (§8.1) |
-| Transaction status values | ✅ DB CHECK constraint (migration 015); transition enforcement is lab-scope (create/read only) |
+| Transaction status values | ✅ DB CHECK constraint (migration 015); terminal-state rule enforced in `updateLoopTransactionStatus` (409); order of non-terminal states not enforced |
 
 ## Conformance gate
 
@@ -236,6 +240,9 @@ management or trust.
 
 - No cross-node search (Core-DP `scope: "cross-node"` rejected).
 - No LoopCoin wallet/settlement engine; transactions are recorded, not executed (see LoopCoin settlement lab boundary above).
+- No status changes after creation for offers, matches and transfers: a `proposed` match can never be accepted, rejected or expired, and keeps its offer reserved (see §3.6 table above).
+- No LoopCost routing calculator (SPEC §3.2 item 5, §7): `loop_cost` in transactions and inbound MaterialOffers is stored as supplied and is neither computed nor checked.
+- No announcement propagation (SPEC §9.3): `POST /api/v1/federate/announce` records and streams the announcement locally; it is not forwarded to peers, and there is no TTL, duplicate detection or radius limit.
 - Signal governance (LoopVote) is out of scope; signals are seeded, not voted (see Signal governance lab boundary above).
 - Payments intake is record-only; no Stripe charges or webhook verification (see Payments lab boundary above).
 - Evidence is an append-only audit trail with no redaction/export tooling; entries are written internally, not via a public create endpoint (see Evidence lab boundary above).

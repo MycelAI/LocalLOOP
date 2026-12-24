@@ -11,7 +11,8 @@ prototyped first, ahead of Battery Passport and ESPR DPP.
 Pure functions mapping between LOOP's `Transfer`/`MaterialDNA` waste-shipment fields
 (`waste_shipment_doc_ref`, `traceability.*`, `classification.ewc_code`/`waste_framework_code`
 — see loop-protocol's `profiles/waste-shipment/README.md`) and DIWASS-shaped document types
-(notification, movement document, completion certificate), modeled on the roles and
+(notification and movement document; no LOOP record is mapped to a completion
+certificate, which can only be referenced by document number), modeled on the roles and
 constraints in Commission Implementing Regulation (EU) 2025/1290 Articles 10, 13, 14, and 15.
 
 ## What this is not

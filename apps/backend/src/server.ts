@@ -34,6 +34,9 @@ import { registerLoopProtocolParsers } from './protocol';
 import { sendSpecError, sendSpecErrorForStatus } from './specErrors';
 import { VERSION, PROTOCOL_VERSION } from './version';
 import { setNoStore } from './httpCache';
+import { closeLoopStreams } from './realtime/loopStream';
+import { closeInterestStreams } from './realtime/interestStream';
+import { DATA_EXCEPTION_MESSAGE, isDataException } from './errors';
 
 type BuildOptions = {
   logger?: boolean;
@@ -100,6 +103,14 @@ export async function buildServer(options: BuildOptions = {}) {
     reply.header('x-request-id', request.id);
   });
 
+  // Runs before the HTTP server waits for its connections to end. Without it
+  // one open SSE stream blocks app.close() until the forced exit, and the
+  // worker, queue and database pools are never closed.
+  app.addHook('preClose', async () => {
+    closeLoopStreams();
+    closeInterestStreams();
+  });
+
   registerLoopSchemas(app);
   registerFederationSchemas(app);
 
@@ -122,6 +133,12 @@ export async function buildServer(options: BuildOptions = {}) {
         message,
         validation ? { validation } : undefined,
       );
+      return;
+    }
+
+    if (isDataException(error)) {
+      request.log.warn({ err: error }, 'Request value rejected by the database');
+      sendSpecError(reply, 'INVALID_REQUEST', DATA_EXCEPTION_MESSAGE);
       return;
     }
 

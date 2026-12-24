@@ -26,4 +26,17 @@ describe('signals routes Cache-Control', () => {
     expect(response.headers['cache-control']).toBe('public, max-age=30');
     expect(response.json()['@type']).toBe('LoopSignalConfig');
   });
+
+  for (const [status, getLoopSignalConfig] of [
+    [404, async () => undefined],
+    [500, async () => { throw new Error('database unavailable'); }],
+  ] as const) {
+    it(`does not let a ${status} be cached`, async () => {
+      const app = Fastify({ logger: false });
+      await registerSignalsRoutes(app, { getLoopSignalConfig: getLoopSignalConfig as any });
+      const response = await app.inject({ method: 'GET', url: '/api/v1/signals' });
+      expect(response.statusCode).toBe(status);
+      expect(response.headers['cache-control']).toBe('no-store');
+    });
+  }
 });

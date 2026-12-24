@@ -3,15 +3,19 @@
 
 import { afterAll, describe, expect, it } from 'bun:test';
 import { probeDatabase } from './dbReady';
-import { pool } from '../src/db/pool';
+import { pool, withTransaction } from '../src/db/pool';
 import {
+  assertMaterialStatusTransition,
   createLoopMaterial,
+  createLoopProduct,
+  insertLoopEvent,
   createLoopOffer,
   createLoopMatch,
   createLoopTransfer,
   getLoopOfferById,
   LoopStateError,
   type LoopMaterialPayload,
+  type LoopProductPayload,
   type LoopOfferPayload,
   type LoopMatchPayload,
   type LoopTransferPayload,
@@ -28,13 +32,13 @@ const createdMaterials: string[] = [];
 const hex = '0123456789ABCDEF';
 const suffix = () => Array.from({ length: 8 }, () => hex[Math.floor(Math.random() * 16)]).join('');
 
-function buildMaterial(quantity = 100): LoopMaterialPayload {
+function buildMaterial(quantity = 100, unit = 'kg'): LoopMaterialPayload {
   const id = `MAT-DE-MUC-2025-PLASTIC-${suffix()}`;
   createdMaterials.push(id);
   return {
     id,
     category: 'plastic-pet',
-    quantity: { value: quantity, unit: 'kg' },
+    quantity: { value: quantity, unit },
     origin_city: 'Munich',
     current_city: 'Munich',
     available_from: '2025-06-01T10:00:00Z',
@@ -42,15 +46,15 @@ function buildMaterial(quantity = 100): LoopMaterialPayload {
   };
 }
 
-function buildOffer(materialId: string, quantity = 80, status = 'open'): LoopOfferPayload {
+function buildOffer(materialId: string, quantity = 80, status = 'open', unit = 'kg'): LoopOfferPayload {
   return {
     id: `OFR-${suffix()}`,
     material_id: materialId,
     from_city: 'Munich',
     to_city: 'Berlin',
-    quantity: { value: quantity, unit: 'kg' },
+    quantity: { value: quantity, unit },
     status,
-    available_until: '2025-06-05T10:00:00Z',
+    available_until: new Date(Date.now() + 86_400_000).toISOString(),
     schema_version: '0.1.1',
   };
 }
@@ -222,5 +226,95 @@ describe('loop state machine (db-backed)', () => {
 
     const reloaded = await getLoopOfferById(offer.id);
     expect(reloaded?.status).toBe('reserved');
+  });
+
+  const kindOf = async (promise: Promise<unknown>) => {
+    try {
+      await promise;
+      return 'created';
+    } catch (error) {
+      return error instanceof LoopStateError ? error.kind : String(error);
+    }
+  };
+
+  for (const [have, haveUnit, offer, offerUnit, expected] of [
+    [100, 'kg', 50, 't', 'invalid_state'],
+    [500, 'kg', 1, 't', 'invalid_state'],
+    [2, 't', 500, 'kg', 'created'],
+    [70, 'kg', 0.07, 't', 'created'],
+    [1, 'm3', 1000, 'l', 'created'],
+    [100, 'kg', 5, 'l', 'invalid_state'],
+    [100, 'kg', 5, 'piece', 'invalid_state'],
+  ] as const) {
+    it.skipIf(!dbReady)(`offer of ${offer} ${offerUnit} against ${have} ${haveUnit}: ${expected}`, async () => {
+      const material = buildMaterial(have, haveUnit);
+      await createLoopMaterial(material);
+      expect(await kindOf(createLoopOffer(buildOffer(material.id, offer, 'open', offerUnit)))).toBe(expected);
+    });
+  }
+
+  it.skipIf(!dbReady)('counts open and reserved offers in any unit against the material', async () => {
+    const material = buildMaterial(100);
+    await createLoopMaterial(material);
+    await createLoopOffer(buildOffer(material.id, 0.08, 'open', 't'));
+    expect(await kindOf(createLoopOffer(buildOffer(material.id, 30)))).toBe('invalid_state');
+    expect(await kindOf(createLoopOffer(buildOffer(material.id, 20)))).toBe('created');
+  });
+
+  it.skipIf(!dbReady)('does not count withdrawn or expired offers', async () => {
+    const material = buildMaterial(100);
+    await createLoopMaterial(material);
+    await createLoopOffer(buildOffer(material.id, 80, 'withdrawn'));
+    await createLoopOffer({ ...buildOffer(material.id, 80), available_until: '2025-06-05T10:00:00Z' });
+    expect(await kindOf(createLoopOffer(buildOffer(material.id, 100)))).toBe('created');
+  });
+
+  it.skipIf(!dbReady)('lets exactly one of two concurrent offers for the same quantity win', async () => {
+    const material = buildMaterial(100);
+    await createLoopMaterial(material);
+    const results = await Promise.all([1, 2].map(() => kindOf(createLoopOffer(buildOffer(material.id, 80)))));
+    expect(results.sort()).toEqual(['created', 'invalid_state']);
+    const { rows } = await pool.query('SELECT count(*) FROM loop_offers WHERE material_id = $1', [material.id]);
+    expect(Number(rows[0].count)).toBe(1);
+  });
+
+  it.skipIf(!dbReady)('bounds an offer by its product too', async () => {
+    const product: LoopProductPayload = {
+      id: `PRD-DE-MUC-2025-DESK-${suffix()}`,
+      product_category: 'furniture-office',
+      name: 'Desk',
+      condition: 'good',
+      quantity: { value: 12, unit: 'piece' },
+      origin_city: 'Munich',
+      current_city: 'Munich',
+      available_from: '2026-03-15T08:00:00Z',
+      schema_version: '0.2.0',
+    };
+    await createLoopProduct(product);
+    try {
+      const { material_id: _m, ...offer } = buildOffer('', 13, 'open', 'piece');
+      expect(await kindOf(createLoopOffer({ ...offer, product_id: product.id }))).toBe('invalid_state');
+      expect(await kindOf(createLoopOffer({ ...offer, product_id: product.id, quantity: { value: 12, unit: 'piece' } }))).toBe('created');
+    } finally {
+      await pool.query('DELETE FROM loop_products WHERE id = $1', [product.id]);
+    }
+  });
+
+  it.skipIf(!dbReady)('treats withdrawn as terminal for a material, but ignores relayed events', async () => {
+    const material = buildMaterial();
+    await createLoopMaterial(material);
+    const record = (status: string, extra: object = {}) => insertLoopEvent({
+      event_type: 'material.status_updated',
+      entity_type: 'material',
+      entity_id: material.id,
+      payload: { type: 'material.status_updated', entity: 'material', entity_id: material.id, data: { status }, ...extra },
+    });
+    const move = (status: string) => kindOf(withTransaction((client) => assertMaterialStatusTransition(material.id, status, client)));
+
+    await record('withdrawn', { source_node: 'node-b' });
+    expect(await move('available')).toBe('created');
+    await record('withdrawn');
+    expect(await move('available')).toBe('conflict');
+    expect(await move('withdrawn')).toBe('created');
   });
 });
