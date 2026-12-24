@@ -34,7 +34,7 @@ Home: **https://loop.urbnia.com** (site) with the API same-origin under **https:
   /contexts - JSON-LD contexts (v0.1.1, v0.2.0, v0.3.0)
   /docs - governance/security/compliance guidance, pilot-readiness docs
   /examples - protocol payload examples
-  /rfcs - RFC-0001..0005
+  /rfcs - RFC-0001..0009
   /profiles - Core-DP lab profile + battery/packaging/waste-shipment extension guidance
   /scripts - validate-schemas.js, check-domains.sh, marker/readme checks
   openapi.json - reference API contract (15 paths); SPECIFICATION.md - the spec

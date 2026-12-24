@@ -12,12 +12,12 @@ Record for the page [Modelled scenarios](https://loop.urbnia.com/platform/scenar
 | Field | Value |
 | --- | --- |
 | Status | Approved by the owner on 2026-12-24 and published the same day |
-| Scope | The five scenario texts and charts on the page. They are generated from `simulations/scenarios/*/result.json` |
+| Scope | The five scenario texts and charts on the page, and since site 0.19.0 the tables that compare schema 0.2.0 with 0.3.0. They are generated from `simulations/scenarios/*/result.json` |
 | Claim | Published figures are quoted from the named public sources. Everything else is the output of a model with listed assumptions |
 | Not claimed | Any saving, reuse or emission reduction achieved by LOOP, any participating city or company, any compliance with a law |
 | Evidence status | Demonstrated in a lab model; no operational evidence |
 | Evidence | `simulations/`: data extracts with source hashes, model code, tests. `node simulations/run-all.mjs --check` reproduces every result |
-| Evidence revision | Git tree `418cea11ddf30c7461a49825cf6caabce1d72245` of `simulations/` (`git rev-parse HEAD:simulations`) |
+| Evidence revision | Git tree `3efd5d888baab9a9a6f0c40504a483afb5e8f7f6` of `simulations/` (`git rev-parse HEAD:simulations`) |
 | Claim owner | `alpha912` |
 | Reviewer | `alpha912`, as sole maintainer. See "What was reviewed" |
 | Review date | 2026-12-24 |
@@ -37,5 +37,7 @@ Record for the page [Modelled scenarios](https://loop.urbnia.com/platform/scenar
 - An automated agent prepared the page and checked points 1, 2, 3 and 5 against the built page. For point 4 it looked up the DIWASS date and the state of the Circular Economy Act proposal again on 2026-12-24; the other legal lines date from 2026-12-23. These checks are preparation, not a review by a second person.
 
 - Publication was first planned for 2026-12-25, so that a day would pass between drafting and publishing. Later on 2026-12-24 the owner gave the instruction to publish at once ("GO LIVE NOW"). About three hours lay between the first commit of the page (15:10 UTC) and that instruction. The addendum asks for a few hours, ideally 24, and a fresh reading before publication; no fresh reading by the owner is recorded.
+
+- Site 0.19.0, also on 2026-12-24, added the tables that compare the two schema versions. Their numbers are read from the schema files. The owner approved the schema change and its release; they did not say whether they had looked at these tables.
 
 On expiry, renew the review or remove the page.
