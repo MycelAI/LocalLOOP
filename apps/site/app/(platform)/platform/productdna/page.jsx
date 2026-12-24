@@ -5,7 +5,11 @@ import MarkdownDoc from '@/app/components/docs/MarkdownDoc'
 import { MaturityStatus } from '@/app/components/MaturityStatus'
 import { createMetadata } from '@/app/config/metadata'
 
-export const metadata = createMetadata({ title: 'ProductDNA', path: '/platform/productdna' });
+export const metadata = createMetadata({
+  title: 'ProductDNA',
+  description: 'ProductDNA is a draft record for a product: identity, condition, lifecycle stage and the materials it is made from.',
+  path: '/platform/productdna',
+});
 
 export default function ProductDNAPage() {
   return (
@@ -54,7 +58,7 @@ export default function ProductDNAPage() {
         <div className="table-list">
           <div><span>Identity</span><div>Example product identifiers referencing constituent MaterialDNA entries via material_ids</div></div>
           <div><span>Passport fields</span><div>Draft fields for discussing product, certification, and regulatory metadata; no ESPR alignment is claimed.</div></div>
-          <div><span>Lifecycle stage</span><div>Condition, repair history, and end-of-life indicators</div></div>
+          <div><span>Lifecycle stage</span><div>Condition, functional status, and lifecycle stage</div></div>
           <div><span>Interoperability</span><div>Compatible with Offer/Match/Transfer flows across city nodes</div></div>
         </div>
       </div>
@@ -81,7 +85,7 @@ export default function ProductDNAPage() {
               <i className="ph-bold ph-recycle"></i>
             </span>
             <h3>Lifecycle stage</h3>
-            <p>Condition tracking, repair records, and end-of-life routing signals.</p>
+            <p>Condition, functional status, and lifecycle-stage fields.</p>
           </div>
         </div>
       </div>

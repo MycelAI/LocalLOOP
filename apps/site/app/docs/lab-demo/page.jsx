@@ -3,7 +3,11 @@
 
 import { createMetadata } from '@/app/config/metadata';
 
-export const metadata = createMetadata({ title: 'Lab demo', path: '/docs/lab-demo' });
+export const metadata = createMetadata({
+  title: 'Lab demo',
+  description: 'Run the MaterialDNA or ProductDNA, offer, match and transfer flow on your own machine with the lab API.',
+  path: '/docs/lab-demo',
+});
 
 export default function LabDemoPage() {
   return (

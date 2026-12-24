@@ -75,7 +75,7 @@ export default function ProjectsPage() {
             </span>
             <h3>Code of Conduct</h3>
             <p>Community expectations for collaboration.</p>
-            <a href="/contribute/CODE_OF_CONDUCT.md/">Open policy</a>
+            <a href="/contribute/#code-of-conduct">Open policy</a>
           </div>
         </div>
       </div>

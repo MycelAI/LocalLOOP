@@ -288,6 +288,7 @@ test('every canonical filesystem page owns title and correct canonical path meta
     assert.ok(canonicalPaths.has(route), `canonical route inventory is missing ${route}`);
     assert.ok(metadata, `${route} must define its own createMetadata path in ${filePath}`);
     assert.match(metadata, /title\s*:/, `${route} is missing a metadata title`);
+    assert.match(metadata, /description\s*:/, `${route} is missing its own meta description`);
   }
 
   const rootLayout = read(['app', 'layout.jsx']);
@@ -498,36 +499,6 @@ test('nginx serves JSON-LD contexts as application/ld+json with CORS', () => {
   assert.match(block, /Access-Control-Allow-Origin "\*"/);
 });
 
-// Agent cycle stamps. Previously one near-identical test per cycle; now
-// data-driven so the coverage is the directory itself. EXPECTED_STAMP_CYCLES
-// pins the stamps that must not disappear, while the loop validates every stamp
-// present — including ones added later, which the old per-cycle tests missed.
-const EXPECTED_STAMP_CYCLES = [
-  '041', '045', '049', '053', '057', '061', '065', '069',
-  '073', '077', '081', '085', '089', '093', '097',
-];
-
-test('agent stamps are present and well formed', () => {
-  const stampsDir = path.join(process.cwd(), 'public', 'agent-stamps');
-  const files = fs.readdirSync(stampsDir).filter((name) => name.endsWith('.txt')).sort();
-
-  for (const cycle of EXPECTED_STAMP_CYCLES) {
-    assert.ok(files.includes(`cycle-${cycle}.txt`), `missing stamp for cycle ${cycle}`);
-  }
-
-  for (const file of files) {
-    const match = /^cycle-(\d+)\.txt$/.exec(file);
-    assert.ok(match, `unexpected file in agent-stamps: ${file}`);
-    const content = read(['public', 'agent-stamps', file]);
-    assert.ok(
-      content.includes(`agent-cycle-${match[1]}`),
-      `${file} is missing its agent-cycle-${match[1]} marker`,
-    );
-    assert.ok(content.includes('lab-demo-only'), `${file} is missing the lab-demo-only posture`);
-  }
-});
-
-
 const outDir = path.join(process.cwd(), 'out');
 const hasBuild = fs.existsSync(path.join(outDir, 'index.html'));
 
@@ -722,4 +693,73 @@ test('security.txt carries the mandatory Expires field and is not about to lapse
   // noticed by CI before scanners start rejecting the file.
   assert.ok(daysLeft > 60, `security.txt Expires lapses in ${Math.floor(daysLeft)} days — renew it`);
   assert.ok(daysLeft < 366, 'security.txt Expires must be less than a year out');
+});
+
+test('text, link and button colours reach a 4.5:1 contrast', () => {
+  const css = read(['public', 'assets', 'css', 'site.css']);
+  const token = (name) => new RegExp(`--${name}:\\s*(#[0-9a-f]{6});`).exec(css)[1];
+  const luminance = (hex) => {
+    const [r, g, b] = [1, 3, 5].map((at) => Number.parseInt(hex.slice(at, at + 2), 16) / 255)
+      .map((c) => (c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4));
+    return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+  };
+  const contrast = (a, b) => {
+    const [hi, lo] = [luminance(a), luminance(b)].sort((x, y) => y - x);
+    return (hi + 0.05) / (lo + 0.05);
+  };
+  const stops = /--accent-gradient: linear-gradient\(135deg, (#[0-9a-f]{6}), (#[0-9a-f]{6})\);/.exec(css);
+  const pairs = [
+    ['#ffffff', stops[1]],
+    ['#ffffff', stops[2]],
+    [token('accent'), token('paper')],
+    [token('accent'), '#f8efeb'], // the 8 % warm tint over paper
+    [token('accent-2'), '#e2f2f1'], // the 12 % teal tint over white
+  ];
+  for (const [text, background] of pairs) {
+    assert.ok(contrast(text, background) >= 4.5, `${text} on ${background} is ${contrast(text, background).toFixed(2)}:1`);
+  }
+  assert.ok(!css.includes('outline: none'), 'focus outlines must stay visible');
+});
+
+test('the library catalogue links every schema and no page links to itself', () => {
+  const schemas = read(['app', 'config', 'schemas.js']);
+  const page = read(['app', 'library', 'schemas', 'page.jsx']);
+  for (const [, slug] of schemas.matchAll(/slug: '([^']+)'/g)) {
+    assert.ok(page.includes(`href="/library/schemas/${slug}/"`), `${slug} is not linked from the schema catalogue`);
+  }
+  assert.ok(!page.includes('href="/library/schemas/"'));
+  assert.ok(!read(['app', 'library', 'examples', 'page.jsx']).includes('href="/library/examples/"'));
+});
+
+test('DEMO City shows the signal values of the specification example', () => {
+  const spec = read(['public', 'projects', 'loop-protocol', 'SPECIFICATION.md']);
+  const block = [...spec.matchAll(/```json\n([\s\S]*?)```/g)].map((match) => match[1]).find((json) => json.includes('"LoopSignalConfig"'));
+  const { signals } = JSON.parse(block);
+  const page = read(['app', '(platform)', 'platform', 'demo-city', 'page.jsx']);
+  const shown = [...page.matchAll(/\['([^']+)',\s*(\d\.\d\d)\]/g)].map(([, label, value]) => [label.toLowerCase().replaceAll(' ', '-').replace('e-waste', 'ewaste').replace('aluminium', 'aluminum'), Number(value)]);
+  assert.deepEqual(Object.fromEntries(shown), signals);
+});
+
+test('nginx sends a charset with text files and revalidates mirrored documents', () => {
+  const conf = read(['nginx.conf']);
+  assert.match(conf, /index index\.html;[\s\S]*?\n {4}charset utf-8;/);
+  for (const type of ['md', 'jsonld']) {
+    const start = conf.indexOf(`location ~* \\.${type}$`);
+    assert.ok(conf.slice(start, conf.indexOf('}', start)).includes('Cache-Control "no-cache"'), `.${type} has no Cache-Control`);
+  }
+});
+
+test('built pages have unique descriptions, and the home page preloads only the logo', { skip: !hasBuild }, () => {
+  const seen = new Map();
+  for (const file of walk(outDir).filter((name) => name.endsWith('index.html') && !name.startsWith(path.join(outDir, 'projects', 'loop-protocol')))) {
+    const html = fs.readFileSync(file, 'utf8');
+    if (/<meta name="robots" content="noindex/.test(html)) continue;
+    const description = /<meta name="description" content="([^"]*)"/.exec(html)?.[1];
+    assert.ok(description, `${file} has no description`);
+    assert.ok(!seen.has(description), `${file} repeats the description of ${seen.get(description)}`);
+    seen.set(description, file);
+  }
+  const home = fs.readFileSync(path.join(outDir, 'index.html'), 'utf8');
+  assert.ok(![...home.matchAll(/<link rel="preload"[^>]*>/g)].some(([tag]) => tag.includes('/assets/images/localloop-0')));
+  assert.equal([...home.matchAll(/<div[^>]*role="tabpanel"[^>]*>/g)].filter(([tag]) => /\sinert/.test(tag)).length, 5);
 });

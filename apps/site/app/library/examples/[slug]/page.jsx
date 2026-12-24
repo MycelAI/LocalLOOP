@@ -14,7 +14,11 @@ export async function generateMetadata({ params }) {
   const { slug } = await params
   const example = examples.find(e => e.slug === slug)
   if (!example) return {}
-  return createMetadata({ title: example.title, path: `/library/examples/${example.slug}` })
+  return createMetadata({
+    title: example.title,
+    description: `${example.title}: validated example payload for the LOOP protocol, rendered from the canonical file. Lab demo only.`,
+    path: `/library/examples/${example.slug}`,
+  })
 }
 
 export default async function ExamplePage({ params }) {

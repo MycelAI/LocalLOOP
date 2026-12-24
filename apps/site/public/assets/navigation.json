@@ -201,6 +201,12 @@
             "label": "Glossary",
             "icon": "ph-book-open-text",
             "description": "Shared vocabulary for LOOP entities and flows."
+          },
+          {
+            "href": "/docs/licenses",
+            "label": "Licences",
+            "icon": "ph-scroll",
+            "description": "Terms for code, specification and brand assets."
           }
         ]
       }
@@ -232,6 +238,24 @@
         "label": "Smart Contracts",
         "icon": "ph-file-dashed",
         "description": "Draft notes on contract-shaped settlement experiments."
+      },
+      {
+        "href": "/governance/charter",
+        "label": "Charter",
+        "icon": "ph-scales",
+        "description": "Who decides on LOOP changes, and how."
+      },
+      {
+        "href": "/governance/claims-policy",
+        "label": "Claims policy",
+        "icon": "ph-check-circle",
+        "description": "What the project may say about its maturity."
+      },
+      {
+        "href": "/governance/solo-operator",
+        "label": "Solo operator RFC",
+        "icon": "ph-identification-card",
+        "description": "Rules while one person maintains the protocol."
       }
     ]
   },

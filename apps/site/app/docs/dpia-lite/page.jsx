@@ -4,7 +4,11 @@
 import MarkdownDoc from '@/app/components/docs/MarkdownDoc'
 import { createMetadata } from '@/app/config/metadata';
 
-export const metadata = createMetadata({ title: 'DPIA lite', path: '/docs/dpia-lite' });
+export const metadata = createMetadata({
+  title: 'DPIA lite',
+  description: 'Draft data protection screening for localLOOP lab deployments: which personal data is processed, why, and for how long.',
+  path: '/docs/dpia-lite',
+});
 
 export default function DpiaLitePage() {
   return (

@@ -4,7 +4,11 @@
 import MarkdownDoc from '@/app/components/docs/MarkdownDoc'
 import { createMetadata } from '@/app/config/metadata';
 
-export const metadata = createMetadata({ title: 'Federation handshake', path: '/docs/federation' });
+export const metadata = createMetadata({
+  title: 'Federation handshake',
+  description: 'How two lab nodes introduce themselves and register each other in the demo registry. Not a production federation protocol.',
+  path: '/docs/federation',
+});
 
 export default function FederationPage() {
   return (

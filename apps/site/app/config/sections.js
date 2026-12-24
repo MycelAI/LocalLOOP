@@ -31,7 +31,8 @@ export const sectionConfigs = {
           { href: '/docs/faq/', label: 'FAQ' },
           { href: '/docs/glossary/', label: 'Glossary' },
           { href: '/docs/threat-model/', label: 'Threat Model' },
-          { href: '/docs/dpia-lite/', label: 'DPIA Lite' }
+          { href: '/docs/dpia-lite/', label: 'DPIA Lite' },
+          { href: '/docs/licenses/', label: 'Licences' }
         ]
       }
     ],
@@ -71,7 +72,15 @@ export const sectionConfigs = {
         links: [
           { href: '/governance/rfcs/', label: 'RFC Guide' },
           { href: '/governance/template/', label: 'RFC Template' },
-          { href: '/governance/smart-contracts/', label: 'Smart Contract RFC' }
+          { href: '/governance/smart-contracts/', label: 'Smart Contract RFC' },
+          { href: '/governance/solo-operator/', label: 'Solo Operator RFC' }
+        ]
+      },
+      {
+        label: 'Policies',
+        links: [
+          { href: '/governance/charter/', label: 'Charter' },
+          { href: '/governance/claims-policy/', label: 'Claims Policy' }
         ]
       }
     ],

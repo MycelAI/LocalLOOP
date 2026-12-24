@@ -384,7 +384,7 @@ secrets live in the git-ignored `apps/backend/.env` / `.env.docker`; data in
 | Specification | [`protocol/SPECIFICATION.md`](protocol/SPECIFICATION.md) | [loop.urbnia.com/protocol/spec](https://loop.urbnia.com/protocol/spec/) |
 | Schemas and examples | [`protocol/schemas/`](protocol/schemas/README.md), [`protocol/examples/`](protocol/examples/README.md) | [Library](https://loop.urbnia.com/library/) |
 | RFCs and governance | [`protocol/rfcs/`](protocol/rfcs/README.md), [`GOVERNANCE.md`](protocol/docs/governance/GOVERNANCE.md) | [Governance](https://loop.urbnia.com/governance/) |
-| Profiles (Core-DP and extensions) | [`protocol/profiles/`](protocol/profiles/README.md) | [Docs](https://loop.urbnia.com/docs/) |
+| Profiles (Core-DP and extensions) | [`protocol/profiles/`](protocol/profiles/README.md) | — |
 | Implementation guide | [`protocol/docs/implementation-guide.md`](protocol/docs/implementation-guide.md) | [Implementation guide](https://loop.urbnia.com/docs/implementation/) |
 | API | [`apps/backend/README.md`](apps/backend/README.md), [`openapi.json`](protocol/openapi.json) | [Redoc](https://loop.urbnia.com/api/docs) |
 | Security guidance | [`protocol/docs/security-guide.md`](protocol/docs/security-guide.md), [threat model](protocol/docs/compliance/threat-model.md) | [Security policy](https://loop.urbnia.com/protocol/security/) |

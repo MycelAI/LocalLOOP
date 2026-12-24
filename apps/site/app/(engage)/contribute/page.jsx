@@ -35,7 +35,7 @@ export default function ContributePage() {
         <h2>Community standards</h2>
         <div className="table-list">
           <div>
-            <span><a href="/contribute/CODE_OF_CONDUCT.md/">Code of conduct</a></span>
+            <span><a href="#code-of-conduct">Code of conduct</a></span>
             <div>Shared expectations for collaboration</div>
           </div>
           <div>
@@ -47,7 +47,7 @@ export default function ContributePage() {
       <div className="content-panel">
         <MarkdownDoc filePath="projects/loop-protocol/CONTRIBUTING.md" />
       </div>
-      <div className="content-panel">
+      <div className="content-panel" id="code-of-conduct">
         <MarkdownDoc filePath="projects/loop-protocol/CODE_OF_CONDUCT.md" />
       </div>
     </div>

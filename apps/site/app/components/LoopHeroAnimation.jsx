@@ -19,6 +19,8 @@ const TOTAL = CHAPTERS.length * CHAPTER_SECONDS;
 export function LoopHeroAnimation() {
   const mountRef = useRef(null);
   const engineRef = useRef(null);
+  // A control used before the scene has loaded; applied once it has.
+  const pendingRef = useRef(null);
   const [failed, setFailed] = useState(false);
   const [playing, setPlaying] = useState(false);
   const [chapter, setChapter] = useState(0);
@@ -27,7 +29,10 @@ export function LoopHeroAnimation() {
   // so jumping to the exact start shows an empty stage.
   const seek = useCallback((index) => {
     const engine = engineRef.current;
-    if (!engine) return;
+    if (!engine) {
+      pendingRef.current = { type: 'seek', index };
+      return;
+    }
     engine.time = (index + 0.45) * CHAPTER_SECONDS;
     engine.render();
     setChapter(index);
@@ -35,7 +40,10 @@ export function LoopHeroAnimation() {
 
   const toggle = useCallback(() => {
     const engine = engineRef.current;
-    if (!engine) return;
+    if (!engine) {
+      pendingRef.current = { type: 'toggle' };
+      return;
+    }
     engine.playing = !engine.playing;
     engine.last = performance.now();
     setPlaying(engine.playing);
@@ -43,7 +51,10 @@ export function LoopHeroAnimation() {
 
   const restart = useCallback(() => {
     const engine = engineRef.current;
-    if (!engine) return;
+    if (!engine) {
+      pendingRef.current = { type: 'restart' };
+      return;
+    }
     engine.time = 0;
     engine.playing = true;
     engine.last = performance.now();
@@ -149,16 +160,20 @@ export function LoopHeroAnimation() {
       const io = new IntersectionObserver(([entry]) => { onScreen = entry.isIntersecting; }, { threshold: 0.05 });
       io.observe(mount);
 
-      if (window.location.search.includes('loopdebug')) {
-        window.__loopSeek = (index, progress) => {
-          engine.time = (index + progress) * CHAPTER_SECONDS;
-          stage.frame(engine.time, true);
-        };
-      }
-
       const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
       engine.playing = !reduced;
       setPlaying(engine.playing);
+
+      const pending = pendingRef.current;
+      pendingRef.current = null;
+      if (pending?.type === 'seek') {
+        engine.time = (pending.index + 0.45) * CHAPTER_SECONDS;
+        engine.render();
+      } else if (pending) {
+        engine.playing = true;
+        engine.last = performance.now();
+        setPlaying(true);
+      }
 
       cleanup = () => {
         cancelAnimationFrame(raf);
@@ -166,7 +181,6 @@ export function LoopHeroAnimation() {
         io.disconnect();
         stage.dispose();
         layer.remove();
-        delete window.__loopSeek;
         engineRef.current = null;
       };
     };
@@ -210,7 +224,7 @@ export function LoopHeroAnimation() {
         <span className="loop-anim-step">
           {chapter + 1} / {CHAPTERS.length}
         </span>
-        <span aria-live="polite" className="loop-anim-copy">
+        <span aria-live={playing ? 'off' : 'polite'} className="loop-anim-copy">
           <strong>{active.name}</strong> {active.line}
         </span>
       </figcaption>

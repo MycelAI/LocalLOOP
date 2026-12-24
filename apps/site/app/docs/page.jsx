@@ -3,7 +3,11 @@
 
 import { createMetadata } from '@/app/config/metadata';
 
-export const metadata = createMetadata({ title: 'Documentation', path: '/docs' });
+export const metadata = createMetadata({
+  title: 'Documentation',
+  description: 'Operator and developer guides for building with the LOOP protocol in a lab: implementation, security, API and reference pages.',
+  path: '/docs',
+});
 
 export default function DocsPage() {
   return (
@@ -115,6 +119,13 @@ export default function DocsPage() {
             </span>
             <h3>DPIA Lite</h3>
             <p>Baseline data protection assessment for lab demos.</p>
+          </a>
+          <a className="card has-icon" href="/docs/licenses/">
+            <span className="card-icon" aria-hidden="true">
+              <i className="ph-bold ph-scroll"></i>
+            </span>
+            <h3>Licences</h3>
+            <p>Terms for code, specification and brand assets.</p>
           </a>
         </div>
       </div>

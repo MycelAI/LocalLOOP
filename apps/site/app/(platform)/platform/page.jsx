@@ -3,7 +3,11 @@
 
 import { createMetadata } from '@/app/config/metadata';
 
-export const metadata = createMetadata({ title: 'Platform concepts', path: '/platform' });
+export const metadata = createMetadata({
+  title: 'Platform concepts',
+  description: 'The LOOP concepts side by side: MaterialDNA, ProductDNA, LoopCoin, LoopSignal, LoopCost and city portals. Lab demo only.',
+  path: '/platform',
+});
 
 export default function PlatformPage() {
   return (

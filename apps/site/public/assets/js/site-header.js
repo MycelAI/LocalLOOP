@@ -207,9 +207,26 @@
       });
 
       document.addEventListener('keydown', (event) => {
-        if (event.key === 'Escape') {
-          setMobileOpen(false);
+        if (event.key !== 'Escape') return;
+        // CSS keeps a menu open while the pointer or focus is in its group, so
+        // mark the group as dismissed and move focus out of the hidden menu.
+        const group = navLinks?.dataset.open === 'true'
+          ? null
+          : host.querySelector('.nav-group:focus-within') ?? host.querySelector('.nav-group:hover');
+        if (group) {
+          group.dataset.dropdownDismissed = 'true';
+          if (group.querySelector('.nav-menu')?.contains(document.activeElement)) {
+            group.querySelector('.nav-section-link')?.focus();
+          }
         }
+        setMobileOpen(false);
+      });
+
+      navGroups.forEach((group) => {
+        group.addEventListener('mouseenter', () => { delete group.dataset.dropdownDismissed; });
+        group.addEventListener('focusin', (event) => {
+          if (!group.contains(event.relatedTarget)) delete group.dataset.dropdownDismissed;
+        });
       });
 
       document.addEventListener('click', (event) => {

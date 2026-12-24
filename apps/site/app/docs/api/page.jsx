@@ -3,7 +3,11 @@
 
 import { createMetadata } from '@/app/config/metadata';
 
-export const metadata = createMetadata({ title: 'Lab API documentation', path: '/docs/api' });
+export const metadata = createMetadata({
+  title: 'Lab API documentation',
+  description: 'Where to find the reference for the localLOOP lab API, live and on your own machine.',
+  path: '/docs/api',
+});
 
 export default function ApiDocsPage() {
   return (
@@ -11,8 +15,8 @@ export default function ApiDocsPage() {
       <div className="content-panel">
         <h1 className="hub-heading">API Docs</h1>
         <p>
-          The live backend serves Redoc with headers that block cross-origin framing, so this
-          page links directly to the lab API docs. The normative protocol contract lives in the
+          The live backend serves its own Redoc reference at /api/docs; this page links to it
+          directly. The normative protocol contract lives in the
           mirrored <code>loop-protocol</code> OpenAPI artifact.
         </p>
         <div className="cta-row">

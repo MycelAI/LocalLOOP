@@ -4,7 +4,11 @@
 import { MaturityStatus } from '@/app/components/MaturityStatus';
 import { createMetadata } from '@/app/config/metadata';
 
-export const metadata = createMetadata({ title: 'City portal concepts', path: '/platform/city-portals' });
+export const metadata = createMetadata({
+  title: 'City portal concepts',
+  description: 'What a city page for local circular-economy initiatives could show, with a sample portal fed by lab data.',
+  path: '/platform/city-portals',
+});
 
 export default function CityPortalsPage() {
   return (

@@ -138,6 +138,7 @@ export function SiteHeader({ subtitle = '' }) {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [openMobileSection, setOpenMobileSection] = useState(null);
   const [hoverGroupKey, setHoverGroupKey] = useState(null);
+  const [dismissedKey, setDismissedKey] = useState(null);
   const [scrolled, setScrolled] = useState(false);
   const pathnameNormalized = normalizePath(pathname);
 
@@ -151,6 +152,7 @@ export function SiteHeader({ subtitle = '' }) {
   const handleNavGroupEnter = (key, event) => {
     clearCloseTimeout();
     setHoverGroupKey(key);
+    setDismissedKey((current) => (current === key ? null : current));
     const groupEl = event?.currentTarget;
     if (!groupEl) return;
 
@@ -198,6 +200,17 @@ export function SiteHeader({ subtitle = '' }) {
     const handleKey = (event) => {
       if (event.key === 'Escape') {
         const wasOpen = mobileOpen;
+        // CSS keeps a menu open while the pointer or focus is in its group, so
+        // mark the group as dismissed and move focus out of the hidden menu.
+        const group = wasOpen
+          ? null
+          : headerRef.current?.querySelector('.nav-group:focus-within')
+            ?? headerRef.current?.querySelector('.nav-group:hover');
+        if (group) {
+          const link = group.querySelector('.nav-section-link');
+          setDismissedKey(link.dataset.navSection);
+          if (group.querySelector('.nav-menu')?.contains(document.activeElement)) link.focus();
+        }
         setMobileOpen(false);
         setOpenMobileSection(null);
         setHoverGroupKey(null);
@@ -310,9 +323,15 @@ export function SiteHeader({ subtitle = '' }) {
                   className={`nav-group${section.align === 'end' ? ' nav-group--align-end' : ''}`}
                   data-mobile-open={mobileSectionOpen}
                   data-dropdown-open={hoverGroupKey === section.key}
+                  data-dropdown-dismissed={dismissedKey === section.key}
                   onMouseEnter={(event) => handleNavGroupEnter(section.key, event)}
                   onMouseLeave={(event) => handleNavGroupLeave(event)}
-                  onFocusCapture={(event) => handleNavGroupEnter(section.key, event)}
+                  onFocusCapture={(event) => {
+                    if (!event.currentTarget.contains(event.relatedTarget)) handleNavGroupEnter(section.key, event);
+                  }}
+                  onBlurCapture={(event) => {
+                    if (!event.currentTarget.contains(event.relatedTarget)) handleNavGroupLeave(event);
+                  }}
                 >
                   <div className="nav-item">
                     <NavigationLink

@@ -4,7 +4,11 @@
 import MarkdownDoc from '@/app/components/docs/MarkdownDoc'
 import { createMetadata } from '@/app/config/metadata';
 
-export const metadata = createMetadata({ title: 'FAQ', path: '/docs/faq' });
+export const metadata = createMetadata({
+  title: 'FAQ',
+  description: 'Answers to common questions about what localLOOP is, what works today and what does not exist yet.',
+  path: '/docs/faq',
+});
 
 export default function FaqPage() {
   return (

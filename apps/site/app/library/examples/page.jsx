@@ -3,7 +3,11 @@
 
 import { createMetadata } from '@/app/config/metadata';
 
-export const metadata = createMetadata({ title: 'Examples', path: '/library/examples' });
+export const metadata = createMetadata({
+  title: 'Examples',
+  description: 'Validated example payloads for the LOOP flow: registration, offer, match, transfer, status updates and handshakes.',
+  path: '/library/examples',
+});
 
 export default function ExamplesPage() {
   return (
@@ -19,7 +23,7 @@ export default function ExamplesPage() {
           <a className="button primary" href="/library/">Back to library</a>
           <a
             className="button secondary"
-            href="/library/examples/"
+            href="https://github.com/MycelAI/LocalLOOP/blob/main/protocol/examples/README.md"
           >
             Example README
           </a>

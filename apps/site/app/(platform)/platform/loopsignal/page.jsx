@@ -5,7 +5,11 @@ import MarkdownDoc from '@/app/components/docs/MarkdownDoc'
 import { MaturityStatus } from '@/app/components/MaturityStatus';
 import { createMetadata } from '@/app/config/metadata';
 
-export const metadata = createMetadata({ title: 'LoopSignal', path: '/platform/loopsignal' });
+export const metadata = createMetadata({
+  title: 'LoopSignal',
+  description: 'LoopSignal is a draft model for how strongly a community wants a material category to circulate locally, as a value from 0 to 1.',
+  path: '/platform/loopsignal',
+});
 
 export default function LoopSignalPage() {
   return (
