@@ -12,6 +12,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 - The backup runbook says which image restores a backup made before PostGIS 3.7.
+- RFC-0006 clarifies the solo-operator override: it now names all six charter
+  rules it replaces, each with its limits, and states that an automated agent
+  cannot act as maintainer, reviewer or approver.
 
 ## [0.6.3] - 2026-12-24
 
