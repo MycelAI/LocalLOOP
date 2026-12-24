@@ -7,13 +7,12 @@ import { validateInterest } from '../validation';
 import { insertInterest, listInterests, countInterests } from '../db/interest';
 import { enqueueInterest } from '../queue';
 import { broadcastInterest, registerInterestStream } from '../realtime/interestStream';
-import { requireApiKey } from '../security/apiKey';
 import { sendSpecError, specErrorResponseSchema } from '../specErrors';
 import { setNoStoreIfUnset } from '../httpCache';
 
 const interestBodySchema = {
   type: 'object',
-  required: ['name', 'consentPublic'],
+  required: ['name'],
   properties: {
     name: { type: 'string', minLength: 2, maxLength: 80 },
     organization: { type: 'string', maxLength: 120 },
@@ -62,8 +61,6 @@ const listResponseSchema = {
     total: { type: 'number' },
   },
 };
-
-const apiKeySecurity = [{ ApiKeyAuth: [] }];
 
 const writeRateLimit = {
   max: config.rateLimitWriteMax,
@@ -118,10 +115,11 @@ export async function registerInterestRoutes(app: FastifyInstance, deps: Interes
     return { results, total };
   });
 
+  // Public on purpose, also with API_KEY_ENABLED: this is the site's contact
+  // form. The rate limit, the honeypot and validation protect it.
   app.post('/api/interest', {
     config: { rateLimit: writeRateLimit },
     schema: {
-      security: apiKeySecurity,
       body: interestBodySchema,
       response: {
         201: interestResponseSchema,
@@ -129,10 +127,6 @@ export async function registerInterestRoutes(app: FastifyInstance, deps: Interes
       },
     },
   }, async (request, reply) => {
-    if (!requireApiKey(request, reply)) {
-      return;
-    }
-
     const validation = validateInterest(request.body);
     if (!validation.ok) {
       sendSpecError(reply, 'INVALID_REQUEST', 'Invalid request', { validation: validation.errors });
@@ -141,10 +135,13 @@ export async function registerInterestRoutes(app: FastifyInstance, deps: Interes
 
     const created = await deps.insertInterest(validation.data);
     const payload = { id: created.id, created_at: created.created_at };
-    deps.enqueueInterest({ ...validation.data, ...payload }).catch((error) => {
+    deps.enqueueInterest(payload).catch((error) => {
       request.log.warn({ error }, 'Failed to enqueue interest job');
     });
-    deps.broadcastInterest(payload);
+    // The stream is public: announce only entries that are listed.
+    if (validation.data.consentPublic) {
+      deps.broadcastInterest(payload);
+    }
 
     reply.code(201).send(payload);
   });

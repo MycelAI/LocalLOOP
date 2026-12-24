@@ -116,10 +116,9 @@ weak/default secrets, secrets under 16 characters, and an unauthenticated `REDIS
 | SSE_KEEPALIVE_MS / SSE_MAX_CLIENTS / SSE_MAX_CLIENTS_PER_IP | SSE heartbeat, subscriber cap per endpoint, and per client IP | `25000` / `200` / `5` |
 | TRUSTED_PROXY_CIDRS | Peers whose X-Forwarded-For sets request.ip (Traefik's `localloop-edge` network) | `10.250.250.0/29` |
 | RUN_MIGRATIONS | Apply `src/db/migrations` on start | `true` |
-| SEARCH_REFRESH_ON_WRITE | Refresh the interest search view on each POST | `true` |
 | AUTH_ENABLED / BETTER_AUTH_SECRET / AUTH_TRUSTED_ORIGINS | better-auth toggle and settings | `false` |
-| API_KEY_ENABLED / API_KEY | Require `X-API-Key` on the lab write routes; `/api/v1/relay`, `/api/v1/federate/*` and `/api/v1/federation/handshake` always require `API_KEY` (503 if unset) | `false` |
-| WORKER_ENABLED | Consume queued interest jobs | `false` |
+| API_KEY_ENABLED / API_KEY | Require `X-API-Key` on the lab write routes and `/api/v1/evidence*` (`POST /api/interest` is always public); `/api/v1/relay`, `/api/v1/federate/*`, `/api/v1/federation/handshake` and `/api/payments/*` always require `API_KEY` (503 if unset) | `false` (Docker example: `true`) |
+| WORKER_ENABLED | Queue and consume interest jobs (id and timestamp only) | `false` |
 | PAYMENTS_ENABLED | Payments intake routes | `false` |
 
 ## API Overview (Backend)

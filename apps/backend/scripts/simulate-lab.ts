@@ -9,6 +9,11 @@ type TimelineEvent = {
   createdAt: string;
 };
 
+const headers = {
+  'Content-Type': 'application/json',
+  ...(config.auth.apiKey ? { 'X-API-Key': config.auth.apiKey } : {}),
+};
+
 const buildId = (prefix: string) =>
   `${prefix}-${crypto.randomUUID().replace(/-/g, '').slice(0, 8).toUpperCase()}`;
 
@@ -41,7 +46,7 @@ export async function runLabSimulation(baseUrl = `http://localhost:${config.port
 
   const materialResponse = await fetch(`${baseUrl}/api/v1/material`, {
     method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
+    headers,
     body: JSON.stringify(material),
   });
   if (!materialResponse.ok) {
@@ -66,7 +71,7 @@ export async function runLabSimulation(baseUrl = `http://localhost:${config.port
 
   const offerResponse = await fetch(`${baseUrl}/api/v1/offer`, {
     method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
+    headers,
     body: JSON.stringify(offer),
   });
   if (!offerResponse.ok) {
@@ -90,7 +95,7 @@ export async function runLabSimulation(baseUrl = `http://localhost:${config.port
 
   const matchResponse = await fetch(`${baseUrl}/api/v1/match`, {
     method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
+    headers,
     body: JSON.stringify(match),
   });
   if (!matchResponse.ok) {
@@ -114,7 +119,7 @@ export async function runLabSimulation(baseUrl = `http://localhost:${config.port
 
   const transferResponse = await fetch(`${baseUrl}/api/v1/transfer`, {
     method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
+    headers,
     body: JSON.stringify(transfer),
   });
   if (!transferResponse.ok) {
@@ -141,7 +146,7 @@ export async function runLabSimulation(baseUrl = `http://localhost:${config.port
 
   const productResponse = await fetch(`${baseUrl}/api/v1/product`, {
     method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
+    headers,
     body: JSON.stringify(product),
   });
   if (!productResponse.ok) {
@@ -166,7 +171,7 @@ export async function runLabSimulation(baseUrl = `http://localhost:${config.port
 
   const productOfferResponse = await fetch(`${baseUrl}/api/v1/offer`, {
     method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
+    headers,
     body: JSON.stringify(productOffer),
   });
   if (!productOfferResponse.ok) {
@@ -190,7 +195,7 @@ export async function runLabSimulation(baseUrl = `http://localhost:${config.port
 
   const productMatchResponse = await fetch(`${baseUrl}/api/v1/match`, {
     method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
+    headers,
     body: JSON.stringify(productMatch),
   });
   if (!productMatchResponse.ok) {
@@ -213,7 +218,7 @@ export async function runLabSimulation(baseUrl = `http://localhost:${config.port
 
   const productTransferResponse = await fetch(`${baseUrl}/api/v1/transfer`, {
     method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
+    headers,
     body: JSON.stringify(productTransfer),
   });
   if (!productTransferResponse.ok) {
@@ -253,7 +258,7 @@ export async function runLabSimulation(baseUrl = `http://localhost:${config.port
 
   const packagingProductResponse = await fetch(`${baseUrl}/api/v1/product`, {
     method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
+    headers,
     body: JSON.stringify(packagingProduct),
   });
   if (!packagingProductResponse.ok) {
@@ -278,7 +283,7 @@ export async function runLabSimulation(baseUrl = `http://localhost:${config.port
 
   const packagingOfferResponse = await fetch(`${baseUrl}/api/v1/offer`, {
     method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
+    headers,
     body: JSON.stringify(packagingOffer),
   });
   if (!packagingOfferResponse.ok) {
@@ -302,7 +307,7 @@ export async function runLabSimulation(baseUrl = `http://localhost:${config.port
 
   const packagingMatchResponse = await fetch(`${baseUrl}/api/v1/match`, {
     method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
+    headers,
     body: JSON.stringify(packagingMatch),
   });
   if (!packagingMatchResponse.ok) {
@@ -334,7 +339,7 @@ export async function runLabSimulation(baseUrl = `http://localhost:${config.port
 
   const packagingTransferResponse = await fetch(`${baseUrl}/api/v1/transfer`, {
     method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
+    headers,
     body: JSON.stringify(packagingTransfer),
   });
   if (!packagingTransferResponse.ok) {
@@ -367,7 +372,7 @@ export async function runLabSimulation(baseUrl = `http://localhost:${config.port
 
   const municipalProductResponse = await fetch(`${baseUrl}/api/v1/product`, {
     method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
+    headers,
     body: JSON.stringify(municipalProduct),
   });
   if (!municipalProductResponse.ok) {
@@ -392,7 +397,7 @@ export async function runLabSimulation(baseUrl = `http://localhost:${config.port
 
   const municipalOfferResponse = await fetch(`${baseUrl}/api/v1/offer`, {
     method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
+    headers,
     body: JSON.stringify(municipalOffer),
   });
   if (!municipalOfferResponse.ok) {
@@ -416,7 +421,7 @@ export async function runLabSimulation(baseUrl = `http://localhost:${config.port
 
   const municipalMatchResponse = await fetch(`${baseUrl}/api/v1/match`, {
     method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
+    headers,
     body: JSON.stringify(municipalMatch),
   });
   if (!municipalMatchResponse.ok) {
@@ -440,7 +445,7 @@ export async function runLabSimulation(baseUrl = `http://localhost:${config.port
 
   const municipalTransferResponse = await fetch(`${baseUrl}/api/v1/transfer`, {
     method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
+    headers,
     body: JSON.stringify(municipalTransfer),
   });
   if (!municipalTransferResponse.ok) {

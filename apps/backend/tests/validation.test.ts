@@ -23,9 +23,19 @@ describe('validateInterest', () => {
     expect(result.ok).toBe(true);
   });
 
-  it('rejects missing consent', () => {
+  it('is private when no public listing is requested', () => {
     const result = validateInterest({ name: 'Jane Doe' });
-    expect(result.ok).toBe(false);
+    expect(result.ok && result.data.consentPublic).toBe(false);
+    expect(result.ok).toBe(true);
+  });
+
+  it('accepts only http and https websites', () => {
+    for (const website of ['http://example.com', 'https://example.com/a?b=c']) {
+      expect(validateInterest({ name: 'Jane Doe', website }).ok).toBe(true);
+    }
+    for (const website of ['javascript:alert(1)', 'data:text/html,x', 'ftp://example.com']) {
+      expect(validateInterest({ name: 'Jane Doe', website }).ok).toBe(false);
+    }
   });
 
   it('rejects honeypot', () => {

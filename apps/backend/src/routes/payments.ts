@@ -64,6 +64,7 @@ export async function registerPaymentRoutes(
       response: {
         201: intentResponseSchema,
         400: specErrorResponseSchema,
+        401: specErrorResponseSchema,
         503: specErrorResponseSchema,
       },
     },
@@ -73,7 +74,7 @@ export async function registerPaymentRoutes(
       return;
     }
 
-    if (!requireApiKey(request, reply)) {
+    if (!requireApiKey(request, reply, { always: true })) {
       return;
     }
 
@@ -114,6 +115,7 @@ export async function registerPaymentRoutes(
             status: { type: 'string' },
           },
         },
+        401: specErrorResponseSchema,
         503: specErrorResponseSchema,
       },
     },
@@ -123,7 +125,7 @@ export async function registerPaymentRoutes(
       return;
     }
 
-    if (!requireApiKey(request, reply)) {
+    if (!requireApiKey(request, reply, { always: true })) {
       return;
     }
 

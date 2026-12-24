@@ -7,6 +7,7 @@ import helmet from '@fastify/helmet';
 import rateLimit from '@fastify/rate-limit';
 import swagger from '@fastify/swagger';
 
+import { startDailyCleanup } from './cleanup';
 import { config } from './config';
 import { runMigrations } from './db/migrate';
 import { waitForDatabase } from './db/wait';
@@ -173,6 +174,7 @@ export async function startServer() {
 
   const app = await buildServer();
   const worker = startWorkers();
+  const stopCleanup = startDailyCleanup(app.log);
 
   let shuttingDown = false;
   const shutdown = async (signal: NodeJS.Signals) => {
@@ -188,6 +190,7 @@ export async function startServer() {
       process.exit(1);
     }, 10_000);
     forceExit.unref();
+    stopCleanup();
 
     try {
       await app.close();

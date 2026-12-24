@@ -3,7 +3,11 @@
 
 import { describe, expect, it } from 'bun:test';
 import Fastify from 'fastify';
+import { config } from '../src/config';
 import { registerPaymentRoutes } from '../src/routes/payments';
+import { apiKeyHeader, useTestApiKey } from './testApiKey';
+
+useTestApiKey();
 
 const buildApp = (enabled: boolean) => {
   const app = Fastify({ logger: false });
@@ -45,6 +49,7 @@ describe('payment routes', () => {
     const response = await app.inject({
       method: 'POST',
       url: '/api/payments/intent',
+      headers: apiKeyHeader,
       payload: { name: 'Ada', amount: 50, currency: 'USD' },
     });
 
@@ -62,6 +67,7 @@ describe('payment routes', () => {
     const response = await app.inject({
       method: 'POST',
       url: '/api/payments/webhook?provider=test',
+      headers: apiKeyHeader,
       payload: { event: 'payment.test' },
     });
 
@@ -79,6 +85,7 @@ describe('payment routes', () => {
     const response = await app.inject({
       method: 'POST',
       url: '/api/payments/intent',
+      headers: apiKeyHeader,
       payload: { name: 'Ada', amount: 42.5, currency: 'usd' },
     });
 
@@ -94,6 +101,7 @@ describe('payment routes', () => {
     const response = await app.inject({
       method: 'POST',
       url: '/api/payments/intent',
+      headers: apiKeyHeader,
       payload: { name: 'A', currency: 'USD' },
     });
 
@@ -107,12 +115,29 @@ describe('payment routes', () => {
     const response = await app.inject({
       method: 'POST',
       url: '/api/payments/webhook?provider=test',
+      headers: apiKeyHeader,
       payload: { event: 'payment.test' },
     });
 
     expect(response.statusCode).toBe(202);
     expect(calls.webhook?.provider).toBe('test');
   });
+});
+
+describe('payment routes and the API key', () => {
+  for (const url of ['/api/payments/intent', '/api/payments/webhook']) {
+    it(`${url} always needs the key when payments are enabled`, async () => {
+      const { app, deps, calls, enabled } = buildApp(true);
+      await registerPaymentRoutes(app, deps, enabled);
+      const payload = { name: 'Ada', amount: 1, currency: 'EUR' };
+
+      expect((await app.inject({ method: 'POST', url, payload })).statusCode).toBe(401);
+      config.auth.apiKey = undefined;
+      expect((await app.inject({ method: 'POST', url, payload })).statusCode).toBe(503);
+      useTestApiKey();
+      expect(calls).toEqual({});
+    });
+  }
 });
 
 describe('Payments lab boundary (intake-only, SPEC-COMPLIANCE)', () => {
@@ -130,6 +155,7 @@ describe('Payments lab boundary (intake-only, SPEC-COMPLIANCE)', () => {
     const response = await app.inject({
       method: 'POST',
       url: '/api/payments/intent',
+      headers: apiKeyHeader,
       payload: { name: 'Ada', amount: 10, currency: 'USD' },
     });
 
@@ -156,6 +182,7 @@ describe('Payments lab boundary (intake-only, SPEC-COMPLIANCE)', () => {
     const response = await app.inject({
       method: 'POST',
       url: '/api/payments/webhook?provider=stripe',
+      headers: apiKeyHeader,
       payload: { unsigned: true, event: 'payment_intent.succeeded' },
     });
 

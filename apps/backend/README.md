@@ -167,12 +167,12 @@ See `.env.example` for the full list with descriptions. Key variables:
 | `RATE_LIMIT_WRITE_MAX` | `20` | Write route rate limit per window |
 | `REQUEST_TIMEOUT_MS` | `30000` | Server connection timeout |
 | `AUTH_ENABLED` | `false` | Enable BetterAuth |
-| `API_KEY_ENABLED` | `false` | Require `X-API-Key` (or `Authorization: Bearer`) on the lab write routes |
-| `API_KEY` | — | The key. `POST /api/v1/relay`, `POST /api/v1/federate/*` and `POST /api/v1/federation/handshake` **always** require it, whatever `API_KEY_ENABLED` says, and answer `503` when it is unset; in production it must be non-weak whenever set |
+| `API_KEY_ENABLED` | `false` (`.env.docker.example`: `true`) | Require `X-API-Key` (or `Authorization: Bearer`) on the lab write routes and on `/api/v1/evidence*`. `POST /api/interest` is always public |
+| `API_KEY` | — | The key. `POST /api/v1/relay`, `POST /api/v1/federate/*`, `POST /api/v1/federation/handshake` and `/api/payments/*` **always** require it, whatever `API_KEY_ENABLED` says, and answer `503` when it is unset; in production it must be non-weak whenever set |
 | `SSE_MAX_CLIENTS` / `SSE_MAX_CLIENTS_PER_IP` | `200` / `5` | Open streams per SSE endpoint, in total and per client IP |
 | `TRUSTED_PROXY_CIDRS` | `10.250.250.0/29` | Peers whose `X-Forwarded-For` is trusted for `request.ip` (and so for the per-IP limits): the `localloop-edge` network that only Traefik and the API join |
 | `RUN_MIGRATIONS` | `true` | Auto-run DB migrations on startup |
-| `WORKER_ENABLED` | `false` | Consume queued interest jobs. When left at the default `false`, `POST /api/interest` still enqueues a BullMQ job, but nothing ever picks it up. |
+| `WORKER_ENABLED` | `false` | Queue a job for each `POST /api/interest` and consume it. A job carries only the entry's id and timestamp. With the default `false` nothing is queued. |
 | `ALERT_WEBHOOK_URL` | — | Optional. Read by `deploy/healthcheck-alert.sh` (not the app process / not in `src/config.ts`) — if set, a failed `/health` check POSTs a JSON `{text: ...}` payload here (Slack/Discord/generic-webhook compatible) in addition to the always-on journal/exit-code failure signal. See `deploy/localloop-backend-healthcheck.timer`. |
 
 In `NODE_ENV=production` the server refuses to start with missing or weak secrets.
@@ -194,12 +194,26 @@ Limits, outermost first:
 - Traefik `localloop-api-ratelimit`: 20 requests/s per client IP, burst 60.
 - The API: 600 reads and 20 writes per route per 15 minutes per client IP
   (`RATE_LIMIT_*`); 5 open streams per IP and 200 in total per SSE endpoint;
-  1 MiB bodies (`BODY_LIMIT`).
+  64 KiB bodies (`BODY_LIMIT`).
 - `X-Forwarded-For` counts only from `TRUSTED_PROXY_CIDRS`, so no container
   or client can choose its own address.
 
 The container runs as a non-root user with no capabilities, a read-only root
 filesystem (`/tmp` is a tmpfs), and CPU, memory and process limits.
+
+## Deleting an interest entry
+
+Entries are deleted automatically after 24 months (`src/cleanup.ts`, at start and
+once a day). To delete one earlier, for example on request:
+
+```bash
+bun run interest:delete -- <id>      # uses DATABASE_URL and REDIS_URL
+```
+
+It removes the entry, its events and any queued job, and prints the date by which
+the last nightly dump containing it is gone. Confirm with
+`SELECT count(*) FROM interests WHERE id = <id>`. After restoring an older dump,
+run it again for every entry deleted since that dump.
 
 ## Repo layout
 ```
