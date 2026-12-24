@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.20.1] - 2026-12-24
+
 ### Fixed
 - From 1536 px up the home hero was squeezed into the left half of the page. The headline and the scene now use the full width and grow with the screen.
 - The hero island is no longer cut off at the side during the last two steps.
@@ -973,7 +975,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
-[Unreleased]: https://github.com/MycelAI/LocalLOOP/compare/site/v0.20.0...HEAD
+[Unreleased]: https://github.com/MycelAI/LocalLOOP/compare/site/v0.20.1...HEAD
+[0.20.1]: https://github.com/MycelAI/LocalLOOP/compare/site/v0.20.0...site/v0.20.1
 [0.20.0]: https://github.com/MycelAI/LocalLOOP/compare/site/v0.19.1...site/v0.20.0
 [0.19.1]: https://github.com/MycelAI/LocalLOOP/compare/site/v0.19.0...site/v0.19.1
 [0.19.0]: https://github.com/MycelAI/LocalLOOP/compare/site/v0.18.0...site/v0.19.0
