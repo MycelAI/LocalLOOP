@@ -243,6 +243,8 @@ bun run lab:demo              # migrate, seed and simulate the lab flow
 > `bun test` applies migrations to whatever `DATABASE_URL` points at. Point it
 > at a scratch database (for example `localloop_test`) and set an explicit
 > `REDIS_URL` with the password before running the test suite.
+>
+> `lab:demo`, `lab:federation` and `seed:lab` go further. They TRUNCATE all `loop_*` entity and event tables of the database `DATABASE_URL` points at. They refuse to run on a non-empty database unless `LAB_RESET=1` is set, so repeat runs on a scratch database need `LAB_RESET=1`.
 
 </details>
 

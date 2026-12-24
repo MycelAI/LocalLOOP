@@ -41,6 +41,11 @@ export default function LabDemoPage() {
 docker compose --env-file .env.docker up -d
 bun run lab:demo`}</code></pre>
         </div>
+        <p>
+          These commands TRUNCATE all <code>loop_*</code> entity and event tables of the database{' '}
+          <code>DATABASE_URL</code> points at. They refuse to run on a non-empty database unless{' '}
+          <code>LAB_RESET=1</code> is set, so repeat runs on a scratch database need <code>LAB_RESET=1</code>.
+        </p>
         <div className="table-list">
           <div><span>Events stream</span><div><code>/api/v1/stream</code> (SSE)</div></div>
           <div><span>Event log</span><div><code>/api/v1/events</code></div></div>
@@ -71,6 +76,11 @@ bun run lab:demo`}</code></pre>
         <div className="code-block">
           <pre><code>{`bun run lab:federation`}</code></pre>
         </div>
+        <p>
+          These commands TRUNCATE all <code>loop_*</code> entity and event tables of the database{' '}
+          <code>DATABASE_URL</code> points at. They refuse to run on a non-empty database unless{' '}
+          <code>LAB_RESET=1</code> is set, so repeat runs on a scratch database need <code>LAB_RESET=1</code>.
+        </p>
         <div className="table-list">
           <div><span>Relay endpoint</span><div><code>/api/v1/relay</code></div></div>
           <div><span>Events stream</span><div><code>/api/v1/stream</code> (SSE)</div></div>
