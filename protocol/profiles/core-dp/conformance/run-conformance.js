@@ -30,8 +30,8 @@
  * semantic check is a static, self-contained computation (hash recomputation, signature
  * verification against the checked-in trust store fixture, timestamp/field arithmetic) and
  * needs no live backend or database — so in practice the skip bucket should be empty; the
- * branch exists so a future vector that genuinely requires a live backend degrades to "skipped"
- * rather than silently passing or failing.
+ * branch exists so a vector naming an unknown check is reported as such. A skipped vector fails
+ * the run: otherwise a renamed or mistyped check name would switch its test off unnoticed.
  */
 
 const { globSync } = require('node:fs');
@@ -327,7 +327,7 @@ function main() {
       'as not-exercised-by-this-harness, never fabricated as a pass.',
   );
 
-  if (overallFail > 0) {
+  if (overallFail > 0 || overallSkip > 0) {
     process.exitCode = 1;
   }
 }

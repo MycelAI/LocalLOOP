@@ -179,6 +179,7 @@ function runProfileConformance(config) {
   let overallPass = 0;
   let overallFail = 0;
   let overallSkip = 0;
+  let unknownRequirementRefs = 0;
   const exercisedChecks = new Set();
 
   for (const vector of suite.vectors) {
@@ -208,6 +209,7 @@ function runProfileConformance(config) {
     for (const requirementId of vector.requirement_ids || []) {
       const bucket = requirementBuckets.get(requirementId);
       if (!bucket) {
+        unknownRequirementRefs += 1;
         console.log(
           `  WARNING: vector ${vector.id} references unknown requirement id ${requirementId} (not present in ${config.requirementsPath})`,
         );
@@ -245,7 +247,19 @@ function runProfileConformance(config) {
   console.log('');
   console.log(`Overall: ${suite.vectors.length} vectors -> ${overallPass} pass, ${overallFail} fail, ${overallSkip} skip`);
 
-  if (overallFail > 0) {
+  // A skipped vector, or a check or requirement nothing exercises, means a rule
+  // is no longer tested (typically a renamed or mistyped name). That fails too.
+  const unexercisedRequirements = requirements.requirements.filter((r) => requirementBuckets.get(r.id).total === 0);
+  const unexercisedChecks = [...config.semanticChecks.keys()].filter((name) => !exercisedChecks.has(name));
+  const problems = [
+    overallFail > 0 && `${overallFail} failed vector(s)`,
+    overallSkip > 0 && `${overallSkip} skipped vector(s)`,
+    unknownRequirementRefs > 0 && `${unknownRequirementRefs} reference(s) to unknown requirement ids`,
+    unexercisedRequirements.length > 0 && `requirements without vectors: ${unexercisedRequirements.map((r) => r.id).join(', ')}`,
+    unexercisedChecks.length > 0 && `semantic checks no vector uses: ${unexercisedChecks.join(', ')}`,
+  ].filter(Boolean);
+  if (problems.length > 0) {
+    console.error(`Conformance run failed: ${problems.join('; ')}`);
     process.exitCode = 1;
   }
 }
