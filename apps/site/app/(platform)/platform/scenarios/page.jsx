@@ -61,6 +61,13 @@ function Scenario({ scenario }) {
             {table.note && <p className="text-soft">{table.note.label}: {formatNumber(table.note.value)} {chart.unit}</p>}
           </details>
         </div>
+        <div className="scenario-assumed">
+          <h3>What we assumed</h3>
+          <p>These values have no published source. We set them ourselves, and the result depends on them:</p>
+          <ul className="scenario-factors">
+            {open.map((a) => <li key={a.name}>{a.name}: <strong>{plain(a.value)}</strong> (tested: {range(a.range)})</li>)}
+          </ul>
+        </div>
         <div className="scenario-says">
           <h3>What the model suggests</h3>
           <p className="scenario-finding" data-scenario-finding={id}>{finding}</p>
@@ -79,13 +86,6 @@ function Scenario({ scenario }) {
               />
             </>
           )}
-        </div>
-        <div className="scenario-assumed">
-          <h3>What we assumed</h3>
-          <p>These values have no published source. We set them ourselves, and the result depends on them:</p>
-          <ul className="scenario-factors">
-            {open.map((a) => <li key={a.name}>{a.name}: <strong>{plain(a.value)}</strong> (tested: {range(a.range)})</li>)}
-          </ul>
         </div>
       </div>
 

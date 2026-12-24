@@ -443,3 +443,7 @@
 /* Labels for screen readers are positioned; without this they leave the box that scrolls. */
 .demo-table-wrap, .scenario-chart-wrap { position: relative; }
 .scenario .scenario-chart { min-width: 0; max-width: 600px; }
+
+/* Reference pages: long addresses wrap, plain links look like links of this site. */
+.table-list code, .content-panel p code { overflow-wrap: anywhere; }
+:where(.content-body) a:not([class]) { color: var(--accent); }
