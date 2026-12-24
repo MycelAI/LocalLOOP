@@ -7,6 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.7.1] - 2026-12-24
+
+### Fixed
+- The header of the specification names December 2026 as the date of the last update.
+
 ## [0.7.0] - 2026-12-24
 
 ### Added
@@ -539,7 +544,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 | Version | Date | Status | Key Changes |
 |---------|------|---------|------------|
-| 0.7.0 | 2026-12-24 | **Current** | Schema 0.3.0: optional fields for waste status, shipments and used batteries, six mineral categories, an optional distance rule; RFC-0006 to RFC-0008 |
+| 0.7.1 | 2026-12-24 | **Current** | Date in the header of the specification; no schema change |
+| 0.7.0 | 2026-12-24 | Superseded | Schema 0.3.0: optional fields for waste status, shipments and used batteries, six mineral categories, an optional distance rule; RFC-0006 to RFC-0008 |
 | 0.6.3 | 2026-12-24 | Superseded | Expired offers cannot be matched; no object store in the guides; no schema change |
 | 0.6.2 | 2026-12-24 | Superseded | Runbooks, RFC-0009, wording and review-date checks; no schema change |
 | 0.6.1 | 2026-12-24 | Superseded | Corrected cost sums, law references, waste codes and API contract; two more transaction status values |
@@ -600,7 +606,8 @@ This changelog is maintained by the LOOP maintainer (see `docs/governance/GOVERN
 
 ---
 
-[Unreleased]: https://github.com/MycelAI/LocalLOOP/compare/protocol/v0.7.0...HEAD
+[Unreleased]: https://github.com/MycelAI/LocalLOOP/compare/protocol/v0.7.1...HEAD
+[0.7.1]: https://github.com/MycelAI/LocalLOOP/compare/protocol/v0.7.0...protocol/v0.7.1
 [0.7.0]: https://github.com/MycelAI/LocalLOOP/compare/protocol/v0.6.3...protocol/v0.7.0
 [0.6.3]: https://github.com/MycelAI/LocalLOOP/compare/protocol/v0.6.2...protocol/v0.6.3
 [0.6.2]: https://github.com/MycelAI/LocalLOOP/compare/protocol/v0.6.1...protocol/v0.6.2

@@ -145,6 +145,26 @@ function rehypeFocusableCode() {
   }
 }
 
+// A table wider than the page scrolls in its own box, which the keyboard can reach.
+function rehypeScrollableTables() {
+  return (tree) => {
+    visit(tree, 'element', (node, index, parent) => {
+      if (node.tagName !== 'table' || !parent || typeof index !== 'number') return undefined
+      const heads = []
+      visit(node, 'element', (cell) => {
+        if (cell.tagName === 'th') heads.push(headingText(cell).trim())
+      })
+      parent.children[index] = {
+        type: 'element',
+        tagName: 'div',
+        properties: { className: ['demo-table-wrap'], role: 'group', tabIndex: 0, ariaLabel: `Table: ${heads.filter(Boolean).join(', ')}` },
+        children: [node],
+      }
+      return SKIP
+    })
+  }
+}
+
 const processor = unified()
   .use(remarkParse)
   .use(remarkGfm)
@@ -157,6 +177,7 @@ const processor = unified()
   .use(rehypeDemoteHeadings)
   .use(rehypeLabelTaskCheckboxes)
   .use(rehypeFocusableCode)
+  .use(rehypeScrollableTables)
   .use(rehypeHighlight)
   .use(rehypeStringify)
 

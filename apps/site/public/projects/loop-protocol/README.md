@@ -1,7 +1,7 @@
 # LOOP
 
 [![Spec version](https://img.shields.io/badge/spec-v0.2.0-blue.svg)](SPECIFICATION.md)
-[![Package version](https://img.shields.io/badge/package-0.7.0-475569.svg)](CHANGELOG.md)
+[![Package version](https://img.shields.io/badge/package-0.7.1-475569.svg)](CHANGELOG.md)
 [![License](https://img.shields.io/badge/license-MIT%20%2B%20CC--BY--SA--4.0-green.svg)](LICENSE)
 [![Status](https://img.shields.io/badge/status-lab%20demo%20only-c2410c.svg)](docs/governance/CLAIMS-AND-MATURITY.md)
 

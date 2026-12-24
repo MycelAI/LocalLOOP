@@ -4,11 +4,11 @@
 
 | Outcome | Count |
 | --- | --- |
-| done | 150 |
-| waiting | 5 |
+| done | 151 |
+| waiting | 4 |
 | deviates | 3 |
 
-`done`: fixed and checked. `deviates`: solved in another way than first proposed. `waiting`: needs the owner or an RFC review period.
+`done`: fixed and checked. `deviates`: solved in another way than first proposed. `waiting`: needs the owner.
 
 | Finding | Severity | Title | Outcome | Note |
 | --- | --- | --- | --- | --- |
@@ -42,7 +42,7 @@
 | `ci-ops-13` | medium | setup.sh installs and recommends the legacy bare-metal API unit that conflicts with the Docker deployment | done |  |
 | `claims-governance-02` | medium | DPIA Lite and threat-model reviews lapsed on 2026-11-12, yet the site presents them as the current privacy notice and a 'living document' | done |  |
 | `claims-governance-05` | medium | Threat model no longer matches the backend's protection of federation routes and the consent flow | done |  |
-| `claims-governance-06` | medium | Solo-operator override is self-defeating: it leaves in force the §1 and §3 rules that block every release and high-risk claim | waiting | RFC-0006 (PR #47) is in its review period until 2026-12-29 at the earliest. |
+| `claims-governance-06` | medium | Solo-operator override is self-defeating: it leaves in force the §1 and §3 rules that block every release and high-risk claim | done | RFC-0006 (PR #47) names all six rules. It was enacted on 2026-12-24 without the full review period, as its status says. |
 | `claims-governance-08` | medium | Site and RFC documents promise RFC review before adoption, but the breaking 0.6.0 identifier move had no RFC and broke RFC-0003; three process documents disagree | done |  |
 | `claims-governance-09` | medium | Schemas, spec and roadmap say 'ESPR/UNTP/PPWR aligned' and 'ready' while the site says no ESPR alignment is claimed | done |  |
 | `claims-governance-11` | medium | Regulatory status text is frozen at August/September 2026, and the FAQ contradicts the roadmap on PPWR and ESPR dates | done |  |
@@ -97,7 +97,7 @@
 | `ci-ops-18` | low | Obsolete cycle-ship scripts point at deleted checkouts and merge with --admin | done |  |
 | `ci-ops-19` | low | Org-profile policy check rejects the working public health URL and enforces one that returns 404 | done |  |
 | `ci-ops-20` | low | Site image metadata and nginx comment describe a port and a proxy that no longer exist | done |  |
-| `claims-governance-07` | low | Governance documents never say what an autonomous agent may do; quoted rules give a clear split that should be written down | waiting | The remaining sentence is part of RFC-0006 (PR #47). The release notes of 2026-12-24 do not carry the solo-operator disclosure, because the self-review it describes has not taken place yet. |
+| `claims-governance-07` | low | Governance documents never say what an autonomous agent may do; quoted rules give a clear split that should be written down | waiting | The remaining sentence came with RFC-0006 (PR #47). Open for the owner: the release notes of 2026-12-24 do not carry the solo-operator disclosure, because the self-review it describes has not taken place yet. |
 | `claims-governance-13` | low | Wrong or outdated customs, waste and activity codes in the classification mapping and PET examples | deviates | The PET examples use customs code 3915 90 20 instead of the first proposed 3915 90 80. |
 | `claims-governance-14` | low | Examples assert conformity with ESPR thresholds that do not exist | done |  |
 | `claims-governance-21` | low | Waste-shipment retention rule cites an unverified article ('Art. 33'); official sources point to Article 20 | done |  |

@@ -22,9 +22,9 @@ Statuses after skeptic remediation: DONE only when a **fresh** per-cycle re-veri
 
 ### Open items
 - Owner: accounts for a backup copy on another host, an alert webhook and an external monitor.
-- Owner: self-review of the releases, signature on the scenarios claim record, review of the DPIA, threat model and legal pages.
+- Owner: self-review of the releases, review of the DPIA, threat model and legal pages.
 - Owner: decide on the unused files `data/interest.sqlite`, `data/minio` and `data/seaweedfs` on the host.
-- RFC-0006 to RFC-0008: review period until 2026-12-29 at the earliest, RFC-0006 first. Schema 0.3.0 follows them.
+- RFC-0006 to RFC-0008 were enacted on 2026-12-24 at the owner's instruction, on the day they were opened. The five-day review period of GOVERNANCE.md §2 was not observed. Schema 0.3.0 was released the same day.
 - Owner: read the rule added to section 3.6.1 of the specification in protocol 0.6.3 (an expired offer cannot be matched). It was not part of an RFC.
 
 ---
