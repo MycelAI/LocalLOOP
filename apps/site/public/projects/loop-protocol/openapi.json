@@ -403,7 +403,7 @@
       "post": {
         "tags": ["Offer"],
         "summary": "Publish an Offer for a registered MaterialDNA or ProductDNA",
-        "description": "Step 2 of the SPECIFICATION.md §3.5 minimal interop flow. The offer quantity MUST NOT exceed the referenced material quantity.",
+        "description": "Step 2 of the SPECIFICATION.md §3.5 minimal interop flow. The offer quantity MUST NOT exceed the available quantity of the referenced material or product (§3.6.1), compared after conversion to the same unit.",
         "parameters": [
           { "$ref": "#/components/parameters/IdempotencyKey" }
         ],
