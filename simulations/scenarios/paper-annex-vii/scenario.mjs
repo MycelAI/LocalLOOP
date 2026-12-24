@@ -7,6 +7,7 @@
 
 import { join } from 'node:path';
 import { prng, readJson, round, sum } from '../../lib/core.mjs';
+import { change, defines } from '../../lib/schema-fields.mjs';
 import {
   addDays, addWorkingDays, checkAnnexVii, CONDITIONAL_FIELDS, DE_NATIONWIDE, FIELDS, fromLoop,
   isWorkingDay, loopScope, retentionUntil, RULES, toLoop, WEEKENDS_ONLY,
@@ -29,8 +30,8 @@ const GERMANY = [['DE', 'CGN', 'Köln'], ['DE', 'LEJ', 'Leipzig'], ['DE', 'AGB',
 export const FLOWS = {
   hand: { carried: () => false, scope: null, checked: false, ruleRetention: false },
   hand_with_check: { carried: () => false, scope: null, checked: true, ruleRetention: false },
-  loop_defined_fields: { carried: (f) => f.loop === 'named' || f.loop === 'linked', scope: loopScope({ extension: false }), checked: true, ruleRetention: false },
-  loop_with_extension: { carried: (f) => f.loop !== 'barred', scope: loopScope({ extension: true }), checked: true, ruleRetention: true },
+  loop_0_2_0: { carried: (f) => f.loop === 'named' || f.loop === 'linked', scope: loopScope({ version: '0.2.0' }), checked: true, ruleRetention: false },
+  loop_0_3_0: { carried: (f) => f.loop !== 'barred', scope: loopScope({ version: '0.3.0' }), checked: true, ruleRetention: true },
 };
 
 /** Loads of `load` tonnes, rounded up per direction because imports and exports never share a truck. */
@@ -155,7 +156,7 @@ export function simulate(p) {
       const { written, defects } = record(s, draws[i], flow, p);
       let seen = written;
       if (flow.scope) {
-        const docs = toLoop(written, s.trade, { extension: name === 'loop_with_extension' });
+        const docs = toLoop(written, s.trade, { version: name === 'loop_0_3_0' ? '0.3.0' : '0.2.0' });
         seen = fromLoop(docs);
       }
       const issues = flow.checked ? checkAnnexVii(seen, { calendar: p.calendar, scope: flow.scope }).issues : [];
@@ -202,7 +203,11 @@ export async function run() {
   const base = simulate(BASE);
   const F = base.flows;
   const docs = shipments(intra, BASE.load_t);
-  const count = (loop) => FIELDS.filter((f) => f.loop === loop).length;
+  // Read from the schema files of both versions, not from the list above.
+  const placed = (version, f) => Boolean(f.path) && (f.path.startsWith('MaterialDNA.') ? defines(version, 'MaterialDNA', f.path.slice(12)) : defines(version, 'Transfer', f.path));
+  const held = (version) => FIELDS.filter((f) => placed(version, f));
+  const barred = FIELDS.filter((f) => f.loop === 'barred').length;
+  const [before, after] = [held('0.2.0').length, held('0.3.0').length];
   const checkable = (scope) => RULES.filter((r) => r.needs.every((k) => scope.has(k))).length;
 
   // Effect of the holiday table on the two working-day deadlines.
@@ -226,7 +231,7 @@ export async function run() {
   for (const v of [1, 2, 3]) sensitivity.push(flowRow('seed', BASE.seed + 100 * v, { seed: BASE.seed + 100 * v }));
   for (const v of [0, 0.05, 0.1, 0.2]) {
     const { flows, lateTrue } = simulate({ ...BASE, late_rate: v });
-    sensitivity.push({ assumption: 'late_rate', value: v, late_events_in_every_flow: lateTrue, found_hand: flows.hand.late_events_found, found_hand_with_check: flows.hand_with_check.late_events_found, found_loop_defined_fields: flows.loop_defined_fields.late_events_found, found_loop_with_extension: flows.loop_with_extension.late_events_found });
+    sensitivity.push({ assumption: 'late_rate', value: v, late_events_in_every_flow: lateTrue, found_hand: flows.hand.late_events_found, found_hand_with_check: flows.hand_with_check.late_events_found, found_loop_0_2_0: flows.loop_0_2_0.late_events_found, found_loop_0_3_0: flows.loop_0_3_0.late_events_found });
   }
   for (const v of [0, 0.05, 0.1, 0.3]) {
     const { flows } = simulate({ ...BASE, retention_error_rate: v });
@@ -240,14 +245,14 @@ export async function run() {
   const cleanDocs = toLoop({ ...base.all[clean].truth, retention_until: retentionUntil(base.all[clean].truth.certificate_on) }, base.all[clean].trade);
   // The flawed one also counts the five years from the shipment, as protocol/examples/19 does.
   const flawedDocs = toLoop({ ...base.all[flawed].truth, retention_until: retentionUntil(base.all[flawed].truth.shipped_on) }, base.all[flawed].trade);
-  const findings = (docsOf) => checkAnnexVii(fromLoop(docsOf), { calendar: DE_NATIONWIDE, scope: loopScope({ extension: true }) }).issues.map((i) => ({ kind: i.kind, rule: i.rule, article: i.article, due: i.due, actual: i.actual }));
+  const findings = (docsOf) => checkAnnexVii(fromLoop(docsOf), { calendar: DE_NATIONWIDE, scope: loopScope({ version: '0.3.0' }) }).issues.map((i) => ({ kind: i.kind, rule: i.rule, article: i.article, due: i.due, actual: i.actual }));
 
   // Sampling noise is as large as the gap between the two checked flows, so the finding quotes a range over four seeds.
   const bySeed = (name) => {
     const xs = [F[name].documents_with_a_defect_nobody_pointed_out_pct, ...sensitivity.filter((r) => r.assumption === 'seed').map((r) => r[`${name}_not_pointed_out_pct`])];
     return { min: Math.min(...xs), max: Math.max(...xs) };
   };
-  const unnoticed = { hand_with_check: bySeed('hand_with_check'), loop_with_extension: bySeed('loop_with_extension') };
+  const unnoticed = { hand_with_check: bySeed('hand_with_check'), loop_0_3_0: bySeed('loop_0_3_0') };
   const span = ({ min, max }) => `${Math.round(min)} to ${Math.round(max)} %`;
 
   const { source } = fixture;
@@ -258,8 +263,8 @@ export async function run() {
     status: 'modelled scenario, lab demo only',
     finding:
       `Germany traded ${round((intra.imports_t + intra.exports_t) / 1e6, 2)} million tonnes of waste paper with other EU countries in 2025; at an assumed ${BASE.load_t} t per truck that is about ${(1000 * Math.round(docs.total / 1000)).toLocaleString('en-US')} loads, each of which would need an Annex VII document. ` +
-      `LOOP can link to this document but cannot carry it today: only ${count('named') + count('linked')} of the ${FIELDS.length} entries we checked have a defined place in LOOP, and none of the ${RULES.length} legal date rules can be checked from them. ` +
-      `Even if the missing fields were added, the model leaves ${span(unnoticed.loop_with_extension)} of documents with an unnoticed mistake, hardly better than the ${span(unnoticed.hand_with_check)} from running the same check on typed-up paper forms, and worse if entries are copied less often than we assume; both figures also assume that one manual entry in a hundred goes wrong, and no check makes a late confirmation arrive on time. ` +
+      `With schema 0.2.0 LOOP had a defined place for only ${before} of the ${FIELDS.length} entries we checked, and ${checkable(loopScope({ version: '0.2.0' })) || 'none'} of the ${RULES.length} legal date rules could be checked from them; schema 0.3.0 has a place for ${after} and makes ${checkable(loopScope({ version: '0.3.0' }))} rules checkable, while the other ${barred} entries are personal data or signatures and stay out on purpose. ` +
+      `Even with these fields, the model leaves ${span(unnoticed.loop_0_3_0)} of documents with an unnoticed mistake, hardly better than the ${span(unnoticed.hand_with_check)} from running the same check on typed-up paper forms, and worse if entries are copied less often than we assume; both figures also assume that one manual entry in a hundred goes wrong, and no check makes a late confirmation arrive on time. ` +
       'LOOP does not replace DIWASS, the EU system for these documents, which stays voluntary until 1 September 2027 under an agreement of 25 November 2026 and is mandatory from then; the duties lie with the companies involved, not with a city.',
     inputs: [{ name: 'German trade in waste paper, intra-EU and extra-EU', fixture: FIXTURE, ...source }],
     assumptions: [
@@ -287,16 +292,15 @@ export async function run() {
         intra_eu_total_2025_t: intra.imports_t + intra.exports_t,
         net_import_intra_eu_2025_t: intra.imports_t - intra.exports_t,
         annex_vii_documents: docs,
-        field_coverage: {
-          entries_checked: FIELDS.length, defined_on_transfer: count('named'), defined_on_linked_material: count('linked'),
-          no_defined_field: count('extension'), barred_personal_data_or_signature: count('barred'),
-        },
-        fields_transfer_cannot_carry: FIELDS.filter((f) => f.loop === 'extension' || f.loop === 'barred').map(({ key, box, label, loop }) => ({ key, box, label, reason: loop === 'barred' ? 'personal data or signature, barred by SPECIFICATION.md section 3.5' : 'no defined property in Transfer v0.2.0' })),
-        conditional_fields_transfer_cannot_carry: CONDITIONAL_FIELDS.map(({ box, label }) => ({ box, label })),
-        fields_transfer_can_carry: FIELDS.filter((f) => f.path).map(({ key, box, label, path }) => ({ key, box, label, path })),
+        field_coverage: { entries_checked: FIELDS.length, defined_in_0_2_0: before, defined_in_0_3_0: after, barred_personal_data_or_signature: barred },
+        fields_loop_can_carry: held('0.3.0').map((f) => ({ key: f.key, box: f.box, label: f.label, path: f.path, since: placed('0.2.0', f) ? '0.2.0' : '0.3.0' })),
+        fields_loop_does_not_carry: FIELDS.filter((f) => !placed('0.3.0', f)).map(({ key, box, label }) => ({ key, box, label, reason: 'personal data or signature, barred by SPECIFICATION.md section 3.5' })),
+        conditional_fields: CONDITIONAL_FIELDS.map((f) => ({ box: f.box, label: f.label, path: placed('0.3.0', f) ? f.path : null })),
         date_rules: RULES.map(({ id, article }) => ({ id, article })),
-        date_rules_checkable_from_defined_fields: checkable(loopScope({ extension: false })),
-        date_rules_checkable_with_proposed_fields: checkable(loopScope({ extension: true })),
+        before_after: [
+          change('Annex VII entries with a defined place in LOOP', 'entries', FIELDS.length, before, after),
+          change('Legal date rules that can be checked from a LOOP record', 'rules', RULES.length, checkable(loopScope({ version: '0.2.0' })), checkable(loopScope({ version: '0.3.0' }))),
+        ],
       },
       modelled: {
         sample_shipments: BASE.sample,
@@ -320,7 +324,7 @@ export async function run() {
       'Contact details and signatures stay outside LOOP, so its check cannot see when they are missing. With two or fewer copy steps the check on typed-up paper forms leaves fewer unnoticed mistakes than the LOOP flow.',
       'The check cannot see a wrong but plausible value, for example another valid waste code. It finds missing entries, late dates and wrong retention dates.',
       'A late event is reported, not prevented. Late events are the same in every flow.',
-      'The flow with all fields uses a proposed block in Transfer.metadata. It is not part of LOOP v0.2.0. The schema accepts it only because metadata allows any content.',
+      'The flow with all fields uses the optional shipment block of schema 0.3.0. Receivers that know only 0.2.0 keep these fields but do not check them.',
       'The paper form has one date each in boxes 14 and 15. The two-day and 30-day rules also need the date of confirmation and the date recovery was completed. The scenario assumes that both are recorded.',
       'The life cycle assumes that a Transfer can be updated after handover. The lab backend can only create and read a Transfer.',
       'Eurostat gives national totals only. Routes, cities and operators in the sample are invented and no real city takes part.',

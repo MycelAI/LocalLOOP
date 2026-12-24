@@ -7,6 +7,7 @@ import { join } from 'node:path';
 import { test } from 'node:test';
 import { assertResult, readJson, stableJson, sum } from '../lib/core.mjs';
 import { createValidator, PROTOCOL_DIR } from '../lib/validate.mjs';
+import { categories } from '../lib/schema-fields.mjs';
 import { assign, drawYear, gapDays, inWindow, matchYear, orderLead, pairProbability, splitArea } from '../scenarios/construction-loop/model.mjs';
 import { BASE, CLASSES, LEAD_DAYS, addRemovals, reusableKgPerM2, run } from '../scenarios/construction-loop/scenario.mjs';
 
@@ -84,8 +85,8 @@ test('published totals: Länder add up to Germany', () => {
 
 test('category gap: every listed tonne is either described, not described, or unattributable', () => {
   const g = derived.category_gap_2024;
-  near(g.with_existing_category_kt, 22.1 + 0.3 + 0.4 + 6.6 + 0.1 + 12.9, 0.01); // = 42.4 kt
-  near(g.with_existing_category_kt + g.without_category_kt + g.not_attributable_to_a_listed_code_kt, g.chapter_total_kt, 0.11);
+  near(g.with_category_0_2_0_kt, 22.1 + 0.3 + 0.4 + 6.6 + 0.1 + 12.9, 0.01); // = 42.4 kt
+  near(g.with_category_0_3_0_kt + g.without_category_0_3_0_kt + g.not_attributable_to_a_listed_code_kt, g.chapter_total_kt, 0.11);
   near(g.chapter_total_kt, 61911.4, 0.01);
   near(g.chapter_total_kt, 61911.9, 1);
   near(derived.recycled_products_2024_total_kt, 53245.2, 0.01);
@@ -206,7 +207,7 @@ test('payloads follow the lifecycle rules of section 3.6.1 and hold no personal 
   assert.doesNotMatch(JSON.stringify(result.payloads), /@[a-z]+\.[a-z]|contact|phone/i);
 });
 
-test('payloads are valid v0.2.0 documents, and a concrete MaterialDNA cannot be written', { skip: !existsSync(join(PROTOCOL_DIR, 'node_modules', 'ajv')) && 'set LOOP_PROTOCOL_DIR' }, () => {
+test('payloads are valid v0.3.0 documents, and a concrete lot can be named only since then', { skip: !existsSync(join(PROTOCOL_DIR, 'node_modules', 'ajv')) && 'set LOOP_PROTOCOL_DIR' }, () => {
   const validate = createValidator();
   result.payloads.forEach(validate);
   const material = (category) => ({
@@ -215,9 +216,12 @@ test('payloads are valid v0.2.0 documents, and a concrete MaterialDNA cannot be 
     classification: { ewc_code: '17 01 01' },
   });
   validate(material('metal-steel'));
-  // The closed list has no mineral category of any name, and every category used in the comparison is on it.
-  const { enum: categories } = readJson(join(PROTOCOL_DIR, 'schemas', 'material-dna.schema.json')).properties.category;
-  assert.ok(!categories.some((c) => /mineral|concrete|brick|masonry|stone|asphalt|bitumen|soil|rubble|aggregate|ballast/.test(c)));
-  for (const c of derived.category_gap_2024.codes) if (c.existing_category) assert.ok(categories.includes(c.existing_category), c.existing_category);
-  for (const s of Object.keys(derived.category_gap_2024.suggested_categories_kt)) assert.throws(() => validate(material(s)), /category/);
+  const old = categories('0.2.0');
+  assert.ok(![...old].some((c) => /mineral|concrete|brick|masonry|stone|asphalt|bitumen|soil|rubble|aggregate|ballast/.test(c)));
+  const added = Object.keys(derived.category_gap_2024.added_categories_kt);
+  assert.deepEqual(added.sort(), [...categories('0.3.0')].filter((c) => !old.has(c)).sort());
+  for (const c of added) validate(material(c));
+  assert.throws(() => validate(material('mineral-unknown')), /category/);
+  const [row] = derived.before_after;
+  assert.deepEqual([row.total, row.before, row.after], [61.8, 0.04, 60.1]);
 });

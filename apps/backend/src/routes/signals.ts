@@ -7,8 +7,7 @@ import { config } from '../config';
 import { getLoopSignalConfig } from '../db/loop';
 import { sendSpecError, specErrorResponseSchema } from '../specErrors';
 import { jsonLdResponse, loopContentType } from '../protocol';
-
-export const LOOP_V0_2_CONTEXT = 'https://loop.urbnia.com/projects/loop-protocol/contexts/loop-v0.2.0.jsonld';
+import { PROTOCOL_CONTEXT, PROTOCOL_VERSION } from '../version';
 
 type SignalsDeps = {
   getLoopSignalConfig: typeof getLoopSignalConfig;
@@ -52,9 +51,9 @@ export async function registerSignalsRoutes(app: FastifyInstance, deps: SignalsD
 
     setPublicShortCache(reply, 30);
     reply.type(loopContentType).send({
-      '@context': LOOP_V0_2_CONTEXT,
+      '@context': PROTOCOL_CONTEXT,
       '@type': 'LoopSignalConfig',
-      schema_version: '0.2.0',
+      schema_version: PROTOCOL_VERSION,
       node: config.node.id,
       signals: row.signals,
       valid_from: row.valid_from,

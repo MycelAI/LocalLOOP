@@ -20,7 +20,7 @@ export const metadata = createMetadata({
 });
 
 const stats = [
-  { value: 'v0.2.0', label: 'Draft specification' },
+  { value: 'v0.3.0', label: 'Draft specification' },
   { value: '4 steps', label: 'Core exchange flow' },
   { value: '12', label: 'Published schemas' },
   { value: 'Lab only', label: 'No public pilots' },

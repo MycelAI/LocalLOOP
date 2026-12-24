@@ -56,7 +56,7 @@ export default function HomePage() {
             </div>
             <div className="hero-stat-divider"></div>
             <div className="hero-stat">
-              <span className="hero-stat-value">v0.2.0</span>
+              <span className="hero-stat-value">v0.3.0</span>
               <span className="hero-stat-label">Spec Version</span>
             </div>
             <div className="hero-stat-divider"></div>

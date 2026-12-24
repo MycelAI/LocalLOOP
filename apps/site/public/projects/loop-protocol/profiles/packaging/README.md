@@ -26,7 +26,7 @@ packaging data carrier to map to.** What follows maps what PPWR does establish t
 
 ## Field mapping
 
-| PPWR need | v0.2.0 field | Notes |
+| PPWR need | LOOP field | Notes |
 |:-----------|:---------------|:------|
 | Identifying an item as reusable/grouped packaging | `ProductDNA.product_category: "packaging-reusable"` | |
 | Marking this regime explicitly | `passport.supported_regimes: ["ppwr"]` | |

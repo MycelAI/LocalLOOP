@@ -1,8 +1,8 @@
 {
   "$schema": "http://json-schema.org/draft-07/schema#",
-  "$id": "https://loop.urbnia.com/projects/loop-protocol/schemas/v0.2.0/material-dna.schema.json",
+  "$id": "https://loop.urbnia.com/projects/loop-protocol/schemas/v0.3.0/material-dna.schema.json",
   "title": "MaterialDNA",
-  "description": "Material identity and metadata schema — LOOP v0.2.0 (DPP-compatible baseline)",
+  "description": "Material identity and metadata schema — LOOP v0.3.0 (DPP-compatible baseline)",
   "type": "object",
   "required": [
     "@context",
@@ -21,7 +21,8 @@
       "type": "string",
       "enum": [
         "https://loop.urbnia.com/projects/loop-protocol/contexts/loop-v0.1.1.jsonld",
-        "https://loop.urbnia.com/projects/loop-protocol/contexts/loop-v0.2.0.jsonld"
+        "https://loop.urbnia.com/projects/loop-protocol/contexts/loop-v0.2.0.jsonld",
+        "https://loop.urbnia.com/projects/loop-protocol/contexts/loop-v0.3.0.jsonld"
       ]
     },
     "@type": {
@@ -30,12 +31,12 @@
       "const": "MaterialDNA"
     },
     "schema_version": {
-      "description": "Schema version for the interop flow. Emitters SHOULD use 0.2.0; receivers SHOULD accept additive minor/patch releases.",
+      "description": "Schema version for the interop flow. Emitters SHOULD use 0.3.0; receivers SHOULD accept additive minor/patch releases.",
       "type": "string",
       "pattern": "^0\\.[1-9]\\d*\\.\\d+$",
       "examples": [
         "0.1.1",
-        "0.2.0"
+        "0.2.0", "0.3.0"
       ]
     },
     "id": {
@@ -79,7 +80,13 @@
         "ewaste-computers",
         "ewaste-phones",
         "ewaste-batteries",
-        "ewaste-mixed"
+        "ewaste-mixed",
+        "mineral-concrete",
+        "mineral-masonry",
+        "mineral-mixed",
+        "mineral-asphalt",
+        "mineral-soil",
+        "mineral-ballast"
       ]
     },
     "quantity": {
@@ -519,6 +526,38 @@
             }
           }
         },
+        "official_refs": {
+          "description": "References to records in official systems. Unverified statements of the sender; LOOP has no connection to these systems and does not replace them.",
+          "type": "array",
+          "maxItems": 20,
+          "items": {
+            "type": "object",
+            "required": [
+              "system",
+              "number"
+            ],
+            "properties": {
+              "system": {
+                "type": "string",
+                "enum": [
+                  "eanv",
+                  "diwass",
+                  "zsvr",
+                  "other"
+                ]
+              },
+              "type": {
+                "description": "Kind of record, for example annex-vii",
+                "type": "string",
+                "maxLength": 80
+              },
+              "number": {
+                "type": "string",
+                "maxLength": 120
+              }
+            }
+          }
+        },
         "chain_of_custody_url": {
           "description": "Full chain-of-custody evidence URL",
           "type": "string",
@@ -536,6 +575,22 @@
         }
       },
       "additionalProperties": true
+    },
+    "waste_status": {
+      "description": "Legal status as stated by the sender. LOOP does not assess it. A lot with the status waste is not an offer to consumers.",
+      "type": "string",
+      "enum": [
+        "non-waste",
+        "waste",
+        "prepared-for-reuse",
+        "by-product",
+        "end-of-waste"
+      ]
+    },
+    "waste_status_reference": {
+      "description": "Rule, decision or document the stated status relies on",
+      "type": "string",
+      "maxLength": 300
     },
     "metadata": {
       "description": "Additional metadata",

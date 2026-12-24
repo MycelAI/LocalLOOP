@@ -8,7 +8,7 @@
  * Shared runner for regulatory extension-guidance profile conformance harnesses
  * (profiles/{battery,packaging,waste-shipment}/conformance/run-conformance.js).
  *
- * These three profiles are extension guidance over the existing core v0.2.0 schemas, not
+ * These three profiles are extension guidance over the existing core v0.3.0 schemas, not
  * conformance profiles with their own envelope/choreography/signing machinery like Core-DP —
  * so unlike profiles/core-dp/conformance/run-conformance.js, there is no envelope body-schema
  * binding to check and no trust store. Each vector's payload is validated directly against
@@ -167,7 +167,7 @@ function runProfileConformance(config) {
   console.log('');
   console.log(
     "Scope note: this harness checks profile-specific claims only — this profile's documented\n" +
-      'field-usage patterns against the core v0.2.0 schemas — not full LOOP conformance (see\n' +
+      'field-usage patterns against the core v0.3.0 schemas — not full LOOP conformance (see\n' +
       'profiles/core-dp/ for the lab conformance profile covering envelope/choreography/DNA-search\n' +
       'machinery) and not a regulatory-compliance claim (see docs/governance/CLAIMS-AND-MATURITY.md).',
   );

@@ -1,8 +1,8 @@
 {
   "$schema": "http://json-schema.org/draft-07/schema#",
-  "$id": "https://loop.urbnia.com/projects/loop-protocol/schemas/v0.2.0/handshake.schema.json",
+  "$id": "https://loop.urbnia.com/projects/loop-protocol/schemas/v0.3.0/handshake.schema.json",
   "title": "NodeHandshake",
-  "description": "Federation handshake schema — LOOP v0.2.0",
+  "description": "Federation handshake schema — LOOP v0.3.0",
   "oneOf": [
     {
       "$ref": "#/definitions/HandshakeRequest"
@@ -29,7 +29,8 @@
           "type": "string",
           "enum": [
             "https://loop.urbnia.com/projects/loop-protocol/contexts/loop-v0.1.1.jsonld",
-            "https://loop.urbnia.com/projects/loop-protocol/contexts/loop-v0.2.0.jsonld"
+            "https://loop.urbnia.com/projects/loop-protocol/contexts/loop-v0.2.0.jsonld",
+            "https://loop.urbnia.com/projects/loop-protocol/contexts/loop-v0.3.0.jsonld"
           ]
         },
         "@type": {
@@ -111,7 +112,8 @@
           "type": "string",
           "enum": [
             "https://loop.urbnia.com/projects/loop-protocol/contexts/loop-v0.1.1.jsonld",
-            "https://loop.urbnia.com/projects/loop-protocol/contexts/loop-v0.2.0.jsonld"
+            "https://loop.urbnia.com/projects/loop-protocol/contexts/loop-v0.2.0.jsonld",
+            "https://loop.urbnia.com/projects/loop-protocol/contexts/loop-v0.3.0.jsonld"
           ]
         },
         "@type": {

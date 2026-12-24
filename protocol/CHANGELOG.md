@@ -9,6 +9,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 - `docs/governance/scenario-claims.md`: evidence and review record for the figures on the scenarios page.
+- Schema 0.3.0 (RFC-0007), all optional: `waste_status`, `waste_status_reference` and `traceability.official_refs` on MaterialDNA and ProductDNA, `Transfer.shipment` and `ProductDNA.battery`.
+- Six mineral material categories, also as LoopSignal keys. A 0.2.0 receiver rejects them.
+- JSON-LD context `loop-v0.3.0.jsonld`: new terms, typed dates and typed references.
+- Examples 21 to 23, and test cases for the battery and waste-shipment profiles.
+
+### Changed
+- The specification describes version 0.3.0. Payloads that declare 0.2.0 stay valid unchanged.
+- Payloads that declare 0.3.0 or later are checked more strictly: product ids follow the `PRD-` pattern, and LoopSignal votes and proposals name a known category.
+- The schemas served under `v0.1.1/`, `v0.2.0/` and `v1/` are now frozen copies.
 
 ### Changed
 - The backup runbook says which image restores a backup made before PostGIS 3.7.

@@ -1,6 +1,6 @@
 {
   "$schema": "http://json-schema.org/draft-07/schema#",
-  "$id": "https://loop.urbnia.com/projects/loop-protocol/schemas/v0.2.0/loopsignal.schema.json",
+  "$id": "https://loop.urbnia.com/projects/loop-protocol/schemas/v0.3.0/loopsignal.schema.json",
   "title": "LoopSignal",
   "description": "Schema for LoopSignal configuration and voting",
   "oneOf": [
@@ -30,7 +30,8 @@
           "type": "string",
           "enum": [
             "https://loop.urbnia.com/projects/loop-protocol/contexts/loop-v0.1.1.jsonld",
-            "https://loop.urbnia.com/projects/loop-protocol/contexts/loop-v0.2.0.jsonld"
+            "https://loop.urbnia.com/projects/loop-protocol/contexts/loop-v0.2.0.jsonld",
+            "https://loop.urbnia.com/projects/loop-protocol/contexts/loop-v0.3.0.jsonld"
           ]
         },
         "@type": {
@@ -41,7 +42,7 @@
           "description": "Optional schema version identifier.",
           "type": "string",
           "pattern": "^0\\.[1-9]\\d*\\.\\d+$",
-          "examples": ["0.2.0"]
+          "examples": ["0.2.0", "0.3.0"]
         },
         "node": {
           "description": "Node identifier",
@@ -85,6 +86,12 @@
             "ewaste-phones": { "$ref": "#/definitions/signalValue" },
             "ewaste-batteries": { "$ref": "#/definitions/signalValue" },
             "ewaste-mixed": { "$ref": "#/definitions/signalValue" },
+            "mineral-concrete": { "$ref": "#/definitions/signalValue" },
+            "mineral-masonry": { "$ref": "#/definitions/signalValue" },
+            "mineral-mixed": { "$ref": "#/definitions/signalValue" },
+            "mineral-asphalt": { "$ref": "#/definitions/signalValue" },
+            "mineral-soil": { "$ref": "#/definitions/signalValue" },
+            "mineral-ballast": { "$ref": "#/definitions/signalValue" },
             "default": { "$ref": "#/definitions/signalValue" }
           },
           "additionalProperties": false
@@ -115,6 +122,34 @@
     },
     "LoopVote": {
       "type": "object",
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "schema_version": {
+                "type": "string",
+                "pattern": "^0\\.([3-9]|[1-9]\\d+)\\."
+              }
+            },
+            "required": [
+              "schema_version"
+            ]
+          },
+          "then": {
+            "properties": {
+              "proposals": {
+                "items": {
+                  "properties": {
+                    "category": {
+                      "$ref": "#/definitions/signalCategory"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ],
       "required": [
         "@context",
         "@type",
@@ -129,7 +164,8 @@
           "type": "string",
           "enum": [
             "https://loop.urbnia.com/projects/loop-protocol/contexts/loop-v0.1.1.jsonld",
-            "https://loop.urbnia.com/projects/loop-protocol/contexts/loop-v0.2.0.jsonld"
+            "https://loop.urbnia.com/projects/loop-protocol/contexts/loop-v0.2.0.jsonld",
+            "https://loop.urbnia.com/projects/loop-protocol/contexts/loop-v0.3.0.jsonld"
           ]
         },
         "@type": {
@@ -140,7 +176,7 @@
           "description": "Optional schema version identifier.",
           "type": "string",
           "pattern": "^0\\.[1-9]\\d*\\.\\d+$",
-          "examples": ["0.2.0"]
+          "examples": ["0.2.0", "0.3.0"]
         },
         "node": {
           "type": "string",
@@ -187,6 +223,34 @@
     },
     "SignalProposal": {
       "type": "object",
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "schema_version": {
+                "type": "string",
+                "pattern": "^0\\.([3-9]|[1-9]\\d+)\\."
+              }
+            },
+            "required": [
+              "schema_version"
+            ]
+          },
+          "then": {
+            "properties": {
+              "changes": {
+                "items": {
+                  "properties": {
+                    "category": {
+                      "$ref": "#/definitions/signalCategory"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ],
       "required": [
         "@context",
         "@type",
@@ -200,7 +264,8 @@
           "type": "string",
           "enum": [
             "https://loop.urbnia.com/projects/loop-protocol/contexts/loop-v0.1.1.jsonld",
-            "https://loop.urbnia.com/projects/loop-protocol/contexts/loop-v0.2.0.jsonld"
+            "https://loop.urbnia.com/projects/loop-protocol/contexts/loop-v0.2.0.jsonld",
+            "https://loop.urbnia.com/projects/loop-protocol/contexts/loop-v0.3.0.jsonld"
           ]
         },
         "@type": {
@@ -211,7 +276,7 @@
           "description": "Optional schema version identifier.",
           "type": "string",
           "pattern": "^0\\.[1-9]\\d*\\.\\d+$",
-          "examples": ["0.2.0"]
+          "examples": ["0.2.0", "0.3.0"]
         },
         "node": {
           "type": "string",
@@ -235,6 +300,48 @@
         "voting_closes": { "type": "string", "format": "date-time" }
       },
       "additionalProperties": true
+    },
+    "signalCategory": {
+      "type": "string",
+      "enum": [
+        "plastic-pet",
+        "plastic-hdpe",
+        "plastic-pvc",
+        "plastic-ldpe",
+        "plastic-pp",
+        "plastic-ps",
+        "plastic-mixed",
+        "metal-steel",
+        "metal-aluminum",
+        "metal-copper",
+        "metal-mixed",
+        "organic-food",
+        "organic-garden",
+        "organic-wood",
+        "glass-clear",
+        "glass-brown",
+        "glass-green",
+        "glass-mixed",
+        "paper-clean",
+        "paper-newsprint",
+        "cardboard",
+        "paper-mixed",
+        "textile-cotton",
+        "textile-wool",
+        "textile-synthetic",
+        "textile-mixed",
+        "ewaste-computers",
+        "ewaste-phones",
+        "ewaste-batteries",
+        "ewaste-mixed",
+        "mineral-concrete",
+        "mineral-masonry",
+        "mineral-mixed",
+        "mineral-asphalt",
+        "mineral-soil",
+        "mineral-ballast",
+        "default"
+      ]
     },
     "signalValue": {
       "type": "number",

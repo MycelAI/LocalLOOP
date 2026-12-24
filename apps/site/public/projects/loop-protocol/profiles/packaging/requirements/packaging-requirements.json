@@ -3,9 +3,9 @@
   "profile_status": "extension-guidance-with-scoped-conformance-vectors",
   "base_specification": {
     "path": "SPECIFICATION.md",
-    "version": "0.2.0"
+    "version": "0.3.0"
   },
-  "scope_note": "These requirement IDs capture claims documented in profiles/packaging/README.md's field-mapping table — not RFC2119 normative clauses from SPECIFICATION.md the way profiles/core-dp/requirements/core-dp-requirements.json does. A pass in this harness means 'this profile's documented field usage validates against the core v0.2.0 schemas and is internally consistent,' not full LOOP conformance (see profiles/core-dp/ for that) and not PPWR regulatory compliance (see docs/governance/CLAIMS-AND-MATURITY.md). PPWR's Article 12 data-carrier implementing act remains unadopted; nothing here assumes a single packaging data-carrier format.",
+  "scope_note": "These requirement IDs capture claims documented in profiles/packaging/README.md's field-mapping table — not RFC2119 normative clauses from SPECIFICATION.md the way profiles/core-dp/requirements/core-dp-requirements.json does. A pass in this harness means 'this profile's documented field usage validates against the core v0.3.0 schemas and is internally consistent,' not full LOOP conformance (see profiles/core-dp/ for that) and not PPWR regulatory compliance (see docs/governance/CLAIMS-AND-MATURITY.md). PPWR's Article 12 data-carrier implementing act remains unadopted; nothing here assumes a single packaging data-carrier format.",
   "requirements": [
     {
       "id": "PACKAGING-REQ-CATEGORY-MAPPING",

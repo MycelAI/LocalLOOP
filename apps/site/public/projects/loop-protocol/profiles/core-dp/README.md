@@ -2,10 +2,10 @@
 
 **Status:** LAB ONLY contract foundation  
 **Profile version:** `0.1.0-lab`  
-**Pinned base specification:** `SPECIFICATION.md` v0.2.0  
+**Pinned base specification:** `SPECIFICATION.md` v0.3.0  
 **Conformance claim:** Core-DP profile conformance only. This is explicitly **not** full LOOP conformance.
 
-Core-DP is the smallest machine-checkable delivery profile for two controlled lab nodes. It narrows the broad LOOP v0.2.0 draft to discovery, DNA registry/read/search, Offer -> Match -> Transfer choreography, signed two-node messages, append-only evidence, version negotiation, and errors.
+Core-DP is the smallest machine-checkable delivery profile for two controlled lab nodes. It narrows the broad LOOP v0.3.0 draft to discovery, DNA registry/read/search, Offer -> Match -> Transfer choreography, signed two-node messages, append-only evidence, version negotiation, and errors.
 
 Core-DP does not claim blockchain permanence, production security, public pilot readiness, payment settlement, legal DPP conformance, VC/DID conformance, or generalized federation safety.
 
@@ -15,14 +15,14 @@ Core-DP does not claim blockchain permanence, production security, public pilot 
 | --- | --- | --- |
 | Node and capability discovery | IN | Required before a lab node can decide whether the peer supports `core-dp` and the pinned profile version. |
 | MaterialDNA register/read/search | IN | Minimal material identity surface for lab transfer demos. |
-| ProductDNA register/read/search | IN | ProductDNA exists in v0.2.0 and must have parity with MaterialDNA for the profile. |
+| ProductDNA register/read/search | IN | ProductDNA exists since v0.2.0 and must have parity with MaterialDNA for the profile. |
 | Offer -> Match -> Transfer | IN | The minimum exchange choreography needed for two-node delivery. |
 | Append-only evidence | IN | Required for lab auditability and conformance harness replay. This is append-only storage, not immutable-chain permanence. |
 | Signed two-node delivery | IN | Required for deterministic lab authentication, replay checks, idempotency, and duplicate handling. |
 | Errors and version negotiation | IN | Required for predictable interop failures. |
-| LoopSignal | OUT | Governance voting and preference calculation are outside Core-DP delivery. Existing v0.2.0 statements are not profiled here. |
+| LoopSignal | OUT | Governance voting and preference calculation are outside Core-DP delivery. Existing v0.3.0 statements are not profiled here. |
 | LoopCost | OUT | Cost optimization is not required for delivery contract proof and depends on LoopSignal/settlement semantics. |
-| Transactions | OUT | v0.2.0 transaction objects imply settlement semantics that Core-DP does not implement. |
+| Transactions | OUT | v0.3.0 transaction objects imply settlement semantics that Core-DP does not implement. |
 | LoopCoin | OUT | Currency issuance, clearing, decay, and payment are outside the lab delivery foundation. |
 | Voting | OUT | Democratic governance is a future governance profile, not part of two-node delivery. |
 | Payments | OUT | No payment authorization, clearing, custody, or production financial control is claimed. |
@@ -32,11 +32,11 @@ Core-DP does not claim blockchain permanence, production security, public pilot 
 
 ## Version Reconciliation
 
-The package release is recorded in `package.json` and is versioned separately from the normative base specification, which remains pinned at `0.2.0`. Core-DP treats this as:
+The package release is recorded in `package.json` and is versioned separately from the normative base specification, which remains pinned at `0.3.0`. Core-DP treats this as:
 
 - package release: repository maintenance release containing docs, examples, schema corrections, and validation tooling;
-- spec `0.2.0`: pinned normative text inventoried by `profiles/core-dp/requirements/spec-v0.2.0-normative-manifest.json`;
-- profile `0.1.0-lab`: additive applicability profile that narrows v0.2.0 for lab delivery without changing v0.2.0 semantics or schema IDs.
+- spec `0.3.0`: pinned normative text inventoried by `profiles/core-dp/requirements/spec-v0.2.0-normative-manifest.json`;
+- profile `0.1.0-lab`: additive applicability profile that narrows v0.3.0 for lab delivery without changing v0.3.0 semantics or schema IDs.
 
 ## Two-Node Authority and Convergence
 
@@ -67,7 +67,7 @@ Local search can be `snapshot` or `eventual`. Cross-node requests are `eventual`
 
 ## DNA Operations
 
-`dna-operation.schema.json` defines minimal machine-checkable MaterialDNA and ProductDNA register/read requests and results. Register requests compose the pinned v0.2.0 `material-dna.schema.json` and `product-dna.schema.json`; read requests use profile-level id patterns. Results carry `source_node`, `record_hash_sha256`, `recorded_at`, and optional evidence/envelope references. Error results reuse `error.schema.json`. Core-DP treats ProductDNA `material_ids` composition and ProductDNA Offer -> Match -> Transfer participation as IN. External legal DPP, VC, and DID profile validation remains DEFERRED.
+`dna-operation.schema.json` defines minimal machine-checkable MaterialDNA and ProductDNA register/read requests and results. Register requests compose the pinned v0.3.0 `material-dna.schema.json` and `product-dna.schema.json`; read requests use profile-level id patterns. Results carry `source_node`, `record_hash_sha256`, `recorded_at`, and optional evidence/envelope references. Error results reuse `error.schema.json`. Core-DP treats ProductDNA `material_ids` composition and ProductDNA Offer -> Match -> Transfer participation as IN. External legal DPP, VC, and DID profile validation remains DEFERRED.
 
 ## Signed Envelope
 

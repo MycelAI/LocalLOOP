@@ -9,7 +9,7 @@ Applicability profiles narrow the draft LOOP specification for a specific intero
 ### Regulatory extension guidance
 
 The three directories below are **extension guidance with scoped conformance vectors, not
-full conformance profiles** like `core-dp/`: they document how to use existing v0.2.0
+full conformance profiles** like `core-dp/`: they document how to use existing v0.3.0
 fields for a specific regulatory use case, per the
 [Regulatory Alignment Roadmap](../docs/regulatory-alignment-roadmap.md)'s Horizon 2 scope.
 Each now also includes a lightweight conformance harness (Horizon 3) that checks the

@@ -178,7 +178,7 @@
       "why": "One offer per building and category goes to one buyer: section 3.6.1 allows one active Match per Offer, and a Match has no quantity field."
     }
   ],
-  "finding": "In 2025 at least 263 buildings or parts of buildings were removed in Berlin and Hamburg, but the statistics do not say what reusable parts they held. With our unsourced placeholder factors it is about 2,100 t, and our own ranges run from about 200 to 11,400 t, so the first benefit of a shared inventory would be to replace a guess. In a model with invented dates and the best possible matching, about 3 percent of that mass finds a buyer in its own city when offers appear 3 weeks before demolition (the minimum in an EU proposal that is not law), against 20 percent at 3 months and 49 percent at 12 months. This gain comes from our assumption that builders order 1 to 9 months ahead, not from LOOP: if they order within 2 months, 3 weeks of notice already gives 35 percent, and any public register with the same notice would do as well. LOOP also has a gap: it has no material category for concrete, bricks, asphalt or soil, so about 61.7 of the 61.9 million tonnes that German rubble plants took in during 2024 fit none, although most of the plants' output already leaves as products and is not spare supply.",
+  "finding": "In 2025 at least 263 buildings or parts of buildings were removed in Berlin and Hamburg, but the statistics do not say what reusable parts they held. With our unsourced placeholder factors it is about 2,100 t, and our own ranges run from about 200 to 11,400 t, so the first benefit of a shared inventory would be to replace a guess. In a model with invented dates and the best possible matching, about 3 percent of that mass finds a buyer in its own city when offers appear 3 weeks before demolition (the minimum in an EU proposal that is not law), against 20 percent at 3 months and 49 percent at 12 months. This gain comes from our assumption that builders order 1 to 9 months ahead, not from LOOP: if they order within 2 months, 3 weeks of notice already gives 35 percent, and any public register with the same notice would do as well. The model also exposed a gap in LOOP: schema 0.2.0 had no material category for concrete, bricks, asphalt or soil, so about 61.7 of the 61.9 million tonnes that German rubble plants took in during 2024 fitted none; the six mineral categories of schema 0.3.0 leave 1.6 million tonnes without one, although most of the plants' output already leaves as products and is not spare supply.",
   "id": "construction-loop",
   "inputs": [
     {
@@ -259,13 +259,13 @@
     "Completions are from 2023 and permits from 2025. They are listed separately and must not be read as one flow or as a ratio.",
     "The comparison of removed and permitted floor area sets usable plus living area against living area only. It is a scale, not a balance.",
     "Mineral processing figures are for 2024 and for the location of the plant, not the origin of the waste. They include road and soil works. They must not be divided by the 2025 component figures. Processed tonnage is not tradeable surplus.",
-    "The suggested mineral-* names are an idea for an RFC. They are not part of LOOP v0.2.0. Waste codes describe the source stream and do not show whether a load is suitable for reuse.",
+    "A category names a material and says nothing about its quality or legal status. Hazardous and rare codes still have no category. Waste codes describe the source stream and do not show whether a load is suitable for reuse.",
     "Two Destatis tables differ slightly in the total input (61,911.4 and 61,911.9 thousand t), and about 160 thousand t cannot be assigned to a listed waste code.",
     "The cap on buildings above 1,000 m2 covers only entries with published figures; suppressed entries could add more. It uses single entries. The proposed threshold refers to the affected floor area of the works, which may join several buildings."
   ],
   "payloads": [
     {
-      "@context": "https://loop.urbnia.com/projects/loop-protocol/contexts/loop-v0.2.0.jsonld",
+      "@context": "https://loop.urbnia.com/projects/loop-protocol/contexts/loop-v0.3.0.jsonld",
       "@type": "ProductDNA",
       "available_from": "2027-07-09T08:00:00Z",
       "condition": "fair",
@@ -289,10 +289,10 @@
         "value": 31658
       },
       "reuse_potential": "Synthetic inventory entry. Mass = floor area x assumed kg/m2 x assumed recoverable share; no real building is described.",
-      "schema_version": "0.2.0"
+      "schema_version": "0.3.0"
     },
     {
-      "@context": "https://loop.urbnia.com/projects/loop-protocol/contexts/loop-v0.2.0.jsonld",
+      "@context": "https://loop.urbnia.com/projects/loop-protocol/contexts/loop-v0.3.0.jsonld",
       "@type": "Offer",
       "available_until": "2027-08-08T08:00:00Z",
       "from_city": "DEMO Hamburg",
@@ -307,13 +307,13 @@
         "unit": "kg",
         "value": 31658
       },
-      "schema_version": "0.2.0",
+      "schema_version": "0.3.0",
       "status": "reserved",
       "terms": "Whole lot, collection after dismantling. Demo data.",
       "to_city": "DEMO Berlin"
     },
     {
-      "@context": "https://loop.urbnia.com/projects/loop-protocol/contexts/loop-v0.2.0.jsonld",
+      "@context": "https://loop.urbnia.com/projects/loop-protocol/contexts/loop-v0.3.0.jsonld",
       "@type": "Match",
       "from_city": "DEMO Hamburg",
       "id": "MCH-5E74C8-DEMO",
@@ -325,12 +325,12 @@
       },
       "offer_id": "OFR-68240B-HAM",
       "product_id": "PRD-DE-HAM-2027-FIXTURE-DDE026",
-      "schema_version": "0.2.0",
+      "schema_version": "0.3.0",
       "status": "accepted",
       "to_city": "DEMO Berlin"
     },
     {
-      "@context": "https://loop.urbnia.com/projects/loop-protocol/contexts/loop-v0.2.0.jsonld",
+      "@context": "https://loop.urbnia.com/projects/loop-protocol/contexts/loop-v0.3.0.jsonld",
       "@type": "Transfer",
       "handoff_at": "2027-07-22T08:00:00Z",
       "id": "TRF-E71038-DEMO",
@@ -346,11 +346,35 @@
         "mode": "road",
         "to_city": "DEMO Berlin"
       },
-      "schema_version": "0.2.0",
+      "schema_version": "0.3.0",
       "status": "scheduled"
     },
     {
-      "@context": "https://loop.urbnia.com/projects/loop-protocol/contexts/loop-v0.2.0.jsonld",
+      "@context": "https://loop.urbnia.com/projects/loop-protocol/contexts/loop-v0.3.0.jsonld",
+      "@type": "MaterialDNA",
+      "available_from": "2027-07-09T08:00:00Z",
+      "category": "mineral-concrete",
+      "classification": {
+        "ewc_code": "17 01 01"
+      },
+      "current_city": "DEMO Berlin",
+      "id": "MAT-DE-BER-2027-MINERAL-9CD628",
+      "metadata": {
+        "label": "modelled scenario, lab demo only",
+        "notes": "Invented lot. Mineral waste could not be named before schema 0.3.0.",
+        "scenario": "construction-loop",
+        "synthetic": true
+      },
+      "origin_city": "DEMO Berlin",
+      "quantity": {
+        "unit": "t",
+        "value": 250
+      },
+      "schema_version": "0.3.0",
+      "waste_status": "waste"
+    },
+    {
+      "@context": "https://loop.urbnia.com/projects/loop-protocol/contexts/loop-v0.3.0.jsonld",
       "@type": "ProductDNA",
       "available_from": "2027-07-11T08:00:00Z",
       "condition": "fair",
@@ -374,10 +398,10 @@
         "value": 1348
       },
       "reuse_potential": "Synthetic inventory entry. Mass = floor area x assumed kg/m2 x assumed recoverable share; no real building is described.",
-      "schema_version": "0.2.0"
+      "schema_version": "0.3.0"
     },
     {
-      "@context": "https://loop.urbnia.com/projects/loop-protocol/contexts/loop-v0.2.0.jsonld",
+      "@context": "https://loop.urbnia.com/projects/loop-protocol/contexts/loop-v0.3.0.jsonld",
       "@type": "Offer",
       "available_until": "2027-08-10T08:00:00Z",
       "from_city": "DEMO Hamburg",
@@ -392,7 +416,7 @@
         "unit": "kg",
         "value": 1348
       },
-      "schema_version": "0.2.0",
+      "schema_version": "0.3.0",
       "status": "open",
       "terms": "Whole lot, collection after dismantling. Demo data.",
       "to_city": "any"
@@ -408,7 +432,7 @@
     },
     {
       "instrument": "Ersatzbaustoffverordnung (EBV), section 25",
-      "relevance": "A signed delivery note must travel with mineral substitute building materials (material and class, waste code, testing body, tonnes, date). It may be omitted for certain low-risk classes up to 200 t in total. A LOOP record could supplement the signed note but not replace it, and LOOP has no category for these materials.",
+      "relevance": "A signed delivery note must travel with mineral substitute building materials (material and class, waste code, testing body, tonnes, date). It may be omitted for certain low-risk classes up to 200 t in total. A LOOP record could supplement the signed note but not replace it.",
       "source_url": "https://www.gesetze-im-internet.de/ersatzbaustoffv/__25.html",
       "status_today": "In force since 1 August 2023, last technical change of 19 November 2026. A wider amendment is only a ministry draft of July 2026."
     },
@@ -471,348 +495,19 @@
           "mean_floor_area_m2": 637
         }
       ],
+      "before_after": [
+        {
+          "after": 60.1,
+          "after_version": "0.3.0",
+          "before": 0.04,
+          "before_version": "0.2.0",
+          "measure": "Input of German rubble plants in 2024 that fits a LOOP category",
+          "total": 61.8,
+          "unit": "million tonnes"
+        }
+      ],
       "category_gap_2024": {
-        "chapter_total_kt": 61911.4,
-        "codes": [
-          {
-            "ewc_code": "17 01 01",
-            "existing_category": null,
-            "hazardous": false,
-            "input_kt": 19852.6,
-            "label": "concrete",
-            "national_code": "170101",
-            "suggested_category": "mineral-concrete"
-          },
-          {
-            "ewc_code": "17 01 07",
-            "existing_category": null,
-            "hazardous": false,
-            "input_kt": 13646.5,
-            "label": "mixtures of concrete, bricks, tiles",
-            "national_code": "170107",
-            "suggested_category": "mineral-mixed"
-          },
-          {
-            "ewc_code": "17 03 02",
-            "existing_category": null,
-            "hazardous": false,
-            "input_kt": 11169.2,
-            "label": "bituminous mixtures (asphalt)",
-            "national_code": "170302",
-            "suggested_category": "mineral-asphalt"
-          },
-          {
-            "ewc_code": "17 05 04",
-            "existing_category": null,
-            "hazardous": false,
-            "input_kt": 10902.5,
-            "label": "soil and stones",
-            "national_code": "170504",
-            "suggested_category": "mineral-soil"
-          },
-          {
-            "ewc_code": "17 01 02",
-            "existing_category": null,
-            "hazardous": false,
-            "input_kt": 2673,
-            "label": "bricks",
-            "national_code": "170102",
-            "suggested_category": "mineral-masonry"
-          },
-          {
-            "ewc_code": "17 05 08",
-            "existing_category": null,
-            "hazardous": false,
-            "input_kt": 1591.4,
-            "label": "track ballast",
-            "national_code": "170508",
-            "suggested_category": "mineral-ballast"
-          },
-          {
-            "ewc_code": "17 03 01",
-            "existing_category": null,
-            "hazardous": true,
-            "input_kt": 703.9,
-            "label": "coal-tar bituminous mixtures (hazardous)",
-            "national_code": "170301",
-            "suggested_category": null
-          },
-          {
-            "ewc_code": "19 01 12",
-            "existing_category": null,
-            "hazardous": false,
-            "input_kt": 251.8,
-            "label": "incineration bottom ash and slag",
-            "national_code": "190112",
-            "suggested_category": null
-          },
-          {
-            "ewc_code": "17 01 03",
-            "existing_category": null,
-            "hazardous": false,
-            "input_kt": 230.1,
-            "label": "tiles and ceramics",
-            "national_code": "170103",
-            "suggested_category": "mineral-masonry"
-          },
-          {
-            "ewc_code": "19 12 09",
-            "existing_category": null,
-            "hazardous": false,
-            "input_kt": 180.4,
-            "label": "minerals (sand, stones) from sorting",
-            "national_code": "19120900",
-            "suggested_category": null
-          },
-          {
-            "ewc_code": "17 09 04",
-            "existing_category": null,
-            "hazardous": false,
-            "input_kt": 116,
-            "label": "mixed construction and demolition waste",
-            "national_code": "170904",
-            "suggested_category": null
-          },
-          {
-            "ewc_code": "17 05 03",
-            "existing_category": null,
-            "hazardous": true,
-            "input_kt": 95.1,
-            "label": "soil and stones (hazardous)",
-            "national_code": "170503",
-            "suggested_category": null
-          },
-          {
-            "ewc_code": "20 03 03",
-            "existing_category": null,
-            "hazardous": false,
-            "input_kt": 90.8,
-            "label": "street sweepings",
-            "national_code": "200303",
-            "suggested_category": null
-          },
-          {
-            "ewc_code": "17 05 06",
-            "existing_category": null,
-            "hazardous": false,
-            "input_kt": 33.1,
-            "label": "dredging spoil",
-            "national_code": "170506",
-            "suggested_category": null
-          },
-          {
-            "ewc_code": "10 01 01",
-            "existing_category": null,
-            "hazardous": false,
-            "input_kt": 30.5,
-            "label": "bottom ash, slag and boiler dust",
-            "national_code": "100101",
-            "suggested_category": null
-          },
-          {
-            "ewc_code": "17 05 07",
-            "existing_category": null,
-            "hazardous": true,
-            "input_kt": 26.5,
-            "label": "track ballast (hazardous)",
-            "national_code": "170507",
-            "suggested_category": null
-          },
-          {
-            "ewc_code": "17 08 02",
-            "existing_category": null,
-            "hazardous": false,
-            "input_kt": 22.2,
-            "label": "gypsum-based construction materials",
-            "national_code": "170802",
-            "suggested_category": null
-          },
-          {
-            "ewc_code": "17 02 01",
-            "existing_category": "organic-wood",
-            "hazardous": false,
-            "input_kt": 22.1,
-            "label": "wood",
-            "national_code": "170201",
-            "suggested_category": null
-          },
-          {
-            "ewc_code": "10 09 03",
-            "existing_category": null,
-            "hazardous": false,
-            "input_kt": 21.9,
-            "label": "furnace slag (iron and steel casting)",
-            "national_code": "100903",
-            "suggested_category": null
-          },
-          {
-            "ewc_code": "10 13 14",
-            "existing_category": null,
-            "hazardous": false,
-            "input_kt": 18,
-            "label": "waste concrete and concrete sludge",
-            "national_code": "101314",
-            "suggested_category": "mineral-concrete"
-          },
-          {
-            "ewc_code": "20 02 01",
-            "existing_category": "organic-garden",
-            "hazardous": false,
-            "input_kt": 12.9,
-            "label": "biodegradable garden and park waste",
-            "national_code": "200201",
-            "suggested_category": null
-          },
-          {
-            "ewc_code": "10 10 06",
-            "existing_category": null,
-            "hazardous": false,
-            "input_kt": 10.5,
-            "label": "unused casting moulds and sands",
-            "national_code": "101006",
-            "suggested_category": null
-          },
-          {
-            "ewc_code": "17 01 06",
-            "existing_category": null,
-            "hazardous": true,
-            "input_kt": 10.3,
-            "label": "concrete, brick, tile mixtures (hazardous)",
-            "national_code": "170106",
-            "suggested_category": null
-          },
-          {
-            "ewc_code": "20 02 02",
-            "existing_category": null,
-            "hazardous": false,
-            "input_kt": 10.2,
-            "label": "soil and stones (municipal)",
-            "national_code": "200202",
-            "suggested_category": "mineral-soil"
-          },
-          {
-            "ewc_code": "19 12 02",
-            "existing_category": "metal-steel",
-            "hazardous": false,
-            "input_kt": 6.6,
-            "label": "ferrous metal from sorting",
-            "national_code": "191202",
-            "suggested_category": null
-          },
-          {
-            "ewc_code": "16 11 06",
-            "existing_category": null,
-            "hazardous": false,
-            "input_kt": 5.2,
-            "label": "refractories, non-metallurgical",
-            "national_code": "161106",
-            "suggested_category": null
-          },
-          {
-            "ewc_code": "17 03 03",
-            "existing_category": null,
-            "hazardous": true,
-            "input_kt": 5.1,
-            "label": "coal tar products (hazardous)",
-            "national_code": "170303",
-            "suggested_category": null
-          },
-          {
-            "ewc_code": "10 09 08",
-            "existing_category": null,
-            "hazardous": false,
-            "input_kt": 4.9,
-            "label": "used casting moulds and sands",
-            "national_code": "100908",
-            "suggested_category": null
-          },
-          {
-            "ewc_code": "20 03 06",
-            "existing_category": null,
-            "hazardous": false,
-            "input_kt": 2.8,
-            "label": "sewer cleaning waste",
-            "national_code": "200306",
-            "suggested_category": null
-          },
-          {
-            "ewc_code": "17 02 04",
-            "existing_category": null,
-            "hazardous": true,
-            "input_kt": 1.6,
-            "label": "glass, plastic, wood (hazardous)",
-            "national_code": "170204",
-            "suggested_category": null
-          },
-          {
-            "ewc_code": "19 12 12",
-            "existing_category": null,
-            "hazardous": false,
-            "input_kt": 1.1,
-            "label": "other sorting residues",
-            "national_code": "191212",
-            "suggested_category": null
-          },
-          {
-            "ewc_code": "01 04 13",
-            "existing_category": null,
-            "hazardous": false,
-            "input_kt": 1,
-            "label": "waste from stone cutting",
-            "national_code": "010413",
-            "suggested_category": null
-          },
-          {
-            "ewc_code": "17 04 05",
-            "existing_category": "metal-steel",
-            "hazardous": false,
-            "input_kt": 0.4,
-            "label": "iron and steel",
-            "national_code": "170405",
-            "suggested_category": null
-          },
-          {
-            "ewc_code": "17 02 02",
-            "existing_category": "glass-mixed",
-            "hazardous": false,
-            "input_kt": 0.3,
-            "label": "glass",
-            "national_code": "170202",
-            "suggested_category": null
-          },
-          {
-            "ewc_code": "17 06 05",
-            "existing_category": null,
-            "hazardous": true,
-            "input_kt": 0.3,
-            "label": "asbestos construction materials (hazardous)",
-            "national_code": "170605",
-            "suggested_category": null
-          },
-          {
-            "ewc_code": "17 06 03",
-            "existing_category": null,
-            "hazardous": true,
-            "input_kt": 0.1,
-            "label": "other insulation (hazardous)",
-            "national_code": "170603",
-            "suggested_category": null
-          },
-          {
-            "ewc_code": "19 12 05",
-            "existing_category": "glass-mixed",
-            "hazardous": false,
-            "input_kt": 0.1,
-            "label": "glass from sorting",
-            "national_code": "19120500",
-            "suggested_category": null
-          }
-        ],
-        "hazardous_without_category_kt": 842.9,
-        "listed_codes_kt": 61751,
-        "not_attributable_to_a_listed_code_kt": 160.4,
-        "share_covered_if_suggested_categories_existed": 0.9738,
-        "suggested_categories_kt": {
+        "added_categories_kt": {
           "mineral-asphalt": 11169.2,
           "mineral-ballast": 1591.4,
           "mineral-concrete": 19870.6,
@@ -820,9 +515,350 @@
           "mineral-mixed": 13646.5,
           "mineral-soil": 10912.7
         },
-        "with_existing_category_kt": 42.4,
-        "without_category_kt": 61708.6,
-        "without_category_share_of_listed": 0.9993
+        "chapter_total_kt": 61911.4,
+        "codes": [
+          {
+            "category_0_2_0": null,
+            "category_0_3_0": "mineral-concrete",
+            "ewc_code": "17 01 01",
+            "hazardous": false,
+            "input_kt": 19852.6,
+            "label": "concrete",
+            "national_code": "170101"
+          },
+          {
+            "category_0_2_0": null,
+            "category_0_3_0": "mineral-mixed",
+            "ewc_code": "17 01 07",
+            "hazardous": false,
+            "input_kt": 13646.5,
+            "label": "mixtures of concrete, bricks, tiles",
+            "national_code": "170107"
+          },
+          {
+            "category_0_2_0": null,
+            "category_0_3_0": "mineral-asphalt",
+            "ewc_code": "17 03 02",
+            "hazardous": false,
+            "input_kt": 11169.2,
+            "label": "bituminous mixtures (asphalt)",
+            "national_code": "170302"
+          },
+          {
+            "category_0_2_0": null,
+            "category_0_3_0": "mineral-soil",
+            "ewc_code": "17 05 04",
+            "hazardous": false,
+            "input_kt": 10902.5,
+            "label": "soil and stones",
+            "national_code": "170504"
+          },
+          {
+            "category_0_2_0": null,
+            "category_0_3_0": "mineral-masonry",
+            "ewc_code": "17 01 02",
+            "hazardous": false,
+            "input_kt": 2673,
+            "label": "bricks",
+            "national_code": "170102"
+          },
+          {
+            "category_0_2_0": null,
+            "category_0_3_0": "mineral-ballast",
+            "ewc_code": "17 05 08",
+            "hazardous": false,
+            "input_kt": 1591.4,
+            "label": "track ballast",
+            "national_code": "170508"
+          },
+          {
+            "category_0_2_0": null,
+            "category_0_3_0": null,
+            "ewc_code": "17 03 01",
+            "hazardous": true,
+            "input_kt": 703.9,
+            "label": "coal-tar bituminous mixtures (hazardous)",
+            "national_code": "170301"
+          },
+          {
+            "category_0_2_0": null,
+            "category_0_3_0": null,
+            "ewc_code": "19 01 12",
+            "hazardous": false,
+            "input_kt": 251.8,
+            "label": "incineration bottom ash and slag",
+            "national_code": "190112"
+          },
+          {
+            "category_0_2_0": null,
+            "category_0_3_0": "mineral-masonry",
+            "ewc_code": "17 01 03",
+            "hazardous": false,
+            "input_kt": 230.1,
+            "label": "tiles and ceramics",
+            "national_code": "170103"
+          },
+          {
+            "category_0_2_0": null,
+            "category_0_3_0": null,
+            "ewc_code": "19 12 09",
+            "hazardous": false,
+            "input_kt": 180.4,
+            "label": "minerals (sand, stones) from sorting",
+            "national_code": "19120900"
+          },
+          {
+            "category_0_2_0": null,
+            "category_0_3_0": null,
+            "ewc_code": "17 09 04",
+            "hazardous": false,
+            "input_kt": 116,
+            "label": "mixed construction and demolition waste",
+            "national_code": "170904"
+          },
+          {
+            "category_0_2_0": null,
+            "category_0_3_0": null,
+            "ewc_code": "17 05 03",
+            "hazardous": true,
+            "input_kt": 95.1,
+            "label": "soil and stones (hazardous)",
+            "national_code": "170503"
+          },
+          {
+            "category_0_2_0": null,
+            "category_0_3_0": null,
+            "ewc_code": "20 03 03",
+            "hazardous": false,
+            "input_kt": 90.8,
+            "label": "street sweepings",
+            "national_code": "200303"
+          },
+          {
+            "category_0_2_0": null,
+            "category_0_3_0": null,
+            "ewc_code": "17 05 06",
+            "hazardous": false,
+            "input_kt": 33.1,
+            "label": "dredging spoil",
+            "national_code": "170506"
+          },
+          {
+            "category_0_2_0": null,
+            "category_0_3_0": null,
+            "ewc_code": "10 01 01",
+            "hazardous": false,
+            "input_kt": 30.5,
+            "label": "bottom ash, slag and boiler dust",
+            "national_code": "100101"
+          },
+          {
+            "category_0_2_0": null,
+            "category_0_3_0": null,
+            "ewc_code": "17 05 07",
+            "hazardous": true,
+            "input_kt": 26.5,
+            "label": "track ballast (hazardous)",
+            "national_code": "170507"
+          },
+          {
+            "category_0_2_0": null,
+            "category_0_3_0": null,
+            "ewc_code": "17 08 02",
+            "hazardous": false,
+            "input_kt": 22.2,
+            "label": "gypsum-based construction materials",
+            "national_code": "170802"
+          },
+          {
+            "category_0_2_0": "organic-wood",
+            "category_0_3_0": "organic-wood",
+            "ewc_code": "17 02 01",
+            "hazardous": false,
+            "input_kt": 22.1,
+            "label": "wood",
+            "national_code": "170201"
+          },
+          {
+            "category_0_2_0": null,
+            "category_0_3_0": null,
+            "ewc_code": "10 09 03",
+            "hazardous": false,
+            "input_kt": 21.9,
+            "label": "furnace slag (iron and steel casting)",
+            "national_code": "100903"
+          },
+          {
+            "category_0_2_0": null,
+            "category_0_3_0": "mineral-concrete",
+            "ewc_code": "10 13 14",
+            "hazardous": false,
+            "input_kt": 18,
+            "label": "waste concrete and concrete sludge",
+            "national_code": "101314"
+          },
+          {
+            "category_0_2_0": "organic-garden",
+            "category_0_3_0": "organic-garden",
+            "ewc_code": "20 02 01",
+            "hazardous": false,
+            "input_kt": 12.9,
+            "label": "biodegradable garden and park waste",
+            "national_code": "200201"
+          },
+          {
+            "category_0_2_0": null,
+            "category_0_3_0": null,
+            "ewc_code": "10 10 06",
+            "hazardous": false,
+            "input_kt": 10.5,
+            "label": "unused casting moulds and sands",
+            "national_code": "101006"
+          },
+          {
+            "category_0_2_0": null,
+            "category_0_3_0": null,
+            "ewc_code": "17 01 06",
+            "hazardous": true,
+            "input_kt": 10.3,
+            "label": "concrete, brick, tile mixtures (hazardous)",
+            "national_code": "170106"
+          },
+          {
+            "category_0_2_0": null,
+            "category_0_3_0": "mineral-soil",
+            "ewc_code": "20 02 02",
+            "hazardous": false,
+            "input_kt": 10.2,
+            "label": "soil and stones (municipal)",
+            "national_code": "200202"
+          },
+          {
+            "category_0_2_0": "metal-steel",
+            "category_0_3_0": "metal-steel",
+            "ewc_code": "19 12 02",
+            "hazardous": false,
+            "input_kt": 6.6,
+            "label": "ferrous metal from sorting",
+            "national_code": "191202"
+          },
+          {
+            "category_0_2_0": null,
+            "category_0_3_0": null,
+            "ewc_code": "16 11 06",
+            "hazardous": false,
+            "input_kt": 5.2,
+            "label": "refractories, non-metallurgical",
+            "national_code": "161106"
+          },
+          {
+            "category_0_2_0": null,
+            "category_0_3_0": null,
+            "ewc_code": "17 03 03",
+            "hazardous": true,
+            "input_kt": 5.1,
+            "label": "coal tar products (hazardous)",
+            "national_code": "170303"
+          },
+          {
+            "category_0_2_0": null,
+            "category_0_3_0": null,
+            "ewc_code": "10 09 08",
+            "hazardous": false,
+            "input_kt": 4.9,
+            "label": "used casting moulds and sands",
+            "national_code": "100908"
+          },
+          {
+            "category_0_2_0": null,
+            "category_0_3_0": null,
+            "ewc_code": "20 03 06",
+            "hazardous": false,
+            "input_kt": 2.8,
+            "label": "sewer cleaning waste",
+            "national_code": "200306"
+          },
+          {
+            "category_0_2_0": null,
+            "category_0_3_0": null,
+            "ewc_code": "17 02 04",
+            "hazardous": true,
+            "input_kt": 1.6,
+            "label": "glass, plastic, wood (hazardous)",
+            "national_code": "170204"
+          },
+          {
+            "category_0_2_0": null,
+            "category_0_3_0": null,
+            "ewc_code": "19 12 12",
+            "hazardous": false,
+            "input_kt": 1.1,
+            "label": "other sorting residues",
+            "national_code": "191212"
+          },
+          {
+            "category_0_2_0": null,
+            "category_0_3_0": null,
+            "ewc_code": "01 04 13",
+            "hazardous": false,
+            "input_kt": 1,
+            "label": "waste from stone cutting",
+            "national_code": "010413"
+          },
+          {
+            "category_0_2_0": "metal-steel",
+            "category_0_3_0": "metal-steel",
+            "ewc_code": "17 04 05",
+            "hazardous": false,
+            "input_kt": 0.4,
+            "label": "iron and steel",
+            "national_code": "170405"
+          },
+          {
+            "category_0_2_0": "glass-mixed",
+            "category_0_3_0": "glass-mixed",
+            "ewc_code": "17 02 02",
+            "hazardous": false,
+            "input_kt": 0.3,
+            "label": "glass",
+            "national_code": "170202"
+          },
+          {
+            "category_0_2_0": null,
+            "category_0_3_0": null,
+            "ewc_code": "17 06 05",
+            "hazardous": true,
+            "input_kt": 0.3,
+            "label": "asbestos construction materials (hazardous)",
+            "national_code": "170605"
+          },
+          {
+            "category_0_2_0": null,
+            "category_0_3_0": null,
+            "ewc_code": "17 06 03",
+            "hazardous": true,
+            "input_kt": 0.1,
+            "label": "other insulation (hazardous)",
+            "national_code": "170603"
+          },
+          {
+            "category_0_2_0": "glass-mixed",
+            "category_0_3_0": "glass-mixed",
+            "ewc_code": "19 12 05",
+            "hazardous": false,
+            "input_kt": 0.1,
+            "label": "glass from sorting",
+            "national_code": "19120500"
+          }
+        ],
+        "hazardous_without_category_kt": 842.9,
+        "listed_codes_kt": 61751,
+        "not_attributable_to_a_listed_code_kt": 160.4,
+        "share_with_category_0_3_0": 0.9738,
+        "with_category_0_2_0_kt": 42.4,
+        "with_category_0_3_0_kt": 60135.9,
+        "without_category_0_2_0_kt": 61708.6,
+        "without_category_0_3_0_kt": 1615.1
       },
       "recycled_products_2024_total_kt": 53245.2,
       "removals_2025_by_land": [

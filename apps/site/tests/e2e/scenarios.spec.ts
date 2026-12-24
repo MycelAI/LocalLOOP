@@ -16,13 +16,20 @@ test.describe('scenarios page without JavaScript', () => {
     for (const chart of await charts.all()) await expect(chart).toHaveAttribute('aria-label', /table below/);
 
     expect(data.scenarios).toHaveLength(5);
-    for (const { id, finding, limits, assumptions } of data.scenarios) {
+    for (const { id, title, finding, limits, assumptions, before_after: changes } of data.scenarios) {
       await expect(page.locator(`[data-scenario-finding="${id}"]`)).toHaveText(finding);
       const section = page.locator(`#${id}`);
       await expect(section).toContainText(limits[0]);
       const open = assumptions.filter((a: { no_source: boolean }) => a.no_source);
       await expect(section.locator('.scenario-factors li')).toHaveCount(open.length);
       await expect(section.locator('.scenario-factors')).toBeVisible();
+      const table = page.getByRole('table', { name: `Before and after schema 0.3.0: ${title}` });
+      await expect(table).toHaveCount(changes.length > 0 ? 1 : 0);
+      for (const { measure, before, after } of changes) {
+        const row = table.getByRole('row').filter({ hasText: measure });
+        await expect(row.getByRole('cell').nth(1)).toHaveText(String(before));
+        await expect(row.getByRole('cell').nth(2)).toHaveText(String(after));
+      }
     }
   });
 });

@@ -10,4 +10,7 @@ import packageInfo from '../package.json';
  * node implements (surfaced by /api/v1/node/info).
  */
 export const VERSION: string = packageInfo.version;
-export const PROTOCOL_VERSION = '0.2.0';
+export const PROTOCOL_VERSION = '0.3.0';
+
+/** JSON-LD context of the messages this node writes itself. */
+export const PROTOCOL_CONTEXT = 'https://loop.urbnia.com/projects/loop-protocol/contexts/loop-v0.3.0.jsonld';

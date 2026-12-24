@@ -16,7 +16,7 @@ export default function ProtocolSpecPage() {
     <div className="content-stack">
       <JsonLd data={specificationJsonLd()} />
       <div className="content-panel">
-        <h1 className="hub-heading">Specification v0.2.0</h1>
+        <h1 className="hub-heading">Specification v0.3.0</h1>
         <p>
           The normative requirements and API contracts that define interoperable
           localLOOP implementations. No public pilots or deployments yet.

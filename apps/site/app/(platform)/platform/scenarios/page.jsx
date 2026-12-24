@@ -37,7 +37,7 @@ function Table({ head, rows, caption }) {
 }
 
 function Scenario({ scenario }) {
-  const { id, title, question, finding, chart, assumptions, limits, regulation } = scenario;
+  const { id, title, question, finding, chart, before_after: changes, assumptions, limits, regulation } = scenario;
   const table = chartTable(chart);
   const open = assumptions.filter((a) => a.no_source);
   return (
@@ -54,6 +54,18 @@ function Scenario({ scenario }) {
 
       <h3>What the model suggests</h3>
       <p data-scenario-finding={id}>{finding}</p>
+
+      {changes.length > 0 && (
+        <>
+          <h3>What LOOP changed because of this</h3>
+          <p>The model showed what a LOOP record could not say. Schema 0.3.0 adds optional fields for it. The numbers are read from both schema versions.</p>
+          <Table
+            caption={`Before and after schema 0.3.0: ${title}`}
+            head={['Measure', 'Schema 0.2.0', 'Schema 0.3.0', 'Out of']}
+            rows={changes.map((c) => [c.measure, String(c.before), String(c.after), `${c.total} ${c.unit}`])}
+          />
+        </>
+      )}
 
       <h3>What we assumed</h3>
       <p>These values have no published source. We set them ourselves, and the result depends on them:</p>

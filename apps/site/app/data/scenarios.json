@@ -200,6 +200,17 @@
           "why": "One offer per building and category goes to one buyer: section 3.6.1 allows one active Match per Offer, and a Match has no quantity field."
         }
       ],
+      "before_after": [
+        {
+          "after": 60.1,
+          "after_version": "0.3.0",
+          "before": 0.04,
+          "before_version": "0.2.0",
+          "measure": "Input of German rubble plants in 2024 that fits a LOOP category",
+          "total": 61.8,
+          "unit": "million tonnes"
+        }
+      ],
       "chart": {
         "kind": "line",
         "rows": [
@@ -228,7 +239,7 @@
         "unit": "% of reusable mass matched",
         "xUnit": "days of notice"
       },
-      "finding": "In 2025 at least 263 buildings or parts of buildings were removed in Berlin and Hamburg, but the statistics do not say what reusable parts they held. With our unsourced placeholder factors it is about 2,100 t, and our own ranges run from about 200 to 11,400 t, so the first benefit of a shared inventory would be to replace a guess. In a model with invented dates and the best possible matching, about 3 percent of that mass finds a buyer in its own city when offers appear 3 weeks before demolition (the minimum in an EU proposal that is not law), against 20 percent at 3 months and 49 percent at 12 months. This gain comes from our assumption that builders order 1 to 9 months ahead, not from LOOP: if they order within 2 months, 3 weeks of notice already gives 35 percent, and any public register with the same notice would do as well. LOOP also has a gap: it has no material category for concrete, bricks, asphalt or soil, so about 61.7 of the 61.9 million tonnes that German rubble plants took in during 2024 fit none, although most of the plants' output already leaves as products and is not spare supply.",
+      "finding": "In 2025 at least 263 buildings or parts of buildings were removed in Berlin and Hamburg, but the statistics do not say what reusable parts they held. With our unsourced placeholder factors it is about 2,100 t, and our own ranges run from about 200 to 11,400 t, so the first benefit of a shared inventory would be to replace a guess. In a model with invented dates and the best possible matching, about 3 percent of that mass finds a buyer in its own city when offers appear 3 weeks before demolition (the minimum in an EU proposal that is not law), against 20 percent at 3 months and 49 percent at 12 months. This gain comes from our assumption that builders order 1 to 9 months ahead, not from LOOP: if they order within 2 months, 3 weeks of notice already gives 35 percent, and any public register with the same notice would do as well. The model also exposed a gap in LOOP: schema 0.2.0 had no material category for concrete, bricks, asphalt or soil, so about 61.7 of the 61.9 million tonnes that German rubble plants took in during 2024 fitted none; the six mineral categories of schema 0.3.0 leave 1.6 million tonnes without one, although most of the plants' output already leaves as products and is not spare supply.",
       "id": "construction-loop",
       "limits": [
         "No city or company takes part. Dates, building sizes, order leads, willingness and fit are synthetic; only building counts and floor areas are published figures.",
@@ -242,7 +253,7 @@
         "Completions are from 2023 and permits from 2025. They are listed separately and must not be read as one flow or as a ratio.",
         "The comparison of removed and permitted floor area sets usable plus living area against living area only. It is a scale, not a balance.",
         "Mineral processing figures are for 2024 and for the location of the plant, not the origin of the waste. They include road and soil works. They must not be divided by the 2025 component figures. Processed tonnage is not tradeable surplus.",
-        "The suggested mineral-* names are an idea for an RFC. They are not part of LOOP v0.2.0. Waste codes describe the source stream and do not show whether a load is suitable for reuse.",
+        "A category names a material and says nothing about its quality or legal status. Hazardous and rare codes still have no category. Waste codes describe the source stream and do not show whether a load is suitable for reuse.",
         "Two Destatis tables differ slightly in the total input (61,911.4 and 61,911.9 thousand t), and about 160 thousand t cannot be assigned to a listed waste code.",
         "The cap on buildings above 1,000 m2 covers only entries with published figures; suppressed entries could add more. It uses single entries. The proposed threshold refers to the affected floor area of the works, which may join several buildings."
       ],
@@ -256,7 +267,7 @@
         },
         {
           "instrument": "Ersatzbaustoffverordnung (EBV), section 25",
-          "relevance": "A signed delivery note must travel with mineral substitute building materials (material and class, waste code, testing body, tonnes, date). It may be omitted for certain low-risk classes up to 200 t in total. A LOOP record could supplement the signed note but not replace it, and LOOP has no category for these materials.",
+          "relevance": "A signed delivery note must travel with mineral substitute building materials (material and class, waste code, testing body, tonnes, date). It may be omitted for certain low-risk classes up to 200 t in total. A LOOP record could supplement the signed note but not replace it.",
           "source_url": "https://www.gesetze-im-internet.de/ersatzbaustoffv/__25.html",
           "status_today": "In force since 1 August 2023, last technical change of 19 November 2026. A wider amendment is only a ministry draft of July 2026."
         },
@@ -405,6 +416,17 @@
           "why": "Declared, including housing. No verified source; tonnage scales in proportion."
         }
       ],
+      "before_after": [
+        {
+          "after": 19,
+          "after_version": "0.3.0",
+          "before": 9,
+          "before_version": "0.2.0",
+          "measure": "Facts for a second-life decision with a named field",
+          "total": 19,
+          "unit": "facts"
+        }
+      ],
       "chart": {
         "kind": "stacked-years",
         "rows": [
@@ -549,7 +571,7 @@
         "title": "Battery units leaving first use, Munich and Berlin",
         "unit": "units per year"
       },
-      "finding": "Munich and Berlin have 48,019 battery storage units in operation with a usable commissioning year, and 94 percent of them date from 2021 or later, so few should leave first use soon: about 540 in 2027 under our assumed service life, and between 230 and 1,750 if units last a third longer or a third less. Most exits come later, and their timing is uncertain: exits of today's units peak around 2037 in the model, but around 2033 or 2042 with the shorter or longer life. None of today's units had to carry a battery passport; if new installations continue at the average of 2023 to 2025, units from before the passport date make up 47 percent of everything leaving first use up to 2045, or 42 percent at the higher pace of 2026 (21 to 85 percent in the combinations we tested). A voluntary LOOP record could hold type, age and a link to test results, but it does not test a battery, extend its life or find a buyer, and today's LOOP product record has named fields for only 9 of the 19 facts we listed for a second-life decision.",
+      "finding": "Munich and Berlin have 48,019 battery storage units in operation with a usable commissioning year, and 94 percent of them date from 2021 or later, so few should leave first use soon: about 540 in 2027 under our assumed service life, and between 230 and 1,750 if units last a third longer or a third less. Most exits come later, and their timing is uncertain: exits of today's units peak around 2037 in the model, but around 2033 or 2042 with the shorter or longer life. None of today's units had to carry a battery passport; if new installations continue at the average of 2023 to 2025, units from before the passport date make up 47 percent of everything leaving first use up to 2045, or 42 percent at the higher pace of 2026 (21 to 85 percent in the combinations we tested). A voluntary LOOP record could hold type, age and a link to test results, but it does not test a battery, extend its life or find a buyer, and of the 19 facts we listed for a second-life decision, schema 0.2.0 named 9 and schema 0.3.0 names all.",
       "id": "home-battery-second-life",
       "limits": [
         "Service life is assumed. No measured lifetimes were available, and the register's decommissioned records were deliberately not used, because they include replacements and corrections.",
@@ -730,6 +752,7 @@
           "why": "Needed to set a share of devices equal to a published share of tonnes. If usable devices are lighter or heavier than average, the anchor shifts."
         }
       ],
+      "before_after": [],
       "chart": {
         "kind": "line-band",
         "reference": {
@@ -993,26 +1016,55 @@
           "why": "Seeded sample with shipping dates from 1 June 2026 to 31 August 2027, while DIWASS is voluntary for these documents."
         }
       ],
+      "before_after": [
+        {
+          "after": 23,
+          "after_version": "0.3.0",
+          "before": 7,
+          "before_version": "0.2.0",
+          "measure": "Annex VII entries with a defined place in LOOP",
+          "total": 34,
+          "unit": "entries"
+        },
+        {
+          "after": 5,
+          "after_version": "0.3.0",
+          "before": 0,
+          "before_version": "0.2.0",
+          "measure": "Legal date rules that can be checked from a LOOP record",
+          "total": 5,
+          "unit": "rules"
+        }
+      ],
       "chart": {
-        "kind": "one-stacked-bar",
+        "kind": "stacked-bars",
         "rows": [
           {
-            "label": "Defined place in LOOP",
-            "value": 7
+            "label": "Schema 0.2.0",
+            "values": [
+              7,
+              16,
+              11
+            ]
           },
           {
-            "label": "No defined place",
-            "value": 16
-          },
-          {
-            "label": "Personal data or signature, kept out on purpose",
-            "value": 11
+            "label": "Schema 0.3.0",
+            "values": [
+              23,
+              0,
+              11
+            ]
           }
+        ],
+        "series": [
+          "Defined place in LOOP",
+          "No defined place",
+          "Personal data or signature, kept out on purpose"
         ],
         "title": "Annex VII entries LOOP can hold (34 checked)",
         "unit": "entries"
       },
-      "finding": "Germany traded 5.83 million tonnes of waste paper with other EU countries in 2025; at an assumed 24 t per truck that is about 243,000 loads, each of which would need an Annex VII document. LOOP can link to this document but cannot carry it today: only 7 of the 34 entries we checked have a defined place in LOOP, and none of the 5 legal date rules can be checked from them. Even if the missing fields were added, the model leaves 31 to 33 % of documents with an unnoticed mistake, hardly better than the 34 to 35 % from running the same check on typed-up paper forms, and worse if entries are copied less often than we assume; both figures also assume that one manual entry in a hundred goes wrong, and no check makes a late confirmation arrive on time. LOOP does not replace DIWASS, the EU system for these documents, which stays voluntary until 1 September 2027 under an agreement of 25 November 2026 and is mandatory from then; the duties lie with the companies involved, not with a city.",
+      "finding": "Germany traded 5.83 million tonnes of waste paper with other EU countries in 2025; at an assumed 24 t per truck that is about 243,000 loads, each of which would need an Annex VII document. With schema 0.2.0 LOOP had a defined place for only 7 of the 34 entries we checked, and none of the 5 legal date rules could be checked from them; schema 0.3.0 has a place for 23 and makes 5 rules checkable, while the other 11 entries are personal data or signatures and stay out on purpose. Even with these fields, the model leaves 31 to 33 % of documents with an unnoticed mistake, hardly better than the 34 to 35 % from running the same check on typed-up paper forms, and worse if entries are copied less often than we assume; both figures also assume that one manual entry in a hundred goes wrong, and no check makes a late confirmation arrive on time. LOOP does not replace DIWASS, the EU system for these documents, which stays voluntary until 1 September 2027 under an agreement of 25 November 2026 and is mandatory from then; the duties lie with the companies involved, not with a city.",
       "id": "paper-annex-vii",
       "limits": [
         "LOOP does not replace DIWASS and is not connected to it. A LOOP record is not an Annex VII document and has no legal effect.",
@@ -1023,7 +1075,7 @@
         "Contact details and signatures stay outside LOOP, so its check cannot see when they are missing. With two or fewer copy steps the check on typed-up paper forms leaves fewer unnoticed mistakes than the LOOP flow.",
         "The check cannot see a wrong but plausible value, for example another valid waste code. It finds missing entries, late dates and wrong retention dates.",
         "A late event is reported, not prevented. Late events are the same in every flow.",
-        "The flow with all fields uses a proposed block in Transfer.metadata. It is not part of LOOP v0.2.0. The schema accepts it only because metadata allows any content.",
+        "The flow with all fields uses the optional shipment block of schema 0.3.0. Receivers that know only 0.2.0 keep these fields but do not check them.",
         "The paper form has one date each in boxes 14 and 15. The two-day and 30-day rules also need the date of confirmation and the date recovery was completed. The scenario assumes that both are recorded.",
         "The life cycle assumes that a Transfer can be updated after handover. The lab backend can only create and read a Transfer.",
         "Eurostat gives national totals only. Routes, cities and operators in the sample are invented and no real city takes part.",
@@ -1207,6 +1259,7 @@
           "why": "UBA fleet average 2024 at average load. Trucks over 12 t without trailer: 250 g."
         }
       ],
+      "before_after": [],
       "chart": {
         "kind": "bars",
         "reference": {

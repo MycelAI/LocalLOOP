@@ -11,7 +11,7 @@ import { federationSchemaIds, registerFederationSchemas } from '../schemas/feder
 import { jsonLdResponse, loopContentType } from '../protocol';
 import { specErrorResponseSchema } from '../specErrors';
 import { useStrictBodyValidation } from '../strictBody';
-import { PROTOCOL_VERSION } from '../version';
+import { PROTOCOL_CONTEXT, PROTOCOL_VERSION } from '../version';
 
 const listResponseSchema = {
   type: 'object',
@@ -95,9 +95,9 @@ export async function registerFederationRoutes(app: FastifyInstance, deps: Feder
     reply.type(loopContentType);
     const local = deps.getLocalNode();
     return {
-      '@context': 'https://loop.urbnia.com/projects/loop-protocol/contexts/loop-v0.2.0.jsonld',
+      '@context': PROTOCOL_CONTEXT,
       '@type': 'NodeInfo',
-      schema_version: '0.2.0',
+      schema_version: PROTOCOL_VERSION,
       id: local.node_id,
       name: local.name,
       version: PROTOCOL_VERSION,
@@ -163,9 +163,9 @@ export async function registerFederationRoutes(app: FastifyInstance, deps: Feder
 
     const local = deps.getLocalNode();
     reply.code(202).send({
-      '@context': 'https://loop.urbnia.com/projects/loop-protocol/contexts/loop-v0.2.0.jsonld',
+      '@context': PROTOCOL_CONTEXT,
       '@type': 'NodeHandshakeResponse',
-      schema_version: '0.2.0',
+      schema_version: PROTOCOL_VERSION,
       status: 'accepted',
       peer_id: local.node_id,
       capabilities: local.capabilities,

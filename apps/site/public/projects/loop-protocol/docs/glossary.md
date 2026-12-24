@@ -7,6 +7,7 @@ Canonical definitions for the six key concepts are in SPECIFICATION.md §2.1. Th
 - **LOOP (Local Optimization with Overflow Protocol)**: Open, federated protocol standard for tracking material and product flows between autonomous municipal nodes. See §2.1 for the full definition.
 - **MaterialDNA**: Globally unique identifier for any material item or batch. See §2.1 for the full definition.
 - **ProductDNA**: Globally unique identifier for a product or product batch, referencing constituent MaterialDNA entries. See §2.1 for the full definition.
+- **Waste status**: What the sender states about the legal status of a lot (`non-waste`, `waste`, `prepared-for-reuse`, `by-product`, `end-of-waste`). LOOP records the statement and does not assess it.
 - **LoopCoin (LC)**: Local digital currency with expiry properties. See §2.1 for the full definition.
 - **LoopSignal**: Community-expressed preference percentage for material categories. See §2.1 for the full definition.
 - **LoopCost**: Total cost including base price, export/import penalties, and distance. See §2.1 for the full definition.

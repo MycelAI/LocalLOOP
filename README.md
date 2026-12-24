@@ -370,7 +370,7 @@ secrets live in the git-ignored `apps/backend/.env` / `.env.docker`; data in
 - **Lab demo only.** No public pilots or deployments; the live node holds
   seeded example data. Outward-facing content must keep this wording (see
   [claims and maturity](protocol/docs/governance/CLAIMS-AND-MATURITY.md)).
-- **Low TRL drafts.** The specification (v0.2.0) and schemas may change
+- **Low TRL drafts.** The specification (v0.3.0) and schemas may change
   without notice; there are no certified implementations. Spec coverage of
   the API is tracked in
   [`apps/backend/docs/SPEC-COMPLIANCE.md`](apps/backend/docs/SPEC-COMPLIANCE.md).

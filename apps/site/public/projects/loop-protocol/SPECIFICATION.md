@@ -1,10 +1,10 @@
-# LOOP Specification v0.2.0
+# LOOP Specification v0.3.0
 
 **Local Optimization with Overflow Protocol**
 
 *Draft Specification - Request for Comments*
 
-**Version:** 0.2.0
+**Version:** 0.3.0
 **Status:** Draft (DPP-Compatible Lab Baseline)
 **Updated:** October 2026
 **License:** CC BY-SA 4.0  
@@ -14,7 +14,7 @@
 1. [Introduction](#1-introduction)
 2. [Terminology](#2-terminology)
 3. [Protocol Overview](#3-protocol-overview)
-   - [3.5. Minimal Interop Flow v0.2.0](#35-minimal-interop-flow-v020)
+   - [3.5. Minimal Interop Flow v0.3.0](#35-minimal-interop-flow-v030)
 4. [MaterialDNA Specification](#4-materialdna-specification)
    - [4.5. ProductDNA Specification](#45-productdna-specification)
 5. [LoopCoin Specification](#5-loopcoin-specification)
@@ -42,7 +42,7 @@ LOOP allows cities to:
 - Calculate optimal material routing (LoopCost)
 - Settle transactions across municipal boundaries
 
-This document specifies LOOP version 0.2.0, focusing on core functionality required for basic interoperability, DPP-compatible extensions, and lab-only demos.
+This document specifies LOOP version 0.3.0, focusing on core functionality required for basic interoperability, DPP-compatible extensions, and lab-only demos.
 
 ---
 
@@ -133,7 +133,7 @@ LoopCoin is a node-issued local digital currency used to settle material transfe
 A LoopSignal is a community-expressed preference signal for material categories, published by a node. Each signal is a percentage (between 0.0 and 1.0) that represents how strongly the community wants materials in a given category to circulate locally — higher values raise the cost of moving them across the node boundary in either direction. LoopSignals are set through democratic voting (LoopVote) and are subject to constraints: changes MUST NOT exceed 0.10 per voting period, and signals MUST apply equally to imports and exports. LoopSignals serve as inputs to the LoopCost calculation (§7), where they determine the export and import penalty components. A LoopSignal is the preference input; LoopCost is the computed outcome.
 
 **LoopCost.**
-LoopCost is the total routing cost for a material transfer between nodes, computed according to the formula: `LoopCost = BasePrice + ExportPenalty + ImportPenalty + DistanceCost`. The BasePrice is the offered price in LoopCoins. The ExportPenalty equals `BasePrice × OriginLoopSignal` (applied when a material leaves its origin node). The ImportPenalty equals `BasePrice × DestinationLoopSignal` (applied when a material enters the destination node). The DistanceCost equals `Distance_km × 0.02 LC/km`. For local transactions (same node), only the BasePrice applies, making intra-node exchanges structurally cheaper than cross-boundary ones. This cost asymmetry keeps circular value circulating close to its source while still permitting inter-node trade when economically justified. The full calculation methodology and settlement distribution are specified in §7. Pricing, settlement and federation messages for products are not defined in v0.2.0.
+LoopCost is the total routing cost for a material transfer between nodes, computed according to the formula: `LoopCost = BasePrice + ExportPenalty + ImportPenalty + DistanceCost`. The BasePrice is the offered price in LoopCoins. The ExportPenalty equals `BasePrice × OriginLoopSignal` (applied when a material leaves its origin node). The ImportPenalty equals `BasePrice × DestinationLoopSignal` (applied when a material enters the destination node). The DistanceCost equals `Distance_km × 0.02 LC/km`. For local transactions (same node), only the BasePrice applies, making intra-node exchanges structurally cheaper than cross-boundary ones. This cost asymmetry keeps circular value circulating close to its source while still permitting inter-node trade when economically justified. The full calculation methodology and settlement distribution are specified in §7. Pricing, settlement and federation messages for products are not defined in v0.3.0.
 
 ---
 
@@ -187,7 +187,7 @@ All protocol messages MUST use:
 
 ---
 
-### 3.5 Minimal Interop Flow v0.2.0
+### 3.5 Minimal Interop Flow v0.3.0
 
 This subsection defines the smallest interoperable flow required for lab-only demonstrations. It is intentionally minimal, scoped to controlled environments, and **does not represent a public pilot**.
 
@@ -200,22 +200,22 @@ This subsection defines the smallest interoperable flow required for lab-only de
 #### Required entities
 
 All payloads MUST include `@context`, `@type`, and `schema_version`.
-Emitters targeting the v0.2.0 baseline SHOULD set `schema_version` to `0.2.0`.
+Emitters targeting the v0.3.0 baseline SHOULD set `schema_version` to `0.3.0`.
 Receivers SHOULD accept additive minor/patch versions when unknown fields can be preserved or ignored without data loss.
-Payloads using `schema_version: "0.1.1"` validate against v0.2.0 schemas when they use the current v0.1.1 context URL and `MAT-` prefixed ids (see RFC-0003, Exceptions).
+Payloads using `schema_version: "0.2.0"` validate against v0.3.0 schemas unchanged. Payloads using `schema_version: "0.1.1"` do so when they use the current v0.1.1 context URL and `MAT-` prefixed ids (see RFC-0003, Exceptions).
 
 - **MaterialDNA**
-  Schema: `https://loop.urbnia.com/projects/loop-protocol/schemas/v0.2.0/material-dna.schema.json`
+  Schema: `https://loop.urbnia.com/projects/loop-protocol/schemas/v0.3.0/material-dna.schema.json`
 - **ProductDNA**
-  Schema: `https://loop.urbnia.com/projects/loop-protocol/schemas/v0.2.0/product-dna.schema.json`
+  Schema: `https://loop.urbnia.com/projects/loop-protocol/schemas/v0.3.0/product-dna.schema.json`
 - **Offer**
-  Schema: `https://loop.urbnia.com/projects/loop-protocol/schemas/v0.2.0/offer.schema.json`
+  Schema: `https://loop.urbnia.com/projects/loop-protocol/schemas/v0.3.0/offer.schema.json`
 - **Match**
-  Schema: `https://loop.urbnia.com/projects/loop-protocol/schemas/v0.2.0/match.schema.json`
+  Schema: `https://loop.urbnia.com/projects/loop-protocol/schemas/v0.3.0/match.schema.json`
 - **Transfer**
-  Schema: `https://loop.urbnia.com/projects/loop-protocol/schemas/v0.2.0/transfer.schema.json`
+  Schema: `https://loop.urbnia.com/projects/loop-protocol/schemas/v0.3.0/transfer.schema.json`
 
-> **Note**: v0.1.1 schema URLs remain available for backward compatibility. See RFC-0003 for the versioning policy.
+> **Note**: v0.1.1 and v0.2.0 schema URLs remain available for backward compatibility. See RFC-0003 for the versioning policy.
 
 #### Data minimization
 
@@ -287,9 +287,9 @@ MAT-DE-MUC-2025-PLASTIC-B847F3
 
 ```json
 {
-  "@context": "https://loop.urbnia.com/projects/loop-protocol/contexts/loop-v0.2.0.jsonld",
+  "@context": "https://loop.urbnia.com/projects/loop-protocol/contexts/loop-v0.3.0.jsonld",
   "@type": "MaterialDNA",
-  "schema_version": "0.2.0",
+  "schema_version": "0.3.0",
   "id": "MAT-DE-MUC-2025-PLASTIC-B847F3",
   "category": "plastic-pet",
   "quantity": {
@@ -318,7 +318,7 @@ MAT-DE-MUC-2025-PLASTIC-B847F3
 
 ### 4.3 Required Fields
 
-- `schema_version`: Schema version (0.2.0)
+- `schema_version`: Schema version (0.3.0)
 - `id`: Unique MaterialDNA identifier
 - `category`: Standardized category code
 - `quantity`: Amount and unit
@@ -374,7 +374,23 @@ electronics/
   ewaste-phones   # Mobile phones
   ewaste-batteries # Batteries
   ewaste-mixed    # Mixed electronics
+
+minerals/ (since 0.3.0)
+  mineral-concrete # Concrete
+  mineral-masonry # Bricks, tiles and ceramics
+  mineral-mixed   # Mixtures of concrete, bricks and tiles
+  mineral-asphalt # Bituminous mixtures without coal tar
+  mineral-soil    # Soil and stones
+  mineral-ballast # Track ballast
 ```
+
+A 0.2.0 receiver rejects the mineral categories, so a sender uses them only with peers that accept 0.3.0.
+
+### 4.4.1 Waste Status and Official References
+
+`waste_status` and `waste_status_reference` on MaterialDNA and ProductDNA record what the sender states about the legal status of a lot: `non-waste`, `waste`, `prepared-for-reuse`, `by-product` or `end-of-waste`. LOOP does not assess the status. An offer of a lot with the status `waste` is not an offer to consumers.
+
+`traceability.official_refs` lists records in official systems (`eanv`, `diwass`, `zsvr`, `other`). The entries are unverified statements of the sender. LOOP has no connection to these systems and does not replace them.
 
 ---
 
@@ -427,9 +443,9 @@ PRD-DE-MUC-2025-DESK-F4A7B2
 
 ```json
 {
-  "@context": "https://loop.urbnia.com/projects/loop-protocol/contexts/loop-v0.2.0.jsonld",
+  "@context": "https://loop.urbnia.com/projects/loop-protocol/contexts/loop-v0.3.0.jsonld",
   "@type": "ProductDNA",
-  "schema_version": "0.2.0",
+  "schema_version": "0.3.0",
   "id": "PRD-DE-MUC-2025-DESK-F4A7B2",
   "product_category": "furniture-office",
   "name": "Standing Desk — Ergotron WorkFit",
@@ -452,7 +468,7 @@ PRD-DE-MUC-2025-DESK-F4A7B2
 
 ### 4.5.5 Required Fields
 
-- `schema_version`: Schema version (0.2.0)
+- `schema_version`: Schema version (0.3.0)
 - `id`: Unique ProductDNA identifier (PRD- prefix)
 - `product_category`: Standardized product category
 - `name`: Product name (2-200 characters)
@@ -510,6 +526,16 @@ The Offer, Match, and Transfer schemas accept either `material_id` or `product_i
   ...
 }
 ```
+
+### 4.5.8 Battery Facts
+
+The optional `battery` block names the facts needed to decide about a used battery: `category`, `status`, `chemistry`, `put_into_service_on`, `rated_capacity_kwh`, `remaining_capacity_kwh`, `state_of_health_percent`, `full_equivalent_cycles`, `harmful_events` and `predecessor_id`. The values are statements of the sender. The block is not a battery passport under Regulation (EU) 2023/1542 and does not replace a test.
+
+### 4.5.9 Waste Shipment Facts
+
+The optional `shipment` block on a Transfer names facts of a waste shipment: the parties and sites as organisation or site ids, the countries, the quantities shipped, received and recovered, the recovery and Basel codes, and four dates (`completed_on`, `receipt_confirmed_on`, `recovery_completed_on`, `certificate_on`). Dates are calendar days, because the legal periods count days.
+
+The block is not an Annex VII document of Regulation (EU) 2024/1157. With it, LOOP can check whether a record is complete and its dates fit; it does not assess whether a shipment is legal. Names, contact details and signatures stay out (§3.5).
 
 ---
 
@@ -812,7 +838,7 @@ Response: 200 OK
 
 #### Product Management
 
-ProductDNA is part of the v0.2.0 baseline.
+ProductDNA is part of the baseline since v0.2.0.
 Nodes implementing the baseline MUST expose ProductDNA using the same JSON-LD and versioning rules as MaterialDNA.
 
 **POST /api/v1/product**
@@ -823,9 +849,9 @@ Content-Type: application/ld+json
 Authorization: Bearer {token}
 
 {
-  "@context": "https://loop.urbnia.com/projects/loop-protocol/contexts/loop-v0.2.0.jsonld",
+  "@context": "https://loop.urbnia.com/projects/loop-protocol/contexts/loop-v0.3.0.jsonld",
   "@type": "ProductDNA",
-  "schema_version": "0.2.0",
+  "schema_version": "0.3.0",
   "id": "PRD-DE-MUC-2026-CHAIR-00A1B2",
   "product_category": "furniture-office",
   "condition": "good",
@@ -834,9 +860,9 @@ Authorization: Bearer {token}
 
 Response: 201 Created
 {
-  "@context": "https://loop.urbnia.com/projects/loop-protocol/contexts/loop-v0.2.0.jsonld",
+  "@context": "https://loop.urbnia.com/projects/loop-protocol/contexts/loop-v0.3.0.jsonld",
   "@type": "ProductDNA",
-  "schema_version": "0.2.0",
+  "schema_version": "0.3.0",
   "id": "PRD-DE-MUC-2026-CHAIR-00A1B2",
   "status": "registered",
   ...
@@ -850,9 +876,9 @@ GET /api/v1/product/PRD-DE-MUC-2026-CHAIR-00A1B2
 
 Response: 200 OK
 {
-  "@context": "https://loop.urbnia.com/projects/loop-protocol/contexts/loop-v0.2.0.jsonld",
+  "@context": "https://loop.urbnia.com/projects/loop-protocol/contexts/loop-v0.3.0.jsonld",
   "@type": "ProductDNA",
-  "schema_version": "0.2.0",
+  "schema_version": "0.3.0",
   "id": "PRD-DE-MUC-2026-CHAIR-00A1B2",
   ...
 }
@@ -861,7 +887,7 @@ Response: 200 OK
 #### Minimal Interop Flow (Offer, Match, Transfer)
 
 These endpoints complete the §3.5 baseline flow after MaterialDNA/ProductDNA registration.
-Each accepts the corresponding v0.2.0 schema as the request body and returns the created record's `id` and `created_at`. v0.2.0 defines no operation that changes the status of an existing Offer, Match or Transfer: lab nodes record a Match or Transfer in the status it has already reached. Status updates are left to a future RFC.
+Each accepts the corresponding v0.3.0 schema as the request body and returns the created record's `id` and `created_at`. v0.3.0 defines no operation that changes the status of an existing Offer, Match or Transfer: lab nodes record a Match or Transfer in the status it has already reached. Status updates are left to a future RFC.
 Errors use the §8.3 envelope: `INVALID_REQUEST` (400) for schema failures, unknown referenced material/product, or an invalid state transition;
 `NOT_FOUND` (404) when a referenced offer or match does not exist; `CONFLICT` (409) when the id already exists, an offer is already reserved, or a match already has an active transfer.
 Nodes SHOULD honour an `Idempotency-Key` request header so a retried write returns the original response.
@@ -874,9 +900,9 @@ Content-Type: application/ld+json
 Authorization: Bearer {token}
 
 {
-  "@context": "https://loop.urbnia.com/projects/loop-protocol/contexts/loop-v0.2.0.jsonld",
+  "@context": "https://loop.urbnia.com/projects/loop-protocol/contexts/loop-v0.3.0.jsonld",
   "@type": "Offer",
-  "schema_version": "0.2.0",
+  "schema_version": "0.3.0",
   "id": "OFR-2F7A6B9C",
   "material_id": "MAT-DE-MUC-2025-PLASTIC-B847F3",
   "from_city": "Munich",
@@ -903,9 +929,9 @@ Content-Type: application/ld+json
 Authorization: Bearer {token}
 
 {
-  "@context": "https://loop.urbnia.com/projects/loop-protocol/contexts/loop-v0.2.0.jsonld",
+  "@context": "https://loop.urbnia.com/projects/loop-protocol/contexts/loop-v0.3.0.jsonld",
   "@type": "Match",
-  "schema_version": "0.2.0",
+  "schema_version": "0.3.0",
   "id": "MCH-9B3C8A12",
   "material_id": "MAT-DE-MUC-2025-PLASTIC-B847F3",
   "offer_id": "OFR-2F7A6B9C",
@@ -932,9 +958,9 @@ Content-Type: application/ld+json
 Authorization: Bearer {token}
 
 {
-  "@context": "https://loop.urbnia.com/projects/loop-protocol/contexts/loop-v0.2.0.jsonld",
+  "@context": "https://loop.urbnia.com/projects/loop-protocol/contexts/loop-v0.3.0.jsonld",
   "@type": "Transfer",
-  "schema_version": "0.2.0",
+  "schema_version": "0.3.0",
   "id": "TRF-5D8A23F1",
   "material_id": "MAT-DE-MUC-2025-PLASTIC-B847F3",
   "match_id": "MCH-9B3C8A12",
@@ -1186,7 +1212,7 @@ Node-to-node requests MUST include:
 
 ### 9.3 Message Propagation
 
-Multi-hop forwarding is a design goal, not part of v0.2.0: announcements go to direct peers only, because the message carries no hop count or message id yet. The intended behaviour is controlled flooding:
+Multi-hop forwarding is a design goal, not part of v0.3.0: announcements go to direct peers only, because the message carries no hop count or message id yet. The intended behaviour is controlled flooding:
 
 1. Node announces to direct peers
 2. Peers forward to their peers (TTL=3)
@@ -1480,34 +1506,40 @@ Goal: Submit to standards body (W3C, IETF) after v1.0
 
 ## Appendix A: JSON-LD Context
 
-The canonical JSON-LD context for v0.2.0 is published at:
+The canonical JSON-LD context for v0.3.0 is published at:
+
+`https://loop.urbnia.com/projects/loop-protocol/contexts/loop-v0.3.0.jsonld`
+
+The earlier contexts remain available and unchanged at:
 
 `https://loop.urbnia.com/projects/loop-protocol/contexts/loop-v0.2.0.jsonld`
-
-The v0.1.1 context remains available at:
-
 `https://loop.urbnia.com/projects/loop-protocol/contexts/loop-v0.1.1.jsonld`
 
 Implementations MUST treat the published context files as the source of truth.
 This appendix is intentionally brief to avoid drift between the specification text and the published context files.
 
-Key properties of the v0.2.0 context:
+Key properties of the v0.3.0 context:
 
-- It is a superset of the v0.1.1 context (all v0.1.1 mappings are preserved)
-- It adds type mappings for the entity types defined in the v0.2.0 schemas
-- It adds term mappings for all DPP extension fields (passport, classification, traceability, conformity claims)
-- It adds term mappings for the main v1-origin schema fields; terms without an explicit mapping expand through `@vocab`
+- It holds every term of the v0.2.0 context and adds the terms of the 0.3.0 fields; terms without an explicit mapping expand through `@vocab`
 - It sets `@vocab` to the LOOP terms namespace so additive fields expand predictably
-- It types the date-time fields of the MaterialDNA → Transfer flow; settlement, voting and peer dates (`settled_at`, `voting_opens`, `voting_closes`, `voting_period`, `last_seen`, `last_contact`, `estimated_arrival`, `established`) are untyped until the next context version
+- It types the date-time fields of settlement, voting and peer records, which were plain text in v0.2.0, and the calendar days of `shipment` and `battery`
+- It types references to other records (`material_id`, `product_id`, `offer_id`, `match_id`, `material_ids`, `predecessor_id`) as links, which were plain text in v0.2.0
 
 All LOOP identifiers -- context URLs, the `@vocab` terms namespace
 (`https://loop.urbnia.com/projects/loop-protocol/terms/`) and schema `$id`s --
 live under `https://loop.urbnia.com/projects/loop-protocol/`. Term IRIs redirect to the glossary; there is no machine-readable vocabulary document yet.
-Record identifiers are not IRIs. JSON-LD processors have to supply a base IRI when expanding (for example the `base` option set to the publishing node's `https://<host>/api/v1/`), because a remote context cannot set one; `*_id` references expand as plain strings in v0.2.0.
+Record identifiers are not IRIs. JSON-LD processors have to supply a base IRI when expanding (for example the `base` option set to the publishing node's `https://<host>/api/v1/`), because a remote context cannot set one. The typed references resolve against the same base.
 
 ---
 
 ## Appendix B: Change Log
+
+### Version 0.3.0
+
+- Added optional fields: `waste_status`, `waste_status_reference`, `traceability.official_refs`, `Transfer.shipment` and `ProductDNA.battery` (RFC-0007)
+- Added six mineral material categories, also as LoopSignal keys
+- Product ids and vote categories are checked strictly for payloads that declare 0.3.0 or later; earlier payloads are unaffected
+- Added the v0.3.0 JSON-LD context with typed dates and references
 
 ### Identifier namespace move (2026-10-14, protocol package 0.6.0)
 

@@ -113,9 +113,9 @@ test('hand-computed document counts and entry counts', () => {
   assert.deepEqual(result.results.derived.annex_vii_documents, { imports: 192_395, exports: 50_589, total: 242_984 });
   // 18 early entries x4, 4 at the start x3, 3 at receipt x2, 4 at the certificate x1, 5 signatures x1
   assert.equal(writesPerShipment(FLOWS.hand, 3), 18 * 4 + 4 * 3 + 3 * 2 + 4 + 5);
-  assert.equal(writesPerShipment(FLOWS.loop_defined_fields, 3), 81);
+  assert.equal(writesPerShipment(FLOWS.loop_0_2_0, 3), 81);
   // Contact details of 5 early parties x4 and of the carrier x3 still go by hand, 28 entries are typed once.
-  assert.equal(writesPerShipment(FLOWS.loop_with_extension, 3), 5 * 4 + 3 + 28);
+  assert.equal(writesPerShipment(FLOWS.loop_0_3_0, 3), 5 * 4 + 3 + 28);
 });
 
 test('published numbers are taken over unchanged', () => {
@@ -145,10 +145,10 @@ test('LOOP round trip keeps carried entries and never writes barred ones', () =>
   const record = { ...truth, retention_until: retentionUntil(truth.certificate_on) };
   const docs = toLoop(record, trade);
   const back = fromLoop(docs);
-  for (const key of loopScope({ extension: true })) assert.equal(back[key], record[key], key);
+  for (const key of loopScope({ version: '0.3.0' })) assert.equal(back[key], record[key], key);
   for (const f of FIELDS.filter((x) => x.loop === 'barred')) assert.ok(!JSON.stringify(docs).includes(f.key), f.key);
-  const narrow = fromLoop(toLoop(record, trade, { extension: false }));
-  assert.deepEqual(new Set(Object.keys(narrow)), loopScope({ extension: false }));
+  const narrow = fromLoop(toLoop(record, trade, { version: '0.2.0' }));
+  assert.deepEqual(new Set(Object.keys(narrow)), loopScope({ version: '0.2.0' }));
 });
 
 test('modelled shares match the closed form 1 - (1 - p)^n within sampling noise', () => {
@@ -163,11 +163,11 @@ test('finding and entries keep DIWASS and the by-construction effects visible', 
   assert.match(result.finding, /does not replace DIWASS/);
   assert.match(result.finding, /voluntary until 1 September 2027/);
   assert.ok(result.assumptions.some((a) => a.name === 'retention_date_by_rule_in_one_flow'));
-  const { hand_with_check: paper, loop_with_extension: loop } = result.results.modelled.unnoticed_mistake_pct_over_four_seeds;
+  const { hand_with_check: paper, loop_0_3_0: loop } = result.results.modelled.unnoticed_mistake_pct_over_four_seeds;
   assert.ok(paper.min <= paper.max && loop.min <= loop.max);
   // The finding says the order of the two checked flows turns when entries are copied less often.
   const few = result.sensitivity.find((r) => r.assumption === 'copy_steps' && r.value === 1);
-  assert.ok(few.loop_with_extension_not_pointed_out_pct > few.hand_with_check_not_pointed_out_pct);
+  assert.ok(few.loop_0_3_0_not_pointed_out_pct > few.hand_with_check_not_pointed_out_pct);
   // A retention date covers the whole last day.
   assert.match(result.payloads.find((p) => p['@type'] === 'Transfer').traceability.retention_until, /T23:59:59Z$/);
 });
@@ -181,12 +181,16 @@ test('no effect is credited beyond the assumptions', () => {
   }
   // Without copies the carried flow has no advantage at all.
   const flat = simulate({ ...BASE, copy_steps: 0 }).flows;
-  assert.equal(flat.loop_with_extension.documents_with_a_defect_pct, flat.hand.documents_with_a_defect_pct);
+  assert.equal(flat.loop_0_3_0.documents_with_a_defect_pct, flat.hand.documents_with_a_defect_pct);
   // Lateness is the same everywhere; the defined fields alone find none of it.
   assert.equal(new Set(Object.values(base.flows).map((f) => f.late_events)).size, 1);
-  assert.equal(base.flows.loop_defined_fields.late_events_found, 0);
-  assert.equal(result.results.derived.date_rules_checkable_from_defined_fields, 0);
-  assert.equal(result.results.derived.date_rules_checkable_with_proposed_fields, RULES.length);
+  assert.equal(base.flows.loop_0_2_0.late_events_found, 0);
+  const [entries, rules] = result.results.derived.before_after;
+  assert.deepEqual([entries.total, entries.before, entries.after], [34, 7, 23]);
+  assert.deepEqual([rules.total, rules.before, rules.after], [RULES.length, 0, RULES.length]);
+  // The list in annex-vii.mjs and the schema files agree on what is new.
+  for (const c of result.results.derived.fields_loop_can_carry) assert.equal(c.since, FIELDS.find((f) => f.key === c.key).loop === 'added' ? '0.3.0' : '0.2.0', c.key);
+  assert.equal(entries.after + result.results.derived.fields_loop_does_not_carry.length, 34);
 });
 
 test('found never exceeds present, more errors never mean fewer defects', () => {
@@ -220,7 +224,7 @@ test('result contract, determinism and flagged example', async () => {
   assert.deepEqual(new Set(flawed.findings.map((i) => i.kind)), new Set(['late_event', 'wrong_retention_date']));
 });
 
-test('payloads are valid LOOP v0.2.0 documents', { skip: !existsSync(join(PROTOCOL_DIR, 'node_modules', 'ajv')) && 'set LOOP_PROTOCOL_DIR' }, () => {
+test('payloads are valid LOOP v0.3.0 documents', { skip: !existsSync(join(PROTOCOL_DIR, 'node_modules', 'ajv')) && 'set LOOP_PROTOCOL_DIR' }, () => {
   const validate = createValidator();
   assert.ok(result.payloads.length >= 3 && result.payloads.length <= 8);
   result.payloads.forEach(validate);

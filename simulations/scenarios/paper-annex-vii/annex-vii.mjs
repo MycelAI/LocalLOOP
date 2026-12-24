@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: MIT
 //
 // Reusable date rules for an Annex VII document (Regulation (EU) 2024/1157,
-// Art. 18 and 20) and the mapping of its boxes to LOOP v0.2.0. Pure functions,
+// Art. 18 and 20) and the mapping of its boxes to LOOP v0.3.0. Pure functions,
 // no clock: pass `asOf` to check a file that is still open.
 // Periods are counted as in Regulation (EEC, Euratom) No 1182/71, Art. 3: the day
 // of the event does not count, and a period of days or years that would end on a
@@ -78,57 +78,57 @@ export const endOfPeriod = (s, calendar) => (isWorkingDay(s, calendar) ? s : add
  * Box 6 and the producer's signature are always demanded here. Art. 18(4) asks for that
  * signature only if the arranger is not the producer, and then only where practicable.
  * stage   when the entry is due: before (2 working days ahead), start, receipt, certificate
- * loop    named      a defined property of the v0.2.0 Transfer
+ * loop    named      a defined property of the Transfer since v0.2.0
  *         linked     a defined property of the MaterialDNA the Transfer points to
- *         extension  no defined property; only possible as free content in Transfer.metadata
+ *         added      a defined property of the Transfer since v0.3.0
  *         barred     personal data or a signature, not permitted by SPECIFICATION.md section 3.5
  * signed  entered once by the signatory, never copied on
  */
 export const FIELDS = [
   { key: 'arranger_id', box: '1', label: 'Person who arranges the shipment', stage: 'before', loop: 'named', path: 'traceability.source_operator_id' },
   { key: 'arranger_contact', box: '1', label: 'Contact person, telephone, email', stage: 'before', loop: 'barred' },
-  { key: 'consignee_id', box: '2', label: 'Importer/consignee', stage: 'before', loop: 'extension' },
+  { key: 'consignee_id', box: '2', label: 'Importer/consignee', stage: 'before', loop: 'added', path: 'shipment.consignee_id' },
   { key: 'consignee_contact', box: '2', label: 'Contact person, telephone, email', stage: 'before', loop: 'barred' },
-  { key: 'actual_quantity_t', box: '3', label: 'Actual quantity', stage: 'start', loop: 'extension' },
+  { key: 'actual_quantity_t', box: '3', label: 'Actual quantity', stage: 'start', loop: 'added', path: 'shipment.actual_quantity' },
   { key: 'shipped_on', box: '4', label: 'Actual date of shipment', stage: 'before', loop: 'named', path: 'handoff_at' },
-  { key: 'carrier_id', box: '5(a)', label: 'First carrier', stage: 'start', loop: 'extension' },
+  { key: 'carrier_id', box: '5(a)', label: 'First carrier', stage: 'start', loop: 'added', path: 'shipment.carrier_ids' },
   { key: 'carrier_contact', box: '5(a)', label: 'Contact person, telephone, email', stage: 'start', loop: 'barred' },
   { key: 'transport_mode', box: '5(a)', label: 'Means of transport', stage: 'start', loop: 'named', path: 'route.mode' },
   { key: 'carrier_signature', box: '5(a)', label: 'Signature of the carrier', stage: 'start', loop: 'barred', signed: true },
-  { key: 'producer_id', box: '6', label: 'Waste producer', stage: 'before', loop: 'extension' },
+  { key: 'producer_id', box: '6', label: 'Waste producer', stage: 'before', loop: 'added', path: 'shipment.producer_id' },
   { key: 'producer_contact', box: '6', label: 'Contact person, telephone, email', stage: 'before', loop: 'barred' },
-  { key: 'dispatch_site_id', box: '6a', label: 'Location from which the shipment starts', stage: 'before', loop: 'extension' },
+  { key: 'dispatch_site_id', box: '6a', label: 'Location from which the shipment starts', stage: 'before', loop: 'added', path: 'shipment.dispatch_site_id' },
   { key: 'dispatch_site_contact', box: '6a', label: 'Person responsible, telephone, email', stage: 'before', loop: 'barred' },
   { key: 'facility_id', box: '7', label: 'Recovery facility', stage: 'before', loop: 'named', path: 'traceability.facility_id' },
   { key: 'facility_contact', box: '7', label: 'Contact person, telephone, email', stage: 'before', loop: 'barred' },
-  { key: 'recovery_code', box: '8', label: 'Recovery operation (R-code)', stage: 'before', loop: 'extension' },
+  { key: 'recovery_code', box: '8', label: 'Recovery operation (R-code)', stage: 'before', loop: 'added', path: 'shipment.recovery_code' },
   { key: 'waste_description', box: '9', label: 'Usual description of the waste', stage: 'before', loop: 'linked', path: 'MaterialDNA.category' },
-  { key: 'basel_code', box: '10(i)', label: 'Basel Annex IX code', stage: 'before', loop: 'extension' },
+  { key: 'basel_code', box: '10(i)', label: 'Basel Annex IX code', stage: 'before', loop: 'added', path: 'shipment.basel_code' },
   { key: 'ewc_code', box: '10(v)', label: 'EU list of wastes code', stage: 'before', loop: 'linked', path: 'MaterialDNA.classification.ewc_code' },
-  { key: 'dispatch_country', box: '11', label: 'Country of dispatch', stage: 'before', loop: 'extension' },
-  { key: 'destination_country', box: '11', label: 'Country of destination', stage: 'before', loop: 'extension' },
-  { key: 'completed_on', box: '12', label: 'Date the document was completed', stage: 'before', loop: 'extension' },
+  { key: 'dispatch_country', box: '11', label: 'Country of dispatch', stage: 'before', loop: 'added', path: 'shipment.dispatch_country' },
+  { key: 'destination_country', box: '11', label: 'Country of destination', stage: 'before', loop: 'added', path: 'shipment.destination_country' },
+  { key: 'completed_on', box: '12', label: 'Date the document was completed', stage: 'before', loop: 'added', path: 'shipment.completed_on' },
   { key: 'arranger_signature', box: '12', label: 'Signature of the person who arranges the shipment', stage: 'before', loop: 'barred', signed: true },
   { key: 'producer_signature', box: '12', label: 'Signature of the waste producer', stage: 'before', loop: 'barred', signed: true },
   { key: 'received_on', box: '14', label: 'Date of receipt at the facility', stage: 'receipt', loop: 'named', path: 'received_at' },
-  { key: 'receipt_confirmed_on', box: '14', label: 'Date the receipt was confirmed (the form has one date only)', stage: 'receipt', loop: 'extension' },
-  { key: 'quantity_received_t', box: '14', label: 'Quantity received', stage: 'receipt', loop: 'extension' },
+  { key: 'receipt_confirmed_on', box: '14', label: 'Date the receipt was confirmed (the form has one date only)', stage: 'receipt', loop: 'added', path: 'shipment.receipt_confirmed_on' },
+  { key: 'quantity_received_t', box: '14', label: 'Quantity received', stage: 'receipt', loop: 'added', path: 'shipment.quantity_received' },
   { key: 'receipt_signature', box: '14', label: 'Signature of the facility', stage: 'receipt', loop: 'barred', signed: true },
-  { key: 'recovery_completed_on', box: 'none', label: 'Date the recovery was completed (needed for the 30 days, not on the form)', stage: 'certificate', loop: 'extension' },
-  { key: 'certificate_on', box: '15', label: 'Date of the recovery certificate', stage: 'certificate', loop: 'extension' },
-  { key: 'quantity_recovered_t', box: '15', label: 'Quantity recovered', stage: 'certificate', loop: 'extension' },
-  { key: 'recovery_type', box: '15', label: 'Prepared for re-use or recycled / other recovery', stage: 'certificate', loop: 'extension' },
+  { key: 'recovery_completed_on', box: 'none', label: 'Date the recovery was completed (needed for the 30 days, not on the form)', stage: 'certificate', loop: 'added', path: 'shipment.recovery_completed_on' },
+  { key: 'certificate_on', box: '15', label: 'Date of the recovery certificate', stage: 'certificate', loop: 'added', path: 'shipment.certificate_on' },
+  { key: 'quantity_recovered_t', box: '15', label: 'Quantity recovered', stage: 'certificate', loop: 'added', path: 'shipment.quantity_recovered' },
+  { key: 'recovery_type', box: '15', label: 'Prepared for re-use or recycled / other recovery', stage: 'certificate', loop: 'added', path: 'shipment.recovery_type' },
   { key: 'certificate_signature', box: '15', label: 'Signature of the facility', stage: 'certificate', loop: 'barred', signed: true },
 ];
 
 /** Boxes that apply only in some cases. Never demanded by the checker. */
 export const CONDITIONAL_FIELDS = [
-  { box: '4a', label: 'Container identification number', loop: 'extension' },
-  { box: '5(b), 5(c)', label: 'Second, third and further carriers', loop: 'extension' },
-  { box: '7, 8', label: 'Follow-up facilities and R-codes after interim recovery (R12/R13)', loop: 'extension' },
-  { box: '10(ii)-(iv), (vi), (vii)', label: 'OECD, Annex IIIA, Annex IIIB, national and other codes', loop: 'extension' },
-  { box: '11', label: 'Countries of transit', loop: 'extension' },
-  { box: '13', label: 'Receipt by the consignee if it is not the facility', loop: 'extension' },
+  { box: '4a', label: 'Container identification number', loop: 'added', path: 'shipment.container_id' },
+  { box: '5(b), 5(c)', label: 'Second, third and further carriers', loop: 'added', path: 'shipment.carrier_ids' },
+  { box: '7, 8', label: 'Follow-up facilities and R-codes after interim recovery (R12/R13)', loop: 'missing' },
+  { box: '10(ii)-(iv), (vi), (vii)', label: 'OECD, Annex IIIA, Annex IIIB, national and other codes', loop: 'missing' },
+  { box: '11', label: 'Countries of transit', loop: 'added', path: 'shipment.transit_countries' },
+  { box: '13', label: 'Receipt by the consignee if it is not the facility', loop: 'missing' },
 ];
 
 export const RULES = [
@@ -213,23 +213,42 @@ export function checkAnnexVii(record, { calendar, asOf = null, scope = null }) {
   return { issues, unchecked };
 }
 
-const CONTEXT = 'https://loop.urbnia.com/projects/loop-protocol/contexts/loop-v0.2.0.jsonld';
+const context = (version) => `https://loop.urbnia.com/projects/loop-protocol/contexts/loop-v${version}.jsonld`;
 const at = (date, time = '00:00:00') => (date ? `${date}T${time}Z` : undefined);
 const drop = (o) => Object.fromEntries(Object.entries(o).filter(([, v]) => v !== undefined));
-const EXTENSION_KEYS = FIELDS.filter((f) => f.loop === 'extension').map((f) => f.key);
+const RECOVERY = { recycled: 'prepared-for-reuse-or-recycled', 'other recovery': 'other-recovery' };
+const tonnes = (value) => (value === undefined ? undefined : { value, unit: 't' });
+
+function toShipment(r) {
+  return drop({
+    consignee_id: r.consignee_id, carrier_ids: r.carrier_id && [r.carrier_id], producer_id: r.producer_id, dispatch_site_id: r.dispatch_site_id,
+    dispatch_country: r.dispatch_country, destination_country: r.destination_country, recovery_code: r.recovery_code, basel_code: r.basel_code,
+    actual_quantity: tonnes(r.actual_quantity_t), quantity_received: tonnes(r.quantity_received_t), quantity_recovered: tonnes(r.quantity_recovered_t),
+    recovery_type: RECOVERY[r.recovery_type], completed_on: r.completed_on, receipt_confirmed_on: r.receipt_confirmed_on,
+    recovery_completed_on: r.recovery_completed_on, certificate_on: r.certificate_on,
+  });
+}
+
+function fromShipment(s = {}) {
+  const { carrier_ids: carriers, actual_quantity: actual, quantity_received: received, quantity_recovered: recovered, recovery_type: type, ...same } = s;
+  return {
+    ...same, carrier_id: carriers?.[0], actual_quantity_t: actual?.value, quantity_received_t: received?.value, quantity_recovered_t: recovered?.value,
+    recovery_type: Object.keys(RECOVERY).find((k) => RECOVERY[k] === type),
+  };
+}
 
 /**
- * Write one shipment as LOOP v0.2.0 documents. Barred fields are never written.
- * `extension: false` keeps to defined properties, so most Annex VII entries are lost.
- * metadata.annex_vii is a proposal, not part of the specification.
+ * Write one shipment as LOOP documents. Barred fields are never written.
+ * Version 0.2.0 has no place for most Annex VII entries, so they are lost there.
  */
-export function toLoop(record, trade, { extension = true } = {}) {
-  const base = { '@context': CONTEXT, schema_version: '0.2.0' };
+export function toLoop(record, trade, { version = '0.3.0' } = {}) {
+  const added = version === '0.3.0';
+  const base = { '@context': context(version), schema_version: version };
   const quantity = { value: trade.offered_t, unit: 't' };
   const material = {
     ...base, '@type': 'MaterialDNA', id: trade.material_id, category: record.waste_description, quantity,
     origin_city: trade.from_city, current_city: trade.from_city, available_from: at(trade.offered_on, '08:00:00'),
-    classification: drop({ ewc_code: record.ewc_code }),
+    classification: drop({ ewc_code: record.ewc_code }), ...(added && { waste_status: 'waste' }),
     passport: { supported_regimes: ['waste-shipment'], access_scope: 'restricted', visible_to: 'operator' },
     metadata: { notes: 'Synthetic lab-demo record. Route and operator identifiers are invented.' },
   };
@@ -243,7 +262,7 @@ export function toLoop(record, trade, { extension = true } = {}) {
     traceability: drop({ source_operator_id: record.arranger_id, facility_id: record.facility_id, retention_until: at(record.retention_until, '23:59:59') }),
     waste_shipment_doc_ref: trade.document_url,
     passport: { access_scope: 'restricted', visible_to: 'operator' },
-    metadata: extension ? { annex_vii: drop(Object.fromEntries(EXTENSION_KEYS.map((k) => [k, record[k]]))) } : undefined,
+    shipment: added ? toShipment(record) : undefined,
   });
   return { material, offer, match, transfer };
 }
@@ -252,7 +271,7 @@ export function toLoop(record, trade, { extension = true } = {}) {
 export function fromLoop({ material, transfer }) {
   const day = (s) => s?.slice(0, 10);
   return drop({
-    ...transfer.metadata?.annex_vii,
+    ...fromShipment(transfer.shipment),
     arranger_id: transfer.traceability?.source_operator_id,
     facility_id: transfer.traceability?.facility_id,
     retention_until: day(transfer.traceability?.retention_until),
@@ -264,6 +283,6 @@ export function fromLoop({ material, transfer }) {
   });
 }
 
-/** Keys a LOOP record can hold, with or without the proposed extension block. */
-export const loopScope = ({ extension }) =>
-  new Set([...FIELDS.filter((f) => f.loop === 'named' || f.loop === 'linked' || (extension && f.loop === 'extension')).map((f) => f.key), 'retention_until']);
+/** Keys a LOOP record of that version can hold. */
+export const loopScope = ({ version }) =>
+  new Set([...FIELDS.filter((f) => f.loop === 'named' || f.loop === 'linked' || (version === '0.3.0' && f.loop === 'added')).map((f) => f.key), 'retention_until']);
