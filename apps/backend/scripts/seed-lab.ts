@@ -56,6 +56,15 @@ export async function seedLab() {
   await waitForDatabase();
   await runMigrations();
 
+  // The seed starts from empty tables. Never empty tables that hold records
+  // unless the caller says so: DATABASE_URL may point at a live database.
+  const { rows } = await pool.query(
+    'SELECT EXISTS (SELECT 1 FROM loop_materials) OR EXISTS (SELECT 1 FROM loop_products) OR EXISTS (SELECT 1 FROM loop_events) AS populated',
+  );
+  if (rows[0].populated && process.env.LAB_RESET !== '1') {
+    throw new Error('Refusing to TRUNCATE a non-empty lab database. Point DATABASE_URL at a scratch database, or set LAB_RESET=1.');
+  }
+
   await pool.query('TRUNCATE loop_transfers, loop_matches, loop_offers, loop_products, loop_materials, loop_events RESTART IDENTITY');
 
   await pool.query(`

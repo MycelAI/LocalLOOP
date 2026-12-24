@@ -7,6 +7,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+
+### Security
+- Dependencies with open advisories are updated: `better-auth` 1.7.12 → 1.7.32,
+  and `fast-uri` (≥ 4.2.3) and `semver` (≥ 7.8.6) through `overrides`.
+
+### Fixed
+- `lab:demo`, `lab:federation` and `seed:lab` refuse to empty a database that
+  already holds loop records unless `LAB_RESET=1` is set. They truncated every
+  `loop_*` entity and event table of whatever `DATABASE_URL` points at.
+- In CI a missing database, a missing Valkey or a broken migration fails the
+  tests that need them. They were skipped, so such a run counted as a pass.
+
 ## [0.11.2] - 2026-10-23
 
 ### Changed

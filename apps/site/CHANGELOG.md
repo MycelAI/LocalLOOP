@@ -7,6 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+
+### Changed
+- The lab-demo guide says that the `lab:*` commands empty the lab tables and
+  need `LAB_RESET=1` on a database that already holds records.
+
 ## [0.13.1] - 2026-10-23
 
 ### Changed
