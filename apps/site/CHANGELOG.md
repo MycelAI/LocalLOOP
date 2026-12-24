@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.17.1] - 2026-12-24
+
 ### Fixed
 - Text contrast on tinted buttons, badges and layer numbers is at least 4.5:1.
 - After a timeout the interest form no longer sends people to the public list, where private entries never appear.
@@ -922,7 +924,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
-[Unreleased]: https://github.com/MycelAI/LocalLOOP/compare/site/v0.17.0...HEAD
+[Unreleased]: https://github.com/MycelAI/LocalLOOP/compare/site/v0.17.1...HEAD
+[0.17.1]: https://github.com/MycelAI/LocalLOOP/compare/site/v0.17.0...site/v0.17.1
 [0.17.0]: https://github.com/MycelAI/LocalLOOP/compare/site/v0.16.0...site/v0.17.0
 [0.16.0]: https://github.com/MycelAI/LocalLOOP/compare/site/v0.15.0...site/v0.16.0
 [0.15.0]: https://github.com/MycelAI/LocalLOOP/compare/site/v0.14.1...site/v0.15.0

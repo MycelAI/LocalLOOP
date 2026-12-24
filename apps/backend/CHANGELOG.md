@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.15.0] - 2026-12-24
+
 ### Fixed
 - An expired offer can no longer be matched. Two offers could together promise more than the material holds.
 - The API documentation page no longer stores a cookie or web storage entries on the device.
@@ -895,7 +897,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Lab demo scripts (seed + simulate + one-command runner).
 - Privacy notice endpoint and in-memory metrics snapshot.
 
-[Unreleased]: https://github.com/MycelAI/LocalLOOP/compare/backend/v0.14.0...HEAD
+[Unreleased]: https://github.com/MycelAI/LocalLOOP/compare/backend/v0.15.0...HEAD
+[0.15.0]: https://github.com/MycelAI/LocalLOOP/compare/backend/v0.14.0...backend/v0.15.0
 [0.14.0]: https://github.com/MycelAI/LocalLOOP/compare/backend/v0.13.0...backend/v0.14.0
 [0.13.0]: https://github.com/MycelAI/LocalLOOP/compare/backend/v0.12.0...backend/v0.13.0
 [0.12.0]: https://github.com/MycelAI/LocalLOOP/compare/backend/v0.11.2...backend/v0.12.0
