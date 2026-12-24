@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: MIT
 
 import MarkdownDoc from '@/app/components/docs/MarkdownDoc';
-import { LinkRows, PageOpening, Section, StatusLine } from '@/app/components/marketing/PageKit';
+import { LinkRows, More, PageOpening, Section, StatusLine } from '@/app/components/marketing/PageKit';
 import { REPOSITORY_URL, createMetadata } from '@/app/config/metadata';
 
 export const metadata = createMetadata({
@@ -39,14 +39,16 @@ export default function ContributePage() {
         />
       </Section>
 
-      <section className="mk-section mk-section--stacked">
-        <div className="content-panel">
+      <Section intro="In full, as they are in the repository." title="The rules">
+        <More title="How to contribute: setup, checks and the RFC process">
           <MarkdownDoc filePath="projects/loop-protocol/CONTRIBUTING.md" />
+        </More>
+        <div id="code-of-conduct">
+          <More title="Code of conduct">
+            <MarkdownDoc filePath="projects/loop-protocol/CODE_OF_CONDUCT.md" />
+          </More>
         </div>
-        <div className="content-panel" id="code-of-conduct">
-          <MarkdownDoc filePath="projects/loop-protocol/CODE_OF_CONDUCT.md" />
-        </div>
-      </section>
+      </Section>
     </div>
   );
 }

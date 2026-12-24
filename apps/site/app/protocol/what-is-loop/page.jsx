@@ -5,7 +5,7 @@ import { Fragment } from 'react';
 import { JsonLd } from '@/app/components/JsonLd';
 import { ExistsLists } from '@/app/components/marketing/ExistsLists';
 import { IdentifierParts } from '@/app/components/marketing/IdentifierParts';
-import { PageOpening, StatusLine } from '@/app/components/marketing/PageKit';
+import { More, PageOpening, StatusLine } from '@/app/components/marketing/PageKit';
 import { PictureCards } from '@/app/components/marketing/PictureCards';
 import { SITE_URL, createMetadata } from '@/app/config/metadata';
 import { concepts } from '@/app/data/concepts';
@@ -381,7 +381,21 @@ export default function WhatIsLoopPage() {
           ))}
         </div>
 
-        <h3 className="wil-sub">Every record has a defined life</h3>
+        <h3 className="wil-sub">Four rules stop the obvious failure</h3>
+        <p>
+          These constraints stop the same skip of aluminium being sold to three neighbouring
+          districts at once. The reference implementation enforces them in the database rather than
+          by convention.
+        </p>
+        <ol className="wil-rules">
+          {invariants.map((rule, index) => (
+            <li key={rule}>
+              <span aria-hidden="true">{index + 1}</span>
+              <span>{rule}</span>
+            </li>
+          ))}
+        </ol>
+        <More title="Every record has a defined life">
         <p>
           Each entity moves through a fixed set of states. Once something reaches a final state it
           cannot quietly go backwards.
@@ -414,21 +428,6 @@ export default function WhatIsLoopPage() {
             </tbody>
           </table>
         </div>
-
-        <h3 className="wil-sub">Four rules stop the obvious failure</h3>
-        <p>
-          These constraints stop the same skip of aluminium being sold to three neighbouring
-          districts at once. The reference implementation enforces them in the database rather than
-          by convention.
-        </p>
-        <ol className="wil-rules">
-          {invariants.map((rule, index) => (
-            <li key={rule}>
-              <span aria-hidden="true">{index + 1}</span>
-              <span>{rule}</span>
-            </li>
-          ))}
-        </ol>
         <div className="wil-specs">
           {wireFacts.map((fact) => (
             <div className="wil-spec" key={fact.label}>
@@ -437,6 +436,7 @@ export default function WhatIsLoopPage() {
             </div>
           ))}
         </div>
+        </More>
       </div>
 
       <div className="content-panel">
@@ -447,10 +447,14 @@ export default function WhatIsLoopPage() {
           LoopCost are design models on paper. Each card below states which.
         </p>
         <PictureCards cards={concepts} />
-      </div>
-
-      <div className="content-panel">
-        <h2>How signal, cost and coin fit together, on paper</h2>
+        <div className="notice">
+          <strong>The economic layer is not implemented.</strong> The lab backend has no currency
+          engine, wallet, signal voting, LoopCost computation, or settlement execution; the
+          calculator runs only in your browser. The backend serves one seeded, read-only
+          signal configuration and stores transaction and settlement messages as records. Treat
+          the rest as published design intent, not as behaviour you could rely on.
+        </div>
+        <More title="How signal, cost and coin fit together, on paper">
         <p>
           LoopSignal is the input and LoopCost is the output. A city expresses, as a number between
           zero and one, how strongly it wants a material category to circulate locally. That number
@@ -466,13 +470,7 @@ export default function WhatIsLoopPage() {
         <div className="cta-row">
           <a className="button secondary" href="/platform/loopcost/#calculator">Try the LoopCost calculator</a>
         </div>
-        <div className="notice">
-          <strong>The economic layer is not implemented.</strong> The lab backend has no currency
-          engine, wallet, signal voting, LoopCost computation, or settlement execution; the
-          calculator runs only in your browser. The backend serves one seeded, read-only
-          signal configuration and stores transaction and settlement messages as records. Treat
-          the rest as published design intent, not as behaviour you could rely on.
-        </div>
+        </More>
       </div>
 
       <div className="content-panel">
@@ -516,39 +514,6 @@ export default function WhatIsLoopPage() {
           settlement handler only records transactions, and the other three are not implemented.
           The lab node also runs the offer, match and transfer flow.
         </p>
-        <div className="grid wil-grid-3">
-          {nodeComponents.map((component) => (
-            <div className="card has-icon" key={component.label}>
-              <span className="card-icon" aria-hidden="true">
-                <i className={`ph-bold ${component.icon}`} />
-              </span>
-              <h3>{component.label}</h3>
-              <p>
-                <span
-                  className={`wil-tag wil-tag--${component.note === 'Implemented' ? 'live' : 'draft'}`}
-                >
-                  {component.note}
-                </span>
-              </p>
-            </div>
-          ))}
-        </div>
-        <h3 className="wil-sub">What a lab node runs on</h3>
-        <ul className="wil-stack">
-          {nodeStack.map((item) => (
-            <li key={item.label}>
-              <span className="card-icon" aria-hidden="true">
-                <i className={`ph-bold ${item.icon}`} />
-              </span>
-              <span className="wil-stack-label">
-                {item.label}
-                <span className="wil-stack-note">{item.note}</span>
-              </span>
-              <span className="wil-tag wil-tag--draft">Container</span>
-            </li>
-          ))}
-        </ul>
-
         <h3 className="wil-sub">Where the money goes</h3>
         <ul className="wil-stack">
           {costLines.map((line) => (
@@ -573,6 +538,39 @@ export default function WhatIsLoopPage() {
             out a minimum viable checklist.
           </span>
         </p>
+        <More title="The six components, and what a lab node runs on">
+        <div className="grid wil-grid-3">
+          {nodeComponents.map((component) => (
+            <div className="card has-icon" key={component.label}>
+              <span className="card-icon" aria-hidden="true">
+                <i className={`ph-bold ${component.icon}`} />
+              </span>
+              <h3>{component.label}</h3>
+              <p>
+                <span
+                  className={`wil-tag wil-tag--${component.note === 'Implemented' ? 'live' : 'draft'}`}
+                >
+                  {component.note}
+                </span>
+              </p>
+            </div>
+          ))}
+        </div>
+        <ul className="wil-stack">
+          {nodeStack.map((item) => (
+            <li key={item.label}>
+              <span className="card-icon" aria-hidden="true">
+                <i className={`ph-bold ${item.icon}`} />
+              </span>
+              <span className="wil-stack-label">
+                {item.label}
+                <span className="wil-stack-note">{item.note}</span>
+              </span>
+              <span className="wil-tag wil-tag--draft">Container</span>
+            </li>
+          ))}
+        </ul>
+        </More>
       </div>
 
       <div className="content-panel">
@@ -606,7 +604,16 @@ export default function WhatIsLoopPage() {
             </ul>
           </div>
         </div>
-        <h3 className="wil-sub">What a node operator is expected to hold up</h3>
+        <p className="wil-lead">
+          <i className="ph-bold ph-shield-check" aria-hidden="true" />
+          <span>
+            Federation shares the material, offer, match and transfer records a node chooses to send. Nothing is pooled
+            centrally because there is no centre. A baseline data-protection assessment for the lab
+            demonstration is published at <a href="/docs/dpia-lite/">the DPIA Lite page</a>; any
+            real deployment would need its own.
+          </span>
+        </p>
+        <More title="What a node operator is expected to hold up">
         <ul className="wil-stack">
           {operatorDuties.map((duty) => (
             <li key={duty.label}>
@@ -620,15 +627,7 @@ export default function WhatIsLoopPage() {
             </li>
           ))}
         </ul>
-        <p className="wil-lead">
-          <i className="ph-bold ph-shield-check" aria-hidden="true" />
-          <span>
-            Federation shares the material, offer, match and transfer records a node chooses to send. Nothing is pooled
-            centrally because there is no centre. A baseline data-protection assessment for the lab
-            demonstration is published at <a href="/docs/dpia-lite/">the DPIA Lite page</a>; any
-            real deployment would need its own.
-          </span>
-        </p>
+        </More>
       </div>
 
       <div className="content-panel">
@@ -691,7 +690,7 @@ export default function WhatIsLoopPage() {
           ))}
         </ul>
 
-        <h3 className="wil-sub">What a city can do about each</h3>
+        <More title="What a city can do about each">
         <div className="demo-table-wrap">
           <table className="demo-table wil-table">
             <thead>
@@ -719,7 +718,7 @@ export default function WhatIsLoopPage() {
             </tbody>
           </table>
         </div>
-
+        </More>
         <div className="wil-split">
           <div className="wil-panel">
             <p className="wil-panel-head">
