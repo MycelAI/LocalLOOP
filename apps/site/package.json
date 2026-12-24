@@ -44,16 +44,18 @@
     "rehype-highlight": "^7.0.2",
     "rehype-stringify": "^10.0.1",
     "remark-gfm": "^4.0.1",
-    "three": "^0.186.1"
+    "three": "^0.187.0"
   },
   "devDependencies": {
-    "@biomejs/biome": "2.5.15",
-    "@playwright/test": "^1.64.1",
-    "@types/node": "^26.6.5",
+    "@biomejs/biome": "2.6.6",
+    "@playwright/test": "^1.65.0",
+    "@types/node": "^26.6.6",
     "typescript": "^7.0.2"
   },
   "overrides": {
-    "dompurify": "^3.4.16",
+    "dompurify": "^3.5.0",
+    "es-toolkit": "^1.53.1",
+    "semver": "^7.8.6",
     "uuid": "^14.0.1",
     "postcss": "^8.5.26",
     "lodash-es": "^4.18.1",

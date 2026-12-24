@@ -35,7 +35,7 @@ const at = (name) => {
   return [dx * WORLD_PER_PX, dy * WORLD_PER_PX];
 };
 
-const clamp01 = (v) => (v < 0 ? 0 : v > 1 ? 1 : v);
+const clamp01 = (v) => Math.min(1, Math.max(0, v));
 const easeInOut = (t) => (t < 0.5 ? 2 * t * t : 1 - (-2 * t + 2) ** 2 / 2);
 const easeOut = (t) => 1 - (1 - t) ** 3;
 const pulse = (t) => Math.sin(clamp01(t) * Math.PI);
