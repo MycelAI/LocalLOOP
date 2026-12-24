@@ -19,6 +19,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - In CI a missing database, a missing Valkey or a broken migration fails the
   tests that need them. They were skipped, so such a run counted as a pass.
 
+### Changed
+- `bullmq` 6.5.3 and `@biomejs/biome` 2.6.6.
+
 ## [0.11.2] - 2026-10-23
 
 ### Changed
