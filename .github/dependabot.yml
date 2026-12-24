@@ -5,14 +5,52 @@ version: 2
 updates:
   # apps/backend and apps/site are managed by Bun (bun.lock); the npm ecosystem
   # cannot update bun.lock and aborts. protocol/ keeps package-lock.json.
+  # Dependabot *security* updates do not work for the Bun trees: they run as
+  # npm and fail. .github/workflows/audit.yml is the alert source there.
   - package-ecosystem: "bun"
     directory: "/apps/backend"
     schedule:
       interval: "weekly"
+    open-pull-requests-limit: 10
+    groups:
+      dev-tooling:
+        dependency-type: "development"
+        # bun-types moves together with the Bun version of the images.
+        exclude-patterns: ["bun-types"]
+      runtime-minor-patch:
+        dependency-type: "production"
+        update-types: ["minor", "patch"]
   - package-ecosystem: "bun"
     directory: "/apps/site"
     schedule:
       interval: "weekly"
+    open-pull-requests-limit: 10
+    groups:
+      dev-tooling:
+        dependency-type: "development"
+        # bun-types moves together with the Bun version of the images.
+        exclude-patterns: ["bun-types"]
+      runtime-minor-patch:
+        dependency-type: "production"
+        update-types: ["minor", "patch"]
+  # Images pinned by digest. A Bun, PostGIS or Valkey update also needs the
+  # same version in .github/workflows (scripts/check-ci-versions.mjs fails
+  # until then), and merging it deploys nothing.
+  - package-ecosystem: "docker"
+    directories: ["/apps/backend", "/apps/site"]
+    schedule:
+      interval: "weekly"
+    groups:
+      bun-image:
+        patterns: ["oven/bun"]
+  - package-ecosystem: "docker-compose"
+    directory: "/apps/backend"
+    schedule:
+      interval: "weekly"
+    ignore:
+      # A Postgres major upgrade needs a data migration.
+      - dependency-name: "postgis/postgis"
+        update-types: ["version-update:semver-major"]
   - package-ecosystem: "npm"
     directory: "/protocol"
     schedule:

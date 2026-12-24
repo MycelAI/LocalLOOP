@@ -7,9 +7,8 @@
 #
 # Uses @cyclonedx/cyclonedx-npm, which reads the installed node_modules tree
 # through `npm ls`; that works for the bun-installed trees as well as for
-# protocol/ (npm). The tree's dependencies must be installed from its lockfile
-# first (`bun install --frozen-lockfile` / `npm ci`); the script does that when
-# node_modules is missing.
+# protocol/ (npm). The script reinstalls a tree whose node_modules does not
+# match its lockfile.
 #   backend, site: production dependencies only (what the images ship; for the
 #                  site, a superset of what the static export bundles).
 #   protocol:      no runtime dependencies; its validation tooling (dev
@@ -23,6 +22,7 @@ NPX="${NPX:-$(command -v /home/alphin/.volta/bin/npx || command -v npx)}"
 NPM="${NPM:-$(command -v /home/alphin/.volta/bin/npm || command -v npm)}"
 CYCLONEDX_NPM="${CYCLONEDX_NPM:-@cyclonedx/cyclonedx-npm@6.0.1}"
 OUT_DIR="$ROOT/dist/sbom"
+source "$ROOT/scripts/lib/install-deps.sh"
 targets=("$@")
 [[ ${#targets[@]} -eq 0 ]] && targets=(backend site protocol)
 
@@ -32,12 +32,12 @@ for t in "${targets[@]}"; do
   case "$t" in
     backend|site)
       dir="$ROOT/apps/$t"
-      [[ -d "$dir/node_modules" ]] || (cd "$dir" && bun install --frozen-lockfile)
+      install_deps "$dir"
       omit=(--omit dev)
       ;;
     protocol)
       dir="$ROOT/protocol"
-      [[ -d "$dir/node_modules" ]] || (cd "$dir" && "$NPM" ci)
+      install_deps "$dir"
       omit=()
       ;;
     *) echo "unknown target: $t (expected backend, site or protocol)" >&2; exit 2 ;;

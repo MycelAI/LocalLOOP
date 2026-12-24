@@ -1,0 +1,50 @@
+# SPDX-FileCopyrightText: 2025-2026 Alphin Tom / Mycel UG (haftungsbeschränkt)
+# SPDX-License-Identifier: MIT
+
+# Scheduled dependency audit, and the alert source for the Bun trees: GitHub's
+# dependency graph does not read bun.lock, so Dependabot reports no advisory in
+# a transitive package there. It does not run on pull requests: an advisory
+# that already exists on main must not turn unrelated pull requests red.
+#
+# GitHub disables scheduled workflows in public repositories after 60 days
+# without repository activity. The release checklist asks for a recent run.
+name: Dependency audit
+
+on:
+  schedule:
+    - cron: '17 5 * * 1'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['apps/*/bun.lock', 'apps/*/package.json', 'protocol/package*.json', '.github/workflows/audit.yml']
+
+permissions:
+  contents: read
+
+jobs:
+  audit:
+    name: ${{ matrix.tree }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { tree: apps/backend, install: bun install --frozen-lockfile, audit: bun audit }
+          - { tree: apps/site, install: bun install --frozen-lockfile, audit: bun audit }
+          - { tree: protocol, install: npm ci, audit: npm audit }
+    defaults:
+      run:
+        working-directory: ${{ matrix.tree }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '24'
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.4.3
+      - run: ${{ matrix.install }}
+      - name: All advisories (information)
+        run: ${{ matrix.audit }} || true
+      - name: Fail on high or critical
+        run: ${{ matrix.audit }} --audit-level=high

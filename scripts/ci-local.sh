@@ -2,12 +2,13 @@
 # SPDX-FileCopyrightText: 2025-2026 Alphin Tom / Mycel UG (haftungsbeschränkt)
 # SPDX-License-Identifier: MIT
 
-# Fast local equivalent of the root CI workflows (no DB-backed backend tests,
-# no Playwright). Usage: scripts/ci-local.sh [backend|site|protocol|conformance|org-profile|reuse|links|domains]...
+# The static part of the required Gate workflow, which also runs the DB-backed
+# backend tests. No Playwright (site.yml). Usage: scripts/ci-local.sh [backend|site|protocol|conformance|org-profile|reuse|links|domains]...
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 NPM="${NPM:-$(command -v /home/alphin/.volta/bin/npm || command -v npm)}"
+source "$ROOT/scripts/lib/install-deps.sh"
 targets=("$@")
 [[ ${#targets[@]} -eq 0 ]] && targets=(protocol conformance backend site org-profile reuse links domains)
 
@@ -19,7 +20,7 @@ for t in "${targets[@]}"; do
       cd "$ROOT/protocol"
       step "protocol: domains + schemas"
       ./scripts/check-domains.sh
-      [[ -d node_modules ]] || "$NPM" ci
+      install_deps "$PWD"
       "$NPM" run test
       # The profile vectors otherwise run only in the path-filtered protocol.yml,
       # which is not a required check: a schema change that breaks a vector
@@ -47,25 +48,27 @@ for t in "${targets[@]}"; do
         exit 1
       fi
       cd "$ROOT/apps/backend"
-      [[ -d node_modules ]] || bun install --frozen-lockfile
+      install_deps "$PWD"
       bun run check:conformance
       ;;
     backend)
       cd "$ROOT/apps/backend"
       step "backend: domains, typecheck, lint, schema copies"
       ./scripts/check-domains.sh
-      [[ -d node_modules ]] || bun install --frozen-lockfile
+      install_deps "$PWD"
       bun run typecheck
       bun run lint
       bun run check:schemas
       step "backend: shipped legal files in sync with the root"
       bash "$ROOT/scripts/sync-legal.sh" --check
+      step "backend: workflows use the Bun and service images that ship"
+      node "$ROOT/scripts/check-ci-versions.mjs"
       ;;
     site)
       cd "$ROOT/apps/site"
       step "site: domains, lint, typecheck"
       node scripts/check-domains.cjs
-      [[ -d node_modules ]] || bun install --frozen-lockfile
+      install_deps "$PWD"
       bun run lint
       bun run typecheck
       step "site: published legal files (public/licenses) in sync with the root"

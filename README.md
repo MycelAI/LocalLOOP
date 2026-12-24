@@ -258,8 +258,8 @@ bun run lab:demo              # migrate, seed and simulate the lab flow
 | repository | none | `node scripts/check-links.mjs` (relative links and anchors in all Markdown) |
 
 `scripts/ci-local.sh` runs the fast checks for every tree. The required
-**Gate** workflow runs it on every pull request; run it locally before
-pushing.
+**Gate** workflow runs it on every pull request, plus the backend tests; run
+it locally before pushing.
 
 ## Examples
 

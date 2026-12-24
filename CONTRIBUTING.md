@@ -48,11 +48,11 @@ Tree-specific notes live in each tree's `CONTRIBUTING.md`:
 
 ## Running the checks
 
-Every pull request runs the **Gate** workflow (`scripts/ci-local.sh` on
-GitHub's runners), which must pass before `main` accepts the change, plus the
-per-tree workflows for the paths you touched (DB-backed backend tests, the
-site build with Playwright, protocol conformance). Run the same gate locally
-before you push:
+Every pull request runs the **Gate** workflow (`scripts/ci-local.sh` and the
+backend tests against PostgreSQL and Valkey, on GitHub's runners), which must
+pass before `main` accepts the change, plus the per-tree workflows for the
+paths you touched (the site build with Playwright, protocol conformance). Run
+the script locally before you push:
 
 ```bash
 bash scripts/ci-local.sh                     # all targets
@@ -126,7 +126,7 @@ configuration. See each tree's `DOMAIN-POLICY.md`.
   against `MycelAI/LocalLOOP:main`. **Collaborators** branch in this
   repository instead. Either way, one topic per branch.
 - A pull request can be merged when the required **Gate** check passes
-  (`scripts/ci-local.sh` on GitHub's runners), the branch is up to date with
+  (`scripts/ci-local.sh` plus the backend tests), the branch is up to date with
   `main` and all review conversations are resolved. The per-tree workflows for
   the paths you touched should pass too. History stays linear: pull requests
   are merged with **rebase**, never with merge commits; force pushes to and

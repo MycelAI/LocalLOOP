@@ -21,7 +21,7 @@ jobs:
       postgres:
         # Same image as docker-compose.yml's postgres service — migrations
         # require the bundled PostGIS extension, plain postgres won't do.
-        image: postgis/postgis:18-3.6
+        image: postgis/postgis:18-3.6@sha256:60f6ad1d21ea86a67d47780b9a0d1e1d200500f62b19293fa834d0dea80b8677
         env:
           POSTGRES_DB: localloop
           POSTGRES_USER: localloop
@@ -55,11 +55,9 @@ jobs:
       - name: Setup Bun
         uses: oven-sh/setup-bun@v2
         with:
-          bun-version: 'latest'
+          bun-version: 1.4.3
       - name: Install dependencies
         run: bun install --frozen-lockfile
-      - name: Audit dependencies
-        run: bun audit
       - name: Run typecheck
         run: bun run typecheck
       - name: Lint
