@@ -41,6 +41,7 @@ It does three things:
 | └ LoopCost | `/platform/loopcost` | Draft design model |
 | └ City Portals | `/platform/city-portals` | City landing pages |
 | └ DEMO City | `/platform/demo-city` | Sample city portal |
+| └ Scenarios | `/platform/scenarios` | Modelled scenarios, generated from `simulations/` |
 | **Library** | `/library` | Schemas and payload examples |
 | **Docs** | `/docs` | Implementation and reference guides |
 | **Governance** | `/governance` | Charter, claims policy, RFC guide and template, RFCs |

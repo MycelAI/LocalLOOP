@@ -1,0 +1,1693 @@
+{
+  "assumptions": [
+    {
+      "name": "Weibull shape",
+      "range": [
+        2,
+        5
+      ],
+      "value": 3,
+      "why": "Declared. Above 1 means failures and replacements rise with age. No verified service-life data for home storage was available, and it is not fitted to the register's decommissioned records."
+    },
+    {
+      "name": "Weibull scale (years)",
+      "range": [
+        10,
+        20
+      ],
+      "value": 15,
+      "why": "Declared. Age by which 63 percent of units have left first use; with shape 3 the mean is 13.4 years. Not calibrated."
+    },
+    {
+      "name": "New installations from 2027, relative to the yearly average of 2023-2025",
+      "range": [
+        0,
+        2
+      ],
+      "value": 1,
+      "why": "Rule: the average of the last three full years in the register continues in each place. This is not a market forecast. 2026 was already higher by 23 December, and a higher pace lowers the share of units from before the passport date. 0 looks at today's units only."
+    },
+    {
+      "name": "Days between placing on the market and commissioning",
+      "range": [
+        0,
+        365
+      ],
+      "value": 90,
+      "why": "Declared. The law looks at placing on the market or putting into service, the register at commissioning. Warehouse stock therefore still arrives without a passport after the date."
+    },
+    {
+      "name": "Share of later units at or below 2 kWh",
+      "range": [
+        0,
+        0.3
+      ],
+      "value": 0,
+      "why": "Unknown. Such units need no passport even after the date. 0 makes the share without a mandatory passport a lower bound."
+    },
+    {
+      "name": "Share of leaving units fit for a second life",
+      "range": [
+        0,
+        0.6
+      ],
+      "value": 0.3,
+      "why": "Declared, for arithmetic only. No verified figure was found. It does not depend on LOOP."
+    },
+    {
+      "name": "Usable capacity per unit (kWh)",
+      "range": [
+        5,
+        12
+      ],
+      "value": 8,
+      "why": "Declared. The register keeps usable capacity in other files of the export, which were not read, so none is quoted."
+    },
+    {
+      "name": "System mass (kg per kWh)",
+      "range": [
+        8,
+        20
+      ],
+      "value": 12,
+      "why": "Declared, including housing. No verified source; tonnage scales in proportion."
+    }
+  ],
+  "finding": "Munich and Berlin have 48,019 battery storage units in operation with a usable commissioning year, and 94 percent of them date from 2021 or later, so few should leave first use soon: about 540 in 2027 under our assumed service life, and between 230 and 1,750 if units last a third longer or a third less. Most exits come later, and their timing is uncertain: exits of today's units peak around 2037 in the model, but around 2033 or 2042 with the shorter or longer life. None of today's units had to carry a battery passport; if new installations continue at the average of 2023 to 2025, units from before the passport date make up 47 percent of everything leaving first use up to 2045, or 42 percent at the higher pace of 2026 (21 to 85 percent in the combinations we tested). A voluntary LOOP record could hold type, age and a link to test results, but it does not test a battery, extend its life or find a buyer, and today's LOOP product record has named fields for only 9 of the 19 facts we listed for a second-life decision.",
+  "id": "home-battery-second-life",
+  "inputs": [
+    {
+      "attribution": "Bundesnetzagentur, Marktstammdatenregister, Gesamtdatenexport 23.12.2026; dl-de/by-2-0 (www.govdata.de/dl-de/by-2-0); https://www.marktstammdatenregister.de/MaStR/Datendownload; Daten aggregiert",
+      "changes": "Aggregated to counts. Filter: Technologie = Batterie (524), EinheitBetriebsstatus = In Betrieb (35), by Gemeindeschluessel; year of Inbetriebnahmedatum. The years 2008-2013 are one group, because a single year could describe a single unit. Units with no year or a year outside 2008-2026, some of them implausible, are counted separately.",
+      "export_file": {
+        "bytes": 3375379418,
+        "date": "2026-12-23",
+        "download": "https://download.marktstammdatenregister.de/Gesamtdatenexport_20261223_26.2.zip",
+        "file": "Gesamtdatenexport_20261223_26.2.zip",
+        "members_read": 32,
+        "note": "Size, CRC-32 and sha256 of every member read are in the fixture."
+      },
+      "fixture": "fixtures/home-battery-second-life/mastr-battery-cohorts.json",
+      "licence": "dl-de/by-2-0",
+      "name": "Battery storage units in operation, by municipality and commissioning year",
+      "publisher": "Bundesnetzagentur",
+      "retrieved": "2026-12-24",
+      "source_sha256": "0a32a0b4187d6293afdab2806891cd1c1212bce333e81a0da4ef5ce81f9363b8",
+      "source_sha256_note": "sha256 of the lines '<sha256>  <member name>' for the members listed under export.members, in that order, each line ending with a line feed. The hashes are those of the unpacked members.",
+      "table": "Marktstammdatenregister, Gesamtdatenexport of 2026-12-23, files EinheitenStromSpeicher",
+      "url": "https://www.marktstammdatenregister.de/MaStR/Datendownload",
+      "year": "register state 2026-12-23"
+    }
+  ],
+  "limits": [
+    "Service life is assumed. No measured lifetimes were available, and the register's decommissioned records were deliberately not used, because they include replacements and corrections.",
+    "The assumed early losses may be too high. For Germany the model expects about 38,000 units to leave in 2027 alone, while the register lists only 18,299 as permanently decommissioned in total so far. Either units last longer at first than assumed, or many removals are never reported; the data cannot tell.",
+    "The register counts all battery storage units, including commercial and large ones. How many are home batteries was not counted.",
+    "Units with no commissioning year or a year outside 2008-2026 are left out of the model; the results list them per place.",
+    "The most recent weeks may be incomplete, because units can be registered after they start operating. Even so, 11,883 units in Munich and Berlin already carry the year 2026, against 9,525 per year on average in 2023 to 2025. The assumed pace is therefore rather low, and the share from before the passport date rather high.",
+    "That today's units have no mandatory passport follows from the calendar; it is not a model result. The share up to 2045 depends mainly on how many new units are assumed, and it falls if sales keep growing.",
+    "The passport date is the one in force on 23 December 2026. A further amendment (COM(2025) 981) is still in procedure and its latest text was not read.",
+    "The range in the finding covers 81 combinations of service life, new sales and market delay. It leaves out the case of no new sales at all, where the share is 100 percent by construction.",
+    "The register counts by commissioning year here. The model treats every unit as commissioned at mid-year, and the few units from 2008 to 2013, kept as one group, as commissioned in 2013.",
+    "The register gives the commissioning date, not the date of placing on the market, and says nothing here about chemistry, health or weight.",
+    "Tonnage rests on two assumed factors and is not a supply figure. Units leaving first use are not automatically available, safe, tested or for sale.",
+    "The scenario does not show any effect of LOOP on reuse. The second-life share is an input, and it stays the same with or without a record.",
+    "A voluntary record is not a battery passport and does not replace testing, dangerous-goods rules or official waste records. Whether an older unit needs a new passport in its second life is legally open here.",
+    "Expected values only: no replacement behaviour, repairs, recalls, removals before failure or moves between cities are modelled."
+  ],
+  "payloads": [
+    {
+      "@context": "https://loop.urbnia.com/projects/loop-protocol/contexts/loop-v0.2.0.jsonld",
+      "@type": "ProductDNA",
+      "available_from": "2027-06-01T08:00:00Z",
+      "condition": "good",
+      "current_city": "DEMO Munich",
+      "dimensions": {
+        "weight_kg": 96
+      },
+      "functional_status": "fully-functional",
+      "id": "PRD-DE-MUC-2027-BATTERY-B024F0AF",
+      "lifecycle_stage": "end-of-first-use",
+      "metadata": {
+        "battery": {
+          "battery_category": "industrial",
+          "battery_status": "original",
+          "chemistry": "lithium-based",
+          "commissioning_period": "2021-2026",
+          "placed_on_market_before_passport_date": true,
+          "rated_capacity_kwh": 8,
+          "remaining_capacity_kwh": 6.4,
+          "state_of_health_percent": 80,
+          "state_of_health_source": "test before hand-over (illustrative)",
+          "values": "illustrative, not measured"
+        },
+        "label": "modelled scenario, lab demo only",
+        "note": "Voluntary record. It is not a battery passport under Regulation (EU) 2023/1542. Whether the second-life operator has to create a passport for a battery that never had one is an open legal question."
+      },
+      "name": "Home battery storage unit, 8 kWh, offered for second life",
+      "origin_city": "DEMO Munich",
+      "passport": {
+        "access_scope": "role-based",
+        "hazardous": true,
+        "passport_status": "not_applicable",
+        "verified_ratio": 0,
+        "visible_to": "operator"
+      },
+      "product_category": "building-electrical",
+      "quantity": {
+        "unit": "piece",
+        "value": 1
+      },
+      "reuse_potential": "Illustrative record. Assumed to be a used product, not waste, because it was tested as fully functional before shipping and is passed on by contract for direct re-use. No test took place; the values are invented.",
+      "schema_version": "0.2.0"
+    },
+    {
+      "@context": "https://loop.urbnia.com/projects/loop-protocol/contexts/loop-v0.2.0.jsonld",
+      "@type": "Offer",
+      "available_until": "2027-07-01T08:00:00Z",
+      "from_city": "DEMO Munich",
+      "id": "OFR-PRD-C7ED8AC3",
+      "metadata": {
+        "label": "modelled scenario, lab demo only"
+      },
+      "product_id": "PRD-DE-MUC-2027-BATTERY-B024F0AF",
+      "quantity": {
+        "unit": "piece",
+        "value": 1
+      },
+      "schema_version": "0.2.0",
+      "status": "reserved",
+      "terms": "For operators that take responsibility for second-life batteries. Contract, test record and dangerous-goods papers are kept outside LOOP.",
+      "to_city": "DEMO Berlin"
+    },
+    {
+      "@context": "https://loop.urbnia.com/projects/loop-protocol/contexts/loop-v0.2.0.jsonld",
+      "@type": "Match",
+      "from_city": "DEMO Munich",
+      "id": "MCH-PRD-C15E9592",
+      "matched_at": "2027-06-08T10:00:00Z",
+      "metadata": {
+        "label": "modelled scenario, lab demo only"
+      },
+      "offer_id": "OFR-PRD-C7ED8AC3",
+      "product_id": "PRD-DE-MUC-2027-BATTERY-B024F0AF",
+      "schema_version": "0.2.0",
+      "status": "accepted",
+      "to_city": "DEMO Berlin"
+    },
+    {
+      "@context": "https://loop.urbnia.com/projects/loop-protocol/contexts/loop-v0.2.0.jsonld",
+      "@type": "Transfer",
+      "handoff_at": "2027-06-15T08:00:00Z",
+      "id": "TRF-PRD-FDF654CB",
+      "match_id": "MCH-PRD-C15E9592",
+      "metadata": {
+        "label": "modelled scenario, lab demo only",
+        "note": "The receiving operator checks the battery again and decides: second life or recycling."
+      },
+      "product_id": "PRD-DE-MUC-2027-BATTERY-B024F0AF",
+      "received_at": "2027-06-15T17:00:00Z",
+      "route": {
+        "from_city": "DEMO Munich",
+        "mode": "road",
+        "to_city": "DEMO Berlin"
+      },
+      "schema_version": "0.2.0",
+      "status": "completed"
+    },
+    {
+      "@context": "https://loop.urbnia.com/projects/loop-protocol/contexts/loop-v0.2.0.jsonld",
+      "@type": "MaterialDNA",
+      "available_from": "2027-06-30T08:00:00Z",
+      "category": "ewaste-batteries",
+      "classification": {
+        "battery_category": "industrial",
+        "ewc_code": "16 06 07"
+      },
+      "current_city": "DEMO Munich",
+      "id": "MAT-DE-MUC-2027-BATTERY-9EB46B50",
+      "metadata": {
+        "label": "modelled scenario, lab demo only",
+        "notes": "Lithium chemistry is assumed. Waste lithium-based batteries, List of Waste entry 16 06 07* (hazardous), valid from 9 December 2026. Assumed route: replaced units taken back by installers. If separately collected as municipal waste, 20 01 43* applies instead. The holder decides the code. Mass is modelled: units x 8 kWh x 12 kg/kWh.",
+        "source": "installer-take-back",
+        "units": 10
+      },
+      "origin_city": "DEMO Munich",
+      "passport": {
+        "hazardous": true,
+        "passport_status": "not_applicable",
+        "verified_ratio": 0
+      },
+      "quantity": {
+        "unit": "kg",
+        "value": 960
+      },
+      "schema_version": "0.2.0"
+    },
+    {
+      "@context": "https://loop.urbnia.com/projects/loop-protocol/contexts/loop-v0.2.0.jsonld",
+      "@type": "Offer",
+      "available_until": "2027-07-31T08:00:00Z",
+      "from_city": "DEMO Munich",
+      "id": "OFR-MAT-335EFFC6",
+      "material_id": "MAT-DE-MUC-2027-BATTERY-9EB46B50",
+      "metadata": {
+        "label": "modelled scenario, lab demo only"
+      },
+      "quantity": {
+        "unit": "kg",
+        "value": 960
+      },
+      "schema_version": "0.2.0",
+      "status": "open",
+      "terms": "Hazardous waste: only for authorised battery treatment operators. Official waste records are kept outside LOOP.",
+      "to_city": "any"
+    }
+  ],
+  "question": "How many registered battery storage units leave first use per year to 2045, how many of them were placed on the market before the battery passport date of 18 February 2027, and what could a voluntary LOOP record add?",
+  "regulation": [
+    {
+      "instrument": "Regulation (EU) 2023/1542 (Batteries Regulation), Art. 77",
+      "relevance": "Sets which batteries need a passport and from when. A LOOP record is not a battery passport.",
+      "source_url": "https://eur-lex.europa.eu/eli/reg/2023/1542/oj/eng",
+      "status_today": "In force. Passport duty starts on 18 February 2027. The implementing act on access rights was due by 18 August 2026 and was not found on 23 December 2026; the Commission indicates Q1 2027."
+    },
+    {
+      "instrument": "Regulation (EU) 2023/1542, Art. 77(2), (7), (8) and Annex XIII",
+      "relevance": "Data on an individual battery is only for persons with a legitimate interest. After preparation for re-use, preparation for repurposing, repurposing or remanufacturing, a battery gets a new passport linked to the original. When a battery becomes waste, responsibility passes to the producer, its organisation or the waste operator.",
+      "source_url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32023R1542",
+      "status_today": "In force; applies with the passport."
+    },
+    {
+      "instrument": "Regulation (EU) 2023/1542, Art. 72, 73 and Annex XIV",
+      "relevance": "Used batteries shipped as non-waste need evidence of testing, function and contract. A waste battery prepared for re-use or repurposing stops being waste only with evidence of a state-of-health test and a contract or invoice. A LOOP record can point to such evidence but does not replace it.",
+      "source_url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32023R1542",
+      "status_today": "In force."
+    },
+    {
+      "instrument": "Delegated Decision (EU) 2025/934 (List of Waste, batteries) with corrigendum OJ L, 2025/90657",
+      "relevance": "Waste lithium-based batteries are 16 06 07*, municipal ones 20 01 43*; both are hazardous. 16 06 05, 20 01 33* and 20 01 34 no longer exist.",
+      "source_url": "https://eur-lex.europa.eu/eli/dec_del/2025/934/corrigendum/2025-08-19/oj/eng",
+      "status_today": "Applies since 9 December 2026 (the original text said 9 November 2026 and was corrected)."
+    },
+    {
+      "instrument": "German amendment of the Abfallverzeichnis-Verordnung (BR-Drs. 766/26)",
+      "relevance": "The codes above are EU law that applies, while the German list still shows the old text.",
+      "source_url": "https://dserver.bundestag.de/brd/2026/0766-26.pdf",
+      "status_today": "Sent to the Bundesrat on 17 December 2026; not yet approved or promulgated."
+    },
+    {
+      "instrument": "Batterierecht-Durchführungsgesetz (BattDG, BGBl. 2025 I Nr. 233)",
+      "relevance": "End users must hand in waste batteries separately. Under the EU Regulation, whoever first makes available a battery resulting from preparation for re-use, repurposing or remanufacturing counts as its producer, so a second-life offer should say who that operator is.",
+      "source_url": "https://www.gesetze-im-internet.de/battdg/BJNR0E90B0025.html",
+      "status_today": "In force since 7 October 2025, amended on 25 November 2025."
+    },
+    {
+      "instrument": "Nachweisverordnung (NachwV)",
+      "relevance": "Commercial holders and carriers of hazardous waste keep official records; households are exempt and take-back flows are exempt until take-back is completed. LOOP can hold a reference number but is not such a record system.",
+      "source_url": "https://www.gesetze-im-internet.de/nachwv_2007/__17.html",
+      "status_today": "In force, last amended on 28 April 2022."
+    }
+  ],
+  "results": {
+    "derived": {
+      "average_units_commissioned_per_year_2023_2025": {
+        "berlin": 6511,
+        "cologne": 2903.3,
+        "germany": 584834,
+        "hamburg": 3910,
+        "leipzig": 1382.7,
+        "munich": 3014,
+        "munich_and_berlin": 9525
+      },
+      "product_dna_field_check": {
+        "items": [
+          {
+            "need": "manufacturer and model",
+            "product_dna_field": "manufacturer, model"
+          },
+          {
+            "need": "serial number",
+            "product_dna_field": "serial_number"
+          },
+          {
+            "need": "date or year of manufacture",
+            "product_dna_field": "manufacture_year"
+          },
+          {
+            "need": "date of putting into service",
+            "product_dna_field": null
+          },
+          {
+            "need": "rated capacity",
+            "product_dna_field": null
+          },
+          {
+            "need": "remaining capacity",
+            "product_dna_field": null
+          },
+          {
+            "need": "state of health",
+            "product_dna_field": null
+          },
+          {
+            "need": "full equivalent cycles or energy throughput",
+            "product_dna_field": null
+          },
+          {
+            "need": "harmful events (deep discharge, heat, accident)",
+            "product_dna_field": null
+          },
+          {
+            "need": "cell chemistry",
+            "product_dna_field": null
+          },
+          {
+            "need": "battery category (industrial, portable, ...)",
+            "product_dna_field": null
+          },
+          {
+            "need": "battery status (original, re-used, repurposed, remanufactured, waste)",
+            "product_dna_field": null
+          },
+          {
+            "need": "works or does not work",
+            "product_dna_field": "functional_status"
+          },
+          {
+            "need": "weight",
+            "product_dna_field": "dimensions.weight_kg"
+          },
+          {
+            "need": "hazard flag",
+            "product_dna_field": "passport.hazardous"
+          },
+          {
+            "need": "link to a test record",
+            "product_dna_field": "passport.verification_evidence_url"
+          },
+          {
+            "need": "dismantling instructions",
+            "product_dna_field": "passport.disassembly_instructions"
+          },
+          {
+            "need": "responsible economic operator",
+            "product_dna_field": "passport.economic_operator_id"
+          },
+          {
+            "need": "link to the record of the original battery",
+            "product_dna_field": null
+          }
+        ],
+        "metadata_only": 10,
+        "named_fields": 9
+      },
+      "registered_units_put_into_service_before_passport_date_percent": 100,
+      "share_commissioned_2021_or_later": {
+        "berlin": 0.9435,
+        "cologne": 0.9627,
+        "germany": 0.9352,
+        "hamburg": 0.9615,
+        "leipzig": 0.9128,
+        "munich": 0.9436,
+        "munich_and_berlin": 0.9436
+      },
+      "units_2026_to_23_december_relative_to_that_average": {
+        "berlin": 1.212,
+        "cologne": 1.417,
+        "germany": 1.211,
+        "hamburg": 1.459,
+        "leipzig": 1.227,
+        "munich": 1.324,
+        "munich_and_berlin": 1.248
+      },
+      "units_used_in_model": {
+        "berlin": 32664,
+        "cologne": 14661,
+        "germany": 3019999,
+        "hamburg": 19785,
+        "leipzig": 7319,
+        "munich": 15355,
+        "munich_and_berlin": 48019
+      }
+    },
+    "legal_scope": [
+      {
+        "basis": "Regulation (EU) 2023/1542, Art. 77(1)",
+        "certainty": "verified law item",
+        "point": "Which batteries need a passport",
+        "reading": "Light means of transport batteries, industrial batteries above 2 kWh and electric vehicle batteries, if placed on the market or put into service from 18 February 2027."
+      },
+      {
+        "basis": "Regulation (EU) 2023/1542, recital 15, Art. 3(1)(13) and (15)",
+        "certainty": "read in a saved EUR-Lex copy, not separately verified; a recital is not binding on its own",
+        "point": "Is home storage an industrial battery?",
+        "reading": "Probably yes. Recital 15 says batteries for energy storage in private or domestic environments should be considered industrial batteries. Art. 3(1)(15) defines stationary battery storage systems as industrial batteries, wherever and by whomever they are used, and other batteries above 5 kg fall into the industrial category by default."
+      },
+      {
+        "basis": "Regulation (EU) 2023/1542, Art. 77(1)",
+        "certainty": "uncertain",
+        "point": "Small units",
+        "reading": "At or below 2 kWh there is no passport duty. How modular systems or small plug-in units are counted (per module or per system) was not settled in the texts read."
+      },
+      {
+        "basis": "Art. 77(1) and the commissioning date",
+        "certainty": "follows from the dates",
+        "point": "Units already installed",
+        "reading": "All units in the register on 23 December 2026 were put into service before the date, so no passport is required for them in their first life."
+      },
+      {
+        "basis": "Regulation (EU) 2023/1542, Art. 77(7)",
+        "certainty": "uncertain; needs legal advice",
+        "point": "Second life of an older unit",
+        "reading": "After preparation for re-use, preparation for repurposing, repurposing or remanufacturing, a battery shall have a new passport linked to the original one. The article does not list plain re-use of a battery that never became waste, and does not say what applies if the original battery never had a passport."
+      },
+      {
+        "basis": "Regulation (EU) 2023/1542, Art. 72(2) and Annex XIV",
+        "certainty": "read in a saved EUR-Lex copy, not separately verified",
+        "point": "Used battery or waste?",
+        "reading": "Whoever ships used batteries as used goods, not waste, must be able to show a contract stating that they are fully functional and meant for direct re-use, a test record for every battery including state of health, a declaration that nothing in the load is waste, and suitable packaging. There are exceptions for some returns to the producer and repairs. How far this reaches shipments inside Germany was not checked."
+      },
+      {
+        "basis": "Regulation (EU) 2023/1542, Art. 14 and Annex VII",
+        "certainty": "read in a saved EUR-Lex copy, not separately verified",
+        "point": "Health data in the device",
+        "reading": "Since 18 August 2024 the battery management system of stationary storage must hold data on state of health, and the buyer, or someone acting for the buyer, has read access. Whether older devices hold such data is not known from the register."
+      }
+    ],
+    "modelled": {
+      "all_combinations": {
+        "all_units_leaving_2027_2045": [
+          45129,
+          241741
+        ],
+        "combinations": 81,
+        "registered_units_leaving_2030": [
+          178,
+          4143
+        ],
+        "registered_units_peak_year": [
+          2031,
+          2043
+        ],
+        "share_placed_before_passport_date": [
+          0.206,
+          0.845
+        ]
+      },
+      "assumed_split_2027_2045_munich_and_berlin": {
+        "by_assumed_second_life_share": [
+          {
+            "second_life_candidates_units": 0,
+            "share": 0,
+            "to_recycling_units": 101473
+          },
+          {
+            "second_life_candidates_units": 30442,
+            "share": 0.3,
+            "to_recycling_units": 71031
+          },
+          {
+            "second_life_candidates_units": 60884,
+            "share": 0.6,
+            "to_recycling_units": 40589
+          }
+        ],
+        "note": "Follows directly from the assumed share. Not an effect of LOOP."
+      },
+      "base_case": {
+        "berlin": {
+          "all_units_leaving_2027_2045": 69226,
+          "first_year_with_majority_placed_after_date": 2039,
+          "placed_before_passport_date_2027_2045": 32695,
+          "registered_units_leaving_2027": 370,
+          "registered_units_leaving_2027_2045": 30610,
+          "registered_units_leaving_2030": 1034,
+          "registered_units_leaving_2035": 2269,
+          "registered_units_leaving_in_peak_year": 2444,
+          "registered_units_peak_year": 2037,
+          "registered_units_still_in_first_use_end_2045": 2054,
+          "share_placed_before_passport_date": 0.472,
+          "share_without_mandatory_passport_incl_small_units": 0.472
+        },
+        "cologne": {
+          "all_units_leaving_2027_2045": 30919,
+          "first_year_with_majority_placed_after_date": 2039,
+          "placed_before_passport_date_2027_2045": 14630,
+          "registered_units_leaving_2027": 146,
+          "registered_units_leaving_2027_2045": 13700,
+          "registered_units_leaving_2030": 440,
+          "registered_units_leaving_2035": 1013,
+          "registered_units_leaving_in_peak_year": 1102,
+          "registered_units_peak_year": 2037,
+          "registered_units_still_in_first_use_end_2045": 961,
+          "share_placed_before_passport_date": 0.473,
+          "share_without_mandatory_passport_incl_small_units": 0.473
+        },
+        "germany": {
+          "all_units_leaving_2027_2045": 6306154,
+          "first_year_with_majority_placed_after_date": 2039,
+          "placed_before_passport_date_2027_2045": 3024886,
+          "registered_units_leaving_2027": 37681,
+          "registered_units_leaving_2027_2045": 2837644,
+          "registered_units_leaving_2030": 100069,
+          "registered_units_leaving_2035": 211316,
+          "registered_units_leaving_in_peak_year": 225218,
+          "registered_units_peak_year": 2037,
+          "registered_units_still_in_first_use_end_2045": 182355,
+          "share_placed_before_passport_date": 0.48,
+          "share_without_mandatory_passport_incl_small_units": 0.48
+        },
+        "hamburg": {
+          "all_units_leaving_2027_2045": 41619,
+          "first_year_with_majority_placed_after_date": 2039,
+          "placed_before_passport_date_2027_2045": 19682,
+          "registered_units_leaving_2027": 187,
+          "registered_units_leaving_2027_2045": 18430,
+          "registered_units_leaving_2030": 572,
+          "registered_units_leaving_2035": 1350,
+          "registered_units_leaving_in_peak_year": 1483,
+          "registered_units_peak_year": 2037,
+          "registered_units_still_in_first_use_end_2045": 1355,
+          "share_placed_before_passport_date": 0.473,
+          "share_without_mandatory_passport_incl_small_units": 0.473
+        },
+        "leipzig": {
+          "all_units_leaving_2027_2045": 15084,
+          "first_year_with_majority_placed_after_date": 2039,
+          "placed_before_passport_date_2027_2045": 7327,
+          "registered_units_leaving_2027": 101,
+          "registered_units_leaving_2027_2045": 6884,
+          "registered_units_leaving_2030": 251,
+          "registered_units_leaving_2035": 511,
+          "registered_units_leaving_in_peak_year": 542,
+          "registered_units_peak_year": 2037,
+          "registered_units_still_in_first_use_end_2045": 435,
+          "share_placed_before_passport_date": 0.486,
+          "share_without_mandatory_passport_incl_small_units": 0.486
+        },
+        "munich": {
+          "all_units_leaving_2027_2045": 32247,
+          "first_year_with_majority_placed_after_date": 2039,
+          "placed_before_passport_date_2027_2045": 15337,
+          "registered_units_leaving_2027": 170,
+          "registered_units_leaving_2027_2045": 14372,
+          "registered_units_leaving_2030": 479,
+          "registered_units_leaving_2035": 1062,
+          "registered_units_leaving_in_peak_year": 1148,
+          "registered_units_peak_year": 2037,
+          "registered_units_still_in_first_use_end_2045": 983,
+          "share_placed_before_passport_date": 0.476,
+          "share_without_mandatory_passport_incl_small_units": 0.476
+        },
+        "munich_and_berlin": {
+          "all_units_leaving_2027_2045": 101473,
+          "first_year_with_majority_placed_after_date": 2039,
+          "placed_before_passport_date_2027_2045": 48032,
+          "registered_units_leaving_2027": 540,
+          "registered_units_leaving_2027_2045": 44982,
+          "registered_units_leaving_2030": 1513,
+          "registered_units_leaving_2035": 3332,
+          "registered_units_leaving_in_peak_year": 3591,
+          "registered_units_peak_year": 2037,
+          "registered_units_still_in_first_use_end_2045": 3037,
+          "share_placed_before_passport_date": 0.473,
+          "share_without_mandatory_passport_incl_small_units": 0.473
+        }
+      },
+      "demo_waste_lot_munich": {
+        "basis": "one twelfth of modelled 2027 exits, minus the assumed second-life share, at least 1",
+        "units": 10
+      },
+      "tonnes_leaving_munich_and_berlin": {
+        "note": "base = 8 kWh x 12 kg/kWh per unit; low = 5 x 8; high = 12 x 20 (both factors at their extremes)",
+        "year_2030": {
+          "base": 157,
+          "high": 392,
+          "low": 65
+        },
+        "year_2045": {
+          "base": 901,
+          "high": 2251,
+          "low": 375
+        },
+        "years_2027_2045": {
+          "base": 9741,
+          "high": 24353,
+          "low": 4059
+        }
+      },
+      "yearly_berlin": [
+        {
+          "already_registered": 369.9,
+          "installed_from_2027_placed_before_date": 0.1,
+          "placed_after_date": 0.1,
+          "total": 370.2,
+          "year": 2027
+        },
+        {
+          "already_registered": 553.8,
+          "installed_from_2027_placed_before_date": 2.4,
+          "placed_after_date": 4.1,
+          "total": 560.4,
+          "year": 2028
+        },
+        {
+          "already_registered": 778.4,
+          "installed_from_2027_placed_before_date": 8.9,
+          "placed_after_date": 21.2,
+          "total": 808.5,
+          "year": 2029
+        },
+        {
+          "already_registered": 1034,
+          "installed_from_2027_placed_before_date": 19.7,
+          "placed_after_date": 62.5,
+          "total": 1116.2,
+          "year": 2030
+        },
+        {
+          "already_registered": 1308.3,
+          "installed_from_2027_placed_before_date": 34.5,
+          "placed_after_date": 138.9,
+          "total": 1481.7,
+          "year": 2031
+        },
+        {
+          "already_registered": 1586.1,
+          "installed_from_2027_placed_before_date": 52.8,
+          "placed_after_date": 260.4,
+          "total": 1899.3,
+          "year": 2032
+        },
+        {
+          "already_registered": 1850.5,
+          "installed_from_2027_placed_before_date": 74,
+          "placed_after_date": 434.9,
+          "total": 2359.3,
+          "year": 2033
+        },
+        {
+          "already_registered": 2083.9,
+          "installed_from_2027_placed_before_date": 96.9,
+          "placed_after_date": 668.2,
+          "total": 2848.9,
+          "year": 2034
+        },
+        {
+          "already_registered": 2269.3,
+          "installed_from_2027_placed_before_date": 120.3,
+          "placed_after_date": 962.9,
+          "total": 3352.5,
+          "year": 2035
+        },
+        {
+          "already_registered": 2392.5,
+          "installed_from_2027_placed_before_date": 142.7,
+          "placed_after_date": 1318,
+          "total": 3853.2,
+          "year": 2036
+        },
+        {
+          "already_registered": 2443.6,
+          "installed_from_2027_placed_before_date": 162.5,
+          "placed_after_date": 1728,
+          "total": 4334.2,
+          "year": 2037
+        },
+        {
+          "already_registered": 2418.1,
+          "installed_from_2027_placed_before_date": 178.3,
+          "placed_after_date": 2183.8,
+          "total": 4780.1,
+          "year": 2038
+        },
+        {
+          "already_registered": 2318,
+          "installed_from_2027_placed_before_date": 188.6,
+          "placed_after_date": 2672.2,
+          "total": 5178.8,
+          "year": 2039
+        },
+        {
+          "already_registered": 2151.7,
+          "installed_from_2027_placed_before_date": 192.6,
+          "placed_after_date": 3177.6,
+          "total": 5521.8,
+          "year": 2040
+        },
+        {
+          "already_registered": 1932.8,
+          "installed_from_2027_placed_before_date": 189.9,
+          "placed_after_date": 3682.6,
+          "total": 5805.3,
+          "year": 2041
+        },
+        {
+          "already_registered": 1678.8,
+          "installed_from_2027_placed_before_date": 180.9,
+          "placed_after_date": 4170.1,
+          "total": 6029.8,
+          "year": 2042
+        },
+        {
+          "already_registered": 1408.8,
+          "installed_from_2027_placed_before_date": 166.3,
+          "placed_after_date": 4624.5,
+          "total": 6199.5,
+          "year": 2043
+        },
+        {
+          "already_registered": 1141,
+          "installed_from_2027_placed_before_date": 147.4,
+          "placed_after_date": 5033.1,
+          "total": 6321.5,
+          "year": 2044
+        },
+        {
+          "already_registered": 890.9,
+          "installed_from_2027_placed_before_date": 125.9,
+          "placed_after_date": 5387.6,
+          "total": 6404.4,
+          "year": 2045
+        }
+      ],
+      "yearly_munich": [
+        {
+          "already_registered": 170,
+          "installed_from_2027_placed_before_date": 0,
+          "placed_after_date": 0.1,
+          "total": 170.1,
+          "year": 2027
+        },
+        {
+          "already_registered": 255.3,
+          "installed_from_2027_placed_before_date": 1.1,
+          "placed_after_date": 1.9,
+          "total": 258.3,
+          "year": 2028
+        },
+        {
+          "already_registered": 359.9,
+          "installed_from_2027_placed_before_date": 4.1,
+          "placed_after_date": 9.8,
+          "total": 373.9,
+          "year": 2029
+        },
+        {
+          "already_registered": 479.4,
+          "installed_from_2027_placed_before_date": 9.1,
+          "placed_after_date": 28.9,
+          "total": 517.5,
+          "year": 2030
+        },
+        {
+          "already_registered": 608,
+          "installed_from_2027_placed_before_date": 16,
+          "placed_after_date": 64.3,
+          "total": 688.3,
+          "year": 2031
+        },
+        {
+          "already_registered": 738.6,
+          "installed_from_2027_placed_before_date": 24.5,
+          "placed_after_date": 120.5,
+          "total": 883.6,
+          "year": 2032
+        },
+        {
+          "already_registered": 863.3,
+          "installed_from_2027_placed_before_date": 34.2,
+          "placed_after_date": 201.3,
+          "total": 1098.9,
+          "year": 2033
+        },
+        {
+          "already_registered": 973.9,
+          "installed_from_2027_placed_before_date": 44.8,
+          "placed_after_date": 309.3,
+          "total": 1328.1,
+          "year": 2034
+        },
+        {
+          "already_registered": 1062.4,
+          "installed_from_2027_placed_before_date": 55.7,
+          "placed_after_date": 445.7,
+          "total": 1563.8,
+          "year": 2035
+        },
+        {
+          "already_registered": 1122,
+          "installed_from_2027_placed_before_date": 66.1,
+          "placed_after_date": 610.1,
+          "total": 1798.1,
+          "year": 2036
+        },
+        {
+          "already_registered": 1147.8,
+          "installed_from_2027_placed_before_date": 75.2,
+          "placed_after_date": 799.9,
+          "total": 2023,
+          "year": 2037
+        },
+        {
+          "already_registered": 1137.7,
+          "installed_from_2027_placed_before_date": 82.5,
+          "placed_after_date": 1010.9,
+          "total": 2231.1,
+          "year": 2038
+        },
+        {
+          "already_registered": 1092.5,
+          "installed_from_2027_placed_before_date": 87.3,
+          "placed_after_date": 1237,
+          "total": 2416.8,
+          "year": 2039
+        },
+        {
+          "already_registered": 1015.8,
+          "installed_from_2027_placed_before_date": 89.2,
+          "placed_after_date": 1470.9,
+          "total": 2575.9,
+          "year": 2040
+        },
+        {
+          "already_registered": 914.1,
+          "installed_from_2027_placed_before_date": 87.9,
+          "placed_after_date": 1704.7,
+          "total": 2706.7,
+          "year": 2041
+        },
+        {
+          "already_registered": 795.4,
+          "installed_from_2027_placed_before_date": 83.7,
+          "placed_after_date": 1930.4,
+          "total": 2809.5,
+          "year": 2042
+        },
+        {
+          "already_registered": 668.6,
+          "installed_from_2027_placed_before_date": 77,
+          "placed_after_date": 2140.7,
+          "total": 2886.3,
+          "year": 2043
+        },
+        {
+          "already_registered": 542.5,
+          "installed_from_2027_placed_before_date": 68.2,
+          "placed_after_date": 2329.9,
+          "total": 2940.6,
+          "year": 2044
+        },
+        {
+          "already_registered": 424.4,
+          "installed_from_2027_placed_before_date": 58.3,
+          "placed_after_date": 2494,
+          "total": 2976.7,
+          "year": 2045
+        }
+      ],
+      "yearly_munich_and_berlin": [
+        {
+          "already_registered": 539.9,
+          "installed_from_2027_placed_before_date": 0.1,
+          "placed_after_date": 0.2,
+          "total": 540.2,
+          "year": 2027
+        },
+        {
+          "already_registered": 809.2,
+          "installed_from_2027_placed_before_date": 3.5,
+          "placed_after_date": 6.1,
+          "total": 818.7,
+          "year": 2028
+        },
+        {
+          "already_registered": 1138.3,
+          "installed_from_2027_placed_before_date": 13,
+          "placed_after_date": 31,
+          "total": 1182.3,
+          "year": 2029
+        },
+        {
+          "already_registered": 1513.5,
+          "installed_from_2027_placed_before_date": 28.8,
+          "placed_after_date": 91.4,
+          "total": 1633.7,
+          "year": 2030
+        },
+        {
+          "already_registered": 1916.3,
+          "installed_from_2027_placed_before_date": 50.5,
+          "placed_after_date": 203.3,
+          "total": 2170,
+          "year": 2031
+        },
+        {
+          "already_registered": 2324.7,
+          "installed_from_2027_placed_before_date": 77.3,
+          "placed_after_date": 380.9,
+          "total": 2782.9,
+          "year": 2032
+        },
+        {
+          "already_registered": 2713.9,
+          "installed_from_2027_placed_before_date": 108.2,
+          "placed_after_date": 636.2,
+          "total": 3458.2,
+          "year": 2033
+        },
+        {
+          "already_registered": 3057.8,
+          "installed_from_2027_placed_before_date": 141.7,
+          "placed_after_date": 977.5,
+          "total": 4177,
+          "year": 2034
+        },
+        {
+          "already_registered": 3331.7,
+          "installed_from_2027_placed_before_date": 176,
+          "placed_after_date": 1408.7,
+          "total": 4916.3,
+          "year": 2035
+        },
+        {
+          "already_registered": 3514.5,
+          "installed_from_2027_placed_before_date": 208.8,
+          "placed_after_date": 1928,
+          "total": 5651.3,
+          "year": 2036
+        },
+        {
+          "already_registered": 3591.4,
+          "installed_from_2027_placed_before_date": 237.8,
+          "placed_after_date": 2527.9,
+          "total": 6357.1,
+          "year": 2037
+        },
+        {
+          "already_registered": 3555.8,
+          "installed_from_2027_placed_before_date": 260.8,
+          "placed_after_date": 3194.6,
+          "total": 7011.2,
+          "year": 2038
+        },
+        {
+          "already_registered": 3410.5,
+          "installed_from_2027_placed_before_date": 275.9,
+          "placed_after_date": 3909.2,
+          "total": 7595.5,
+          "year": 2039
+        },
+        {
+          "already_registered": 3167.5,
+          "installed_from_2027_placed_before_date": 281.7,
+          "placed_after_date": 4648.5,
+          "total": 8097.7,
+          "year": 2040
+        },
+        {
+          "already_registered": 2846.8,
+          "installed_from_2027_placed_before_date": 277.9,
+          "placed_after_date": 5387.3,
+          "total": 8512,
+          "year": 2041
+        },
+        {
+          "already_registered": 2474.2,
+          "installed_from_2027_placed_before_date": 264.6,
+          "placed_after_date": 6100.5,
+          "total": 8839.3,
+          "year": 2042
+        },
+        {
+          "already_registered": 2077.4,
+          "installed_from_2027_placed_before_date": 243.2,
+          "placed_after_date": 6765.2,
+          "total": 9085.8,
+          "year": 2043
+        },
+        {
+          "already_registered": 1683.5,
+          "installed_from_2027_placed_before_date": 215.6,
+          "placed_after_date": 7363,
+          "total": 9262.2,
+          "year": 2044
+        },
+        {
+          "already_registered": 1315.3,
+          "installed_from_2027_placed_before_date": 184.2,
+          "placed_after_date": 7881.6,
+          "total": 9381.1,
+          "year": 2045
+        }
+      ],
+      "yearly_registered_units_by_scale": [
+        {
+          "scale_years": 10,
+          "units": [
+            {
+              "leaving": 1752.5,
+              "year": 2027
+            },
+            {
+              "leaving": 2461.3,
+              "year": 2028
+            },
+            {
+              "leaving": 3248.7,
+              "year": 2029
+            },
+            {
+              "leaving": 4018,
+              "year": 2030
+            },
+            {
+              "leaving": 4661.2,
+              "year": 2031
+            },
+            {
+              "leaving": 5077.1,
+              "year": 2032
+            },
+            {
+              "leaving": 5192.9,
+              "year": 2033
+            },
+            {
+              "leaving": 4983.2,
+              "year": 2034
+            },
+            {
+              "leaving": 4479,
+              "year": 2035
+            },
+            {
+              "leaving": 3761.9,
+              "year": 2036
+            },
+            {
+              "leaving": 2943.9,
+              "year": 2037
+            },
+            {
+              "leaving": 2139,
+              "year": 2038
+            },
+            {
+              "leaving": 1437.7,
+              "year": 2039
+            },
+            {
+              "leaving": 890.1,
+              "year": 2040
+            },
+            {
+              "leaving": 505.4,
+              "year": 2041
+            },
+            {
+              "leaving": 261.9,
+              "year": 2042
+            },
+            {
+              "leaving": 123.2,
+              "year": 2043
+            },
+            {
+              "leaving": 52.4,
+              "year": 2044
+            },
+            {
+              "leaving": 20,
+              "year": 2045
+            }
+          ]
+        },
+        {
+          "scale_years": 15,
+          "units": [
+            {
+              "leaving": 539.9,
+              "year": 2027
+            },
+            {
+              "leaving": 809.2,
+              "year": 2028
+            },
+            {
+              "leaving": 1138.3,
+              "year": 2029
+            },
+            {
+              "leaving": 1513.5,
+              "year": 2030
+            },
+            {
+              "leaving": 1916.3,
+              "year": 2031
+            },
+            {
+              "leaving": 2324.7,
+              "year": 2032
+            },
+            {
+              "leaving": 2713.9,
+              "year": 2033
+            },
+            {
+              "leaving": 3057.8,
+              "year": 2034
+            },
+            {
+              "leaving": 3331.7,
+              "year": 2035
+            },
+            {
+              "leaving": 3514.5,
+              "year": 2036
+            },
+            {
+              "leaving": 3591.4,
+              "year": 2037
+            },
+            {
+              "leaving": 3555.8,
+              "year": 2038
+            },
+            {
+              "leaving": 3410.5,
+              "year": 2039
+            },
+            {
+              "leaving": 3167.5,
+              "year": 2040
+            },
+            {
+              "leaving": 2846.8,
+              "year": 2041
+            },
+            {
+              "leaving": 2474.2,
+              "year": 2042
+            },
+            {
+              "leaving": 2077.4,
+              "year": 2043
+            },
+            {
+              "leaving": 1683.5,
+              "year": 2044
+            },
+            {
+              "leaving": 1315.3,
+              "year": 2045
+            }
+          ]
+        },
+        {
+          "scale_years": 20,
+          "units": [
+            {
+              "leaving": 230,
+              "year": 2027
+            },
+            {
+              "leaving": 350.8,
+              "year": 2028
+            },
+            {
+              "leaving": 502.7,
+              "year": 2029
+            },
+            {
+              "leaving": 682.7,
+              "year": 2030
+            },
+            {
+              "leaving": 887,
+              "year": 2031
+            },
+            {
+              "leaving": 1110.3,
+              "year": 2032
+            },
+            {
+              "leaving": 1346.5,
+              "year": 2033
+            },
+            {
+              "leaving": 1588.2,
+              "year": 2034
+            },
+            {
+              "leaving": 1827.4,
+              "year": 2035
+            },
+            {
+              "leaving": 2055.3,
+              "year": 2036
+            },
+            {
+              "leaving": 2263,
+              "year": 2037
+            },
+            {
+              "leaving": 2441.9,
+              "year": 2038
+            },
+            {
+              "leaving": 2584.2,
+              "year": 2039
+            },
+            {
+              "leaving": 2683.5,
+              "year": 2040
+            },
+            {
+              "leaving": 2734.9,
+              "year": 2041
+            },
+            {
+              "leaving": 2736.1,
+              "year": 2042
+            },
+            {
+              "leaving": 2687,
+              "year": 2043
+            },
+            {
+              "leaving": 2590,
+              "year": 2044
+            },
+            {
+              "leaving": 2449.9,
+              "year": 2045
+            }
+          ]
+        }
+      ]
+    },
+    "published": {
+      "units_by_commissioning_year": {
+        "berlin": {
+          "2014": 42,
+          "2015": 62,
+          "2016": 84,
+          "2017": 194,
+          "2018": 200,
+          "2019": 362,
+          "2020": 875,
+          "2021": 1199,
+          "2022": 2197,
+          "2023": 5974,
+          "2024": 6430,
+          "2025": 7129,
+          "2026": 7891,
+          "2008-2013": 25
+        },
+        "cologne": {
+          "2014": 10,
+          "2015": 10,
+          "2016": 25,
+          "2017": 44,
+          "2018": 58,
+          "2019": 122,
+          "2020": 270,
+          "2021": 479,
+          "2022": 812,
+          "2023": 3062,
+          "2024": 2783,
+          "2025": 2865,
+          "2026": 4113,
+          "2008-2013": 8
+        },
+        "germany": {
+          "2014": 4762,
+          "2015": 6826,
+          "2016": 10974,
+          "2017": 17808,
+          "2018": 22949,
+          "2019": 42041,
+          "2020": 86560,
+          "2021": 141731,
+          "2022": 220110,
+          "2023": 608705,
+          "2024": 576590,
+          "2025": 569207,
+          "2026": 708025,
+          "2008-2013": 3711
+        },
+        "hamburg": {
+          "2014": 15,
+          "2015": 37,
+          "2016": 37,
+          "2017": 70,
+          "2018": 84,
+          "2019": 174,
+          "2020": 324,
+          "2021": 601,
+          "2022": 990,
+          "2023": 3152,
+          "2024": 3602,
+          "2025": 4976,
+          "2026": 5703,
+          "2008-2013": 20
+        },
+        "leipzig": {
+          "2014": 25,
+          "2015": 33,
+          "2016": 43,
+          "2017": 66,
+          "2018": 59,
+          "2019": 127,
+          "2020": 277,
+          "2021": 310,
+          "2022": 526,
+          "2023": 1500,
+          "2024": 1225,
+          "2025": 1423,
+          "2026": 1697,
+          "2008-2013": 8
+        },
+        "munich": {
+          "2014": 14,
+          "2015": 27,
+          "2016": 48,
+          "2017": 78,
+          "2018": 94,
+          "2019": 199,
+          "2020": 394,
+          "2021": 594,
+          "2022": 861,
+          "2023": 2707,
+          "2024": 3162,
+          "2025": 3173,
+          "2026": 3992,
+          "2008-2013": 12
+        }
+      },
+      "units_in_operation": {
+        "berlin": 32668,
+        "cologne": 14666,
+        "germany": 3020825,
+        "hamburg": 19792,
+        "leipzig": 7321,
+        "munich": 15365
+      },
+      "units_outside_2008_2026": {
+        "berlin": 4,
+        "cologne": 5,
+        "germany": 826,
+        "hamburg": 7,
+        "leipzig": 2,
+        "munich": 10
+      },
+      "units_permanently_decommissioned_germany_not_used": 18299
+    }
+  },
+  "sensitivity": [
+    {
+      "all_units_leaving_2027_2045": 143936,
+      "assumption": "Weibull scale (years)",
+      "first_year_with_majority_placed_after_date": 2036,
+      "is_base": false,
+      "place": "munich_and_berlin",
+      "registered_units_leaving_2027": 1752,
+      "registered_units_leaving_2027_2045": 48009,
+      "registered_units_leaving_2030": 4018,
+      "registered_units_peak_year": 2033,
+      "share_placed_before_passport_date": 0.359,
+      "share_without_mandatory_passport_incl_small_units": 0.359,
+      "value": 10
+    },
+    {
+      "all_units_leaving_2027_2045": 122627,
+      "assumption": "Weibull scale (years)",
+      "first_year_with_majority_placed_after_date": 2038,
+      "is_base": false,
+      "place": "munich_and_berlin",
+      "registered_units_leaving_2027": 922,
+      "registered_units_leaving_2027_2045": 47536,
+      "registered_units_leaving_2030": 2417,
+      "registered_units_peak_year": 2035,
+      "share_placed_before_passport_date": 0.416,
+      "share_without_mandatory_passport_incl_small_units": 0.416,
+      "value": 12.5
+    },
+    {
+      "all_units_leaving_2027_2045": 101473,
+      "assumption": "Weibull scale (years)",
+      "first_year_with_majority_placed_after_date": 2039,
+      "is_base": true,
+      "place": "munich_and_berlin",
+      "registered_units_leaving_2027": 540,
+      "registered_units_leaving_2027_2045": 44982,
+      "registered_units_leaving_2030": 1513,
+      "registered_units_peak_year": 2037,
+      "share_placed_before_passport_date": 0.473,
+      "share_without_mandatory_passport_incl_small_units": 0.473,
+      "value": 15
+    },
+    {
+      "all_units_leaving_2027_2045": 81684,
+      "assumption": "Weibull scale (years)",
+      "first_year_with_majority_placed_after_date": 2041,
+      "is_base": false,
+      "place": "munich_and_berlin",
+      "registered_units_leaving_2027": 342,
+      "registered_units_leaving_2027_2045": 39936,
+      "registered_units_leaving_2030": 994,
+      "registered_units_peak_year": 2039,
+      "share_placed_before_passport_date": 0.519,
+      "share_without_mandatory_passport_incl_small_units": 0.519,
+      "value": 17.5
+    },
+    {
+      "all_units_leaving_2027_2045": 64644,
+      "assumption": "Weibull scale (years)",
+      "first_year_with_majority_placed_after_date": 2042,
+      "is_base": false,
+      "place": "munich_and_berlin",
+      "registered_units_leaving_2027": 230,
+      "registered_units_leaving_2027_2045": 33752,
+      "registered_units_leaving_2030": 683,
+      "registered_units_peak_year": 2042,
+      "share_placed_before_passport_date": 0.553,
+      "share_without_mandatory_passport_incl_small_units": 0.553,
+      "value": 20
+    },
+    {
+      "all_units_leaving_2027_2045": 105021,
+      "assumption": "Weibull shape",
+      "first_year_with_majority_placed_after_date": 2036,
+      "is_base": false,
+      "place": "munich_and_berlin",
+      "registered_units_leaving_2027": 1261,
+      "registered_units_leaving_2027_2045": 41406,
+      "registered_units_leaving_2030": 2207,
+      "registered_units_peak_year": 2035,
+      "share_placed_before_passport_date": 0.421,
+      "share_without_mandatory_passport_incl_small_units": 0.421,
+      "value": 2
+    },
+    {
+      "all_units_leaving_2027_2045": 101473,
+      "assumption": "Weibull shape",
+      "first_year_with_majority_placed_after_date": 2039,
+      "is_base": true,
+      "place": "munich_and_berlin",
+      "registered_units_leaving_2027": 540,
+      "registered_units_leaving_2027_2045": 44982,
+      "registered_units_leaving_2030": 1513,
+      "registered_units_peak_year": 2037,
+      "share_placed_before_passport_date": 0.473,
+      "share_without_mandatory_passport_incl_small_units": 0.473,
+      "value": 3
+    },
+    {
+      "all_units_leaving_2027_2045": 97747,
+      "assumption": "Weibull shape",
+      "first_year_with_majority_placed_after_date": 2041,
+      "is_base": false,
+      "place": "munich_and_berlin",
+      "registered_units_leaving_2027": 157,
+      "registered_units_leaving_2027_2045": 47614,
+      "registered_units_leaving_2030": 667,
+      "registered_units_peak_year": 2038,
+      "share_placed_before_passport_date": 0.522,
+      "share_without_mandatory_passport_incl_small_units": 0.522,
+      "value": 5
+    },
+    {
+      "all_units_leaving_2027_2045": 44982,
+      "assumption": "New installations from 2027, relative to the yearly average of 2023-2025",
+      "first_year_with_majority_placed_after_date": null,
+      "is_base": false,
+      "place": "munich_and_berlin",
+      "registered_units_leaving_2027": 540,
+      "registered_units_leaving_2027_2045": 44982,
+      "registered_units_leaving_2030": 1513,
+      "registered_units_peak_year": 2037,
+      "share_placed_before_passport_date": 1,
+      "share_without_mandatory_passport_incl_small_units": 1,
+      "value": 0
+    },
+    {
+      "all_units_leaving_2027_2045": 73227,
+      "assumption": "New installations from 2027, relative to the yearly average of 2023-2025",
+      "first_year_with_majority_placed_after_date": 2042,
+      "is_base": false,
+      "place": "munich_and_berlin",
+      "registered_units_leaving_2027": 540,
+      "registered_units_leaving_2027_2045": 44982,
+      "registered_units_leaving_2030": 1513,
+      "registered_units_peak_year": 2037,
+      "share_placed_before_passport_date": 0.635,
+      "share_without_mandatory_passport_incl_small_units": 0.635,
+      "value": 0.5
+    },
+    {
+      "all_units_leaving_2027_2045": 101473,
+      "assumption": "New installations from 2027, relative to the yearly average of 2023-2025",
+      "first_year_with_majority_placed_after_date": 2039,
+      "is_base": true,
+      "place": "munich_and_berlin",
+      "registered_units_leaving_2027": 540,
+      "registered_units_leaving_2027_2045": 44982,
+      "registered_units_leaving_2030": 1513,
+      "registered_units_peak_year": 2037,
+      "share_placed_before_passport_date": 0.473,
+      "share_without_mandatory_passport_incl_small_units": 0.473,
+      "value": 1
+    },
+    {
+      "all_units_leaving_2027_2045": 115595,
+      "assumption": "New installations from 2027, relative to the yearly average of 2023-2025",
+      "first_year_with_majority_placed_after_date": 2038,
+      "is_base": false,
+      "place": "munich_and_berlin",
+      "registered_units_leaving_2027": 540,
+      "registered_units_leaving_2027_2045": 44982,
+      "registered_units_leaving_2030": 1513,
+      "registered_units_peak_year": 2037,
+      "share_placed_before_passport_date": 0.422,
+      "share_without_mandatory_passport_incl_small_units": 0.422,
+      "value": 1.25
+    },
+    {
+      "all_units_leaving_2027_2045": 129718,
+      "assumption": "New installations from 2027, relative to the yearly average of 2023-2025",
+      "first_year_with_majority_placed_after_date": 2038,
+      "is_base": false,
+      "place": "munich_and_berlin",
+      "registered_units_leaving_2027": 540,
+      "registered_units_leaving_2027_2045": 44982,
+      "registered_units_leaving_2030": 1513,
+      "registered_units_peak_year": 2037,
+      "share_placed_before_passport_date": 0.382,
+      "share_without_mandatory_passport_incl_small_units": 0.382,
+      "value": 1.5
+    },
+    {
+      "all_units_leaving_2027_2045": 157963,
+      "assumption": "New installations from 2027, relative to the yearly average of 2023-2025",
+      "first_year_with_majority_placed_after_date": 2037,
+      "is_base": false,
+      "place": "munich_and_berlin",
+      "registered_units_leaving_2027": 540,
+      "registered_units_leaving_2027_2045": 44982,
+      "registered_units_leaving_2030": 1513,
+      "registered_units_peak_year": 2037,
+      "share_placed_before_passport_date": 0.323,
+      "share_without_mandatory_passport_incl_small_units": 0.323,
+      "value": 2
+    },
+    {
+      "all_units_leaving_2027_2045": 101473,
+      "assumption": "Days between placing on the market and commissioning",
+      "first_year_with_majority_placed_after_date": 2039,
+      "is_base": false,
+      "place": "munich_and_berlin",
+      "registered_units_leaving_2027": 540,
+      "registered_units_leaving_2027_2045": 44982,
+      "registered_units_leaving_2030": 1513,
+      "registered_units_peak_year": 2037,
+      "share_placed_before_passport_date": 0.454,
+      "share_without_mandatory_passport_incl_small_units": 0.454,
+      "value": 0
+    },
+    {
+      "all_units_leaving_2027_2045": 101473,
+      "assumption": "Days between placing on the market and commissioning",
+      "first_year_with_majority_placed_after_date": 2039,
+      "is_base": true,
+      "place": "munich_and_berlin",
+      "registered_units_leaving_2027": 540,
+      "registered_units_leaving_2027_2045": 44982,
+      "registered_units_leaving_2030": 1513,
+      "registered_units_peak_year": 2037,
+      "share_placed_before_passport_date": 0.473,
+      "share_without_mandatory_passport_incl_small_units": 0.473,
+      "value": 90
+    },
+    {
+      "all_units_leaving_2027_2045": 101473,
+      "assumption": "Days between placing on the market and commissioning",
+      "first_year_with_majority_placed_after_date": 2040,
+      "is_base": false,
+      "place": "munich_and_berlin",
+      "registered_units_leaving_2027": 540,
+      "registered_units_leaving_2027_2045": 44982,
+      "registered_units_leaving_2030": 1513,
+      "registered_units_peak_year": 2037,
+      "share_placed_before_passport_date": 0.533,
+      "share_without_mandatory_passport_incl_small_units": 0.533,
+      "value": 365
+    },
+    {
+      "all_units_leaving_2027_2045": 101473,
+      "assumption": "Share of later units at or below 2 kWh",
+      "first_year_with_majority_placed_after_date": 2039,
+      "is_base": true,
+      "place": "munich_and_berlin",
+      "registered_units_leaving_2027": 540,
+      "registered_units_leaving_2027_2045": 44982,
+      "registered_units_leaving_2030": 1513,
+      "registered_units_peak_year": 2037,
+      "share_placed_before_passport_date": 0.473,
+      "share_without_mandatory_passport_incl_small_units": 0.473,
+      "value": 0
+    },
+    {
+      "all_units_leaving_2027_2045": 101473,
+      "assumption": "Share of later units at or below 2 kWh",
+      "first_year_with_majority_placed_after_date": 2039,
+      "is_base": false,
+      "place": "munich_and_berlin",
+      "registered_units_leaving_2027": 540,
+      "registered_units_leaving_2027_2045": 44982,
+      "registered_units_leaving_2030": 1513,
+      "registered_units_peak_year": 2037,
+      "share_placed_before_passport_date": 0.473,
+      "share_without_mandatory_passport_incl_small_units": 0.526,
+      "value": 0.1
+    },
+    {
+      "all_units_leaving_2027_2045": 101473,
+      "assumption": "Share of later units at or below 2 kWh",
+      "first_year_with_majority_placed_after_date": 2039,
+      "is_base": false,
+      "place": "munich_and_berlin",
+      "registered_units_leaving_2027": 540,
+      "registered_units_leaving_2027_2045": 44982,
+      "registered_units_leaving_2030": 1513,
+      "registered_units_peak_year": 2037,
+      "share_placed_before_passport_date": 0.473,
+      "share_without_mandatory_passport_incl_small_units": 0.631,
+      "value": 0.3
+    }
+  ],
+  "status": "modelled scenario, lab demo only",
+  "title": "Battery storage units leaving first use, and the years without a passport"
+}

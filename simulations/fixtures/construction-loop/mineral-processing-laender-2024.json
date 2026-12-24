@@ -1,0 +1,33 @@
+{
+ "source": {
+   "publisher": "Statistisches Bundesamt (Destatis)",
+   "table": "32141-0004",
+   "year": 2024,
+   "url": "https://genesis.destatis.de/genesisWS/downloads/00/tables/32141-0004_00.csv",
+   "licence": "dl-de/by-2-0 (https://www.govdata.de/dl-de/by-2-0)",
+   "attribution": "© Statistisches Bundesamt (Destatis), 2026; dl-de/by-2-0 (www.govdata.de/dl-de/by-2-0); table 32141-0004; data changed",
+   "retrieved": "2026-12-23",
+   "table_status": "10.06.2026",
+   "source_sha256": "ab303b2438ec2873e3d6b335b49529f7129cf135ff16281b482b6fd9dce7d465",
+   "changes": "Kept plants, input and output of the rubble-processing plants; dropped the capacity and asphalt-plant columns. Decimal commas converted."
+ },
+ "rows": [
+  {"land": "Baden-Württemberg", "plants": 263, "input_kt": 10570.9, "output_kt": 10580.4},
+  {"land": "Bayern", "plants": 492, "input_kt": 8168.5, "output_kt": 8098.9},
+  {"land": "Berlin", "plants": 48, "input_kt": 3060.7, "output_kt": 3196.5},
+  {"land": "Brandenburg", "plants": 90, "input_kt": 3159.1, "output_kt": 3155.2},
+  {"land": "Bremen", "plants": 3, "input_kt": 148.9, "output_kt": 131.8},
+  {"land": "Hamburg", "plants": 14, "input_kt": 692.5, "output_kt": 668},
+  {"land": "Hessen", "plants": 117, "input_kt": 2864.8, "output_kt": 2804.9},
+  {"land": "Mecklenburg-Vorpommern", "plants": 46, "input_kt": 935, "output_kt": 936.4},
+  {"land": "Niedersachsen", "plants": 249, "input_kt": 6276.2, "output_kt": 6149.9},
+  {"land": "Nordrhein-Westfalen", "plants": 288, "input_kt": 14622, "output_kt": 14967.4},
+  {"land": "Rheinland-Pfalz", "plants": 104, "input_kt": 2609.5, "output_kt": 2442.7},
+  {"land": "Saarland", "plants": 37, "input_kt": 491.7, "output_kt": 429.2},
+  {"land": "Sachsen", "plants": 186, "input_kt": 3165.1, "output_kt": 3042},
+  {"land": "Sachsen-Anhalt", "plants": 87, "input_kt": 2053.8, "output_kt": 2025.7},
+  {"land": "Schleswig-Holstein", "plants": 123, "input_kt": 2204.9, "output_kt": 2264.8},
+  {"land": "Thüringen", "plants": 51, "input_kt": 888.2, "output_kt": 871.3},
+  {"land": "Deutschland", "plants": 2198, "input_kt": 61911.9, "output_kt": 61765.1}
+ ]
+}

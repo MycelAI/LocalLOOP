@@ -1,0 +1,13 @@
+{
+  "name": "localloop-simulations",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "license": "MIT",
+  "engines": { "node": ">=24.19" },
+  "scripts": {
+    "simulate": "node run-all.mjs",
+    "check": "node run-all.mjs --check",
+    "test": "node --test tests/*.test.mjs"
+  }
+}

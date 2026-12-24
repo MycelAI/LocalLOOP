@@ -131,7 +131,8 @@ export const sectionConfigs = {
         label: 'City Portals',
         links: [
           { href: '/platform/city-portals/', label: 'City Portals' },
-          { href: '/platform/demo-city/', label: 'DEMO City' }
+          { href: '/platform/demo-city/', label: 'DEMO City' },
+          { href: '/platform/scenarios/', label: 'Scenarios' }
         ]
       }
     ],

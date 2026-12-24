@@ -1,0 +1,2212 @@
+{
+  "assumptions": [
+    {
+      "name": "devices booked in per depot and year",
+      "range": [
+        500,
+        5000
+      ],
+      "value": 2000,
+      "why": "Synthetic. The statistics give tonnes, not devices. Only the ratio of devices to device kinds matters for the result."
+    },
+    {
+      "name": "usable share of booked devices",
+      "range": [
+        0.017,
+        0.3
+      ],
+      "value": 0.1,
+      "why": "Synthetic. No open source gives the condition of collected devices. It must exceed the published 1.65 %; France and Poland report 2024 shares of 12.7 % and 9.2 %, so 10 % is not out of reach, but national reporting differs."
+    },
+    {
+      "name": "device kinds a seeker distinguishes",
+      "range": [
+        10,
+        1000
+      ],
+      "value": 100,
+      "why": "Synthetic. A seeker wants one kind and takes no substitute; all kinds are equally common. More kinds mean thinner local markets and a larger network effect."
+    },
+    {
+      "name": "offer lifetime in days",
+      "range": [
+        14,
+        180
+      ],
+      "value": 60,
+      "why": "Synthetic. Stands for storage space and patience of a depot; afterwards the device leaves the model unmatched."
+    },
+    {
+      "name": "days an unserved request stays on file",
+      "range": [
+        0,
+        60
+      ],
+      "value": 0,
+      "why": "LOOP v0.2.0 has offers but no request document, so an unserved seeker leaves."
+    },
+    {
+      "name": "share of seekers who accept a device from another node",
+      "range": [
+        0,
+        1
+      ],
+      "value": 0.5,
+      "why": "Synthetic. This is the assumption that turns visibility into matches; at 0 the network has no effect at all."
+    },
+    {
+      "name": "requests per node and year",
+      "range": [
+        33,
+        21750.1
+      ],
+      "value": 127.7,
+      "why": "Not observed. Solved so that the exact one-node formula gives 1,492 / 90,304. Changes with every other assumption."
+    },
+    {
+      "name": "depots work alone today",
+      "range": [
+        false,
+        true
+      ],
+      "value": true,
+      "why": "Assumed, not observed. The published share is read as the result of local visibility only. Where used devices are already offered on national platforms, part of the modelled gain exists today and the remaining effect is smaller."
+    },
+    {
+      "name": "every added node brings the same supply and the same demand",
+      "range": [
+        false,
+        true
+      ],
+      "value": true,
+      "why": "Conservative symmetric case. If only seekers join and no further depot competes, the effect is larger; see results.modelled.only_seekers_join."
+    },
+    {
+      "name": "devices have equal mass",
+      "range": [
+        false,
+        true
+      ],
+      "value": true,
+      "why": "Needed to set a share of devices equal to a published share of tonnes. If usable devices are lighter or heavier than average, the anchor shifts."
+    }
+  ],
+  "finding": "In Germany, 1.7 % of collected small IT equipment was prepared for reuse in 2024 (1,492 of 90,304 tonnes). In a model with invented devices and requests, set to match that share for a depot working alone, it rises to about 4 % when 25 depots see each other's offers; this assumes that one device in ten is usable and that half of those looking accept a device from another city. We found no published figures on either point, and other assumed values give anything from no gain at all, when almost no device is usable or few people ask, to about 9 %, in single cases more. Keeping offers open twice as long already gives 2.7 % without any network, and any shared list would work as well as LOOP here, so a city should first count its usable devices and unserved requests.",
+  "id": "it-equipment-reuse",
+  "inputs": [
+    {
+      "attribution": "Source: Eurostat, https://doi.org/10.2908/ENV_WASELEEOS, accessed 2026-12-23. Data filtered and modified; Eurostat is not responsible for the modifications.",
+      "changes": "Kept waste=EE_SITTE (small IT and telecommunication equipment), unit=T, nine operations, 2022-2024 for every reporting area and 2019-2024 for DE. Empty cells dropped, flags kept, no value altered.",
+      "fixture": "fixtures/it-equipment-reuse/weee-small-it.json",
+      "licence": "Eurostat free re-use, source must be acknowledged (https://ec.europa.eu/eurostat/web/main/help/copyright-notice)",
+      "name": "WEEE by waste management operations, open scope, six product categories",
+      "publisher": "Eurostat",
+      "retrieved": "2026-12-23",
+      "source_sha256": "cb204f12ce4d44c231081bc839822224bb579f5f6fa8d098eef41bbff75630fa",
+      "table": "ENV_WASELEEOS",
+      "url": "https://ec.europa.eu/eurostat/api/dissemination/sdmx/2.1/data/ENV_WASELEEOS/?format=SDMX-CSV&compressed=true&lang=en",
+      "year": "2024 (comparison years 2022-2023, Germany 2019-2024)"
+    }
+  ],
+  "limits": [
+    "Devices, their condition, their kinds and all requests are synthetic. Only the tonnes are published values.",
+    "The published 1.65 % is preparation for reuse of WASTE, by mass, for a whole country. The model counts used devices caught before they become waste at a depot. The figure is an anchor for the order of magnitude, not the same quantity.",
+    "The modelled shares must not be multiplied by the 90,304 tonnes. Collected tonnage is not tradeable surplus.",
+    "The effect comes from the assumption that seekers see and accept offers of other nodes. Any shared list or marketplace would have it; the model does not show an advantage of LOOP over existing platforms.",
+    "The calibration puts the whole gap between usable and reused devices down to missed matches. Reasons such as the ban on taking waste devices out of the containers, missing testing or data removal are not in the model, so only levers that help people find a device can move the result.",
+    "Seed bands show chance in arrivals only. The larger uncertainty is in the assumptions; see results.modelled.all_assumptions_varied and regime_map.",
+    "A match is not yet a reuse: testing, repair, data removal, transport, price, warranty and no-shows are not modelled, and each would lower the share.",
+    "Sharing also moves devices away: in the central case slightly fewer devices reach people at the own node than without a network, because other nodes take some of them first.",
+    "All kinds are equally common and all depots are alike. Regional shortages or surpluses, which could raise or lower the benefit, are not modelled.",
+    "Small IT is WEEE category 6 (phones, routers, desktop PCs, printers). Laptops, tablets and monitors fall under category 2 and are not covered.",
+    "National shares differ in reporting practice and jump between years; the country comparison is context, not a benchmark.",
+    "No city takes part. DEMO node names are labels; no distances or real locations enter the matching.",
+    "Emissions are left out because no verified factor for reusing small IT was available."
+  ],
+  "payloads": [
+    {
+      "@context": "https://loop.urbnia.com/projects/loop-protocol/contexts/loop-v0.2.0.jsonld",
+      "@type": "ProductDNA",
+      "available_from": "2026-01-04T17:47:00Z",
+      "condition": "good",
+      "current_city": "DEMO Munich",
+      "functional_status": "fully-functional",
+      "id": "PRD-DE-MUC-2026-PHONE-2912A6D5",
+      "lifecycle_stage": "end-of-first-use",
+      "metadata": {
+        "note": "Synthetic record from a seeded lab simulation. No real device, offer or city.",
+        "synthetic": true
+      },
+      "name": "Smartphone, synthetic kind 79 of 100",
+      "origin_city": "DEMO Munich",
+      "product_category": "electronics-mobile",
+      "quantity": {
+        "unit": "piece",
+        "value": 1
+      },
+      "reuse_potential": "Handed in as a used device, not as waste. Data removal has to be confirmed before hand-over; the schema has no field for either fact.",
+      "schema_version": "0.2.0"
+    },
+    {
+      "@context": "https://loop.urbnia.com/projects/loop-protocol/contexts/loop-v0.2.0.jsonld",
+      "@type": "Offer",
+      "available_until": "2026-03-05T17:47:00Z",
+      "from_city": "DEMO Munich",
+      "id": "OFR-2912A6D5",
+      "metadata": {
+        "scenario": "it-equipment-reuse",
+        "synthetic": true
+      },
+      "product_id": "PRD-DE-MUC-2026-PHONE-2912A6D5",
+      "quantity": {
+        "unit": "piece",
+        "value": 1
+      },
+      "schema_version": "0.2.0",
+      "status": "reserved",
+      "to_city": "any"
+    },
+    {
+      "@context": "https://loop.urbnia.com/projects/loop-protocol/contexts/loop-v0.2.0.jsonld",
+      "@type": "Match",
+      "from_city": "DEMO Munich",
+      "id": "MCH-B601375A",
+      "matched_at": "2026-02-17T10:54:00Z",
+      "metadata": {
+        "seen_through": "offer published to other nodes",
+        "synthetic": true
+      },
+      "offer_id": "OFR-2912A6D5",
+      "product_id": "PRD-DE-MUC-2026-PHONE-2912A6D5",
+      "schema_version": "0.2.0",
+      "status": "accepted",
+      "to_city": "DEMO Leipzig"
+    },
+    {
+      "@context": "https://loop.urbnia.com/projects/loop-protocol/contexts/loop-v0.2.0.jsonld",
+      "@type": "Transfer",
+      "handoff_at": "2026-02-19T10:54:00Z",
+      "id": "TRF-C26E767A",
+      "match_id": "MCH-B601375A",
+      "metadata": {
+        "note": "Two days to hand-over and one day of transport are illustrative; the model has no transport step.",
+        "synthetic": true
+      },
+      "product_id": "PRD-DE-MUC-2026-PHONE-2912A6D5",
+      "received_at": "2026-02-20T10:54:00Z",
+      "route": {
+        "from_city": "DEMO Munich",
+        "mode": "road",
+        "to_city": "DEMO Leipzig"
+      },
+      "schema_version": "0.2.0",
+      "status": "completed"
+    },
+    {
+      "@context": "https://loop.urbnia.com/projects/loop-protocol/contexts/loop-v0.2.0.jsonld",
+      "@type": "ProductDNA",
+      "available_from": "2026-01-01T06:34:00Z",
+      "condition": "fair",
+      "current_city": "DEMO Hamburg",
+      "functional_status": "fully-functional",
+      "id": "PRD-DE-HAM-2026-DESKTOP-38A3C2D8",
+      "lifecycle_stage": "end-of-first-use",
+      "metadata": {
+        "note": "Synthetic record from a seeded lab simulation. No real device, offer or city.",
+        "synthetic": true
+      },
+      "name": "Desktop PC, synthetic kind 76 of 100",
+      "origin_city": "DEMO Hamburg",
+      "product_category": "electronics-computing",
+      "quantity": {
+        "unit": "piece",
+        "value": 1
+      },
+      "reuse_potential": "Usable, but nobody asked for this kind before the offer ended.",
+      "schema_version": "0.2.0"
+    },
+    {
+      "@context": "https://loop.urbnia.com/projects/loop-protocol/contexts/loop-v0.2.0.jsonld",
+      "@type": "Offer",
+      "available_until": "2026-03-02T06:34:00Z",
+      "from_city": "DEMO Hamburg",
+      "id": "OFR-38A3C2D8",
+      "metadata": {
+        "scenario": "it-equipment-reuse",
+        "synthetic": true
+      },
+      "product_id": "PRD-DE-HAM-2026-DESKTOP-38A3C2D8",
+      "quantity": {
+        "unit": "piece",
+        "value": 1
+      },
+      "schema_version": "0.2.0",
+      "status": "withdrawn",
+      "to_city": "any"
+    },
+    {
+      "@context": "https://loop.urbnia.com/projects/loop-protocol/contexts/loop-v0.2.0.jsonld",
+      "@type": "ProductDNA",
+      "available_from": "2026-01-01T12:00:00Z",
+      "condition": "for-parts",
+      "current_city": "DEMO Munich",
+      "functional_status": "non-functional",
+      "id": "PRD-DE-MUC-2026-DESKTOP-DC41E435",
+      "lifecycle_stage": "end-of-life",
+      "metadata": {
+        "note": "Synthetic record from a seeded lab simulation. No real device, offer or city.",
+        "synthetic": true
+      },
+      "name": "Desktop PC, synthetic kind 1 of 100",
+      "origin_city": "DEMO Munich",
+      "product_category": "electronics-computing",
+      "quantity": {
+        "unit": "piece",
+        "value": 1
+      },
+      "reuse_potential": "Not usable, so no offer is published. Most devices in the central case end here, whatever the network size.",
+      "schema_version": "0.2.0"
+    }
+  ],
+  "question": "If a municipal depot publishes offers for used IT devices that other nodes can see, how does the share that finds a new user depend on network size, device condition, offer lifetime and demand?",
+  "regulation": [
+    {
+      "instrument": "Kreislaufwirtschaftsgesetz (KrWG) § 20, last amended by the Act of 13 October 2026 (BGBl. 2026 I Nr. 304)",
+      "relevance": "Public waste authorities must collect bulky waste so that preparation for reuse and recycling stay possible (§ 20(2)). This is a duty about careful collection. It contains no duty to publish offers or to share them with other cities.",
+      "source_url": "https://www.gesetze-im-internet.de/krwg/BJNR021210012.html",
+      "status_today": "In force."
+    },
+    {
+      "instrument": "KrWG § 20a, ministry draft (Referentenentwurf) of June 2026",
+      "relevance": "As drafted, public waste authorities would from 1 January 2033 accept usable items, keep them apart from waste, offer them for reuse and provide or link to a digital offer; yearly quantities would be reported from 1 January 2034. A shared offer list between depots would be one possible way to do this, not a requirement of the draft. The list of items does not exist yet.",
+      "source_url": "https://www.bundesumweltministerium.de/fileadmin/Daten_BMU/Download_PDF/Glaeserne_Gesetze/21._LP/krwg/refe_krwg_bf.pdf",
+      "status_today": "DRAFT only, not adopted and not law. Hearing closed on 7 August 2026; a further developed draft is to reach the cabinet by January 2027."
+    },
+    {
+      "instrument": "KrWG amendment, revised ministry draft, version of 11 November 2026",
+      "relevance": "According to that analysis the § 20a duties stay (2033 and 2034), but the yearly report would count the mass actually put to reuse. In this model that is the matched share, not the offered share.",
+      "source_url": "https://www.gleisslutz.com/de/know-how/novelle-des-kreislaufwirtschaftsgesetzes-ueberarbeiteter-referentenentwurf-neue-recyclingoptionen-abgeschwaechte",
+      "status_today": "DRAFT, known only through a law-firm analysis; the text is not on the ministry page."
+    },
+    {
+      "instrument": "Elektro- und Elektronikgerätegesetz (ElektroG) § 14, last amended by the Act of 25 November 2025 (BGBl. 2025 I Nr. 286)",
+      "relevance": "Waste devices may not be separated at the collection point or taken out of the containers later (§ 14(4)). Used devices that are not waste may be separated for reuse. The model therefore only covers devices caught before they become waste; the two other routes (cooperation with an approved first-treatment facility under § 17b, own management of a collection group under § 14(5)) are not modelled.",
+      "source_url": "https://www.gesetze-im-internet.de/elektrog_2015/__14.html",
+      "status_today": "In force. A new collection group for battery-powered devices was passed by the Bundestag on 17 December 2026 and is not yet promulgated."
+    },
+    {
+      "instrument": "Directive (EU) 2024/1799 on the repair of goods (right to repair)",
+      "relevance": "Duties fall on manufacturers and repairers, not on depots. National online repair platforms are due by 31 July 2027 and Member States may open them to sellers of refurbished goods and community repair.",
+      "source_url": "https://eur-lex.europa.eu/eli/dir/2024/1799/oj/eng",
+      "status_today": "In force; national rules apply from 31 July 2026."
+    },
+    {
+      "instrument": "German act transposing Directive (EU) 2024/1799 (BGBl. 2026 I Nr. 212), §§ 479a ff. BGB",
+      "relevance": "Manufacturers must repair listed product groups at the request of consumers. More repair could raise the usable share, which this model treats as an assumption, not as an effect of the act.",
+      "source_url": "https://www.gesetze-im-internet.de/bgb/__479a.html",
+      "status_today": "In force since 23 July 2026; sales contracts concluded before 31 July 2026 stay under the old rules."
+    },
+    {
+      "instrument": "Proposal for a Regulation on waste electrical and electronic equipment, COM(2026) 1163, 2026/0398(COD), of 15 December 2026",
+      "relevance": "Would replace the Directive two years after entry into force. It would bring targets for preparation for reuse by equipment category; see results.derived.proposed_target_context.",
+      "source_url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:52026PC1163",
+      "status_today": "PROPOSAL only, not law. Directive 2012/19/EU remains in force."
+    }
+  ],
+  "results": {
+    "derived": {
+      "countries": [
+        {
+          "geo": "AT",
+          "years": [
+            {
+              "collected_t": 10509,
+              "flags": null,
+              "placed_on_market_t": 7504,
+              "prepared_for_reuse_t": 236,
+              "share_pct": 2.25,
+              "year": 2022
+            },
+            {
+              "collected_t": 10702,
+              "flags": null,
+              "placed_on_market_t": 6665,
+              "prepared_for_reuse_t": 80,
+              "share_pct": 0.75,
+              "year": 2023
+            },
+            {
+              "collected_t": 12478,
+              "flags": null,
+              "placed_on_market_t": 7754,
+              "prepared_for_reuse_t": 138,
+              "share_pct": 1.11,
+              "year": 2024
+            }
+          ]
+        },
+        {
+          "geo": "BE",
+          "years": [
+            {
+              "collected_t": 14822,
+              "flags": null,
+              "placed_on_market_t": 10296,
+              "prepared_for_reuse_t": 1403,
+              "share_pct": 9.47,
+              "year": 2022
+            },
+            {
+              "collected_t": 24099,
+              "flags": null,
+              "placed_on_market_t": 9473,
+              "prepared_for_reuse_t": 1609,
+              "share_pct": 6.68,
+              "year": 2023
+            },
+            {
+              "collected_t": 37212,
+              "flags": null,
+              "placed_on_market_t": 9549,
+              "prepared_for_reuse_t": 1276,
+              "share_pct": 3.43,
+              "year": 2024
+            }
+          ]
+        },
+        {
+          "geo": "CZ",
+          "years": [
+            {
+              "collected_t": 6605,
+              "flags": null,
+              "placed_on_market_t": 9128,
+              "prepared_for_reuse_t": 734,
+              "share_pct": 11.11,
+              "year": 2022
+            },
+            {
+              "collected_t": 6242,
+              "flags": null,
+              "placed_on_market_t": 9792,
+              "prepared_for_reuse_t": 488,
+              "share_pct": 7.82,
+              "year": 2023
+            },
+            {
+              "collected_t": 6833,
+              "flags": null,
+              "placed_on_market_t": 10350,
+              "prepared_for_reuse_t": 292,
+              "share_pct": 4.27,
+              "year": 2024
+            }
+          ]
+        },
+        {
+          "geo": "DE",
+          "years": [
+            {
+              "collected_t": 82552,
+              "flags": null,
+              "placed_on_market_t": 101714,
+              "prepared_for_reuse_t": 1477,
+              "share_pct": 1.79,
+              "year": 2022
+            },
+            {
+              "collected_t": 90967,
+              "flags": null,
+              "placed_on_market_t": 97707,
+              "prepared_for_reuse_t": 1965,
+              "share_pct": 2.16,
+              "year": 2023
+            },
+            {
+              "collected_t": 90304,
+              "flags": null,
+              "placed_on_market_t": 100634,
+              "prepared_for_reuse_t": 1492,
+              "share_pct": 1.65,
+              "year": 2024
+            }
+          ]
+        },
+        {
+          "geo": "DK",
+          "years": [
+            {
+              "collected_t": 2707,
+              "flags": null,
+              "placed_on_market_t": 7809,
+              "prepared_for_reuse_t": 174,
+              "share_pct": 6.43,
+              "year": 2022
+            },
+            {
+              "collected_t": 13216,
+              "flags": "b,b",
+              "placed_on_market_t": 7311,
+              "prepared_for_reuse_t": 0,
+              "share_pct": 0,
+              "year": 2023
+            },
+            {
+              "collected_t": 11780,
+              "flags": null,
+              "placed_on_market_t": 8431,
+              "prepared_for_reuse_t": 1,
+              "share_pct": 0.01,
+              "year": 2024
+            }
+          ]
+        },
+        {
+          "geo": "ES",
+          "years": [
+            {
+              "collected_t": 16644,
+              "flags": null,
+              "placed_on_market_t": 26463,
+              "prepared_for_reuse_t": 278,
+              "share_pct": 1.67,
+              "year": 2022
+            },
+            {
+              "collected_t": 15280,
+              "flags": null,
+              "placed_on_market_t": 26398,
+              "prepared_for_reuse_t": 108,
+              "share_pct": 0.71,
+              "year": 2023
+            },
+            {
+              "collected_t": 18680,
+              "flags": null,
+              "placed_on_market_t": 28470,
+              "prepared_for_reuse_t": 453,
+              "share_pct": 2.43,
+              "year": 2024
+            }
+          ]
+        },
+        {
+          "geo": "FI",
+          "years": [
+            {
+              "collected_t": 5463,
+              "flags": null,
+              "placed_on_market_t": 4625,
+              "prepared_for_reuse_t": 64,
+              "share_pct": 1.17,
+              "year": 2022
+            },
+            {
+              "collected_t": 4020,
+              "flags": null,
+              "placed_on_market_t": 5569,
+              "prepared_for_reuse_t": 116,
+              "share_pct": 2.89,
+              "year": 2023
+            },
+            {
+              "collected_t": 6780,
+              "flags": null,
+              "placed_on_market_t": 5678,
+              "prepared_for_reuse_t": 279,
+              "share_pct": 4.12,
+              "year": 2024
+            }
+          ]
+        },
+        {
+          "geo": "FR",
+          "years": [
+            {
+              "collected_t": 80844,
+              "flags": null,
+              "placed_on_market_t": 71061,
+              "prepared_for_reuse_t": 356,
+              "share_pct": 0.44,
+              "year": 2022
+            },
+            {
+              "collected_t": 56605,
+              "flags": null,
+              "placed_on_market_t": 69120,
+              "prepared_for_reuse_t": 4120,
+              "share_pct": 7.28,
+              "year": 2023
+            },
+            {
+              "collected_t": 100559,
+              "flags": null,
+              "placed_on_market_t": 61985,
+              "prepared_for_reuse_t": 12761,
+              "share_pct": 12.69,
+              "year": 2024
+            }
+          ]
+        },
+        {
+          "geo": "IE",
+          "years": [
+            {
+              "collected_t": 4101,
+              "flags": null,
+              "placed_on_market_t": 11900,
+              "prepared_for_reuse_t": 158,
+              "share_pct": 3.85,
+              "year": 2022
+            },
+            {
+              "collected_t": 5265,
+              "flags": null,
+              "placed_on_market_t": 5611,
+              "prepared_for_reuse_t": 174,
+              "share_pct": 3.3,
+              "year": 2023
+            },
+            {
+              "collected_t": 5265,
+              "flags": null,
+              "placed_on_market_t": 5749,
+              "prepared_for_reuse_t": 387,
+              "share_pct": 7.35,
+              "year": 2024
+            }
+          ]
+        },
+        {
+          "geo": "NL",
+          "years": [
+            {
+              "collected_t": 16142,
+              "flags": null,
+              "placed_on_market_t": 25616,
+              "prepared_for_reuse_t": 0,
+              "share_pct": 0,
+              "year": 2022
+            },
+            {
+              "collected_t": 23681,
+              "flags": null,
+              "placed_on_market_t": 19948,
+              "prepared_for_reuse_t": 0,
+              "share_pct": 0,
+              "year": 2023
+            },
+            {
+              "collected_t": 31030,
+              "flags": null,
+              "placed_on_market_t": 20578,
+              "prepared_for_reuse_t": 0,
+              "share_pct": 0,
+              "year": 2024
+            }
+          ]
+        },
+        {
+          "geo": "PL",
+          "years": [
+            {
+              "collected_t": 19549,
+              "flags": null,
+              "placed_on_market_t": 28958,
+              "prepared_for_reuse_t": 484,
+              "share_pct": 2.48,
+              "year": 2022
+            },
+            {
+              "collected_t": 20852,
+              "flags": null,
+              "placed_on_market_t": 25495,
+              "prepared_for_reuse_t": 852,
+              "share_pct": 4.09,
+              "year": 2023
+            },
+            {
+              "collected_t": 18588,
+              "flags": null,
+              "placed_on_market_t": 28368,
+              "prepared_for_reuse_t": 1719,
+              "share_pct": 9.25,
+              "year": 2024
+            }
+          ]
+        },
+        {
+          "geo": "PT",
+          "years": [
+            {
+              "collected_t": 6828,
+              "flags": null,
+              "placed_on_market_t": 10221,
+              "prepared_for_reuse_t": 37,
+              "share_pct": 0.54,
+              "year": 2022
+            },
+            {
+              "collected_t": 7552,
+              "flags": null,
+              "placed_on_market_t": 8668,
+              "prepared_for_reuse_t": 118,
+              "share_pct": 1.56,
+              "year": 2023
+            },
+            {
+              "collected_t": 8336,
+              "flags": null,
+              "placed_on_market_t": 8239,
+              "prepared_for_reuse_t": 414,
+              "share_pct": 4.97,
+              "year": 2024
+            }
+          ]
+        }
+      ],
+      "countries_note": "Not a ranking. France moved from 0.44 % to 12.69 % in two years and Belgium from 9.47 % to 3.43 %, which points to changes in reporting as much as to changes in reuse. The Netherlands report 0 t, which does not mean that nothing is reused. Italy has no 2024 value in this file.",
+      "countries_rule": "EU members with unflagged 2024 values for collection and preparation for reuse and at least 5,000 t collected. tonnes are published, share_pct is derived.",
+      "distance_cost_spec_section_7": [
+        {
+          "km": 100,
+          "one_device_2_kg_lc": 2,
+          "pallet_of_100_devices_lc": 2
+        },
+        {
+          "km": 300,
+          "one_device_2_kg_lc": 6,
+          "pallet_of_100_devices_lc": 6
+        },
+        {
+          "km": 500,
+          "one_device_2_kg_lc": 10,
+          "pallet_of_100_devices_lc": 10
+        }
+      ],
+      "eu27": {
+        "geo": "EU27_2020",
+        "note": "Flag i: contains values imputed by Eurostat.",
+        "years": [
+          {
+            "collected_t": 337669,
+            "flags": "i,i",
+            "placed_on_market_t": 436869,
+            "prepared_for_reuse_t": 7521,
+            "share_pct": 2.23,
+            "year": 2022
+          },
+          {
+            "collected_t": 341358,
+            "flags": "i,i",
+            "placed_on_market_t": 396975,
+            "prepared_for_reuse_t": 12527,
+            "share_pct": 3.67,
+            "year": 2023
+          },
+          {
+            "collected_t": 411077,
+            "flags": "i,i",
+            "placed_on_market_t": 403526,
+            "prepared_for_reuse_t": 22128,
+            "share_pct": 5.38,
+            "year": 2024
+          }
+        ]
+      },
+      "germany_2024_share_pct": 1.652,
+      "germany_series_share_pct": [
+        {
+          "share_pct": 2.7,
+          "year": 2019
+        },
+        {
+          "share_pct": 1.35,
+          "year": 2020
+        },
+        {
+          "share_pct": 1.84,
+          "year": 2021
+        },
+        {
+          "share_pct": 1.79,
+          "year": 2022
+        },
+        {
+          "share_pct": 2.16,
+          "year": 2023
+        },
+        {
+          "share_pct": 1.65,
+          "year": 2024
+        }
+      ],
+      "proposed_target_context": {
+        "by": "2035-01-01",
+        "proposed_share_pct": 4,
+        "published_share_times_needed": 2.42,
+        "text": "Annex IV Part A of COM(2026) 1163 proposes at least 4 % preparation for reuse for small IT (category 6). Own reading of the proposal text, not law; the calculation method would follow in a later act, so the published share and the target may not be comparable. The modelled value for 25 depots is also near 4 %; that is a coincidence of invented inputs and says nothing about reaching the target."
+      }
+    },
+    "emissions": null,
+    "emissions_note": "Left out. No factor for reusing small IT equipment was verified for this project. The UK 2026 factor file has no closed-loop value for electricals, and its publisher rules out using it to compare waste options.",
+    "modelled": {
+      "all_assumptions_varied": {
+        "draws": 300,
+        "draws_below_1_1_times_published_pct": 10.3,
+        "note": "Every draw picks devices, usable share, kinds, lifetime (log-uniform) and remote acceptance (uniform) from the declared ranges and is refitted to the published share. The spread shows our ignorance, not a probability forecast. It is far wider than the seed bands in network_size.",
+        "share_25_nodes_max_pct": 16.16,
+        "share_25_nodes_p05_pct": 1.7,
+        "share_25_nodes_p50_pct": 3.1,
+        "share_25_nodes_p95_pct": 8.73
+      },
+      "calibration": {
+        "ceiling_pct": 6.38,
+        "ceiling_set_by": "number of requests",
+        "exact_one_node_share_pct": 1.6522,
+        "requests_per_node_year": 127.698,
+        "simulated_one_node_share_pct": 1.641,
+        "simulated_standard_error_pct_points": 0.013,
+        "target_share_pct": 1.6522
+      },
+      "cross_check_full_pooling_25_nodes": {
+        "exact_share_pct": 6.263,
+        "simulated_share_pct": 6.266,
+        "simulated_standard_error_pct_points": 0.012
+      },
+      "levers": [
+        {
+          "exact_share_pct": 1.65,
+          "factor_vs_published": 0.99,
+          "lever": "no change",
+          "nodes": 1,
+          "share_mean_pct": 1.64,
+          "share_p05_pct": 1.25,
+          "share_p95_pct": 2.1
+        },
+        {
+          "exact_share_pct": 2.72,
+          "factor_vs_published": 1.65,
+          "lever": "offers stay open twice as long (120 days)",
+          "nodes": 1,
+          "share_mean_pct": 2.72,
+          "share_p05_pct": 2.1,
+          "share_p95_pct": 3.35
+        },
+        {
+          "exact_share_pct": 2.89,
+          "factor_vs_published": 1.75,
+          "lever": "twice as many usable devices (20 %)",
+          "nodes": 1,
+          "share_mean_pct": 2.89,
+          "share_p05_pct": 2.35,
+          "share_p95_pct": 3.65
+        },
+        {
+          "exact_share_pct": 3.05,
+          "factor_vs_published": 1.87,
+          "lever": "twice as many local requests",
+          "nodes": 1,
+          "share_mean_pct": 3.09,
+          "share_p05_pct": 2.45,
+          "share_p95_pct": 3.8
+        },
+        {
+          "exact_share_pct": 2.72,
+          "factor_vs_published": 1.65,
+          "lever": "unserved requests stay on file for 60 days",
+          "nodes": 1,
+          "share_mean_pct": 2.73,
+          "share_p05_pct": 2.1,
+          "share_p95_pct": 3.45
+        },
+        {
+          "exact_share_pct": null,
+          "factor_vs_published": 1.31,
+          "lever": "2 nodes see each other",
+          "nodes": 2,
+          "share_mean_pct": 2.17,
+          "share_p05_pct": 1.85,
+          "share_p95_pct": 2.5
+        },
+        {
+          "exact_share_pct": null,
+          "factor_vs_published": 1.87,
+          "lever": "5 nodes see each other",
+          "nodes": 5,
+          "share_mean_pct": 3.08,
+          "share_p05_pct": 2.84,
+          "share_p95_pct": 3.29
+        },
+        {
+          "exact_share_pct": null,
+          "factor_vs_published": 2.4,
+          "lever": "25 nodes see each other",
+          "nodes": 25,
+          "share_mean_pct": 3.97,
+          "share_p05_pct": 3.83,
+          "share_p95_pct": 4.12
+        },
+        {
+          "exact_share_pct": null,
+          "factor_vs_published": 2.78,
+          "lever": "25 nodes and requests on file for 60 days",
+          "nodes": 25,
+          "share_mean_pct": 4.59,
+          "share_p05_pct": 4.47,
+          "share_p95_pct": 4.73
+        }
+      ],
+      "network_size": [
+        {
+          "factor_vs_published": 0.99,
+          "lapsed_unmatched_pct": 8.36,
+          "matched_other_node_pct": 0,
+          "matched_own_node_pct": 1.64,
+          "nodes": 1,
+          "one_depot_p05_pct": 1.2,
+          "one_depot_p95_pct": 2.15,
+          "requests_served_pct": 25.7,
+          "seeds": 500,
+          "share_mean_pct": 1.64,
+          "share_p05_pct": 1.2,
+          "share_p50_pct": 1.65,
+          "share_p95_pct": 2.15,
+          "standard_error_pct_points": 0.013,
+          "unusable_pct": 90
+        },
+        {
+          "factor_vs_published": 1.33,
+          "lapsed_unmatched_pct": 7.81,
+          "matched_other_node_pct": 0.59,
+          "matched_own_node_pct": 1.61,
+          "nodes": 2,
+          "one_depot_p05_pct": 1.65,
+          "one_depot_p95_pct": 2.75,
+          "requests_served_pct": 34.4,
+          "seeds": 500,
+          "share_mean_pct": 2.2,
+          "share_p05_pct": 1.85,
+          "share_p50_pct": 2.2,
+          "share_p95_pct": 2.55,
+          "standard_error_pct_points": 0.01,
+          "unusable_pct": 89.98
+        },
+        {
+          "factor_vs_published": 1.88,
+          "lapsed_unmatched_pct": 6.91,
+          "matched_other_node_pct": 1.57,
+          "matched_own_node_pct": 1.53,
+          "nodes": 5,
+          "one_depot_p05_pct": 2.5,
+          "one_depot_p95_pct": 3.8,
+          "requests_served_pct": 48.6,
+          "seeds": 500,
+          "share_mean_pct": 3.1,
+          "share_p05_pct": 2.83,
+          "share_p50_pct": 3.1,
+          "share_p95_pct": 3.36,
+          "standard_error_pct_points": 0.007,
+          "unusable_pct": 89.99
+        },
+        {
+          "factor_vs_published": 2.22,
+          "lapsed_unmatched_pct": 6.35,
+          "matched_other_node_pct": 2.14,
+          "matched_own_node_pct": 1.53,
+          "nodes": 10,
+          "one_depot_p05_pct": 3,
+          "one_depot_p95_pct": 4.35,
+          "requests_served_pct": 57.5,
+          "seeds": 500,
+          "share_mean_pct": 3.67,
+          "share_p05_pct": 3.46,
+          "share_p50_pct": 3.67,
+          "share_p95_pct": 3.87,
+          "standard_error_pct_points": 0.005,
+          "unusable_pct": 89.99
+        },
+        {
+          "factor_vs_published": 2.4,
+          "lapsed_unmatched_pct": 6.04,
+          "matched_other_node_pct": 2.39,
+          "matched_own_node_pct": 1.58,
+          "nodes": 25,
+          "one_depot_p05_pct": 3.3,
+          "one_depot_p95_pct": 4.7,
+          "requests_served_pct": 62.2,
+          "seeds": 500,
+          "share_mean_pct": 3.97,
+          "share_p05_pct": 3.83,
+          "share_p50_pct": 3.97,
+          "share_p95_pct": 4.11,
+          "standard_error_pct_points": 0.004,
+          "unusable_pct": 89.99
+        }
+      ],
+      "only_seekers_join": [
+        {
+          "factor_vs_published": 1.44,
+          "lapsed_unmatched_pct": 7.62,
+          "matched_other_node_pct": 0.8,
+          "matched_own_node_pct": 1.58,
+          "nodes": 2,
+          "one_depot_p05_pct": 1.8,
+          "one_depot_p95_pct": 2.95,
+          "requests_served_pct": 18.6,
+          "seeds": 500,
+          "share_mean_pct": 2.38,
+          "share_p05_pct": 1.8,
+          "share_p50_pct": 2.4,
+          "share_p95_pct": 2.95,
+          "standard_error_pct_points": 0.016,
+          "unusable_pct": 90
+        },
+        {
+          "factor_vs_published": 2.57,
+          "lapsed_unmatched_pct": 5.76,
+          "matched_other_node_pct": 2.84,
+          "matched_own_node_pct": 1.4,
+          "nodes": 5,
+          "one_depot_p05_pct": 3.55,
+          "one_depot_p95_pct": 4.95,
+          "requests_served_pct": 13.3,
+          "seeds": 500,
+          "share_mean_pct": 4.24,
+          "share_p05_pct": 3.55,
+          "share_p50_pct": 4.2,
+          "share_p95_pct": 4.95,
+          "standard_error_pct_points": 0.02,
+          "unusable_pct": 90
+        },
+        {
+          "factor_vs_published": 3.89,
+          "lapsed_unmatched_pct": 3.58,
+          "matched_other_node_pct": 5.26,
+          "matched_own_node_pct": 1.16,
+          "nodes": 10,
+          "one_depot_p05_pct": 5.6,
+          "one_depot_p95_pct": 7.3,
+          "requests_served_pct": 10.1,
+          "seeds": 500,
+          "share_mean_pct": 6.42,
+          "share_p05_pct": 5.6,
+          "share_p50_pct": 6.4,
+          "share_p95_pct": 7.3,
+          "standard_error_pct_points": 0.024,
+          "unusable_pct": 90
+        },
+        {
+          "factor_vs_published": 5.56,
+          "lapsed_unmatched_pct": 0.81,
+          "matched_other_node_pct": 8.48,
+          "matched_own_node_pct": 0.71,
+          "nodes": 25,
+          "one_depot_p05_pct": 8.2,
+          "one_depot_p95_pct": 10.25,
+          "requests_served_pct": 5.8,
+          "seeds": 500,
+          "share_mean_pct": 9.18,
+          "share_p05_pct": 8.2,
+          "share_p50_pct": 9.2,
+          "share_p95_pct": 10.25,
+          "standard_error_pct_points": 0.028,
+          "unusable_pct": 90
+        }
+      ],
+      "regime_map": [
+        {
+          "ceiling_pct": 1.7,
+          "factor_25_nodes_vs_1": 1.04,
+          "kinds": 10,
+          "limited_by": "usable condition",
+          "requests_per_node_year": 242.3,
+          "seeds": 40,
+          "share_1_node_pct": 1.65,
+          "share_25_nodes_pct": 1.72,
+          "usable_share_pct": 1.7
+        },
+        {
+          "ceiling_pct": 1.7,
+          "factor_25_nodes_vs_1": 1.04,
+          "kinds": 30,
+          "limited_by": "usable condition",
+          "requests_per_node_year": 676.6,
+          "seeds": 40,
+          "share_1_node_pct": 1.65,
+          "share_25_nodes_pct": 1.72,
+          "usable_share_pct": 1.7
+        },
+        {
+          "ceiling_pct": 1.7,
+          "factor_25_nodes_vs_1": 1.03,
+          "kinds": 100,
+          "limited_by": "usable condition",
+          "requests_per_node_year": 2197.3,
+          "seeds": 18,
+          "share_1_node_pct": 1.65,
+          "share_25_nodes_pct": 1.71,
+          "usable_share_pct": 1.7
+        },
+        {
+          "ceiling_pct": 1.7,
+          "factor_25_nodes_vs_1": 1.04,
+          "kinds": 300,
+          "limited_by": "usable condition",
+          "requests_per_node_year": 6542.4,
+          "seeds": 6,
+          "share_1_node_pct": 1.65,
+          "share_25_nodes_pct": 1.72,
+          "usable_share_pct": 1.7
+        },
+        {
+          "ceiling_pct": 1.7,
+          "factor_25_nodes_vs_1": 1.05,
+          "kinds": 1000,
+          "limited_by": "usable condition",
+          "requests_per_node_year": 21750.1,
+          "seeds": 4,
+          "share_1_node_pct": 1.65,
+          "share_25_nodes_pct": 1.73,
+          "usable_share_pct": 1.7
+        },
+        {
+          "ceiling_pct": 2,
+          "factor_25_nodes_vs_1": 1.22,
+          "kinds": 10,
+          "limited_by": "visibility",
+          "requests_per_node_year": 128.3,
+          "seeds": 40,
+          "share_1_node_pct": 1.65,
+          "share_25_nodes_pct": 2.02,
+          "usable_share_pct": 2
+        },
+        {
+          "ceiling_pct": 2,
+          "factor_25_nodes_vs_1": 1.22,
+          "kinds": 30,
+          "limited_by": "visibility",
+          "requests_per_node_year": 340.6,
+          "seeds": 40,
+          "share_1_node_pct": 1.65,
+          "share_25_nodes_pct": 2.02,
+          "usable_share_pct": 2
+        },
+        {
+          "ceiling_pct": 2,
+          "factor_25_nodes_vs_1": 1.23,
+          "kinds": 100,
+          "limited_by": "visibility",
+          "requests_per_node_year": 1085.3,
+          "seeds": 37,
+          "share_1_node_pct": 1.65,
+          "share_25_nodes_pct": 2.03,
+          "usable_share_pct": 2
+        },
+        {
+          "ceiling_pct": 2,
+          "factor_25_nodes_vs_1": 1.24,
+          "kinds": 300,
+          "limited_by": "visibility",
+          "requests_per_node_year": 3213.5,
+          "seeds": 12,
+          "share_1_node_pct": 1.65,
+          "share_25_nodes_pct": 2.04,
+          "usable_share_pct": 2
+        },
+        {
+          "ceiling_pct": 2,
+          "factor_25_nodes_vs_1": 1.24,
+          "kinds": 1000,
+          "limited_by": "visibility",
+          "requests_per_node_year": 10662.5,
+          "seeds": 4,
+          "share_1_node_pct": 1.65,
+          "share_25_nodes_pct": 2.04,
+          "usable_share_pct": 2
+        },
+        {
+          "ceiling_pct": 3,
+          "factor_25_nodes_vs_1": 1.5,
+          "kinds": 10,
+          "limited_by": "visibility",
+          "requests_per_node_year": 69.1,
+          "seeds": 40,
+          "share_1_node_pct": 1.65,
+          "share_25_nodes_pct": 2.49,
+          "usable_share_pct": 3
+        },
+        {
+          "ceiling_pct": 3,
+          "factor_25_nodes_vs_1": 1.82,
+          "kinds": 30,
+          "limited_by": "visibility",
+          "requests_per_node_year": 165.3,
+          "seeds": 40,
+          "share_1_node_pct": 1.65,
+          "share_25_nodes_pct": 3,
+          "usable_share_pct": 3
+        },
+        {
+          "ceiling_pct": 3,
+          "factor_25_nodes_vs_1": 1.82,
+          "kinds": 100,
+          "limited_by": "visibility",
+          "requests_per_node_year": 505.6,
+          "seeds": 40,
+          "share_1_node_pct": 1.65,
+          "share_25_nodes_pct": 3.01,
+          "usable_share_pct": 3
+        },
+        {
+          "ceiling_pct": 3,
+          "factor_25_nodes_vs_1": 1.82,
+          "kinds": 300,
+          "limited_by": "visibility",
+          "requests_per_node_year": 1479,
+          "seeds": 27,
+          "share_1_node_pct": 1.65,
+          "share_25_nodes_pct": 3.01,
+          "usable_share_pct": 3
+        },
+        {
+          "ceiling_pct": 3,
+          "factor_25_nodes_vs_1": 1.83,
+          "kinds": 1000,
+          "limited_by": "visibility",
+          "requests_per_node_year": 4886.2,
+          "seeds": 8,
+          "share_1_node_pct": 1.65,
+          "share_25_nodes_pct": 3.02,
+          "usable_share_pct": 3
+        },
+        {
+          "ceiling_pct": 2.27,
+          "factor_25_nodes_vs_1": 1.18,
+          "kinds": 10,
+          "limited_by": "visibility",
+          "requests_per_node_year": 45.5,
+          "seeds": 40,
+          "share_1_node_pct": 1.65,
+          "share_25_nodes_pct": 1.95,
+          "usable_share_pct": 5
+        },
+        {
+          "ceiling_pct": 4.6,
+          "factor_25_nodes_vs_1": 1.86,
+          "kinds": 30,
+          "limited_by": "visibility",
+          "requests_per_node_year": 92,
+          "seeds": 40,
+          "share_1_node_pct": 1.65,
+          "share_25_nodes_pct": 3.07,
+          "usable_share_pct": 5
+        },
+        {
+          "ceiling_pct": 5,
+          "factor_25_nodes_vs_1": 2.87,
+          "kinds": 100,
+          "limited_by": "visibility",
+          "requests_per_node_year": 262,
+          "seeds": 40,
+          "share_1_node_pct": 1.65,
+          "share_25_nodes_pct": 4.74,
+          "usable_share_pct": 5
+        },
+        {
+          "ceiling_pct": 5,
+          "factor_25_nodes_vs_1": 3,
+          "kinds": 300,
+          "limited_by": "visibility",
+          "requests_per_node_year": 749.8,
+          "seeds": 40,
+          "share_1_node_pct": 1.65,
+          "share_25_nodes_pct": 4.96,
+          "usable_share_pct": 5
+        },
+        {
+          "ceiling_pct": 5,
+          "factor_25_nodes_vs_1": 3.03,
+          "kinds": 1000,
+          "limited_by": "visibility",
+          "requests_per_node_year": 2457.9,
+          "seeds": 16,
+          "share_1_node_pct": 1.65,
+          "share_25_nodes_pct": 5,
+          "usable_share_pct": 5
+        },
+        {
+          "ceiling_pct": 1.75,
+          "factor_25_nodes_vs_1": 1.03,
+          "kinds": 10,
+          "limited_by": "number of requests",
+          "requests_per_node_year": 35,
+          "seeds": 40,
+          "share_1_node_pct": 1.65,
+          "share_25_nodes_pct": 1.7,
+          "usable_share_pct": 10
+        },
+        {
+          "ceiling_pct": 2.63,
+          "factor_25_nodes_vs_1": 1.29,
+          "kinds": 30,
+          "limited_by": "visibility",
+          "requests_per_node_year": 52.6,
+          "seeds": 40,
+          "share_1_node_pct": 1.65,
+          "share_25_nodes_pct": 2.13,
+          "usable_share_pct": 10
+        },
+        {
+          "ceiling_pct": 6.38,
+          "factor_25_nodes_vs_1": 2.4,
+          "kinds": 100,
+          "limited_by": "visibility",
+          "requests_per_node_year": 127.7,
+          "seeds": 40,
+          "share_1_node_pct": 1.65,
+          "share_25_nodes_pct": 3.96,
+          "usable_share_pct": 10
+        },
+        {
+          "ceiling_pct": 10,
+          "factor_25_nodes_vs_1": 4.28,
+          "kinds": 300,
+          "limited_by": "visibility",
+          "requests_per_node_year": 346.9,
+          "seeds": 40,
+          "share_1_node_pct": 1.65,
+          "share_25_nodes_pct": 7.07,
+          "usable_share_pct": 10
+        },
+        {
+          "ceiling_pct": 10,
+          "factor_25_nodes_vs_1": 5.17,
+          "kinds": 1000,
+          "limited_by": "visibility",
+          "requests_per_node_year": 1115.7,
+          "seeds": 36,
+          "share_1_node_pct": 1.65,
+          "share_25_nodes_pct": 8.55,
+          "usable_share_pct": 10
+        },
+        {
+          "ceiling_pct": 1.66,
+          "factor_25_nodes_vs_1": 1,
+          "kinds": 10,
+          "limited_by": "number of requests",
+          "requests_per_node_year": 33.1,
+          "seeds": 40,
+          "share_1_node_pct": 1.65,
+          "share_25_nodes_pct": 1.65,
+          "usable_share_pct": 20
+        },
+        {
+          "ceiling_pct": 1.89,
+          "factor_25_nodes_vs_1": 1.07,
+          "kinds": 30,
+          "limited_by": "number of requests",
+          "requests_per_node_year": 37.8,
+          "seeds": 40,
+          "share_1_node_pct": 1.65,
+          "share_25_nodes_pct": 1.77,
+          "usable_share_pct": 20
+        },
+        {
+          "ceiling_pct": 3.55,
+          "factor_25_nodes_vs_1": 1.56,
+          "kinds": 100,
+          "limited_by": "visibility",
+          "requests_per_node_year": 70.9,
+          "seeds": 40,
+          "share_1_node_pct": 1.65,
+          "share_25_nodes_pct": 2.58,
+          "usable_share_pct": 20
+        },
+        {
+          "ceiling_pct": 8.73,
+          "factor_25_nodes_vs_1": 3.09,
+          "kinds": 300,
+          "limited_by": "visibility",
+          "requests_per_node_year": 174.7,
+          "seeds": 40,
+          "share_1_node_pct": 1.65,
+          "share_25_nodes_pct": 5.1,
+          "usable_share_pct": 20
+        },
+        {
+          "ceiling_pct": 20,
+          "factor_25_nodes_vs_1": 5.91,
+          "kinds": 1000,
+          "limited_by": "visibility",
+          "requests_per_node_year": 541.5,
+          "seeds": 40,
+          "share_1_node_pct": 1.65,
+          "share_25_nodes_pct": 9.77,
+          "usable_share_pct": 20
+        },
+        {
+          "ceiling_pct": 1.65,
+          "factor_25_nodes_vs_1": 1,
+          "kinds": 10,
+          "limited_by": "number of requests",
+          "requests_per_node_year": 33,
+          "seeds": 40,
+          "share_1_node_pct": 1.65,
+          "share_25_nodes_pct": 1.65,
+          "usable_share_pct": 30
+        },
+        {
+          "ceiling_pct": 1.73,
+          "factor_25_nodes_vs_1": 1.02,
+          "kinds": 30,
+          "limited_by": "number of requests",
+          "requests_per_node_year": 34.5,
+          "seeds": 40,
+          "share_1_node_pct": 1.65,
+          "share_25_nodes_pct": 1.68,
+          "usable_share_pct": 30
+        },
+        {
+          "ceiling_pct": 2.69,
+          "factor_25_nodes_vs_1": 1.31,
+          "kinds": 100,
+          "limited_by": "visibility",
+          "requests_per_node_year": 53.7,
+          "seeds": 40,
+          "share_1_node_pct": 1.65,
+          "share_25_nodes_pct": 2.16,
+          "usable_share_pct": 30
+        },
+        {
+          "ceiling_pct": 6.05,
+          "factor_25_nodes_vs_1": 2.32,
+          "kinds": 300,
+          "limited_by": "visibility",
+          "requests_per_node_year": 120.9,
+          "seeds": 40,
+          "share_1_node_pct": 1.65,
+          "share_25_nodes_pct": 3.84,
+          "usable_share_pct": 30
+        },
+        {
+          "ceiling_pct": 18.08,
+          "factor_25_nodes_vs_1": 5.17,
+          "kinds": 1000,
+          "limited_by": "visibility",
+          "requests_per_node_year": 361.5,
+          "seeds": 40,
+          "share_1_node_pct": 1.65,
+          "share_25_nodes_pct": 8.54,
+          "usable_share_pct": 30
+        }
+      ],
+      "regime_summary": {
+        "cells": 35,
+        "cells_without_benefit": 10,
+        "rule": "limited_by is \"visibility\" when 25 nodes reach at least 1.1 times the one-node share; otherwise it names the limit that binds.",
+        "share_25_nodes_max_pct": 9.77,
+        "share_25_nodes_min_pct": 1.65,
+        "without_benefit_number_of_requests": 5,
+        "without_benefit_usable_condition": 5
+      }
+    },
+    "published": {
+      "germany_2024_t": {
+        "collected": 90304,
+        "collected_households": 80093,
+        "collected_other": 10211,
+        "placed_on_market": 100634,
+        "prepared_for_reuse": 1492,
+        "recycled": 72773,
+        "recycled_plus_prepared": 74265
+      },
+      "germany_series_t": [
+        {
+          "collected": 87927,
+          "prepared_for_reuse": 2373,
+          "year": 2019
+        },
+        {
+          "collected": 122351,
+          "prepared_for_reuse": 1655,
+          "year": 2020
+        },
+        {
+          "collected": 95720,
+          "prepared_for_reuse": 1764,
+          "year": 2021
+        },
+        {
+          "collected": 82552,
+          "prepared_for_reuse": 1477,
+          "year": 2022
+        },
+        {
+          "collected": 90967,
+          "prepared_for_reuse": 1965,
+          "year": 2023
+        },
+        {
+          "collected": 90304,
+          "prepared_for_reuse": 1492,
+          "year": 2024
+        }
+      ]
+    }
+  },
+  "sensitivity": [
+    {
+      "ceiling_pct": 1.7,
+      "ceiling_set_by": "usable condition",
+      "factor_25_nodes_vs_1": 1.03,
+      "mode": "refitted to the published share",
+      "parameter": "usable share",
+      "requests_per_node_year": 2197.3,
+      "share_1_node_pct": 1.65,
+      "share_1_node_simulated_pct": 1.67,
+      "share_25_nodes_p05_pct": 1.63,
+      "share_25_nodes_p95_pct": 1.8,
+      "share_25_nodes_pct": 1.71,
+      "share_5_nodes_pct": 1.72,
+      "value": 0.017
+    },
+    {
+      "ceiling_pct": 2,
+      "ceiling_set_by": "usable condition",
+      "factor_25_nodes_vs_1": 1.23,
+      "mode": "refitted to the published share",
+      "parameter": "usable share",
+      "requests_per_node_year": 1085.3,
+      "share_1_node_pct": 1.65,
+      "share_1_node_simulated_pct": 1.67,
+      "share_25_nodes_p05_pct": 1.92,
+      "share_25_nodes_p95_pct": 2.13,
+      "share_25_nodes_pct": 2.03,
+      "share_5_nodes_pct": 2.01,
+      "value": 0.02
+    },
+    {
+      "ceiling_pct": 3,
+      "ceiling_set_by": "usable condition",
+      "factor_25_nodes_vs_1": 1.82,
+      "mode": "refitted to the published share",
+      "parameter": "usable share",
+      "requests_per_node_year": 505.6,
+      "share_1_node_pct": 1.65,
+      "share_1_node_simulated_pct": 1.63,
+      "share_25_nodes_p05_pct": 2.88,
+      "share_25_nodes_p95_pct": 3.12,
+      "share_25_nodes_pct": 3.01,
+      "share_5_nodes_pct": 2.68,
+      "value": 0.03
+    },
+    {
+      "ceiling_pct": 5,
+      "ceiling_set_by": "usable condition",
+      "factor_25_nodes_vs_1": 2.86,
+      "mode": "refitted to the published share",
+      "parameter": "usable share",
+      "requests_per_node_year": 262,
+      "share_1_node_pct": 1.65,
+      "share_1_node_simulated_pct": 1.63,
+      "share_25_nodes_p05_pct": 4.59,
+      "share_25_nodes_p95_pct": 4.86,
+      "share_25_nodes_pct": 4.73,
+      "share_5_nodes_pct": 3.22,
+      "value": 0.05
+    },
+    {
+      "ceiling_pct": 6.38,
+      "ceiling_set_by": "number of requests",
+      "factor_25_nodes_vs_1": 2.41,
+      "mode": "refitted to the published share",
+      "parameter": "usable share",
+      "requests_per_node_year": 127.7,
+      "share_1_node_pct": 1.65,
+      "share_1_node_simulated_pct": 1.62,
+      "share_25_nodes_p05_pct": 3.83,
+      "share_25_nodes_p95_pct": 4.11,
+      "share_25_nodes_pct": 3.98,
+      "share_5_nodes_pct": 3.08,
+      "value": 0.1
+    },
+    {
+      "ceiling_pct": 3.55,
+      "ceiling_set_by": "number of requests",
+      "factor_25_nodes_vs_1": 1.57,
+      "mode": "refitted to the published share",
+      "parameter": "usable share",
+      "requests_per_node_year": 70.9,
+      "share_1_node_pct": 1.65,
+      "share_1_node_simulated_pct": 1.66,
+      "share_25_nodes_p05_pct": 2.5,
+      "share_25_nodes_p95_pct": 2.71,
+      "share_25_nodes_pct": 2.59,
+      "share_5_nodes_pct": 2.46,
+      "value": 0.2
+    },
+    {
+      "ceiling_pct": 2.69,
+      "ceiling_set_by": "number of requests",
+      "factor_25_nodes_vs_1": 1.31,
+      "mode": "refitted to the published share",
+      "parameter": "usable share",
+      "requests_per_node_year": 53.7,
+      "share_1_node_pct": 1.65,
+      "share_1_node_simulated_pct": 1.63,
+      "share_25_nodes_p05_pct": 2.06,
+      "share_25_nodes_p95_pct": 2.27,
+      "share_25_nodes_pct": 2.17,
+      "share_5_nodes_pct": 2.12,
+      "value": 0.3
+    },
+    {
+      "ceiling_pct": 1.75,
+      "ceiling_set_by": "number of requests",
+      "factor_25_nodes_vs_1": 1.03,
+      "mode": "refitted to the published share",
+      "parameter": "device kinds",
+      "requests_per_node_year": 35,
+      "share_1_node_pct": 1.65,
+      "share_1_node_simulated_pct": 1.7,
+      "share_25_nodes_p05_pct": 1.61,
+      "share_25_nodes_p95_pct": 1.78,
+      "share_25_nodes_pct": 1.71,
+      "share_5_nodes_pct": 1.7,
+      "value": 10
+    },
+    {
+      "ceiling_pct": 2.63,
+      "ceiling_set_by": "number of requests",
+      "factor_25_nodes_vs_1": 1.29,
+      "mode": "refitted to the published share",
+      "parameter": "device kinds",
+      "requests_per_node_year": 52.6,
+      "share_1_node_pct": 1.65,
+      "share_1_node_simulated_pct": 1.63,
+      "share_25_nodes_p05_pct": 2.05,
+      "share_25_nodes_p95_pct": 2.24,
+      "share_25_nodes_pct": 2.14,
+      "share_5_nodes_pct": 2.09,
+      "value": 30
+    },
+    {
+      "ceiling_pct": 6.38,
+      "ceiling_set_by": "number of requests",
+      "factor_25_nodes_vs_1": 2.41,
+      "mode": "refitted to the published share",
+      "parameter": "device kinds",
+      "requests_per_node_year": 127.7,
+      "share_1_node_pct": 1.65,
+      "share_1_node_simulated_pct": 1.62,
+      "share_25_nodes_p05_pct": 3.83,
+      "share_25_nodes_p95_pct": 4.11,
+      "share_25_nodes_pct": 3.98,
+      "share_5_nodes_pct": 3.08,
+      "value": 100
+    },
+    {
+      "ceiling_pct": 10,
+      "ceiling_set_by": "usable condition",
+      "factor_25_nodes_vs_1": 4.28,
+      "mode": "refitted to the published share",
+      "parameter": "device kinds",
+      "requests_per_node_year": 346.9,
+      "share_1_node_pct": 1.65,
+      "share_1_node_simulated_pct": 1.53,
+      "share_25_nodes_p05_pct": 6.91,
+      "share_25_nodes_p95_pct": 7.21,
+      "share_25_nodes_pct": 7.07,
+      "share_5_nodes_pct": 3.76,
+      "value": 300
+    },
+    {
+      "ceiling_pct": 10,
+      "ceiling_set_by": "usable condition",
+      "factor_25_nodes_vs_1": 5.17,
+      "mode": "refitted to the published share",
+      "parameter": "device kinds",
+      "requests_per_node_year": 1115.7,
+      "share_1_node_pct": 1.65,
+      "share_1_node_simulated_pct": 1.6,
+      "share_25_nodes_p05_pct": 8.33,
+      "share_25_nodes_p95_pct": 8.76,
+      "share_25_nodes_pct": 8.55,
+      "share_5_nodes_pct": 4.04,
+      "value": 1000
+    },
+    {
+      "ceiling_pct": 10,
+      "ceiling_set_by": "usable condition",
+      "factor_25_nodes_vs_1": 4.68,
+      "mode": "refitted to the published share",
+      "parameter": "offer lifetime (days)",
+      "requests_per_node_year": 488,
+      "share_1_node_pct": 1.65,
+      "share_1_node_simulated_pct": 1.62,
+      "share_25_nodes_p05_pct": 7.58,
+      "share_25_nodes_p95_pct": 7.87,
+      "share_25_nodes_pct": 7.74,
+      "share_5_nodes_pct": 3.89,
+      "value": 14
+    },
+    {
+      "ceiling_pct": 10,
+      "ceiling_set_by": "usable condition",
+      "factor_25_nodes_vs_1": 3.63,
+      "mode": "refitted to the published share",
+      "parameter": "offer lifetime (days)",
+      "requests_per_node_year": 237.1,
+      "share_1_node_pct": 1.65,
+      "share_1_node_simulated_pct": 1.67,
+      "share_25_nodes_p05_pct": 5.86,
+      "share_25_nodes_p95_pct": 6.18,
+      "share_25_nodes_pct": 5.99,
+      "share_5_nodes_pct": 3.57,
+      "value": 30
+    },
+    {
+      "ceiling_pct": 6.38,
+      "ceiling_set_by": "number of requests",
+      "factor_25_nodes_vs_1": 2.41,
+      "mode": "refitted to the published share",
+      "parameter": "offer lifetime (days)",
+      "requests_per_node_year": 127.7,
+      "share_1_node_pct": 1.65,
+      "share_1_node_simulated_pct": 1.62,
+      "share_25_nodes_p05_pct": 3.83,
+      "share_25_nodes_p95_pct": 4.11,
+      "share_25_nodes_pct": 3.98,
+      "share_5_nodes_pct": 3.08,
+      "value": 60
+    },
+    {
+      "ceiling_pct": 3.68,
+      "ceiling_set_by": "number of requests",
+      "factor_25_nodes_vs_1": 1.61,
+      "mode": "refitted to the published share",
+      "parameter": "offer lifetime (days)",
+      "requests_per_node_year": 73.6,
+      "share_1_node_pct": 1.65,
+      "share_1_node_simulated_pct": 1.64,
+      "share_25_nodes_p05_pct": 2.56,
+      "share_25_nodes_p95_pct": 2.79,
+      "share_25_nodes_pct": 2.66,
+      "share_5_nodes_pct": 2.5,
+      "value": 120
+    },
+    {
+      "ceiling_pct": 2.8,
+      "ceiling_set_by": "number of requests",
+      "factor_25_nodes_vs_1": 1.35,
+      "mode": "refitted to the published share",
+      "parameter": "offer lifetime (days)",
+      "requests_per_node_year": 56.1,
+      "share_1_node_pct": 1.65,
+      "share_1_node_simulated_pct": 1.71,
+      "share_25_nodes_p05_pct": 2.15,
+      "share_25_nodes_p95_pct": 2.31,
+      "share_25_nodes_pct": 2.23,
+      "share_5_nodes_pct": 2.2,
+      "value": 180
+    },
+    {
+      "ceiling_pct": 10,
+      "ceiling_set_by": "usable condition",
+      "factor_25_nodes_vs_1": 4.63,
+      "mode": "refitted to the published share",
+      "parameter": "devices per node and year",
+      "requests_per_node_year": 114.2,
+      "share_1_node_pct": 1.65,
+      "share_1_node_simulated_pct": 1.61,
+      "share_25_nodes_p05_pct": 7.27,
+      "share_25_nodes_p95_pct": 8.08,
+      "share_25_nodes_pct": 7.65,
+      "share_5_nodes_pct": 3.89,
+      "value": 500
+    },
+    {
+      "ceiling_pct": 10,
+      "ceiling_set_by": "usable condition",
+      "factor_25_nodes_vs_1": 3.63,
+      "mode": "refitted to the published share",
+      "parameter": "devices per node and year",
+      "requests_per_node_year": 118.6,
+      "share_1_node_pct": 1.65,
+      "share_1_node_simulated_pct": 1.67,
+      "share_25_nodes_p05_pct": 5.83,
+      "share_25_nodes_p95_pct": 6.24,
+      "share_25_nodes_pct": 6.01,
+      "share_5_nodes_pct": 3.59,
+      "value": 1000
+    },
+    {
+      "ceiling_pct": 6.38,
+      "ceiling_set_by": "number of requests",
+      "factor_25_nodes_vs_1": 2.41,
+      "mode": "refitted to the published share",
+      "parameter": "devices per node and year",
+      "requests_per_node_year": 127.7,
+      "share_1_node_pct": 1.65,
+      "share_1_node_simulated_pct": 1.62,
+      "share_25_nodes_p05_pct": 3.83,
+      "share_25_nodes_p95_pct": 4.11,
+      "share_25_nodes_pct": 3.98,
+      "share_5_nodes_pct": 3.08,
+      "value": 2000
+    },
+    {
+      "ceiling_pct": 3.15,
+      "ceiling_set_by": "number of requests",
+      "factor_25_nodes_vs_1": 1.45,
+      "mode": "refitted to the published share",
+      "parameter": "devices per node and year",
+      "requests_per_node_year": 157.5,
+      "share_1_node_pct": 1.65,
+      "share_1_node_simulated_pct": 1.64,
+      "share_25_nodes_p05_pct": 2.33,
+      "share_25_nodes_p95_pct": 2.46,
+      "share_25_nodes_pct": 2.4,
+      "share_5_nodes_pct": 2.33,
+      "value": 5000
+    },
+    {
+      "ceiling_pct": 6.38,
+      "ceiling_set_by": "number of requests",
+      "factor_25_nodes_vs_1": 1,
+      "mode": "refitted to the published share",
+      "parameter": "share of seekers accepting another node",
+      "requests_per_node_year": 127.7,
+      "share_1_node_pct": 1.65,
+      "share_1_node_simulated_pct": 1.62,
+      "share_25_nodes_p05_pct": 1.59,
+      "share_25_nodes_p95_pct": 1.72,
+      "share_25_nodes_pct": 1.66,
+      "share_5_nodes_pct": 1.65,
+      "value": 0
+    },
+    {
+      "ceiling_pct": 6.38,
+      "ceiling_set_by": "number of requests",
+      "factor_25_nodes_vs_1": 1.28,
+      "mode": "refitted to the published share",
+      "parameter": "share of seekers accepting another node",
+      "requests_per_node_year": 127.7,
+      "share_1_node_pct": 1.65,
+      "share_1_node_simulated_pct": 1.62,
+      "share_25_nodes_p05_pct": 2.03,
+      "share_25_nodes_p95_pct": 2.18,
+      "share_25_nodes_pct": 2.12,
+      "share_5_nodes_pct": 1.96,
+      "value": 0.1
+    },
+    {
+      "ceiling_pct": 6.38,
+      "ceiling_set_by": "number of requests",
+      "factor_25_nodes_vs_1": 1.7,
+      "mode": "refitted to the published share",
+      "parameter": "share of seekers accepting another node",
+      "requests_per_node_year": 127.7,
+      "share_1_node_pct": 1.65,
+      "share_1_node_simulated_pct": 1.62,
+      "share_25_nodes_p05_pct": 2.72,
+      "share_25_nodes_p95_pct": 2.91,
+      "share_25_nodes_pct": 2.82,
+      "share_5_nodes_pct": 2.4,
+      "value": 0.25
+    },
+    {
+      "ceiling_pct": 6.38,
+      "ceiling_set_by": "number of requests",
+      "factor_25_nodes_vs_1": 2.41,
+      "mode": "refitted to the published share",
+      "parameter": "share of seekers accepting another node",
+      "requests_per_node_year": 127.7,
+      "share_1_node_pct": 1.65,
+      "share_1_node_simulated_pct": 1.62,
+      "share_25_nodes_p05_pct": 3.83,
+      "share_25_nodes_p95_pct": 4.11,
+      "share_25_nodes_pct": 3.98,
+      "share_5_nodes_pct": 3.08,
+      "value": 0.5
+    },
+    {
+      "ceiling_pct": 6.38,
+      "ceiling_set_by": "number of requests",
+      "factor_25_nodes_vs_1": 3.79,
+      "mode": "refitted to the published share",
+      "parameter": "share of seekers accepting another node",
+      "requests_per_node_year": 127.7,
+      "share_1_node_pct": 1.65,
+      "share_1_node_simulated_pct": 1.62,
+      "share_25_nodes_p05_pct": 6.11,
+      "share_25_nodes_p95_pct": 6.4,
+      "share_25_nodes_pct": 6.27,
+      "share_5_nodes_pct": 4.35,
+      "value": 1
+    },
+    {
+      "ceiling_pct": 6.38,
+      "ceiling_set_by": "number of requests",
+      "factor_25_nodes_vs_1": 2.41,
+      "mode": "refitted to the published share",
+      "parameter": "days a request stays on file",
+      "requests_per_node_year": 127.7,
+      "share_1_node_pct": 1.65,
+      "share_1_node_simulated_pct": 1.62,
+      "share_25_nodes_p05_pct": 3.83,
+      "share_25_nodes_p95_pct": 4.11,
+      "share_25_nodes_pct": 3.98,
+      "share_5_nodes_pct": 3.08,
+      "value": 0
+    },
+    {
+      "ceiling_pct": 5.36,
+      "ceiling_set_by": "number of requests",
+      "factor_25_nodes_vs_1": 2.12,
+      "mode": "refitted to the published share",
+      "parameter": "days a request stays on file",
+      "requests_per_node_year": 107.1,
+      "share_1_node_pct": 1.65,
+      "share_1_node_simulated_pct": 1.62,
+      "share_25_nodes_p05_pct": 3.41,
+      "share_25_nodes_p95_pct": 3.64,
+      "share_25_nodes_pct": 3.5,
+      "share_5_nodes_pct": 2.95,
+      "value": 14
+    },
+    {
+      "ceiling_pct": 3.68,
+      "ceiling_set_by": "number of requests",
+      "factor_25_nodes_vs_1": 1.62,
+      "mode": "refitted to the published share",
+      "parameter": "days a request stays on file",
+      "requests_per_node_year": 73.6,
+      "share_1_node_pct": 1.65,
+      "share_1_node_simulated_pct": 1.65,
+      "share_25_nodes_p05_pct": 2.58,
+      "share_25_nodes_p95_pct": 2.78,
+      "share_25_nodes_pct": 2.67,
+      "share_5_nodes_pct": 2.48,
+      "value": 60
+    },
+    {
+      "ceiling_pct": 10,
+      "ceiling_set_by": "usable condition",
+      "factor_25_nodes_vs_1": 2.44,
+      "mode": "refitted to that year",
+      "parameter": "published share used as anchor (Germany, year)",
+      "requests_per_node_year": 221,
+      "share_1_node_pct": 2.7,
+      "share_1_node_simulated_pct": 2.63,
+      "share_25_nodes_p05_pct": 6.45,
+      "share_25_nodes_p95_pct": 6.76,
+      "share_25_nodes_pct": 6.58,
+      "share_5_nodes_pct": 4.88,
+      "value": 2019
+    },
+    {
+      "ceiling_pct": 5.15,
+      "ceiling_set_by": "number of requests",
+      "factor_25_nodes_vs_1": 2.39,
+      "mode": "refitted to that year",
+      "parameter": "published share used as anchor (Germany, year)",
+      "requests_per_node_year": 103,
+      "share_1_node_pct": 1.35,
+      "share_1_node_simulated_pct": 1.33,
+      "share_25_nodes_p05_pct": 3.12,
+      "share_25_nodes_p95_pct": 3.38,
+      "share_25_nodes_pct": 3.23,
+      "share_5_nodes_pct": 2.56,
+      "value": 2020
+    },
+    {
+      "ceiling_pct": 7.19,
+      "ceiling_set_by": "number of requests",
+      "factor_25_nodes_vs_1": 2.42,
+      "mode": "refitted to that year",
+      "parameter": "published share used as anchor (Germany, year)",
+      "requests_per_node_year": 143.9,
+      "share_1_node_pct": 1.84,
+      "share_1_node_simulated_pct": 1.8,
+      "share_25_nodes_p05_pct": 4.29,
+      "share_25_nodes_p95_pct": 4.61,
+      "share_25_nodes_pct": 4.46,
+      "share_5_nodes_pct": 3.43,
+      "value": 2021
+    },
+    {
+      "ceiling_pct": 6.96,
+      "ceiling_set_by": "number of requests",
+      "factor_25_nodes_vs_1": 2.42,
+      "mode": "refitted to that year",
+      "parameter": "published share used as anchor (Germany, year)",
+      "requests_per_node_year": 139.3,
+      "share_1_node_pct": 1.79,
+      "share_1_node_simulated_pct": 1.76,
+      "share_25_nodes_p05_pct": 4.17,
+      "share_25_nodes_p95_pct": 4.49,
+      "share_25_nodes_pct": 4.33,
+      "share_5_nodes_pct": 3.34,
+      "value": 2022
+    },
+    {
+      "ceiling_pct": 8.58,
+      "ceiling_set_by": "number of requests",
+      "factor_25_nodes_vs_1": 2.43,
+      "mode": "refitted to that year",
+      "parameter": "published share used as anchor (Germany, year)",
+      "requests_per_node_year": 171.6,
+      "share_1_node_pct": 2.16,
+      "share_1_node_simulated_pct": 2.11,
+      "share_25_nodes_p05_pct": 5.12,
+      "share_25_nodes_p95_pct": 5.39,
+      "share_25_nodes_pct": 5.26,
+      "share_5_nodes_pct": 4.02,
+      "value": 2023
+    },
+    {
+      "ceiling_pct": 6.38,
+      "ceiling_set_by": "number of requests",
+      "factor_25_nodes_vs_1": 2.41,
+      "mode": "refitted to that year",
+      "parameter": "published share used as anchor (Germany, year)",
+      "requests_per_node_year": 127.7,
+      "share_1_node_pct": 1.65,
+      "share_1_node_simulated_pct": 1.62,
+      "share_25_nodes_p05_pct": 3.83,
+      "share_25_nodes_p95_pct": 4.11,
+      "share_25_nodes_pct": 3.98,
+      "share_5_nodes_pct": 3.08,
+      "value": 2024
+    },
+    {
+      "ceiling_pct": 2,
+      "ceiling_set_by": "usable condition",
+      "factor_25_nodes_vs_1": 4.59,
+      "mode": "requests held at the central level",
+      "parameter": "usable share",
+      "requests_per_node_year": 127.7,
+      "share_1_node_pct": 0.37,
+      "share_1_node_simulated_pct": 0.38,
+      "share_25_nodes_p05_pct": 1.59,
+      "share_25_nodes_p95_pct": 1.8,
+      "share_25_nodes_pct": 1.69,
+      "share_5_nodes_pct": 0.87,
+      "value": 0.02
+    },
+    {
+      "ceiling_pct": 5,
+      "ceiling_set_by": "usable condition",
+      "factor_25_nodes_vs_1": 3.61,
+      "mode": "requests held at the central level",
+      "parameter": "usable share",
+      "requests_per_node_year": 127.7,
+      "share_1_node_pct": 0.88,
+      "share_1_node_simulated_pct": 0.89,
+      "share_25_nodes_p05_pct": 3.08,
+      "share_25_nodes_p95_pct": 3.29,
+      "share_25_nodes_pct": 3.19,
+      "share_5_nodes_pct": 1.91,
+      "value": 0.05
+    },
+    {
+      "ceiling_pct": 6.38,
+      "ceiling_set_by": "number of requests",
+      "factor_25_nodes_vs_1": 2.41,
+      "mode": "requests held at the central level",
+      "parameter": "usable share",
+      "requests_per_node_year": 127.7,
+      "share_1_node_pct": 1.65,
+      "share_1_node_simulated_pct": 1.62,
+      "share_25_nodes_p05_pct": 3.83,
+      "share_25_nodes_p95_pct": 4.11,
+      "share_25_nodes_pct": 3.98,
+      "share_5_nodes_pct": 3.08,
+      "value": 0.1
+    },
+    {
+      "ceiling_pct": 6.38,
+      "ceiling_set_by": "number of requests",
+      "factor_25_nodes_vs_1": 1.6,
+      "mode": "requests held at the central level",
+      "parameter": "usable share",
+      "requests_per_node_year": 127.7,
+      "share_1_node_pct": 2.89,
+      "share_1_node_simulated_pct": 2.89,
+      "share_25_nodes_p05_pct": 4.47,
+      "share_25_nodes_p95_pct": 4.77,
+      "share_25_nodes_pct": 4.63,
+      "share_5_nodes_pct": 4.38,
+      "value": 0.2
+    },
+    {
+      "ceiling_pct": 6.38,
+      "ceiling_set_by": "number of requests",
+      "factor_25_nodes_vs_1": 1.34,
+      "mode": "requests held at the central level",
+      "parameter": "usable share",
+      "requests_per_node_year": 127.7,
+      "share_1_node_pct": 3.82,
+      "share_1_node_simulated_pct": 3.77,
+      "share_25_nodes_p05_pct": 4.95,
+      "share_25_nodes_p95_pct": 5.27,
+      "share_25_nodes_pct": 5.11,
+      "share_5_nodes_pct": 5.02,
+      "value": 0.3
+    },
+    {
+      "ceiling_pct": 6.38,
+      "ceiling_set_by": "number of requests",
+      "factor_25_nodes_vs_1": 5.95,
+      "mode": "requests held at the central level",
+      "parameter": "offer lifetime (days)",
+      "requests_per_node_year": 127.7,
+      "share_1_node_pct": 0.46,
+      "share_1_node_simulated_pct": 0.44,
+      "share_25_nodes_p05_pct": 2.62,
+      "share_25_nodes_p95_pct": 2.88,
+      "share_25_nodes_pct": 2.74,
+      "share_5_nodes_pct": 1.17,
+      "value": 14
+    },
+    {
+      "ceiling_pct": 6.38,
+      "ceiling_set_by": "number of requests",
+      "factor_25_nodes_vs_1": 3.75,
+      "mode": "requests held at the central level",
+      "parameter": "offer lifetime (days)",
+      "requests_per_node_year": 127.7,
+      "share_1_node_pct": 0.92,
+      "share_1_node_simulated_pct": 0.92,
+      "share_25_nodes_p05_pct": 3.34,
+      "share_25_nodes_p95_pct": 3.62,
+      "share_25_nodes_pct": 3.46,
+      "share_5_nodes_pct": 2.05,
+      "value": 30
+    },
+    {
+      "ceiling_pct": 6.38,
+      "ceiling_set_by": "number of requests",
+      "factor_25_nodes_vs_1": 2.41,
+      "mode": "requests held at the central level",
+      "parameter": "offer lifetime (days)",
+      "requests_per_node_year": 127.7,
+      "share_1_node_pct": 1.65,
+      "share_1_node_simulated_pct": 1.62,
+      "share_25_nodes_p05_pct": 3.83,
+      "share_25_nodes_p95_pct": 4.11,
+      "share_25_nodes_pct": 3.98,
+      "share_5_nodes_pct": 3.08,
+      "value": 60
+    },
+    {
+      "ceiling_pct": 6.38,
+      "ceiling_set_by": "number of requests",
+      "factor_25_nodes_vs_1": 1.66,
+      "mode": "requests held at the central level",
+      "parameter": "offer lifetime (days)",
+      "requests_per_node_year": 127.7,
+      "share_1_node_pct": 2.72,
+      "share_1_node_simulated_pct": 2.68,
+      "share_25_nodes_p05_pct": 4.4,
+      "share_25_nodes_p95_pct": 4.65,
+      "share_25_nodes_pct": 4.52,
+      "share_5_nodes_pct": 4.17,
+      "value": 120
+    },
+    {
+      "ceiling_pct": 6.38,
+      "ceiling_set_by": "number of requests",
+      "factor_25_nodes_vs_1": 1.41,
+      "mode": "requests held at the central level",
+      "parameter": "offer lifetime (days)",
+      "requests_per_node_year": 127.7,
+      "share_1_node_pct": 3.46,
+      "share_1_node_simulated_pct": 3.38,
+      "share_25_nodes_p05_pct": 4.77,
+      "share_25_nodes_p95_pct": 5,
+      "share_25_nodes_pct": 4.89,
+      "share_5_nodes_pct": 4.68,
+      "value": 180
+    },
+    {
+      "ceiling_pct": 1.6,
+      "ceiling_set_by": "number of requests",
+      "factor_25_nodes_vs_1": 2.33,
+      "mode": "requests changed",
+      "parameter": "demand density (multiple of central requests)",
+      "requests_per_node_year": 31.9,
+      "share_1_node_pct": 0.44,
+      "share_1_node_simulated_pct": 0.45,
+      "share_25_nodes_p05_pct": 0.94,
+      "share_25_nodes_p95_pct": 1.08,
+      "share_25_nodes_pct": 1.02,
+      "share_5_nodes_pct": 0.85,
+      "value": 0.25
+    },
+    {
+      "ceiling_pct": 3.19,
+      "ceiling_set_by": "number of requests",
+      "factor_25_nodes_vs_1": 2.34,
+      "mode": "requests changed",
+      "parameter": "demand density (multiple of central requests)",
+      "requests_per_node_year": 63.8,
+      "share_1_node_pct": 0.86,
+      "share_1_node_simulated_pct": 0.86,
+      "share_25_nodes_p05_pct": 1.93,
+      "share_25_nodes_p95_pct": 2.13,
+      "share_25_nodes_pct": 2.01,
+      "share_5_nodes_pct": 1.61,
+      "value": 0.5
+    },
+    {
+      "ceiling_pct": 6.38,
+      "ceiling_set_by": "number of requests",
+      "factor_25_nodes_vs_1": 2.41,
+      "mode": "requests changed",
+      "parameter": "demand density (multiple of central requests)",
+      "requests_per_node_year": 127.7,
+      "share_1_node_pct": 1.65,
+      "share_1_node_simulated_pct": 1.62,
+      "share_25_nodes_p05_pct": 3.83,
+      "share_25_nodes_p95_pct": 4.11,
+      "share_25_nodes_pct": 3.98,
+      "share_5_nodes_pct": 3.08,
+      "value": 1
+    },
+    {
+      "ceiling_pct": 10,
+      "ceiling_set_by": "usable condition",
+      "factor_25_nodes_vs_1": 2.43,
+      "mode": "requests changed",
+      "parameter": "demand density (multiple of central requests)",
+      "requests_per_node_year": 255.4,
+      "share_1_node_pct": 3.05,
+      "share_1_node_simulated_pct": 3.02,
+      "share_25_nodes_p05_pct": 7.26,
+      "share_25_nodes_p95_pct": 7.55,
+      "share_25_nodes_pct": 7.41,
+      "share_5_nodes_pct": 5.46,
+      "value": 2
+    },
+    {
+      "ceiling_pct": 10,
+      "ceiling_set_by": "usable condition",
+      "factor_25_nodes_vs_1": 1.9,
+      "mode": "requests changed",
+      "parameter": "demand density (multiple of central requests)",
+      "requests_per_node_year": 510.8,
+      "share_1_node_pct": 5.23,
+      "share_1_node_simulated_pct": 5.2,
+      "share_25_nodes_p05_pct": 9.7,
+      "share_25_nodes_p95_pct": 10.14,
+      "share_25_nodes_pct": 9.93,
+      "share_5_nodes_pct": 8.21,
+      "value": 4
+    }
+  ],
+  "status": "modelled scenario, lab demo only",
+  "title": "Used IT devices: does it help if other cities can see the offer?"
+}

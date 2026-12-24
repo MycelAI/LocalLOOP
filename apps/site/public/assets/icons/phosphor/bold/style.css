@@ -81,6 +81,9 @@
 .ph-bold.ph-calendar-check:before {
   content: "\e712";
 }
+.ph-bold.ph-chart-bar:before {
+  content: "\e150";
+}
 .ph-bold.ph-check:before {
   content: "\e182";
 }

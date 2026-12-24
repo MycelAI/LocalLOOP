@@ -1,0 +1,3119 @@
+{
+  "assumptions": [
+    {
+      "name": "tradeableShare",
+      "range": [
+        0.05,
+        0.25
+      ],
+      "value": 0.1,
+      "why": "Collected tonnage is not tradeable surplus: most of it is under contract. No source gives the free share, so 10 % is a placeholder; totals scale with it, km per tonne hardly does."
+    },
+    {
+      "name": "priceSpread",
+      "range": [
+        0,
+        0.3
+      ],
+      "value": 0.1,
+      "why": "Offers for the same material differ in price and quality fit. Each buyer sees each seller's price at the EU unit value plus or minus up to 10 % (uniform, seeded). No source gives the spread between local sellers, so this is a placeholder, and the result depends on it: with equal prices every rule with a distance term gives short hauls. For scale only: 2025 EU unit values of one material differ by 4 to 53 % between trade directions."
+    },
+    {
+      "name": "ratePerTkm",
+      "range": [
+        0.0008,
+        0.5
+      ],
+      "value": 0.1,
+      "why": "LC per tonne-km in the variant rule. Not in the spec and not taken from a dataset (no open source for freight prices was found): a declared policy value. For a full lot it equals 2.50 LC per km, 125 times the spec charge."
+    },
+    {
+      "name": "flatPerKm",
+      "range": [
+        0.02,
+        2.5
+      ],
+      "value": 2.5,
+      "why": "LC per km and lot in the comparison rule \"flat_higher\": the flat form of the spec at the level the variant reaches for a full lot. It separates the effect of a higher charge from the effect of counting tonnes."
+    },
+    {
+      "name": "lotTonnes",
+      "range": [
+        0.5,
+        25
+      ],
+      "value": 25,
+      "why": "Largest lot, about one articulated truck. The spec charge is per lot, so lot size decides how much it weighs. The worked example in §12 of the spec has a 0.5-tonne lot, for which the charge matters much more."
+    },
+    {
+      "name": "signal",
+      "range": [
+        0,
+        0.3
+      ],
+      "value": 0.05,
+      "why": "LoopSignal used only in the rule \"spec_signals\": 0.05 for all nodes, the \"default\" value in the §6.1 example. The other rules use 0 to isolate the distance term, so \"spec\" is the spec formula without community signals."
+    },
+    {
+      "name": "matching",
+      "range": [
+        "sequential",
+        "exact minimum-cost flow"
+      ],
+      "value": "sequential: buyers act one lot at a time in seeded random order, each takes the cheapest open offer",
+      "why": "The spec has no central optimiser; §3.3 lets each node calculate its own LoopCost. The lower bound and a cross-check use an exact minimum-cost flow."
+    },
+    {
+      "name": "coverage",
+      "range": [
+        0.8,
+        1.25
+      ],
+      "value": 1,
+      "why": "Total absorption equals total offers, so everything finds a taker."
+    },
+    {
+      "name": "weights",
+      "range": [
+        "equal weights",
+        "population"
+      ],
+      "value": "tonnes of GT14 goods unloaded in 2025",
+      "why": "Proxy for where material can be absorbed. GT14 mixes municipal waste, other waste and secondary raw materials, covers national transport by German trucks only and is the same for every material here. It shows arrivals, not purchase demand, and is noisy from year to year."
+    },
+    {
+      "name": "detour",
+      "range": [
+        1.2,
+        1.4
+      ],
+      "value": 1.3,
+      "why": "Road km = straight line between population centres x 1.3."
+    },
+    {
+      "name": "localKm",
+      "range": [
+        0,
+        19
+      ],
+      "value": 0,
+      "why": "Road km for a lot that stays in its own node. 0 follows the spec, which charges no distance there, but it flatters rules that keep more material local. 19 km is the real average in the \"under 50 km\" class."
+    },
+    {
+      "name": "lvpFactor",
+      "range": [
+        0.05,
+        1
+      ],
+      "value": 0.25,
+      "why": "Lightweight packaging is an unsorted mix, not plastic. No price source: set to 25 % of the plastics unit value. A low value gives distance more weight under every rule."
+    },
+    {
+      "name": "priceLevel",
+      "range": [
+        0.5,
+        2
+      ],
+      "value": 1,
+      "why": "Unit values come from two Eurostat tables (cei_srm040 for paper, glass, plastics; env_wastrdmp intra-EU exports for ferrous metal, wood, textiles). Municipal metal is priced as ferrous scrap. 1 LC = 1 EUR as in the §5.1 example."
+    },
+    {
+      "name": "truck",
+      "range": [
+        101,
+        250
+      ],
+      "value": "articulated truck, 101 g CO2e per tonne-km",
+      "why": "UBA fleet average 2024 at average load. Trucks over 12 t without trailer: 250 g."
+    }
+  ],
+  "finding": "In this model, the distance charge in today's LoopCost rule (0.02 LC per km for a whole lot, with 1 LC assumed to equal 1 EUR) has little effect on truckload-sized lots: 100 km adds 2 LC to a 25-tonne lot of waste paper worth about 3,855 LC. Material travels 104.5 km on average, against 106.4 km if buyers look only at price. This holds if offers for the same material differ in price by a few percent or more, which we assume; with equal prices, even today's charge would lead buyers to nearby offers. An assumed charge of 0.10 LC per tonne and kilometre gives 45.7 km, mainly because it is 125 times higher for a full truck: a flat charge of that size gives almost the same result (45.4 km). Counting tonnes matters when lots differ in size. Community preference signals (LoopSignal), left out above, also shorten the trips, to 77.3 km at a signal of 5 %. None of this is a saving against today's practice: real transports of waste and secondary raw materials by German trucks average 71 km. Between the price-only case and the higher charge lie about 6 kg CO2e of transport per tonne moved.",
+  "id": "recyclables-exchange-nrw",
+  "inputs": [
+    {
+      "attribution": "© IT.NRW, Düsseldorf, 2026; dl-de/by-2-0 (www.govdata.de/dl-de/by-2-0); table 32121-02i, https://www.landesdatenbank.nrw.de/ldbnrwws/downloader/00/tables/32121-02i_00.csv; data changed (filtered)",
+      "changes": "Year 2025 only; seven separately collected streams, 'Insgesamt' column of each (no child columns); 53 districts, the two old Aachen keys 05313 and 05354 dropped because 05334 contains them. '-' kept as null.",
+      "fixture": "fixtures/recyclables-exchange-nrw/supply-2025.json",
+      "licence": "dl-de/by-2-0",
+      "name": "Separately collected recyclables by district",
+      "publisher": "IT.NRW (Landesdatenbank NRW)",
+      "retrieved": "2026-12-23",
+      "source_sha256": "586d27ac5939470b8154e48d1d209966a223e3dc8334e4ac1bd128a5046b8678",
+      "table": "32121-02i",
+      "url": "https://www.landesdatenbank.nrw.de/ldbnrwws/downloader/00/tables/32121-02i_00.csv",
+      "year": "2025"
+    },
+    {
+      "attribution": "© Statistisches Bundesamt (Destatis), 2026; Gemeindeverzeichnis, Gebietsstand 30.09.2026 (3. Quartal); Vervielfältigung und Verbreitung, auch auszugsweise, mit Quellenangabe gestattet; https://www.destatis.de/DE/Themen/Laender-Regionen/Regionales/Gemeindeverzeichnis/Administrativ/Archiv/GVAuszugQ/AuszugGV3QAktuell.html",
+      "changes": "Extract: Satzart 60, Land 05 (396 municipalities), five columns, values unaltered. District centroids are computed in scenario.mjs, not stored here.",
+      "fixture": "fixtures/recyclables-exchange-nrw/municipalities.json",
+      "licence": "Reproduction and distribution allowed with source (notice in the file)",
+      "name": "Municipalities: population and coordinates",
+      "publisher": "Statistisches Bundesamt (Destatis)",
+      "retrieved": "2026-12-23",
+      "source_sha256": "45e979afe2e4354758e52f7b5b0c2a8167dd9db4a13585cec6acf17211f3b5f3",
+      "table": "Gemeindeverzeichnis, 3. Quartal 2026 (AuszugGV3QAktuell.xlsx)",
+      "url": "https://www.destatis.de/DE/Themen/Laender-Regionen/Regionales/Gemeindeverzeichnis/Administrativ/Archiv/GVAuszugQ/AuszugGV3QAktuell.html",
+      "year": "boundaries 2026-09-30, population 2025-12-31, coordinates 2024-12-31"
+    },
+    {
+      "attribution": "Source: Eurostat, https://doi.org/10.2908/ROAD_GO_NA_RU3G, accessed 2026-12-23. Data filtered and modified; Eurostat is not responsible for the modifications.",
+      "changes": "GT14 only (secondary raw materials; municipal and other wastes), 5-character NRW codes, thousand tonnes unloaded; NUTS codes joined to AGS.",
+      "fixture": "fixtures/recyclables-exchange-nrw/gt14-unloaded.json",
+      "licence": "Eurostat free re-use, source must be acknowledged",
+      "name": "Road freight unloaded per district, waste and secondary raw materials (proxy for absorption)",
+      "publisher": "Eurostat",
+      "retrieved": "2026-12-23",
+      "source_sha256": "e107d80f71ca7270a4c0f0cecd249f2548b68fe7a54cd6d2530ba49d9209d2d6",
+      "table": "ROAD_GO_NA_RU3G",
+      "url": "https://doi.org/10.2908/ROAD_GO_NA_RU3G",
+      "year": "2024 and 2025"
+    },
+    {
+      "attribution": "Source: Eurostat, https://doi.org/10.2908/CEI_SRM040, accessed 2026-12-23. Data filtered and modified; Eurostat is not responsible for the modifications.",
+      "changes": "Annual 2025, EUR per tonne, EU27; all four trade directions kept.",
+      "fixture": "fixtures/recyclables-exchange-nrw/prices-cei-srm040.json",
+      "licence": "Eurostat free re-use, source must be acknowledged",
+      "name": "Unit values: paper, glass, plastics",
+      "publisher": "Eurostat",
+      "retrieved": "2026-12-23",
+      "source_sha256": "47482ae40ccf1378e30ccbcca45dbbb56d40ff7f0e2fc5c37d84265bbdfc6aa3",
+      "table": "CEI_SRM040",
+      "url": "https://doi.org/10.2908/CEI_SRM040",
+      "year": "2025"
+    },
+    {
+      "attribution": "Source: Eurostat, https://doi.org/10.2908/ENV_WASTRDMP, accessed 2026-12-23. Data filtered and modified; Eurostat is not responsible for the modifications.",
+      "changes": "EU27 reporting, intra-EU partner, ferrous metal, textile and wood waste, export and import side. EUR/t is derived in scenario.mjs.",
+      "fixture": "fixtures/recyclables-exchange-nrw/prices-env-wastrdmp.json",
+      "licence": "Eurostat free re-use, source must be acknowledged",
+      "name": "Unit values: ferrous metal, wood, textiles",
+      "publisher": "Eurostat",
+      "retrieved": "2026-12-23",
+      "source_sha256": "a4a64f27771ad6cb5db3bd7c57c42f2719a132c2277529c2844e655a91517c77",
+      "table": "ENV_WASTRDMP",
+      "url": "https://doi.org/10.2908/ENV_WASTRDMP",
+      "year": "2025"
+    },
+    {
+      "attribution": "Source: Eurostat, https://doi.org/10.2908/ROAD_GO_TA_DCTG, accessed 2026-12-23. Data filtered and modified; Eurostat is not responsible for the modifications.",
+      "changes": "GT14, Germany, 2025, thousand tonnes and million tonne-km per distance class.",
+      "fixture": "fixtures/recyclables-exchange-nrw/gt14-distance-de.json",
+      "licence": "Eurostat free re-use, source must be acknowledged",
+      "name": "Real haul distances of waste and secondary raw materials in Germany (plausibility check)",
+      "publisher": "Eurostat",
+      "retrieved": "2026-12-23",
+      "source_sha256": "2a54e8fd9a995d86e97eeda2ac790fcd47484acb4fe0d9fc4329eb648f21d519",
+      "table": "ROAD_GO_TA_DCTG",
+      "url": "https://doi.org/10.2908/ROAD_GO_TA_DCTG",
+      "year": "2025"
+    },
+    {
+      "attribution": "Quelle: Umweltbundesamt, TREMOD 6.71B (10/2025), Bezugsjahr 2024; https://www.umweltbundesamt.de/themen/verkehr/emissionsdaten; Werte übernommen/umgerechnet",
+      "changes": "Three truck classes and rail transcribed by hand from the PDF table; the PDF itself is not redistributed.",
+      "fixture": "fixtures/recyclables-exchange-nrw/uba-freight-2024.json",
+      "licence": "UBA terms for data under § 12a EGovG: re-use and modification allowed with attribution (numeric values only)",
+      "name": "Truck emission factors",
+      "publisher": "Umweltbundesamt (UBA)",
+      "retrieved": "2026-12-23",
+      "source_sha256": "a9e2276734489923092a7b0cabcecf0707c72846a0a428d68bc49e0b46b7b53f",
+      "table": "Vergleich der durchschnittlichen Emissionen einzelner Verkehrsmittel im Güterverkehr in Deutschland (TREMOD 6.71B)",
+      "url": "https://www.umweltbundesamt.de/themen/verkehr/emissionsdaten",
+      "year": "2024"
+    }
+  ],
+  "limits": [
+    "No district, city or company takes part. DEMO nodes only borrow published statistics.",
+    "Collected tonnage is not tradeable surplus. The scenario does not show how much material is free to trade, who owns it or whether a trade would be allowed.",
+    "The price-only case is a comparison case, not a description of today: it assumes buyers ignore distance. Real hauls of this kind of goods average about 71 km in Germany. The difference to the variant rule must not be quoted as a saving through LOOP.",
+    "The variant rule shortens hauls because it is told to. The model shows how strong the rule must be, not that buyers would accept it.",
+    "For full truckloads the model cannot tell a charge per tonne-km from a higher flat charge. The lot-size sweep shows the difference: the effect of a flat charge changes with lot size, the effect of a charge per tonne-km does not.",
+    "The size of every effect depends on the assumed price differences between sellers, for which no data were found.",
+    "Buyers in the model see no freight bill. In practice transport has to be paid for, so the price-only and spec cases probably overstate distances.",
+    "Lots that stay in their node count as 0 km. This lowers the averages, most of all for the shortest possible plan, where about three quarters of the tonnes stay in place. The localKm sweep shows the effect.",
+    "Absorption is a freight proxy, equal for all materials. Real paper mills, glassworks or sorting plants are not modelled, and most of their inputs cross district and state borders.",
+    "Unit values are EU trade averages (value divided by weight), not quotes. Streams with a negative price, where the taker is paid, are not modelled.",
+    "Straight lines times a factor replace routing. Collection rounds, empty return trips beyond the fleet average, storage and sorting are left out.",
+    "No processing emissions, no avoided primary production and no effect on recycling rates are modelled.",
+    "A dash in the source table is treated as no offer. It means nothing reported, not a measured zero.",
+    "Some districts report little or no lightweight packaging but much plastic (for example Mettmann and Mönchengladbach), so the two streams are probably not separated in the same way everywhere. The data also contain some commercial waste collected together with household waste."
+  ],
+  "payloads": [
+    {
+      "@context": "https://loop.urbnia.com/projects/loop-protocol/contexts/loop-v0.2.0.jsonld",
+      "@type": "MaterialDNA",
+      "available_from": "2026-01-12T08:00:00Z",
+      "category": "paper-mixed",
+      "current_city": "DEMO Herne",
+      "id": "MAT-DE-HER-2026-PAPER-DAE14644",
+      "location": {
+        "lat": 51.54037,
+        "lon": 7.22279
+      },
+      "metadata": {
+        "choice_rule": "spec",
+        "label": "modelled scenario, lab demo only",
+        "notes": "Assumed tradeable share of a published annual total; no real stock.",
+        "scenario": "recyclables-exchange-nrw",
+        "source": "municipal-collection"
+      },
+      "origin_city": "DEMO Herne",
+      "quantity": {
+        "unit": "kg",
+        "value": 642798
+      },
+      "schema_version": "0.2.0"
+    },
+    {
+      "@context": "https://loop.urbnia.com/projects/loop-protocol/contexts/loop-v0.2.0.jsonld",
+      "@type": "Offer",
+      "available_until": "2026-01-30T18:00:00Z",
+      "from_city": "DEMO Herne",
+      "id": "OFR-1B3A416C",
+      "material_id": "MAT-DE-HER-2026-PAPER-DAE14644",
+      "metadata": {
+        "base_price_lc": 3437.76,
+        "choice_rule": "spec",
+        "label": "modelled scenario, lab demo only",
+        "scenario": "recyclables-exchange-nrw"
+      },
+      "quantity": {
+        "unit": "kg",
+        "value": 24723
+      },
+      "schema_version": "0.2.0",
+      "status": "reserved",
+      "to_city": "any"
+    },
+    {
+      "@context": "https://loop.urbnia.com/projects/loop-protocol/contexts/loop-v0.2.0.jsonld",
+      "@type": "Match",
+      "from_city": "DEMO Herne",
+      "id": "MCH-F8C40FAC",
+      "matched_at": "2026-01-14T10:00:00Z",
+      "material_id": "MAT-DE-HER-2026-PAPER-DAE14644",
+      "metadata": {
+        "choice_rule": "spec",
+        "distance_km": 90.3,
+        "label": "modelled scenario, lab demo only",
+        "loop_cost_lc": {
+          "base": 3437.76,
+          "distance": 1.81,
+          "export_penalty": 0,
+          "import_penalty": 0,
+          "total": 3439.57
+        },
+        "scenario": "recyclables-exchange-nrw"
+      },
+      "offer_id": "OFR-1B3A416C",
+      "schema_version": "0.2.0",
+      "status": "accepted",
+      "to_city": "DEMO Köln"
+    },
+    {
+      "@context": "https://loop.urbnia.com/projects/loop-protocol/contexts/loop-v0.2.0.jsonld",
+      "@type": "Transfer",
+      "handoff_at": "2026-01-19T07:00:00Z",
+      "id": "TRF-4F74DB10",
+      "match_id": "MCH-F8C40FAC",
+      "material_id": "MAT-DE-HER-2026-PAPER-DAE14644",
+      "metadata": {
+        "choice_rule": "spec",
+        "distance_km": 90.3,
+        "label": "modelled scenario, lab demo only",
+        "modelled_transport_kg_co2e": 225.5,
+        "scenario": "recyclables-exchange-nrw"
+      },
+      "route": {
+        "from_city": "DEMO Herne",
+        "mode": "road",
+        "to_city": "DEMO Köln"
+      },
+      "schema_version": "0.2.0",
+      "status": "scheduled"
+    },
+    {
+      "@context": "https://loop.urbnia.com/projects/loop-protocol/contexts/loop-v0.2.0.jsonld",
+      "@type": "MaterialDNA",
+      "available_from": "2026-01-12T08:00:00Z",
+      "category": "paper-mixed",
+      "current_city": "DEMO Bonn",
+      "id": "MAT-DE-BON-2026-PAPER-0D119230",
+      "location": {
+        "lat": 50.73425,
+        "lon": 7.09919
+      },
+      "metadata": {
+        "choice_rule": "tonne_km",
+        "label": "modelled scenario, lab demo only",
+        "notes": "Assumed tradeable share of a published annual total; no real stock.",
+        "scenario": "recyclables-exchange-nrw",
+        "source": "municipal-collection"
+      },
+      "origin_city": "DEMO Bonn",
+      "quantity": {
+        "unit": "kg",
+        "value": 1657848
+      },
+      "schema_version": "0.2.0"
+    },
+    {
+      "@context": "https://loop.urbnia.com/projects/loop-protocol/contexts/loop-v0.2.0.jsonld",
+      "@type": "Offer",
+      "available_until": "2026-01-30T18:00:00Z",
+      "from_city": "DEMO Bonn",
+      "id": "OFR-8EEE248F",
+      "material_id": "MAT-DE-BON-2026-PAPER-0D119230",
+      "metadata": {
+        "base_price_lc": 3527.69,
+        "choice_rule": "tonne_km",
+        "label": "modelled scenario, lab demo only",
+        "scenario": "recyclables-exchange-nrw"
+      },
+      "quantity": {
+        "unit": "kg",
+        "value": 24744
+      },
+      "schema_version": "0.2.0",
+      "status": "reserved",
+      "to_city": "any"
+    },
+    {
+      "@context": "https://loop.urbnia.com/projects/loop-protocol/contexts/loop-v0.2.0.jsonld",
+      "@type": "Match",
+      "from_city": "DEMO Bonn",
+      "id": "MCH-AB112E7E",
+      "matched_at": "2026-01-14T10:00:00Z",
+      "material_id": "MAT-DE-BON-2026-PAPER-0D119230",
+      "metadata": {
+        "choice_rule": "tonne_km",
+        "distance_km": 32.2,
+        "label": "modelled scenario, lab demo only",
+        "loop_cost_lc": {
+          "base": 3527.69,
+          "distance": 79.68,
+          "export_penalty": 0,
+          "import_penalty": 0,
+          "total": 3607.37
+        },
+        "scenario": "recyclables-exchange-nrw"
+      },
+      "offer_id": "OFR-8EEE248F",
+      "schema_version": "0.2.0",
+      "status": "accepted",
+      "to_city": "DEMO Köln"
+    },
+    {
+      "@context": "https://loop.urbnia.com/projects/loop-protocol/contexts/loop-v0.2.0.jsonld",
+      "@type": "Transfer",
+      "handoff_at": "2026-01-19T07:00:00Z",
+      "id": "TRF-C6968774",
+      "match_id": "MCH-AB112E7E",
+      "material_id": "MAT-DE-BON-2026-PAPER-0D119230",
+      "metadata": {
+        "choice_rule": "tonne_km",
+        "distance_km": 32.2,
+        "label": "modelled scenario, lab demo only",
+        "modelled_transport_kg_co2e": 80.5,
+        "scenario": "recyclables-exchange-nrw"
+      },
+      "route": {
+        "from_city": "DEMO Bonn",
+        "mode": "road",
+        "to_city": "DEMO Köln"
+      },
+      "schema_version": "0.2.0",
+      "status": "scheduled"
+    }
+  ],
+  "question": "When nodes can see each other's offers, how does the choice of LoopCost rule change where material goes, how far it travels and how much transport CO2e that causes?",
+  "regulation": [
+    {
+      "instrument": "Kreislaufwirtschaftsgesetz (KrWG)",
+      "relevance": "Offered recyclables are normally still waste, so an exchange does not replace registers or the end-of-waste test.",
+      "source_url": "https://www.gesetze-im-internet.de/krwg/BJNR021210012.html",
+      "status_today": "In force, last amended by the Act of 13 October 2026 (BGBl. 2026 I Nr. 304). Public waste authorities draw up waste concepts and balances (§ 21); waste disposal operators keep registers (§ 49); § 5 sets the criteria for the end of waste status."
+    },
+    {
+      "instrument": "Implementing Regulation (EU) 2026/2737 (when plastic waste ceases to be waste)",
+      "relevance": "The plastics in this scenario are collected, not recycled, so they stay waste. Recyclate made from them could stop being waste under these rules.",
+      "source_url": "https://eur-lex.europa.eu/eli/reg_impl/2026/2737/oj/eng",
+      "status_today": "Published on 16 December 2026, applies from 1 July 2027. It covers plastic waste used for mechanical or solvent-based recycling (Art. 1). For each consignment of recyclate the producer or importer issues an electronic statement of conformity, passes it to the next operator and keeps it for at least five years (Art. 4)."
+    },
+    {
+      "instrument": "Verpackungsrecht-Durchführungsgesetz (VerpackDG)",
+      "relevance": "Glass, lightweight packaging and part of the paper stream are packaging. The model does not check who may sell them.",
+      "source_url": "https://www.gesetze-im-internet.de/verpackdg/BJNR0CF0B0026.html",
+      "status_today": "In force since 12 August 2026; it replaced the VerpackG. Producers must register before first making packaging available (§ 6) and submit data reports (§ 9)."
+    },
+    {
+      "instrument": "Gewerbeabfallverordnung (GewAbfV)",
+      "relevance": "If separately collected commercial waste were offered, the records would also have to name the taker, the recovery type and the intended destination.",
+      "source_url": "https://www.gesetze-im-internet.de/gewabfv_2017/BJNR089600017.html",
+      "status_today": "In force, last changed by the Act of 13 July 2026 (BGBl. 2026 I Nr. 207). Commercial waste producers must collect fractions separately and document this, including a statement by the taker with name, address, mass, recovery type and intended destination (§ 3(3))."
+    },
+    {
+      "instrument": "Directive (EU) 2025/1892 (textiles, food waste)",
+      "relevance": "The textile lots in this scenario are waste, not second-hand goods.",
+      "source_url": "https://eur-lex.europa.eu/eli/dir/2025/1892/oj/eng",
+      "status_today": "In force, to be transposed by 17 June 2027. Separately collected used textiles are waste on collection unless handed over directly by the end user and professionally assessed as fit for re-use at the collection point. Producer responsibility schemes for textiles must exist by 17 April 2028."
+    },
+    {
+      "instrument": "Waste Shipment Regulation (EU) 2024/1157",
+      "relevance": "Not triggered here because all routes stay inside Germany. It would be as soon as a buyer in the Netherlands or Belgium joined.",
+      "source_url": "https://environment.ec.europa.eu/news/eu-extends-digital-transition-waste-shipment-documents-2026-11-25_en",
+      "status_today": "Applies since 21 May 2026. The digital system DIWASS is mandatory for notified shipments. For green-listed waste the Commission announced on 25 November 2026 that its use stays voluntary until 1 September 2027. This is a transition agreed with the Member States, not an amendment; older German guidance still names 1 January 2027."
+    },
+    {
+      "instrument": "Zahlungsdiensteaufsichtsgesetz (ZAG)",
+      "relevance": "LC is used here only as a unit of account to compare offers. No payment is modelled.",
+      "source_url": "https://www.gesetze-im-internet.de/zag_2018/BJNR244610017.html",
+      "status_today": "In force. As drafted, LoopCoin could count as e-money under § 1(2) if units are issued against payment, are a claim on the issuer and are accepted by third parties. Issuing e-money without a licence is a criminal offence; municipalities are exempt from the licence requirement, so the licence risk concerns other node operators. LOOP currently issues nothing. This is an assessment, not legal advice."
+    }
+  ],
+  "results": {
+    "derived": {
+      "average_real_haul_gt14_germany_2025_km": 71.2,
+      "average_real_haul_gt14_in_the_class_under_50_km": 19.1,
+      "flat_charge_per_km_and_lot_equal_to_variant_lc": 2.5,
+      "import_export_unit_value_gap_pct": {
+        "metals": 8.8,
+        "textiles": 3.5,
+        "wood": 18.7
+      },
+      "longest_node_distance_road_km": 322,
+      "node_count": 52,
+      "nodes_sharing_a_three_letter_code": 7,
+      "nodes_without_reported_tonnage": {
+        "glass": 0,
+        "lvp": 2,
+        "metals": 18,
+        "paper": 0,
+        "plastics": 20,
+        "textiles": 15,
+        "wood": 8
+      },
+      "population": 17986214,
+      "share_of_real_gt14_tonnes_under_50_km_pct": 54.7,
+      "spec_charge_expressed_per_tonne_km_lc": 0.0008,
+      "unit_values_eur_per_t_from_trade": {
+        "metals": 407,
+        "textiles": 732,
+        "wood": 105
+      },
+      "weight_of_distance_in_a_full_lot": {
+        "glass": {
+          "km_until_spec_charge_is_1_pct_of_lot_value": 1102,
+          "lot_value_lc": 2205,
+          "price_lc_per_t": 88.18,
+          "spec_charge_per_100_km_lc": 2,
+          "spec_charge_per_100_km_pct_of_lot_value": 0.091,
+          "tonne_km_charge_per_100_km_lc": 250,
+          "tonne_km_charge_per_100_km_pct_of_lot_value": 11.3
+        },
+        "lvp": {
+          "km_until_spec_charge_is_1_pct_of_lot_value": 962,
+          "lot_value_lc": 1925,
+          "price_lc_per_t": 76.98,
+          "spec_charge_per_100_km_lc": 2,
+          "spec_charge_per_100_km_pct_of_lot_value": 0.104,
+          "tonne_km_charge_per_100_km_lc": 250,
+          "tonne_km_charge_per_100_km_pct_of_lot_value": 13
+        },
+        "metals": {
+          "km_until_spec_charge_is_1_pct_of_lot_value": 5089,
+          "lot_value_lc": 10177,
+          "price_lc_per_t": 407.1,
+          "spec_charge_per_100_km_lc": 2,
+          "spec_charge_per_100_km_pct_of_lot_value": 0.02,
+          "tonne_km_charge_per_100_km_lc": 250,
+          "tonne_km_charge_per_100_km_pct_of_lot_value": 2.5
+        },
+        "paper": {
+          "km_until_spec_charge_is_1_pct_of_lot_value": 1927,
+          "lot_value_lc": 3855,
+          "price_lc_per_t": 154.18,
+          "spec_charge_per_100_km_lc": 2,
+          "spec_charge_per_100_km_pct_of_lot_value": 0.052,
+          "tonne_km_charge_per_100_km_lc": 250,
+          "tonne_km_charge_per_100_km_pct_of_lot_value": 6.5
+        },
+        "plastics": {
+          "km_until_spec_charge_is_1_pct_of_lot_value": 3849,
+          "lot_value_lc": 7698,
+          "price_lc_per_t": 307.93,
+          "spec_charge_per_100_km_lc": 2,
+          "spec_charge_per_100_km_pct_of_lot_value": 0.026,
+          "tonne_km_charge_per_100_km_lc": 250,
+          "tonne_km_charge_per_100_km_pct_of_lot_value": 3.2
+        },
+        "textiles": {
+          "km_until_spec_charge_is_1_pct_of_lot_value": 9146,
+          "lot_value_lc": 18293,
+          "price_lc_per_t": 731.72,
+          "spec_charge_per_100_km_lc": 2,
+          "spec_charge_per_100_km_pct_of_lot_value": 0.011,
+          "tonne_km_charge_per_100_km_lc": 250,
+          "tonne_km_charge_per_100_km_pct_of_lot_value": 1.4
+        },
+        "wood": {
+          "km_until_spec_charge_is_1_pct_of_lot_value": 1316,
+          "lot_value_lc": 2632,
+          "price_lc_per_t": 105.3,
+          "spec_charge_per_100_km_lc": 2,
+          "spec_charge_per_100_km_pct_of_lot_value": 0.076,
+          "tonne_km_charge_per_100_km_lc": 250,
+          "tonne_km_charge_per_100_km_pct_of_lot_value": 9.5
+        }
+      }
+    },
+    "modelled": {
+      "central_clearing": {
+        "ensemble_members": 20,
+        "note": "Cross-check: the same costs, but one exact optimiser clears the whole market. Terms that depend only on the seller or only on the buyer then cancel, so with no pair-specific price differences even the flat charge yields almost the shortest plan (it counts lot-km, the bound counts tonne-km).",
+        "shortest_possible_km_per_tonne": 10.7,
+        "spec_km_per_tonne": 105,
+        "spec_without_price_differences_km_per_tonne": 11,
+        "tonne_km_km_per_tonne": 38.7
+      },
+      "change_vs_price_only_pct": {
+        "flat_higher": -57.4,
+        "shortest_possible": -90,
+        "spec": -1.8,
+        "spec_signals": -27.4,
+        "tonne_km": -57.1
+      },
+      "co2e_gap_price_only_to_tonne_km": {
+        "kg_per_resident_and_year": 0.07,
+        "kg_per_tonne": 6.1,
+        "tonnes_per_year_at_assumed_volume": 1301
+      },
+      "ensemble_members": 200,
+      "largest_flows_between_nodes": {
+        "shortest_possible": [
+          {
+            "from": "DEMO Rhein-Sieg-Kreis",
+            "km": 41,
+            "to": "DEMO Rhein-Erft-Kreis",
+            "tonnes": 3520
+          },
+          {
+            "from": "DEMO Dortmund",
+            "km": 16,
+            "to": "DEMO Unna",
+            "tonnes": 2015
+          },
+          {
+            "from": "DEMO Städteregion Aachen",
+            "km": 28,
+            "to": "DEMO Düren",
+            "tonnes": 1410
+          },
+          {
+            "from": "DEMO Oberberg/Rhein-Berg",
+            "km": 55,
+            "to": "DEMO Olpe",
+            "tonnes": 1117
+          },
+          {
+            "from": "DEMO Bonn",
+            "km": 38,
+            "to": "DEMO Rhein-Erft-Kreis",
+            "tonnes": 1041
+          },
+          {
+            "from": "DEMO Mettmann",
+            "km": 33,
+            "to": "DEMO Duisburg",
+            "tonnes": 1008
+          },
+          {
+            "from": "DEMO Köln",
+            "km": 17,
+            "to": "DEMO Rhein-Erft-Kreis",
+            "tonnes": 984
+          },
+          {
+            "from": "DEMO Herne",
+            "km": 13,
+            "to": "DEMO Recklinghausen",
+            "tonnes": 872
+          },
+          {
+            "from": "DEMO Oberberg/Rhein-Berg",
+            "km": 32,
+            "to": "DEMO Leverkusen",
+            "tonnes": 841
+          },
+          {
+            "from": "DEMO Mettmann",
+            "km": 38,
+            "to": "DEMO Krefeld",
+            "tonnes": 817
+          },
+          {
+            "from": "DEMO Bonn",
+            "km": 61,
+            "to": "DEMO Düren",
+            "tonnes": 793
+          },
+          {
+            "from": "DEMO Bochum",
+            "km": 21,
+            "to": "DEMO Recklinghausen",
+            "tonnes": 792
+          },
+          {
+            "from": "DEMO Münster",
+            "km": 64,
+            "to": "DEMO Recklinghausen",
+            "tonnes": 759
+          },
+          {
+            "from": "DEMO Märkischer Kreis",
+            "km": 38,
+            "to": "DEMO Olpe",
+            "tonnes": 756
+          },
+          {
+            "from": "DEMO Wuppertal",
+            "km": 45,
+            "to": "DEMO Duisburg",
+            "tonnes": 722
+          },
+          {
+            "from": "DEMO Rhein-Sieg-Kreis",
+            "km": 43,
+            "to": "DEMO Leverkusen",
+            "tonnes": 721
+          },
+          {
+            "from": "DEMO Steinfurt",
+            "km": 72,
+            "to": "DEMO Borken",
+            "tonnes": 695
+          },
+          {
+            "from": "DEMO Wesel",
+            "km": 34,
+            "to": "DEMO Krefeld",
+            "tonnes": 670
+          },
+          {
+            "from": "DEMO Essen",
+            "km": 12,
+            "to": "DEMO Mülheim an der Ruhr",
+            "tonnes": 641
+          },
+          {
+            "from": "DEMO Bottrop",
+            "km": 10,
+            "to": "DEMO Oberhausen",
+            "tonnes": 632
+          }
+        ],
+        "spec": [
+          {
+            "from": "DEMO Köln",
+            "km": 101,
+            "to": "DEMO Recklinghausen",
+            "tonnes": 762
+          },
+          {
+            "from": "DEMO Köln",
+            "km": 17,
+            "to": "DEMO Rhein-Erft-Kreis",
+            "tonnes": 761
+          },
+          {
+            "from": "DEMO Städteregion Aachen",
+            "km": 77,
+            "to": "DEMO Köln",
+            "tonnes": 579
+          },
+          {
+            "from": "DEMO Köln",
+            "km": 77,
+            "to": "DEMO Städteregion Aachen",
+            "tonnes": 556
+          },
+          {
+            "from": "DEMO Städteregion Aachen",
+            "km": 151,
+            "to": "DEMO Recklinghausen",
+            "tonnes": 556
+          },
+          {
+            "from": "DEMO Städteregion Aachen",
+            "km": 60,
+            "to": "DEMO Rhein-Erft-Kreis",
+            "tonnes": 536
+          },
+          {
+            "from": "DEMO Köln",
+            "km": 110,
+            "to": "DEMO Unna",
+            "tonnes": 532
+          },
+          {
+            "from": "DEMO Köln",
+            "km": 74,
+            "to": "DEMO Duisburg",
+            "tonnes": 512
+          },
+          {
+            "from": "DEMO Recklinghausen",
+            "km": 101,
+            "to": "DEMO Köln",
+            "tonnes": 476
+          },
+          {
+            "from": "DEMO Rhein-Sieg-Kreis",
+            "km": 125,
+            "to": "DEMO Recklinghausen",
+            "tonnes": 474
+          },
+          {
+            "from": "DEMO Recklinghausen",
+            "km": 111,
+            "to": "DEMO Rhein-Erft-Kreis",
+            "tonnes": 470
+          },
+          {
+            "from": "DEMO Köln",
+            "km": 95,
+            "to": "DEMO Wesel",
+            "tonnes": 403
+          },
+          {
+            "from": "DEMO Recklinghausen",
+            "km": 45,
+            "to": "DEMO Duisburg",
+            "tonnes": 402
+          },
+          {
+            "from": "DEMO Unna",
+            "km": 42,
+            "to": "DEMO Recklinghausen",
+            "tonnes": 400
+          },
+          {
+            "from": "DEMO Dortmund",
+            "km": 109,
+            "to": "DEMO Rhein-Erft-Kreis",
+            "tonnes": 387
+          },
+          {
+            "from": "DEMO Dortmund",
+            "km": 95,
+            "to": "DEMO Köln",
+            "tonnes": 385
+          },
+          {
+            "from": "DEMO Dortmund",
+            "km": 32,
+            "to": "DEMO Recklinghausen",
+            "tonnes": 384
+          },
+          {
+            "from": "DEMO Rhein-Sieg-Kreis",
+            "km": 41,
+            "to": "DEMO Rhein-Erft-Kreis",
+            "tonnes": 380
+          },
+          {
+            "from": "DEMO Wesel",
+            "km": 48,
+            "to": "DEMO Recklinghausen",
+            "tonnes": 380
+          },
+          {
+            "from": "DEMO Köln",
+            "km": 147,
+            "to": "DEMO Borken",
+            "tonnes": 376
+          }
+        ],
+        "tonne_km": [
+          {
+            "from": "DEMO Köln",
+            "km": 17,
+            "to": "DEMO Rhein-Erft-Kreis",
+            "tonnes": 1976
+          },
+          {
+            "from": "DEMO Städteregion Aachen",
+            "km": 28,
+            "to": "DEMO Düren",
+            "tonnes": 1185
+          },
+          {
+            "from": "DEMO Rhein-Sieg-Kreis",
+            "km": 41,
+            "to": "DEMO Rhein-Erft-Kreis",
+            "tonnes": 1143
+          },
+          {
+            "from": "DEMO Dortmund",
+            "km": 16,
+            "to": "DEMO Unna",
+            "tonnes": 1110
+          },
+          {
+            "from": "DEMO Rhein-Sieg-Kreis",
+            "km": 33,
+            "to": "DEMO Köln",
+            "tonnes": 1066
+          },
+          {
+            "from": "DEMO Wesel",
+            "km": 22,
+            "to": "DEMO Duisburg",
+            "tonnes": 898
+          },
+          {
+            "from": "DEMO Städteregion Aachen",
+            "km": 60,
+            "to": "DEMO Rhein-Erft-Kreis",
+            "tonnes": 852
+          },
+          {
+            "from": "DEMO Köln",
+            "km": 14,
+            "to": "DEMO Leverkusen",
+            "tonnes": 846
+          },
+          {
+            "from": "DEMO Dortmund",
+            "km": 32,
+            "to": "DEMO Recklinghausen",
+            "tonnes": 831
+          },
+          {
+            "from": "DEMO Rhein-Erft-Kreis",
+            "km": 17,
+            "to": "DEMO Köln",
+            "tonnes": 805
+          },
+          {
+            "from": "DEMO Oberberg/Rhein-Berg",
+            "km": 36,
+            "to": "DEMO Köln",
+            "tonnes": 795
+          },
+          {
+            "from": "DEMO Essen",
+            "km": 28,
+            "to": "DEMO Recklinghausen",
+            "tonnes": 708
+          },
+          {
+            "from": "DEMO Bonn",
+            "km": 38,
+            "to": "DEMO Rhein-Erft-Kreis",
+            "tonnes": 667
+          },
+          {
+            "from": "DEMO Heinsberg",
+            "km": 37,
+            "to": "DEMO Städteregion Aachen",
+            "tonnes": 663
+          },
+          {
+            "from": "DEMO Düren",
+            "km": 28,
+            "to": "DEMO Städteregion Aachen",
+            "tonnes": 646
+          },
+          {
+            "from": "DEMO Bielefeld",
+            "km": 21,
+            "to": "DEMO Gütersloh",
+            "tonnes": 636
+          },
+          {
+            "from": "DEMO Siegen-Wittgenstein",
+            "km": 29,
+            "to": "DEMO Olpe",
+            "tonnes": 622
+          },
+          {
+            "from": "DEMO Städteregion Aachen",
+            "km": 37,
+            "to": "DEMO Heinsberg",
+            "tonnes": 622
+          },
+          {
+            "from": "DEMO Borken",
+            "km": 55,
+            "to": "DEMO Recklinghausen",
+            "tonnes": 596
+          },
+          {
+            "from": "DEMO Bochum",
+            "km": 21,
+            "to": "DEMO Recklinghausen",
+            "tonnes": 591
+          }
+        ]
+      },
+      "lots": 8643,
+      "nodes": [
+        {
+          "absorption_share_pct": 2.46,
+          "ags": "05111",
+          "inbound_km_per_tonne": {
+            "price_only": 84.8,
+            "shortest_possible": 4.2,
+            "spec": 83.5,
+            "tonne_km": 41.3
+          },
+          "lat": 51.22422,
+          "lon": 6.78007,
+          "name": "DEMO Düsseldorf",
+          "offered_tonnes": 5757,
+          "population": 619444
+        },
+        {
+          "absorption_share_pct": 3.99,
+          "ags": "05112",
+          "inbound_km_per_tonne": {
+            "price_only": 82.2,
+            "shortest_possible": 19.9,
+            "spec": 81.8,
+            "tonne_km": 42.6
+          },
+          "lat": 51.43326,
+          "lon": 6.76548,
+          "name": "DEMO Duisburg",
+          "offered_tonnes": 6186,
+          "population": 500810
+        },
+        {
+          "absorption_share_pct": 2.25,
+          "ags": "05113",
+          "inbound_km_per_tonne": {
+            "price_only": 78.1,
+            "shortest_possible": 2.2,
+            "spec": 77.2,
+            "tonne_km": 38.5
+          },
+          "lat": 51.45584,
+          "lon": 7.01258,
+          "name": "DEMO Essen",
+          "offered_tonnes": 5550,
+          "population": 573618
+        },
+        {
+          "absorption_share_pct": 2.08,
+          "ags": "05114",
+          "inbound_km_per_tonne": {
+            "price_only": 89.3,
+            "shortest_possible": 20.2,
+            "spec": 87.9,
+            "tonne_km": 45.2
+          },
+          "lat": 51.33264,
+          "lon": 6.56089,
+          "name": "DEMO Krefeld",
+          "offered_tonnes": 2146,
+          "population": 230738
+        },
+        {
+          "absorption_share_pct": 1.42,
+          "ags": "05116",
+          "inbound_km_per_tonne": {
+            "price_only": 98.9,
+            "shortest_possible": 17.5,
+            "spec": 96.2,
+            "tonne_km": 45.9
+          },
+          "lat": 51.19447,
+          "lon": 6.43161,
+          "name": "DEMO Mönchengladbach",
+          "offered_tonnes": 3207,
+          "population": 267176
+        },
+        {
+          "absorption_share_pct": 1,
+          "ags": "05117",
+          "inbound_km_per_tonne": {
+            "price_only": 77.3,
+            "shortest_possible": 5.6,
+            "spec": 76.2,
+            "tonne_km": 38
+          },
+          "lat": 51.42811,
+          "lon": 6.88505,
+          "name": "DEMO Mülheim an der Ruhr",
+          "offered_tonnes": 1997,
+          "population": 171674
+        },
+        {
+          "absorption_share_pct": 1.34,
+          "ags": "05119",
+          "inbound_km_per_tonne": {
+            "price_only": 84,
+            "shortest_possible": 5.7,
+            "spec": 82.5,
+            "tonne_km": 38.5
+          },
+          "lat": 51.47032,
+          "lon": 6.85229,
+          "name": "DEMO Oberhausen",
+          "offered_tonnes": 2027,
+          "population": 213178
+        },
+        {
+          "absorption_share_pct": 0.28,
+          "ags": "05120",
+          "inbound_km_per_tonne": {
+            "price_only": 77.3,
+            "shortest_possible": 4.4,
+            "spec": 76.2,
+            "tonne_km": 40.9
+          },
+          "lat": 51.17988,
+          "lon": 7.19436,
+          "name": "DEMO Remscheid",
+          "offered_tonnes": 1349,
+          "population": 113333
+        },
+        {
+          "absorption_share_pct": 0.36,
+          "ags": "05122",
+          "inbound_km_per_tonne": {
+            "price_only": 80.9,
+            "shortest_possible": 7.8,
+            "spec": 79,
+            "tonne_km": 40.1
+          },
+          "lat": 51.17172,
+          "lon": 7.08567,
+          "name": "DEMO Solingen",
+          "offered_tonnes": 1632,
+          "population": 164621
+        },
+        {
+          "absorption_share_pct": 0.87,
+          "ags": "05124",
+          "inbound_km_per_tonne": {
+            "price_only": 76.4,
+            "shortest_possible": 1.4,
+            "spec": 74.3,
+            "tonne_km": 40.1
+          },
+          "lat": 51.27129,
+          "lon": 7.19587,
+          "name": "DEMO Wuppertal",
+          "offered_tonnes": 3114,
+          "population": 357243
+        },
+        {
+          "absorption_share_pct": 1.25,
+          "ags": "05154",
+          "inbound_km_per_tonne": {
+            "price_only": 120.9,
+            "shortest_possible": 2,
+            "spec": 119.3,
+            "tonne_km": 51.4
+          },
+          "lat": 51.66069,
+          "lon": 6.24699,
+          "name": "DEMO Kleve",
+          "offered_tonnes": 4122,
+          "population": 320368
+        },
+        {
+          "absorption_share_pct": 1.1,
+          "ags": "05158",
+          "inbound_km_per_tonne": {
+            "price_only": 80.7,
+            "shortest_possible": 8.7,
+            "spec": 78.4,
+            "tonne_km": 40.2
+          },
+          "lat": 51.23207,
+          "lon": 6.9465,
+          "name": "DEMO Mettmann",
+          "offered_tonnes": 6378,
+          "population": 489147
+        },
+        {
+          "absorption_share_pct": 2.8,
+          "ags": "05162",
+          "inbound_km_per_tonne": {
+            "price_only": 88.7,
+            "shortest_possible": 16.2,
+            "spec": 87,
+            "tonne_km": 44.6
+          },
+          "lat": 51.16936,
+          "lon": 6.66598,
+          "name": "DEMO Rhein-Kreis Neuss",
+          "offered_tonnes": 3474,
+          "population": 455615
+        },
+        {
+          "absorption_share_pct": 2.7,
+          "ags": "05166",
+          "inbound_km_per_tonne": {
+            "price_only": 101.5,
+            "shortest_possible": 10.3,
+            "spec": 100.1,
+            "tonne_km": 48.4
+          },
+          "lat": 51.28174,
+          "lon": 6.38371,
+          "name": "DEMO Viersen",
+          "offered_tonnes": 4189,
+          "population": 297193
+        },
+        {
+          "absorption_share_pct": 2.71,
+          "ags": "05170",
+          "inbound_km_per_tonne": {
+            "price_only": 95.2,
+            "shortest_possible": 7.3,
+            "spec": 93.1,
+            "tonne_km": 45.3
+          },
+          "lat": 51.56204,
+          "lon": 6.6282,
+          "name": "DEMO Wesel",
+          "offered_tonnes": 5907,
+          "population": 457020
+        },
+        {
+          "absorption_share_pct": 0.74,
+          "ags": "05314",
+          "inbound_km_per_tonne": {
+            "price_only": 116.7,
+            "shortest_possible": 1.3,
+            "spec": 112.9,
+            "tonne_km": 38.7
+          },
+          "lat": 50.73425,
+          "lon": 7.09919,
+          "name": "DEMO Bonn",
+          "offered_tonnes": 3513,
+          "population": 323587
+        },
+        {
+          "absorption_share_pct": 5.04,
+          "ags": "05315",
+          "inbound_km_per_tonne": {
+            "price_only": 90.1,
+            "shortest_possible": 0.9,
+            "spec": 88.8,
+            "tonne_km": 39.1
+          },
+          "lat": 50.93811,
+          "lon": 6.95707,
+          "name": "DEMO Köln",
+          "offered_tonnes": 11926,
+          "population": 1025523
+        },
+        {
+          "absorption_share_pct": 2.09,
+          "ags": "05316",
+          "inbound_km_per_tonne": {
+            "price_only": 88.4,
+            "shortest_possible": 25.3,
+            "spec": 86.4,
+            "tonne_km": 40.9
+          },
+          "lat": 51.03245,
+          "lon": 6.97977,
+          "name": "DEMO Leverkusen",
+          "offered_tonnes": 1744,
+          "population": 168299
+        },
+        {
+          "absorption_share_pct": 3.77,
+          "ags": "05334",
+          "inbound_km_per_tonne": {
+            "price_only": 138.4,
+            "shortest_possible": 4.9,
+            "spec": 134.6,
+            "tonne_km": 47.1
+          },
+          "lat": 50.79303,
+          "lon": 6.14225,
+          "name": "DEMO Städteregion Aachen",
+          "offered_tonnes": 8759,
+          "population": 583325
+        },
+        {
+          "absorption_share_pct": 2.75,
+          "ags": "05358",
+          "inbound_km_per_tonne": {
+            "price_only": 118.7,
+            "shortest_possible": 19.4,
+            "spec": 115.9,
+            "tonne_km": 47.4
+          },
+          "lat": 50.82981,
+          "lon": 6.44391,
+          "name": "DEMO Düren",
+          "offered_tonnes": 3440,
+          "population": 279492
+        },
+        {
+          "absorption_share_pct": 5.55,
+          "ags": "05362",
+          "inbound_km_per_tonne": {
+            "price_only": 100.7,
+            "shortest_possible": 20.1,
+            "spec": 100.1,
+            "tonne_km": 44.4
+          },
+          "lat": 50.89698,
+          "lon": 6.77664,
+          "name": "DEMO Rhein-Erft-Kreis",
+          "offered_tonnes": 5481,
+          "population": 476913
+        },
+        {
+          "absorption_share_pct": 1.39,
+          "ags": "05366",
+          "inbound_km_per_tonne": {
+            "price_only": 136.3,
+            "shortest_possible": 3.6,
+            "spec": 130.5,
+            "tonne_km": 50.2
+          },
+          "lat": 50.60917,
+          "lon": 6.69096,
+          "name": "DEMO Euskirchen",
+          "offered_tonnes": 2837,
+          "population": 201636
+        },
+        {
+          "absorption_share_pct": 1.68,
+          "ags": "05370",
+          "inbound_km_per_tonne": {
+            "price_only": 121.5,
+            "shortest_possible": 1.5,
+            "spec": 118.4,
+            "tonne_km": 48.8
+          },
+          "lat": 51.04604,
+          "lon": 6.16513,
+          "name": "DEMO Heinsberg",
+          "offered_tonnes": 4239,
+          "population": 263507
+        },
+        {
+          "absorption_share_pct": 1.91,
+          "ags": "05374+05378",
+          "inbound_km_per_tonne": {
+            "price_only": 91.2,
+            "shortest_possible": 5.4,
+            "spec": 89.7,
+            "tonne_km": 44.9
+          },
+          "lat": 51.01875,
+          "lon": 7.3335,
+          "name": "DEMO Oberberg/Rhein-Berg",
+          "offered_tonnes": 6108,
+          "population": 557143
+        },
+        {
+          "absorption_share_pct": 1.14,
+          "ags": "05382",
+          "inbound_km_per_tonne": {
+            "price_only": 113.9,
+            "shortest_possible": 5.1,
+            "spec": 111.4,
+            "tonne_km": 39.5
+          },
+          "lat": 50.75826,
+          "lon": 7.17297,
+          "name": "DEMO Rhein-Sieg-Kreis",
+          "offered_tonnes": 6993,
+          "population": 603456
+        },
+        {
+          "absorption_share_pct": 0.38,
+          "ags": "05512",
+          "inbound_km_per_tonne": {
+            "price_only": 81.1,
+            "shortest_possible": 1.3,
+            "spec": 78.8,
+            "tonne_km": 37.8
+          },
+          "lat": 51.52106,
+          "lon": 6.92713,
+          "name": "DEMO Bottrop",
+          "offered_tonnes": 1619,
+          "population": 118482
+        },
+        {
+          "absorption_share_pct": 1.08,
+          "ags": "05513",
+          "inbound_km_per_tonne": {
+            "price_only": 76.8,
+            "shortest_possible": 6.2,
+            "spec": 75.5,
+            "tonne_km": 37.2
+          },
+          "lat": 51.51089,
+          "lon": 7.09606,
+          "name": "DEMO Gelsenkirchen",
+          "offered_tonnes": 1955,
+          "population": 266199
+        },
+        {
+          "absorption_share_pct": 1.09,
+          "ags": "05515",
+          "inbound_km_per_tonne": {
+            "price_only": 113.4,
+            "shortest_possible": 3.5,
+            "spec": 111.9,
+            "tonne_km": 45.3
+          },
+          "lat": 51.96191,
+          "lon": 7.6268,
+          "name": "DEMO Münster",
+          "offered_tonnes": 4095,
+          "population": 306368
+        },
+        {
+          "absorption_share_pct": 3.05,
+          "ags": "05554",
+          "inbound_km_per_tonne": {
+            "price_only": 115.9,
+            "shortest_possible": 20,
+            "spec": 114.5,
+            "tonne_km": 55.5
+          },
+          "lat": 51.9561,
+          "lon": 6.86673,
+          "name": "DEMO Borken",
+          "offered_tonnes": 5360,
+          "population": 379561
+        },
+        {
+          "absorption_share_pct": 1.12,
+          "ags": "05558",
+          "inbound_km_per_tonne": {
+            "price_only": 100.6,
+            "shortest_possible": 2.8,
+            "spec": 99.6,
+            "tonne_km": 46.5
+          },
+          "lat": 51.86494,
+          "lon": 7.34982,
+          "name": "DEMO Coesfeld",
+          "offered_tonnes": 3375,
+          "population": 227168
+        },
+        {
+          "absorption_share_pct": 5.23,
+          "ags": "05562",
+          "inbound_km_per_tonne": {
+            "price_only": 83.2,
+            "shortest_possible": 10.2,
+            "spec": 83,
+            "tonne_km": 44.4
+          },
+          "lat": 51.6234,
+          "lon": 7.15883,
+          "name": "DEMO Recklinghausen",
+          "offered_tonnes": 7631,
+          "population": 618865
+        },
+        {
+          "absorption_share_pct": 2.17,
+          "ags": "05566",
+          "inbound_km_per_tonne": {
+            "price_only": 139.3,
+            "shortest_possible": 5,
+            "spec": 137.1,
+            "tonne_km": 47.6
+          },
+          "lat": 52.21331,
+          "lon": 7.56432,
+          "name": "DEMO Steinfurt",
+          "offered_tonnes": 5382,
+          "population": 451004
+        },
+        {
+          "absorption_share_pct": 2.18,
+          "ags": "05570",
+          "inbound_km_per_tonne": {
+            "price_only": 116.3,
+            "shortest_possible": 17.2,
+            "spec": 114.2,
+            "tonne_km": 50.3
+          },
+          "lat": 51.85148,
+          "lon": 7.96593,
+          "name": "DEMO Warendorf",
+          "offered_tonnes": 3502,
+          "population": 281872
+        },
+        {
+          "absorption_share_pct": 1.89,
+          "ags": "05711",
+          "inbound_km_per_tonne": {
+            "price_only": 155,
+            "shortest_possible": 3.1,
+            "spec": 150.2,
+            "tonne_km": 42.4
+          },
+          "lat": 52.022,
+          "lon": 8.53405,
+          "name": "DEMO Bielefeld",
+          "offered_tonnes": 4345,
+          "population": 331419
+        },
+        {
+          "absorption_share_pct": 2.15,
+          "ags": "05754",
+          "inbound_km_per_tonne": {
+            "price_only": 138.1,
+            "shortest_possible": 9.1,
+            "spec": 134.7,
+            "tonne_km": 45.7
+          },
+          "lat": 51.92261,
+          "lon": 8.36866,
+          "name": "DEMO Gütersloh",
+          "offered_tonnes": 4544,
+          "population": 362443
+        },
+        {
+          "absorption_share_pct": 0.96,
+          "ags": "05758",
+          "inbound_km_per_tonne": {
+            "price_only": 171.9,
+            "shortest_possible": 4.5,
+            "spec": 164.1,
+            "tonne_km": 42.1
+          },
+          "lat": 52.16406,
+          "lon": 8.63856,
+          "name": "DEMO Herford",
+          "offered_tonnes": 2728,
+          "population": 253431
+        },
+        {
+          "absorption_share_pct": 1.07,
+          "ags": "05762",
+          "inbound_km_per_tonne": {
+            "price_only": 188.6,
+            "shortest_possible": 15.7,
+            "spec": 182.7,
+            "tonne_km": 61.3
+          },
+          "lat": 51.69416,
+          "lon": 9.19697,
+          "name": "DEMO Höxter",
+          "offered_tonnes": 1599,
+          "population": 138156
+        },
+        {
+          "absorption_share_pct": 1.26,
+          "ags": "05766",
+          "inbound_km_per_tonne": {
+            "price_only": 171,
+            "shortest_possible": 2.5,
+            "spec": 165,
+            "tonne_km": 43.6
+          },
+          "lat": 51.98698,
+          "lon": 8.87447,
+          "name": "DEMO Lippe",
+          "offered_tonnes": 3758,
+          "population": 346212
+        },
+        {
+          "absorption_share_pct": 1.77,
+          "ags": "05770",
+          "inbound_km_per_tonne": {
+            "price_only": 190.6,
+            "shortest_possible": 2.8,
+            "spec": 184,
+            "tonne_km": 46.6
+          },
+          "lat": 52.29741,
+          "lon": 8.78468,
+          "name": "DEMO Minden-Lübbecke",
+          "offered_tonnes": 3571,
+          "population": 319491
+        },
+        {
+          "absorption_share_pct": 1.79,
+          "ags": "05774",
+          "inbound_km_per_tonne": {
+            "price_only": 154.2,
+            "shortest_possible": 6.2,
+            "spec": 150.5,
+            "tonne_km": 50.5
+          },
+          "lat": 51.70564,
+          "lon": 8.71651,
+          "name": "DEMO Paderborn",
+          "offered_tonnes": 3613,
+          "population": 314527
+        },
+        {
+          "absorption_share_pct": 1.3,
+          "ags": "05911",
+          "inbound_km_per_tonne": {
+            "price_only": 77.9,
+            "shortest_possible": 3.1,
+            "spec": 76.8,
+            "tonne_km": 38.1
+          },
+          "lat": 51.4827,
+          "lon": 7.21718,
+          "name": "DEMO Bochum",
+          "offered_tonnes": 4106,
+          "population": 358880
+        },
+        {
+          "absorption_share_pct": 1.91,
+          "ags": "05913",
+          "inbound_km_per_tonne": {
+            "price_only": 80.3,
+            "shortest_possible": 4,
+            "spec": 79.4,
+            "tonne_km": 38.4
+          },
+          "lat": 51.51417,
+          "lon": 7.46417,
+          "name": "DEMO Dortmund",
+          "offered_tonnes": 7037,
+          "population": 600880
+        },
+        {
+          "absorption_share_pct": 1,
+          "ags": "05914",
+          "inbound_km_per_tonne": {
+            "price_only": 82.2,
+            "shortest_possible": 3.7,
+            "spec": 81.1,
+            "tonne_km": 40.2
+          },
+          "lat": 51.36017,
+          "lon": 7.46741,
+          "name": "DEMO Hagen",
+          "offered_tonnes": 2378,
+          "population": 189983
+        },
+        {
+          "absorption_share_pct": 0.56,
+          "ags": "05915",
+          "inbound_km_per_tonne": {
+            "price_only": 100.1,
+            "shortest_possible": 18.9,
+            "spec": 98.5,
+            "tonne_km": 45.7
+          },
+          "lat": 51.67831,
+          "lon": 7.81695,
+          "name": "DEMO Hamm",
+          "offered_tonnes": 2527,
+          "population": 179108
+        },
+        {
+          "absorption_share_pct": 0.21,
+          "ags": "05916",
+          "inbound_km_per_tonne": {
+            "price_only": 77,
+            "shortest_possible": 14,
+            "spec": 75.8,
+            "tonne_km": 35.4
+          },
+          "lat": 51.54037,
+          "lon": 7.22279,
+          "name": "DEMO Herne",
+          "offered_tonnes": 1761,
+          "population": 156266
+        },
+        {
+          "absorption_share_pct": 1.38,
+          "ags": "05954",
+          "inbound_km_per_tonne": {
+            "price_only": 75.9,
+            "shortest_possible": 4,
+            "spec": 74.8,
+            "tonne_km": 39.2
+          },
+          "lat": 51.37575,
+          "lon": 7.31768,
+          "name": "DEMO Ennepe-Ruhr-Kreis",
+          "offered_tonnes": 3279,
+          "population": 313003
+        },
+        {
+          "absorption_share_pct": 1.98,
+          "ags": "05958",
+          "inbound_km_per_tonne": {
+            "price_only": 120.5,
+            "shortest_possible": 27.8,
+            "spec": 119,
+            "tonne_km": 61.7
+          },
+          "lat": 51.33569,
+          "lon": 8.30526,
+          "name": "DEMO Hochsauerlandkreis",
+          "offered_tonnes": 2683,
+          "population": 259176
+        },
+        {
+          "absorption_share_pct": 1.6,
+          "ags": "05962",
+          "inbound_km_per_tonne": {
+            "price_only": 89.2,
+            "shortest_possible": 5.3,
+            "spec": 88.6,
+            "tonne_km": 46.8
+          },
+          "lat": 51.29706,
+          "lon": 7.7049,
+          "name": "DEMO Märkischer Kreis",
+          "offered_tonnes": 4913,
+          "population": 405164
+        },
+        {
+          "absorption_share_pct": 1.79,
+          "ags": "05966",
+          "inbound_km_per_tonne": {
+            "price_only": 110.2,
+            "shortest_possible": 31.3,
+            "spec": 110.1,
+            "tonne_km": 57.1
+          },
+          "lat": 51.07336,
+          "lon": 7.9327,
+          "name": "DEMO Olpe",
+          "offered_tonnes": 1729,
+          "population": 131265
+        },
+        {
+          "absorption_share_pct": 1.58,
+          "ags": "05970",
+          "inbound_km_per_tonne": {
+            "price_only": 128.3,
+            "shortest_possible": 7.2,
+            "spec": 127.1,
+            "tonne_km": 59.8
+          },
+          "lat": 50.89764,
+          "lon": 8.07819,
+          "name": "DEMO Siegen-Wittgenstein",
+          "offered_tonnes": 3112,
+          "population": 272509
+        },
+        {
+          "absorption_share_pct": 2.7,
+          "ags": "05974",
+          "inbound_km_per_tonne": {
+            "price_only": 115.6,
+            "shortest_possible": 25,
+            "spec": 114.1,
+            "tonne_km": 55.4
+          },
+          "lat": 51.58416,
+          "lon": 8.20617,
+          "name": "DEMO Soest",
+          "offered_tonnes": 3641,
+          "population": 298457
+        },
+        {
+          "absorption_share_pct": 4.13,
+          "ags": "05978",
+          "inbound_km_per_tonne": {
+            "price_only": 87.1,
+            "shortest_possible": 9.8,
+            "spec": 86.5,
+            "tonne_km": 45.5
+          },
+          "lat": 51.57659,
+          "lon": 7.61561,
+          "name": "DEMO Unna",
+          "offered_tonnes": 5704,
+          "population": 392266
+        }
+      ],
+      "offered_tonnes": 212019,
+      "rate_that_closes_half_the_gap_to_the_bound_lc_per_tkm": 0.054,
+      "rules": {
+        "flat_higher": {
+          "distance_bands_pct": {
+            "100 to 150 km": 6.1,
+            "150 km and more": 2.2,
+            "50 to 100 km": 28.8,
+            "same node": 19.3,
+            "under 50 km": 43.6
+          },
+          "kg_co2e_per_tonne": 4.58,
+          "km_per_tonne": 45.4,
+          "km_per_tonne_by_material": {
+            "glass": 38.7,
+            "lvp": 36.4,
+            "metals": 70.7,
+            "paper": 48.8,
+            "plastics": 81.4,
+            "textiles": 79.8,
+            "wood": 46.7
+          },
+          "km_per_tonne_p5_p95": [
+            42.3,
+            48.3
+          ],
+          "price_paid_vs_average_pct": -7.06,
+          "share_staying_in_node_pct": 19.3,
+          "spec_distance_charge_pct_of_lot_value": 0.027,
+          "tonne_km": 9619222,
+          "tonnes_co2e": 972,
+          "tonnes_moved_between_or_within_nodes": 212019,
+          "tonnes_rerouted_vs_price_only_pct": 66.5
+        },
+        "price_only": {
+          "distance_bands_pct": {
+            "100 to 150 km": 24.9,
+            "150 km and more": 23.3,
+            "50 to 100 km": 32.7,
+            "same node": 2.5,
+            "under 50 km": 16.6
+          },
+          "kg_co2e_per_tonne": 10.75,
+          "km_per_tonne": 106.4,
+          "km_per_tonne_by_material": {
+            "glass": 108.3,
+            "lvp": 108.8,
+            "metals": 97.3,
+            "paper": 106.1,
+            "plastics": 87.1,
+            "textiles": 96,
+            "wood": 106.4
+          },
+          "km_per_tonne_p5_p95": [
+            102,
+            110.8
+          ],
+          "price_paid_vs_average_pct": -8.36,
+          "share_staying_in_node_pct": 2.5,
+          "spec_distance_charge_pct_of_lot_value": 0.064,
+          "tonne_km": 22561334,
+          "tonnes_co2e": 2279,
+          "tonnes_moved_between_or_within_nodes": 212019,
+          "tonnes_rerouted_vs_price_only_pct": 0
+        },
+        "random_partner": {
+          "distance_bands_pct": {
+            "100 to 150 km": 24.9,
+            "150 km and more": 23.7,
+            "50 to 100 km": 32.5,
+            "same node": 2.3,
+            "under 50 km": 16.5
+          },
+          "kg_co2e_per_tonne": 10.82,
+          "km_per_tonne": 107.1,
+          "km_per_tonne_by_material": {
+            "glass": 109,
+            "lvp": 109.2,
+            "metals": 97.3,
+            "paper": 107.1,
+            "plastics": 87.2,
+            "textiles": 96,
+            "wood": 106.5
+          },
+          "km_per_tonne_p5_p95": [
+            106.3,
+            108
+          ],
+          "price_paid_vs_average_pct": 0.01,
+          "share_staying_in_node_pct": 2.3,
+          "spec_distance_charge_pct_of_lot_value": 0.064,
+          "tonne_km": 22705685,
+          "tonnes_co2e": 2293,
+          "tonnes_moved_between_or_within_nodes": 212019,
+          "tonnes_rerouted_vs_price_only_pct": 68.7
+        },
+        "shortest_possible": {
+          "distance_bands_pct": {
+            "100 to 150 km": 0.8,
+            "150 km and more": 0.1,
+            "50 to 100 km": 7.4,
+            "same node": 75.6,
+            "under 50 km": 16.1
+          },
+          "kg_co2e_per_tonne": 1.08,
+          "km_per_tonne": 10.7,
+          "km_per_tonne_by_material": {
+            "glass": 9.3,
+            "lvp": 9.3,
+            "metals": 19.3,
+            "paper": 7.6,
+            "plastics": 47.5,
+            "textiles": 25.4,
+            "wood": 16.9
+          },
+          "km_per_tonne_p5_p95": [
+            10.7,
+            10.7
+          ],
+          "share_staying_in_node_pct": 75.6,
+          "spec_distance_charge_pct_of_lot_value": 0.007,
+          "tonne_km": 2262429,
+          "tonnes_co2e": 229,
+          "tonnes_moved_between_or_within_nodes": 212019
+        },
+        "spec": {
+          "distance_bands_pct": {
+            "100 to 150 km": 24.7,
+            "150 km and more": 22.4,
+            "50 to 100 km": 33.1,
+            "same node": 2.7,
+            "under 50 km": 17.2
+          },
+          "kg_co2e_per_tonne": 10.56,
+          "km_per_tonne": 104.5,
+          "km_per_tonne_by_material": {
+            "glass": 105.8,
+            "lvp": 106,
+            "metals": 96.9,
+            "paper": 104.7,
+            "plastics": 87.4,
+            "textiles": 95.8,
+            "wood": 104.7
+          },
+          "km_per_tonne_p5_p95": [
+            100,
+            108.9
+          ],
+          "price_paid_vs_average_pct": -8.36,
+          "share_staying_in_node_pct": 2.7,
+          "spec_distance_charge_pct_of_lot_value": 0.063,
+          "tonne_km": 22158366,
+          "tonnes_co2e": 2238,
+          "tonnes_moved_between_or_within_nodes": 212019,
+          "tonnes_rerouted_vs_price_only_pct": 7.7
+        },
+        "spec_signals": {
+          "distance_bands_pct": {
+            "100 to 150 km": 18.3,
+            "150 km and more": 16.5,
+            "50 to 100 km": 24.7,
+            "same node": 27.9,
+            "under 50 km": 12.7
+          },
+          "kg_co2e_per_tonne": 7.81,
+          "km_per_tonne": 77.3,
+          "km_per_tonne_by_material": {
+            "glass": 77.2,
+            "lvp": 75.7,
+            "metals": 80.9,
+            "paper": 76.5,
+            "plastics": 83.6,
+            "textiles": 80.1,
+            "wood": 83
+          },
+          "km_per_tonne_p5_p95": [
+            70.3,
+            83.7
+          ],
+          "price_paid_vs_average_pct": -7.3,
+          "share_staying_in_node_pct": 27.9,
+          "spec_distance_charge_pct_of_lot_value": 0.046,
+          "tonne_km": 16388394,
+          "tonnes_co2e": 1655,
+          "tonnes_moved_between_or_within_nodes": 212019,
+          "tonnes_rerouted_vs_price_only_pct": 41.2
+        },
+        "tonne_km": {
+          "distance_bands_pct": {
+            "100 to 150 km": 6.2,
+            "150 km and more": 2.3,
+            "50 to 100 km": 29,
+            "same node": 19.1,
+            "under 50 km": 43.4
+          },
+          "kg_co2e_per_tonne": 4.61,
+          "km_per_tonne": 45.7,
+          "km_per_tonne_by_material": {
+            "glass": 39.1,
+            "lvp": 36.6,
+            "metals": 73.3,
+            "paper": 48.9,
+            "plastics": 80.8,
+            "textiles": 81.1,
+            "wood": 47.3
+          },
+          "km_per_tonne_p5_p95": [
+            42.6,
+            48.3
+          ],
+          "price_paid_vs_average_pct": -7.07,
+          "share_staying_in_node_pct": 19.1,
+          "spec_distance_charge_pct_of_lot_value": 0.027,
+          "tonne_km": 9681174,
+          "tonnes_co2e": 978,
+          "tonnes_moved_between_or_within_nodes": 212019,
+          "tonnes_rerouted_vs_price_only_pct": 66.3
+        }
+      },
+      "spec_minus_price_only_km_per_tonne": {
+        "mean": -1.9,
+        "p5_p95": [
+          -3.14,
+          -0.83
+        ]
+      }
+    },
+    "published": {
+      "collected_tonnes_2025": {
+        "glass": 341354,
+        "lvp": 562182,
+        "metals": 24984,
+        "paper": 898358,
+        "plastics": 55432,
+        "textiles": 39485,
+        "wood": 198396
+      },
+      "emission_factors_g_co2e_per_tkm": {
+        "all_trucks": 118,
+        "articulated_truck": 101,
+        "rail": 14,
+        "truck_over_12t": 250
+      },
+      "unit_values_eur_per_t": {
+        "glass": 88.18,
+        "paper": 154.18,
+        "plastics": 307.93
+      }
+    }
+  },
+  "sensitivity": [
+    {
+      "kg_co2e_per_tonne": {
+        "flat_higher": 4.6,
+        "price_only": 10.79,
+        "shortest_possible": 1.08,
+        "spec": 10.6,
+        "spec_signals": 7.82,
+        "tonne_km": 10.6
+      },
+      "km_per_tonne": {
+        "flat_higher": 45.5,
+        "price_only": 106.8,
+        "shortest_possible": 10.7,
+        "spec": 104.9,
+        "spec_signals": 77.4,
+        "tonne_km": 104.9
+      },
+      "parameter": "ratePerTkm",
+      "spec_vs_price_only_pct": -1.7,
+      "tonne_km_vs_price_only_pct": -1.7,
+      "value": 0.0008
+    },
+    {
+      "kg_co2e_per_tonne": {
+        "flat_higher": 4.6,
+        "price_only": 10.79,
+        "shortest_possible": 1.08,
+        "spec": 10.6,
+        "spec_signals": 7.82,
+        "tonne_km": 9.68
+      },
+      "km_per_tonne": {
+        "flat_higher": 45.5,
+        "price_only": 106.8,
+        "shortest_possible": 10.7,
+        "spec": 104.9,
+        "spec_signals": 77.4,
+        "tonne_km": 95.8
+      },
+      "parameter": "ratePerTkm",
+      "spec_vs_price_only_pct": -1.7,
+      "tonne_km_vs_price_only_pct": -10.3,
+      "value": 0.005
+    },
+    {
+      "kg_co2e_per_tonne": {
+        "flat_higher": 4.6,
+        "price_only": 10.79,
+        "shortest_possible": 1.08,
+        "spec": 10.6,
+        "spec_signals": 7.82,
+        "tonne_km": 7.75
+      },
+      "km_per_tonne": {
+        "flat_higher": 45.5,
+        "price_only": 106.8,
+        "shortest_possible": 10.7,
+        "spec": 104.9,
+        "spec_signals": 77.4,
+        "tonne_km": 76.8
+      },
+      "parameter": "ratePerTkm",
+      "spec_vs_price_only_pct": -1.7,
+      "tonne_km_vs_price_only_pct": -28.1,
+      "value": 0.02
+    },
+    {
+      "kg_co2e_per_tonne": {
+        "flat_higher": 4.6,
+        "price_only": 10.79,
+        "shortest_possible": 1.08,
+        "spec": 10.6,
+        "spec_signals": 7.82,
+        "tonne_km": 5.99
+      },
+      "km_per_tonne": {
+        "flat_higher": 45.5,
+        "price_only": 106.8,
+        "shortest_possible": 10.7,
+        "spec": 104.9,
+        "spec_signals": 77.4,
+        "tonne_km": 59.3
+      },
+      "parameter": "ratePerTkm",
+      "spec_vs_price_only_pct": -1.7,
+      "tonne_km_vs_price_only_pct": -44.5,
+      "value": 0.05
+    },
+    {
+      "kg_co2e_per_tonne": {
+        "flat_higher": 4.6,
+        "price_only": 10.79,
+        "shortest_possible": 1.08,
+        "spec": 10.6,
+        "spec_signals": 7.82,
+        "tonne_km": 4.62
+      },
+      "km_per_tonne": {
+        "flat_higher": 45.5,
+        "price_only": 106.8,
+        "shortest_possible": 10.7,
+        "spec": 104.9,
+        "spec_signals": 77.4,
+        "tonne_km": 45.8
+      },
+      "parameter": "ratePerTkm",
+      "spec_vs_price_only_pct": -1.7,
+      "tonne_km_vs_price_only_pct": -57.1,
+      "value": 0.1
+    },
+    {
+      "kg_co2e_per_tonne": {
+        "flat_higher": 4.6,
+        "price_only": 10.79,
+        "shortest_possible": 1.08,
+        "spec": 10.6,
+        "spec_signals": 7.82,
+        "tonne_km": 3.26
+      },
+      "km_per_tonne": {
+        "flat_higher": 45.5,
+        "price_only": 106.8,
+        "shortest_possible": 10.7,
+        "spec": 104.9,
+        "spec_signals": 77.4,
+        "tonne_km": 32.3
+      },
+      "parameter": "ratePerTkm",
+      "spec_vs_price_only_pct": -1.7,
+      "tonne_km_vs_price_only_pct": -69.8,
+      "value": 0.2
+    },
+    {
+      "kg_co2e_per_tonne": {
+        "flat_higher": 4.6,
+        "price_only": 10.79,
+        "shortest_possible": 1.08,
+        "spec": 10.6,
+        "spec_signals": 7.82,
+        "tonne_km": 1.98
+      },
+      "km_per_tonne": {
+        "flat_higher": 45.5,
+        "price_only": 106.8,
+        "shortest_possible": 10.7,
+        "spec": 104.9,
+        "spec_signals": 77.4,
+        "tonne_km": 19.6
+      },
+      "parameter": "ratePerTkm",
+      "spec_vs_price_only_pct": -1.7,
+      "tonne_km_vs_price_only_pct": -81.6,
+      "value": 0.5
+    },
+    {
+      "kg_co2e_per_tonne": {
+        "flat_higher": 1.48,
+        "price_only": 10.86,
+        "shortest_possible": 1.08,
+        "spec": 1.48,
+        "spec_signals": 1.48,
+        "tonne_km": 1.48
+      },
+      "km_per_tonne": {
+        "flat_higher": 14.7,
+        "price_only": 107.6,
+        "shortest_possible": 10.7,
+        "spec": 14.7,
+        "spec_signals": 14.7,
+        "tonne_km": 14.6
+      },
+      "parameter": "priceSpread",
+      "spec_vs_price_only_pct": -86.4,
+      "tonne_km_vs_price_only_pct": -86.4,
+      "value": 0
+    },
+    {
+      "kg_co2e_per_tonne": {
+        "flat_higher": 1.48,
+        "price_only": 10.79,
+        "shortest_possible": 1.08,
+        "spec": 5.02,
+        "spec_signals": 2.07,
+        "tonne_km": 1.48
+      },
+      "km_per_tonne": {
+        "flat_higher": 14.6,
+        "price_only": 106.8,
+        "shortest_possible": 10.7,
+        "spec": 49.7,
+        "spec_signals": 20.5,
+        "tonne_km": 14.6
+      },
+      "parameter": "priceSpread",
+      "spec_vs_price_only_pct": -53.5,
+      "tonne_km_vs_price_only_pct": -86.3,
+      "value": 0.001
+    },
+    {
+      "kg_co2e_per_tonne": {
+        "flat_higher": 1.6,
+        "price_only": 10.79,
+        "shortest_possible": 1.08,
+        "spec": 9.17,
+        "spec_signals": 2.89,
+        "tonne_km": 1.61
+      },
+      "km_per_tonne": {
+        "flat_higher": 15.9,
+        "price_only": 106.8,
+        "shortest_possible": 10.7,
+        "spec": 90.7,
+        "spec_signals": 28.6,
+        "tonne_km": 15.9
+      },
+      "parameter": "priceSpread",
+      "spec_vs_price_only_pct": -15,
+      "tonne_km_vs_price_only_pct": -85.1,
+      "value": 0.01
+    },
+    {
+      "kg_co2e_per_tonne": {
+        "flat_higher": 2.41,
+        "price_only": 10.79,
+        "shortest_possible": 1.08,
+        "spec": 10.14,
+        "spec_signals": 3.08,
+        "tonne_km": 2.43
+      },
+      "km_per_tonne": {
+        "flat_higher": 23.9,
+        "price_only": 106.8,
+        "shortest_possible": 10.7,
+        "spec": 100.4,
+        "spec_signals": 30.5,
+        "tonne_km": 24.1
+      },
+      "parameter": "priceSpread",
+      "spec_vs_price_only_pct": -5.9,
+      "tonne_km_vs_price_only_pct": -77.4,
+      "value": 0.03
+    },
+    {
+      "kg_co2e_per_tonne": {
+        "flat_higher": 3.23,
+        "price_only": 10.79,
+        "shortest_possible": 1.08,
+        "spec": 10.41,
+        "spec_signals": 3.28,
+        "tonne_km": 3.26
+      },
+      "km_per_tonne": {
+        "flat_higher": 31.9,
+        "price_only": 106.8,
+        "shortest_possible": 10.7,
+        "spec": 103.1,
+        "spec_signals": 32.5,
+        "tonne_km": 32.3
+      },
+      "parameter": "priceSpread",
+      "spec_vs_price_only_pct": -3.5,
+      "tonne_km_vs_price_only_pct": -69.8,
+      "value": 0.05
+    },
+    {
+      "kg_co2e_per_tonne": {
+        "flat_higher": 4.6,
+        "price_only": 10.79,
+        "shortest_possible": 1.08,
+        "spec": 10.6,
+        "spec_signals": 7.82,
+        "tonne_km": 4.62
+      },
+      "km_per_tonne": {
+        "flat_higher": 45.5,
+        "price_only": 106.8,
+        "shortest_possible": 10.7,
+        "spec": 104.9,
+        "spec_signals": 77.4,
+        "tonne_km": 45.8
+      },
+      "parameter": "priceSpread",
+      "spec_vs_price_only_pct": -1.7,
+      "tonne_km_vs_price_only_pct": -57.1,
+      "value": 0.1
+    },
+    {
+      "kg_co2e_per_tonne": {
+        "flat_higher": 5.96,
+        "price_only": 10.79,
+        "shortest_possible": 1.08,
+        "spec": 10.68,
+        "spec_signals": 9.51,
+        "tonne_km": 5.99
+      },
+      "km_per_tonne": {
+        "flat_higher": 59,
+        "price_only": 106.8,
+        "shortest_possible": 10.7,
+        "spec": 105.8,
+        "spec_signals": 94.1,
+        "tonne_km": 59.3
+      },
+      "parameter": "priceSpread",
+      "spec_vs_price_only_pct": -0.9,
+      "tonne_km_vs_price_only_pct": -44.5,
+      "value": 0.2
+    },
+    {
+      "kg_co2e_per_tonne": {
+        "flat_higher": 6.75,
+        "price_only": 10.79,
+        "shortest_possible": 1.08,
+        "spec": 10.72,
+        "spec_signals": 10.02,
+        "tonne_km": 6.77
+      },
+      "km_per_tonne": {
+        "flat_higher": 66.8,
+        "price_only": 106.8,
+        "shortest_possible": 10.7,
+        "spec": 106.1,
+        "spec_signals": 99.2,
+        "tonne_km": 67
+      },
+      "parameter": "priceSpread",
+      "spec_vs_price_only_pct": -0.6,
+      "tonne_km_vs_price_only_pct": -37.2,
+      "value": 0.3
+    },
+    {
+      "kg_co2e_per_tonne": {
+        "flat_higher": 1.47,
+        "price_only": 10.78,
+        "shortest_possible": 1.12,
+        "spec": 6.44,
+        "spec_signals": 4.46,
+        "tonne_km": 4.63
+      },
+      "km_per_tonne": {
+        "flat_higher": 14.6,
+        "price_only": 106.8,
+        "shortest_possible": 11.1,
+        "spec": 63.7,
+        "spec_signals": 44.2,
+        "tonne_km": 45.9
+      },
+      "parameter": "lotTonnes",
+      "spec_vs_price_only_pct": -40.3,
+      "tonne_km_vs_price_only_pct": -57,
+      "value": 0.5
+    },
+    {
+      "kg_co2e_per_tonne": {
+        "flat_higher": 1.98,
+        "price_only": 10.78,
+        "shortest_possible": 1.11,
+        "spec": 9.89,
+        "spec_signals": 7.29,
+        "tonne_km": 4.63
+      },
+      "km_per_tonne": {
+        "flat_higher": 19.6,
+        "price_only": 106.7,
+        "shortest_possible": 11,
+        "spec": 97.9,
+        "spec_signals": 72.1,
+        "tonne_km": 45.8
+      },
+      "parameter": "lotTonnes",
+      "spec_vs_price_only_pct": -8.3,
+      "tonne_km_vs_price_only_pct": -57.1,
+      "value": 5
+    },
+    {
+      "kg_co2e_per_tonne": {
+        "flat_higher": 2.84,
+        "price_only": 10.78,
+        "shortest_possible": 1.1,
+        "spec": 10.28,
+        "spec_signals": 7.62,
+        "tonne_km": 4.62
+      },
+      "km_per_tonne": {
+        "flat_higher": 28.1,
+        "price_only": 106.7,
+        "shortest_possible": 10.9,
+        "spec": 101.7,
+        "spec_signals": 75.4,
+        "tonne_km": 45.8
+      },
+      "parameter": "lotTonnes",
+      "spec_vs_price_only_pct": -4.7,
+      "tonne_km_vs_price_only_pct": -57.1,
+      "value": 10
+    },
+    {
+      "kg_co2e_per_tonne": {
+        "flat_higher": 4.6,
+        "price_only": 10.79,
+        "shortest_possible": 1.08,
+        "spec": 10.6,
+        "spec_signals": 7.82,
+        "tonne_km": 4.62
+      },
+      "km_per_tonne": {
+        "flat_higher": 45.5,
+        "price_only": 106.8,
+        "shortest_possible": 10.7,
+        "spec": 104.9,
+        "spec_signals": 77.4,
+        "tonne_km": 45.8
+      },
+      "parameter": "lotTonnes",
+      "spec_vs_price_only_pct": -1.7,
+      "tonne_km_vs_price_only_pct": -57.1,
+      "value": 25
+    },
+    {
+      "kg_co2e_per_tonne": {
+        "flat_higher": 4.6,
+        "price_only": 10.79,
+        "shortest_possible": 1.08,
+        "spec": 10.6,
+        "spec_signals": 10.6,
+        "tonne_km": 4.62
+      },
+      "km_per_tonne": {
+        "flat_higher": 45.5,
+        "price_only": 106.8,
+        "shortest_possible": 10.7,
+        "spec": 104.9,
+        "spec_signals": 104.9,
+        "tonne_km": 45.8
+      },
+      "parameter": "signal",
+      "spec_vs_price_only_pct": -1.7,
+      "tonne_km_vs_price_only_pct": -57.1,
+      "value": 0
+    },
+    {
+      "kg_co2e_per_tonne": {
+        "flat_higher": 4.6,
+        "price_only": 10.79,
+        "shortest_possible": 1.08,
+        "spec": 10.6,
+        "spec_signals": 7.82,
+        "tonne_km": 4.62
+      },
+      "km_per_tonne": {
+        "flat_higher": 45.5,
+        "price_only": 106.8,
+        "shortest_possible": 10.7,
+        "spec": 104.9,
+        "spec_signals": 77.4,
+        "tonne_km": 45.8
+      },
+      "parameter": "signal",
+      "spec_vs_price_only_pct": -1.7,
+      "tonne_km_vs_price_only_pct": -57.1,
+      "value": 0.05
+    },
+    {
+      "kg_co2e_per_tonne": {
+        "flat_higher": 4.6,
+        "price_only": 10.79,
+        "shortest_possible": 1.08,
+        "spec": 10.6,
+        "spec_signals": 3.8,
+        "tonne_km": 4.62
+      },
+      "km_per_tonne": {
+        "flat_higher": 45.5,
+        "price_only": 106.8,
+        "shortest_possible": 10.7,
+        "spec": 104.9,
+        "spec_signals": 37.6,
+        "tonne_km": 45.8
+      },
+      "parameter": "signal",
+      "spec_vs_price_only_pct": -1.7,
+      "tonne_km_vs_price_only_pct": -57.1,
+      "value": 0.1
+    },
+    {
+      "kg_co2e_per_tonne": {
+        "flat_higher": 4.6,
+        "price_only": 10.79,
+        "shortest_possible": 1.08,
+        "spec": 10.6,
+        "spec_signals": 3.18,
+        "tonne_km": 4.62
+      },
+      "km_per_tonne": {
+        "flat_higher": 45.5,
+        "price_only": 106.8,
+        "shortest_possible": 10.7,
+        "spec": 104.9,
+        "spec_signals": 31.4,
+        "tonne_km": 45.8
+      },
+      "parameter": "signal",
+      "spec_vs_price_only_pct": -1.7,
+      "tonne_km_vs_price_only_pct": -57.1,
+      "value": 0.3
+    },
+    {
+      "kg_co2e_per_tonne": {
+        "flat_higher": 4,
+        "price_only": 10.79,
+        "shortest_possible": 1.08,
+        "spec": 10.33,
+        "spec_signals": 7.62,
+        "tonne_km": 4.02
+      },
+      "km_per_tonne": {
+        "flat_higher": 39.6,
+        "price_only": 106.8,
+        "shortest_possible": 10.7,
+        "spec": 102.2,
+        "spec_signals": 75.4,
+        "tonne_km": 39.8
+      },
+      "parameter": "lvpFactor",
+      "spec_vs_price_only_pct": -4.3,
+      "tonne_km_vs_price_only_pct": -62.8,
+      "value": 0.05
+    },
+    {
+      "kg_co2e_per_tonne": {
+        "flat_higher": 4.6,
+        "price_only": 10.79,
+        "shortest_possible": 1.08,
+        "spec": 10.6,
+        "spec_signals": 7.82,
+        "tonne_km": 4.62
+      },
+      "km_per_tonne": {
+        "flat_higher": 45.5,
+        "price_only": 106.8,
+        "shortest_possible": 10.7,
+        "spec": 104.9,
+        "spec_signals": 77.4,
+        "tonne_km": 45.8
+      },
+      "parameter": "lvpFactor",
+      "spec_vs_price_only_pct": -1.7,
+      "tonne_km_vs_price_only_pct": -57.1,
+      "value": 0.25
+    },
+    {
+      "kg_co2e_per_tonne": {
+        "flat_higher": 5.32,
+        "price_only": 10.79,
+        "shortest_possible": 1.08,
+        "spec": 10.65,
+        "spec_signals": 7.85,
+        "tonne_km": 5.34
+      },
+      "km_per_tonne": {
+        "flat_higher": 52.7,
+        "price_only": 106.8,
+        "shortest_possible": 10.7,
+        "spec": 105.5,
+        "spec_signals": 77.7,
+        "tonne_km": 52.9
+      },
+      "parameter": "lvpFactor",
+      "spec_vs_price_only_pct": -1.2,
+      "tonne_km_vs_price_only_pct": -50.5,
+      "value": 1
+    },
+    {
+      "kg_co2e_per_tonne": {
+        "flat_higher": 3.23,
+        "price_only": 10.79,
+        "shortest_possible": 1.08,
+        "spec": 10.41,
+        "spec_signals": 7.7,
+        "tonne_km": 3.26
+      },
+      "km_per_tonne": {
+        "flat_higher": 31.9,
+        "price_only": 106.8,
+        "shortest_possible": 10.7,
+        "spec": 103.1,
+        "spec_signals": 76.2,
+        "tonne_km": 32.3
+      },
+      "parameter": "priceLevel",
+      "spec_vs_price_only_pct": -3.5,
+      "tonne_km_vs_price_only_pct": -69.8,
+      "value": 0.5
+    },
+    {
+      "kg_co2e_per_tonne": {
+        "flat_higher": 4.6,
+        "price_only": 10.79,
+        "shortest_possible": 1.08,
+        "spec": 10.6,
+        "spec_signals": 7.82,
+        "tonne_km": 4.62
+      },
+      "km_per_tonne": {
+        "flat_higher": 45.5,
+        "price_only": 106.8,
+        "shortest_possible": 10.7,
+        "spec": 104.9,
+        "spec_signals": 77.4,
+        "tonne_km": 45.8
+      },
+      "parameter": "priceLevel",
+      "spec_vs_price_only_pct": -1.7,
+      "tonne_km_vs_price_only_pct": -57.1,
+      "value": 1
+    },
+    {
+      "kg_co2e_per_tonne": {
+        "flat_higher": 5.96,
+        "price_only": 10.79,
+        "shortest_possible": 1.08,
+        "spec": 10.68,
+        "spec_signals": 7.87,
+        "tonne_km": 5.99
+      },
+      "km_per_tonne": {
+        "flat_higher": 59,
+        "price_only": 106.8,
+        "shortest_possible": 10.7,
+        "spec": 105.8,
+        "spec_signals": 77.9,
+        "tonne_km": 59.3
+      },
+      "parameter": "priceLevel",
+      "spec_vs_price_only_pct": -0.9,
+      "tonne_km_vs_price_only_pct": -44.5,
+      "value": 2
+    },
+    {
+      "kg_co2e_per_tonne": {
+        "flat_higher": 4.6,
+        "price_only": 10.79,
+        "shortest_possible": 1.08,
+        "spec": 10.6,
+        "spec_signals": 7.82,
+        "tonne_km": 4.62
+      },
+      "km_per_tonne": {
+        "flat_higher": 45.5,
+        "price_only": 106.8,
+        "shortest_possible": 10.7,
+        "spec": 104.9,
+        "spec_signals": 77.4,
+        "tonne_km": 45.8
+      },
+      "parameter": "weights",
+      "spec_vs_price_only_pct": -1.7,
+      "tonne_km_vs_price_only_pct": -57.1,
+      "value": "2025"
+    },
+    {
+      "kg_co2e_per_tonne": {
+        "flat_higher": 4.61,
+        "price_only": 10.83,
+        "shortest_possible": 1.11,
+        "spec": 10.65,
+        "spec_signals": 7.9,
+        "tonne_km": 4.63
+      },
+      "km_per_tonne": {
+        "flat_higher": 45.6,
+        "price_only": 107.3,
+        "shortest_possible": 11,
+        "spec": 105.5,
+        "spec_signals": 78.2,
+        "tonne_km": 45.8
+      },
+      "parameter": "weights",
+      "spec_vs_price_only_pct": -1.7,
+      "tonne_km_vs_price_only_pct": -57.3,
+      "value": "2024"
+    },
+    {
+      "kg_co2e_per_tonne": {
+        "flat_higher": 4.59,
+        "price_only": 10.82,
+        "shortest_possible": 1.05,
+        "spec": 10.63,
+        "spec_signals": 7.83,
+        "tonne_km": 4.61
+      },
+      "km_per_tonne": {
+        "flat_higher": 45.4,
+        "price_only": 107.2,
+        "shortest_possible": 10.4,
+        "spec": 105.3,
+        "spec_signals": 77.5,
+        "tonne_km": 45.7
+      },
+      "parameter": "weights",
+      "spec_vs_price_only_pct": -1.8,
+      "tonne_km_vs_price_only_pct": -57.4,
+      "value": "mean_2024_2025"
+    },
+    {
+      "kg_co2e_per_tonne": {
+        "flat_higher": 4.5,
+        "price_only": 10.65,
+        "shortest_possible": 0.82,
+        "spec": 10.47,
+        "spec_signals": 7.57,
+        "tonne_km": 4.52
+      },
+      "km_per_tonne": {
+        "flat_higher": 44.5,
+        "price_only": 105.4,
+        "shortest_possible": 8.1,
+        "spec": 103.6,
+        "spec_signals": 75,
+        "tonne_km": 44.8
+      },
+      "parameter": "weights",
+      "spec_vs_price_only_pct": -1.7,
+      "tonne_km_vs_price_only_pct": -57.5,
+      "value": "population"
+    },
+    {
+      "kg_co2e_per_tonne": {
+        "flat_higher": 4.62,
+        "price_only": 10.8,
+        "shortest_possible": 1.23,
+        "spec": 10.6,
+        "spec_signals": 8.01,
+        "tonne_km": 4.64
+      },
+      "km_per_tonne": {
+        "flat_higher": 45.7,
+        "price_only": 106.9,
+        "shortest_possible": 12.2,
+        "spec": 105,
+        "spec_signals": 79.3,
+        "tonne_km": 45.9
+      },
+      "parameter": "weights",
+      "spec_vs_price_only_pct": -1.8,
+      "tonne_km_vs_price_only_pct": -57,
+      "value": "equal"
+    },
+    {
+      "kg_co2e_per_tonne": {
+        "flat_higher": 3.85,
+        "price_only": 10.83,
+        "shortest_possible": 0.48,
+        "spec": 10.57,
+        "spec_signals": 7.21,
+        "tonne_km": 3.86
+      },
+      "km_per_tonne": {
+        "flat_higher": 38.1,
+        "price_only": 107.2,
+        "shortest_possible": 4.8,
+        "spec": 104.7,
+        "spec_signals": 71.4,
+        "tonne_km": 38.2
+      },
+      "parameter": "coverage",
+      "spec_vs_price_only_pct": -2.4,
+      "tonne_km_vs_price_only_pct": -64.4,
+      "value": 0.8
+    },
+    {
+      "kg_co2e_per_tonne": {
+        "flat_higher": 4.6,
+        "price_only": 10.79,
+        "shortest_possible": 1.08,
+        "spec": 10.6,
+        "spec_signals": 7.82,
+        "tonne_km": 4.62
+      },
+      "km_per_tonne": {
+        "flat_higher": 45.5,
+        "price_only": 106.8,
+        "shortest_possible": 10.7,
+        "spec": 104.9,
+        "spec_signals": 77.4,
+        "tonne_km": 45.8
+      },
+      "parameter": "coverage",
+      "spec_vs_price_only_pct": -1.7,
+      "tonne_km_vs_price_only_pct": -57.1,
+      "value": 1
+    },
+    {
+      "kg_co2e_per_tonne": {
+        "flat_higher": 4.61,
+        "price_only": 10.78,
+        "shortest_possible": 0.48,
+        "spec": 10.59,
+        "spec_signals": 7.83,
+        "tonne_km": 4.64
+      },
+      "km_per_tonne": {
+        "flat_higher": 45.7,
+        "price_only": 106.7,
+        "shortest_possible": 4.8,
+        "spec": 104.8,
+        "spec_signals": 77.6,
+        "tonne_km": 45.9
+      },
+      "parameter": "coverage",
+      "spec_vs_price_only_pct": -1.8,
+      "tonne_km_vs_price_only_pct": -57,
+      "value": 1.25
+    },
+    {
+      "kg_co2e_per_tonne": {
+        "flat_higher": 4.57,
+        "price_only": 10.77,
+        "shortest_possible": 1.03,
+        "spec": 10.57,
+        "spec_signals": 7.8,
+        "tonne_km": 4.62
+      },
+      "km_per_tonne": {
+        "flat_higher": 45.3,
+        "price_only": 106.7,
+        "shortest_possible": 10.2,
+        "spec": 104.7,
+        "spec_signals": 77.3,
+        "tonne_km": 45.8
+      },
+      "parameter": "tradeableShare",
+      "spec_vs_price_only_pct": -1.8,
+      "tonne_km_vs_price_only_pct": -57.1,
+      "value": 0.05
+    },
+    {
+      "kg_co2e_per_tonne": {
+        "flat_higher": 4.6,
+        "price_only": 10.79,
+        "shortest_possible": 1.08,
+        "spec": 10.6,
+        "spec_signals": 7.82,
+        "tonne_km": 4.62
+      },
+      "km_per_tonne": {
+        "flat_higher": 45.5,
+        "price_only": 106.8,
+        "shortest_possible": 10.7,
+        "spec": 104.9,
+        "spec_signals": 77.4,
+        "tonne_km": 45.8
+      },
+      "parameter": "tradeableShare",
+      "spec_vs_price_only_pct": -1.7,
+      "tonne_km_vs_price_only_pct": -57.1,
+      "value": 0.1
+    },
+    {
+      "kg_co2e_per_tonne": {
+        "flat_higher": 4.61,
+        "price_only": 10.78,
+        "shortest_possible": 1.1,
+        "spec": 10.58,
+        "spec_signals": 7.82,
+        "tonne_km": 4.62
+      },
+      "km_per_tonne": {
+        "flat_higher": 45.6,
+        "price_only": 106.7,
+        "shortest_possible": 10.9,
+        "spec": 104.8,
+        "spec_signals": 77.4,
+        "tonne_km": 45.8
+      },
+      "parameter": "tradeableShare",
+      "spec_vs_price_only_pct": -1.8,
+      "tonne_km_vs_price_only_pct": -57.1,
+      "value": 0.25
+    },
+    {
+      "kg_co2e_per_tonne": {
+        "flat_higher": 4.36,
+        "price_only": 9.96,
+        "shortest_possible": 0.99,
+        "spec": 9.8,
+        "spec_signals": 7.23,
+        "tonne_km": 4.4
+      },
+      "km_per_tonne": {
+        "flat_higher": 43.2,
+        "price_only": 98.6,
+        "shortest_possible": 9.9,
+        "spec": 97,
+        "spec_signals": 71.6,
+        "tonne_km": 43.5
+      },
+      "parameter": "detour",
+      "spec_vs_price_only_pct": -1.6,
+      "tonne_km_vs_price_only_pct": -55.8,
+      "value": 1.2
+    },
+    {
+      "kg_co2e_per_tonne": {
+        "flat_higher": 4.6,
+        "price_only": 10.79,
+        "shortest_possible": 1.08,
+        "spec": 10.6,
+        "spec_signals": 7.82,
+        "tonne_km": 4.62
+      },
+      "km_per_tonne": {
+        "flat_higher": 45.5,
+        "price_only": 106.8,
+        "shortest_possible": 10.7,
+        "spec": 104.9,
+        "spec_signals": 77.4,
+        "tonne_km": 45.8
+      },
+      "parameter": "detour",
+      "spec_vs_price_only_pct": -1.7,
+      "tonne_km_vs_price_only_pct": -57.1,
+      "value": 1.3
+    },
+    {
+      "kg_co2e_per_tonne": {
+        "flat_higher": 4.77,
+        "price_only": 11.61,
+        "shortest_possible": 1.16,
+        "spec": 11.39,
+        "spec_signals": 8.41,
+        "tonne_km": 4.8
+      },
+      "km_per_tonne": {
+        "flat_higher": 47.2,
+        "price_only": 115,
+        "shortest_possible": 11.5,
+        "spec": 112.8,
+        "spec_signals": 83.3,
+        "tonne_km": 47.5
+      },
+      "parameter": "detour",
+      "spec_vs_price_only_pct": -1.9,
+      "tonne_km_vs_price_only_pct": -58.7,
+      "value": 1.4
+    },
+    {
+      "kg_co2e_per_tonne": {
+        "flat_higher": 4.6,
+        "price_only": 10.79,
+        "shortest_possible": 1.08,
+        "spec": 10.6,
+        "spec_signals": 7.82,
+        "tonne_km": 4.62
+      },
+      "km_per_tonne": {
+        "flat_higher": 45.5,
+        "price_only": 106.8,
+        "shortest_possible": 10.7,
+        "spec": 104.9,
+        "spec_signals": 77.4,
+        "tonne_km": 45.8
+      },
+      "parameter": "localKm",
+      "spec_vs_price_only_pct": -1.7,
+      "tonne_km_vs_price_only_pct": -57.1,
+      "value": 0
+    },
+    {
+      "kg_co2e_per_tonne": {
+        "flat_higher": 4.79,
+        "price_only": 10.81,
+        "shortest_possible": 1.76,
+        "spec": 10.62,
+        "spec_signals": 8.1,
+        "tonne_km": 4.82
+      },
+      "km_per_tonne": {
+        "flat_higher": 47.4,
+        "price_only": 107,
+        "shortest_possible": 17.4,
+        "spec": 105.2,
+        "spec_signals": 80.2,
+        "tonne_km": 47.7
+      },
+      "parameter": "localKm",
+      "spec_vs_price_only_pct": -1.7,
+      "tonne_km_vs_price_only_pct": -55.4,
+      "value": 10
+    },
+    {
+      "kg_co2e_per_tonne": {
+        "flat_higher": 4.97,
+        "price_only": 10.83,
+        "shortest_possible": 2.21,
+        "spec": 10.64,
+        "spec_signals": 8.36,
+        "tonne_km": 4.99
+      },
+      "km_per_tonne": {
+        "flat_higher": 49.2,
+        "price_only": 107.2,
+        "shortest_possible": 21.9,
+        "spec": 105.4,
+        "spec_signals": 82.7,
+        "tonne_km": 49.4
+      },
+      "parameter": "localKm",
+      "spec_vs_price_only_pct": -1.7,
+      "tonne_km_vs_price_only_pct": -53.9,
+      "value": 19
+    },
+    {
+      "kg_co2e_per_tonne": {
+        "flat_higher": 4.6,
+        "price_only": 10.79,
+        "shortest_possible": 1.08,
+        "spec": 10.6,
+        "spec_signals": 7.82,
+        "tonne_km": 4.62
+      },
+      "km_per_tonne": {
+        "flat_higher": 45.5,
+        "price_only": 106.8,
+        "shortest_possible": 10.7,
+        "spec": 104.9,
+        "spec_signals": 77.4,
+        "tonne_km": 45.8
+      },
+      "parameter": "truck",
+      "spec_vs_price_only_pct": -1.7,
+      "tonne_km_vs_price_only_pct": -57.1,
+      "value": "articulated_truck"
+    },
+    {
+      "kg_co2e_per_tonne": {
+        "flat_higher": 5.37,
+        "price_only": 12.6,
+        "shortest_possible": 1.26,
+        "spec": 12.38,
+        "spec_signals": 9.14,
+        "tonne_km": 5.4
+      },
+      "km_per_tonne": {
+        "flat_higher": 45.5,
+        "price_only": 106.8,
+        "shortest_possible": 10.7,
+        "spec": 104.9,
+        "spec_signals": 77.4,
+        "tonne_km": 45.8
+      },
+      "parameter": "truck",
+      "spec_vs_price_only_pct": -1.7,
+      "tonne_km_vs_price_only_pct": -57.1,
+      "value": "all_trucks"
+    },
+    {
+      "kg_co2e_per_tonne": {
+        "flat_higher": 11.38,
+        "price_only": 26.7,
+        "shortest_possible": 2.67,
+        "spec": 26.23,
+        "spec_signals": 19.36,
+        "tonne_km": 11.44
+      },
+      "km_per_tonne": {
+        "flat_higher": 45.5,
+        "price_only": 106.8,
+        "shortest_possible": 10.7,
+        "spec": 104.9,
+        "spec_signals": 77.4,
+        "tonne_km": 45.8
+      },
+      "parameter": "truck",
+      "spec_vs_price_only_pct": -1.7,
+      "tonne_km_vs_price_only_pct": -57.1,
+      "value": "truck_over_12t"
+    },
+    {
+      "kg_co2e_per_tonne": {
+        "flat_higher": 4.6,
+        "price_only": 10.79,
+        "shortest_possible": 1.08,
+        "spec": 10.6,
+        "spec_signals": 7.82,
+        "tonne_km": 4.62
+      },
+      "km_per_tonne": {
+        "flat_higher": 45.5,
+        "price_only": 106.8,
+        "shortest_possible": 10.7,
+        "spec": 104.9,
+        "spec_signals": 77.4,
+        "tonne_km": 45.8
+      },
+      "parameter": "materials",
+      "spec_vs_price_only_pct": -1.7,
+      "tonne_km_vs_price_only_pct": -57.1,
+      "value": "all"
+    },
+    {
+      "kg_co2e_per_tonne": {
+        "flat_higher": 4.92,
+        "price_only": 10.71,
+        "shortest_possible": 1.13,
+        "spec": 10.57,
+        "spec_signals": 7.87,
+        "tonne_km": 4.94
+      },
+      "km_per_tonne": {
+        "flat_higher": 48.7,
+        "price_only": 106.1,
+        "shortest_possible": 11.2,
+        "spec": 104.6,
+        "spec_signals": 78,
+        "tonne_km": 48.9
+      },
+      "parameter": "materials",
+      "spec_vs_price_only_pct": -1.4,
+      "tonne_km_vs_price_only_pct": -53.9,
+      "value": "without lvp"
+    }
+  ],
+  "status": "modelled scenario, lab demo only",
+  "title": "Recyclables exchange between 52 DEMO nodes in North Rhine-Westphalia: which LoopCost rule keeps material close?"
+}

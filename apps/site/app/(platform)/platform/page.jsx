@@ -90,6 +90,13 @@ export default function PlatformPage() {
             <h3>DEMO City</h3>
             <p>Read-only sample portal showing illustrative lab data and interface patterns.</p>
           </a>
+          <a className="card has-icon" href="/platform/scenarios/">
+            <span className="card-icon" aria-hidden="true">
+              <i className="ph-bold ph-chart-bar"></i>
+            </span>
+            <h3>Scenarios</h3>
+            <p>Five modelled scenarios on public statistics, with their assumptions and limits.</p>
+          </a>
         </div>
       </div>
     </div>

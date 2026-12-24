@@ -7,6 +7,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+- `docs/governance/scenario-claims.md`: evidence and review record for the figures on the scenarios page.
+
 ### Changed
 - The backup runbook says which image restores a backup made before PostGIS 3.7.
 

@@ -195,6 +195,66 @@ SPDX-FileCopyrightText = [
 SPDX-License-Identifier = "LicenseRef-Mycel-Brand AND ODbL-1.0"
 
 # ---------------------------------------------------------------------------
+# Public data extracts used by the simulations. Publisher, terms, attribution
+# and retrieval date are also in the "source" entry of each file.
+# ---------------------------------------------------------------------------
+[[annotations]]
+path = [
+  "simulations/fixtures/construction-loop/completions-2023.json",
+  "simulations/fixtures/construction-loop/permits-2025.json",
+]
+precedence = "override"
+SPDX-FileCopyrightText = "2026 Statistische Ämter des Bundes und der Länder"
+SPDX-License-Identifier = "DL-DE-BY-2.0"
+
+[[annotations]]
+path = [
+  "simulations/fixtures/construction-loop/mineral-processing-ewc-2024.json",
+  "simulations/fixtures/construction-loop/mineral-processing-laender-2024.json",
+  "simulations/fixtures/construction-loop/removals-2025.json",
+]
+precedence = "override"
+SPDX-FileCopyrightText = "2026 Statistisches Bundesamt (Destatis)"
+SPDX-License-Identifier = "DL-DE-BY-2.0"
+
+[[annotations]]
+path = "simulations/fixtures/home-battery-second-life/mastr-battery-cohorts.json"
+precedence = "override"
+SPDX-FileCopyrightText = "2026 Bundesnetzagentur"
+SPDX-License-Identifier = "DL-DE-BY-2.0"
+
+[[annotations]]
+path = "simulations/fixtures/recyclables-exchange-nrw/supply-2025.json"
+precedence = "override"
+SPDX-FileCopyrightText = "2026 IT.NRW, Düsseldorf"
+SPDX-License-Identifier = "DL-DE-BY-2.0"
+
+[[annotations]]
+path = [
+  "simulations/fixtures/it-equipment-reuse/weee-small-it.json",
+  "simulations/fixtures/paper-annex-vii/de-paper-trade.json",
+  "simulations/fixtures/recyclables-exchange-nrw/gt14-distance-de.json",
+  "simulations/fixtures/recyclables-exchange-nrw/gt14-unloaded.json",
+  "simulations/fixtures/recyclables-exchange-nrw/prices-cei-srm040.json",
+  "simulations/fixtures/recyclables-exchange-nrw/prices-env-wastrdmp.json",
+]
+precedence = "override"
+SPDX-FileCopyrightText = "European Union (Eurostat)"
+SPDX-License-Identifier = "LicenseRef-Eurostat-Reuse"
+
+[[annotations]]
+path = "simulations/fixtures/recyclables-exchange-nrw/uba-freight-2024.json"
+precedence = "override"
+SPDX-FileCopyrightText = "Umweltbundesamt"
+SPDX-License-Identifier = "LicenseRef-UBA-EGovG"
+
+[[annotations]]
+path = "simulations/fixtures/recyclables-exchange-nrw/municipalities.json"
+precedence = "override"
+SPDX-FileCopyrightText = "Statistisches Bundesamt (Destatis)"
+SPDX-License-Identifier = "LicenseRef-Destatis-Gemeindeverzeichnis"
+
+# ---------------------------------------------------------------------------
 # 7. Internal records: no rights granted
 #    (LICENSES/LicenseRef-Mycel-Proprietary.txt).
 # ---------------------------------------------------------------------------
