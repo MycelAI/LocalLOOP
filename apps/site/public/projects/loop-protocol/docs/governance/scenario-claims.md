@@ -40,4 +40,6 @@ Record for the page [Modelled scenarios](https://loop.urbnia.com/platform/scenar
 
 - Site 0.19.0, also on 2026-12-24, added the tables that compare the two schema versions. Their numbers are read from the schema files. The owner approved the schema change and its release; they did not say whether they had looked at these tables.
 
-On expiry, renew the review or remove the page.
+- Site 0.21.0, also from 2026-12-24, shows the five charts on the home page as well, under the same label and with links to the assumptions. The home page also quotes one published figure of the scenario on used IT devices: 1,492 of 90,304 tonnes prepared for reuse, Germany 2024. The owner saw a written proposal that named both, and then gave the instruction to build and publish. They did not comment on the figure itself.
+
+On expiry, renew the review or remove the page and the charts on the home page.
