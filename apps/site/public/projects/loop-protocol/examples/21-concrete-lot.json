@@ -1,0 +1,24 @@
+{
+  "@context": "https://loop.urbnia.com/projects/loop-protocol/contexts/loop-v0.3.0.jsonld",
+  "@type": "MaterialDNA",
+  "available_from": "2027-07-09T08:00:00Z",
+  "category": "mineral-concrete",
+  "classification": {
+    "ewc_code": "17 01 01"
+  },
+  "current_city": "DEMO Berlin",
+  "id": "MAT-DE-BER-2027-MINERAL-9CD628",
+  "metadata": {
+    "label": "modelled scenario, lab demo only",
+    "notes": "Invented lot. Mineral waste could not be named before schema 0.3.0.",
+    "scenario": "construction-loop",
+    "synthetic": true
+  },
+  "origin_city": "DEMO Berlin",
+  "quantity": {
+    "unit": "t",
+    "value": 250
+  },
+  "schema_version": "0.3.0",
+  "waste_status": "waste"
+}

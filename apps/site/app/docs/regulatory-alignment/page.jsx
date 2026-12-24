@@ -18,7 +18,7 @@ export default function RegulatoryAlignmentPage() {
         <p>
           localLOOP is still lab-demo infrastructure, but the protocol now documents how
           it can be evaluated against DPP, battery, packaging, waste-traceability, and German
-          circular-economy data expectations. The v0.2.0 draft includes product-passport-style fields
+          circular-economy data expectations. The v0.3.0 draft includes product-passport-style fields
           for research discussion; it does not claim DPP or ESPR alignment.
         </p>
         <div className="cta-row">

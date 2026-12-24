@@ -129,7 +129,7 @@
       "why": "Seeded sample with shipping dates from 1 June 2026 to 31 August 2027, while DIWASS is voluntary for these documents."
     }
   ],
-  "finding": "Germany traded 5.83 million tonnes of waste paper with other EU countries in 2025; at an assumed 24 t per truck that is about 243,000 loads, each of which would need an Annex VII document. LOOP can link to this document but cannot carry it today: only 7 of the 34 entries we checked have a defined place in LOOP, and none of the 5 legal date rules can be checked from them. Even if the missing fields were added, the model leaves 31 to 33 % of documents with an unnoticed mistake, hardly better than the 34 to 35 % from running the same check on typed-up paper forms, and worse if entries are copied less often than we assume; both figures also assume that one manual entry in a hundred goes wrong, and no check makes a late confirmation arrive on time. LOOP does not replace DIWASS, the EU system for these documents, which stays voluntary until 1 September 2027 under an agreement of 25 November 2026 and is mandatory from then; the duties lie with the companies involved, not with a city.",
+  "finding": "Germany traded 5.83 million tonnes of waste paper with other EU countries in 2025; at an assumed 24 t per truck that is about 243,000 loads, each of which would need an Annex VII document. With schema 0.2.0 LOOP had a defined place for only 7 of the 34 entries we checked, and none of the 5 legal date rules could be checked from them; schema 0.3.0 has a place for 23 and makes 5 rules checkable, while the other 11 entries are personal data or signatures and stay out on purpose. Even with these fields, the model leaves 31 to 33 % of documents with an unnoticed mistake, hardly better than the 34 to 35 % from running the same check on typed-up paper forms, and worse if entries are copied less often than we assume; both figures also assume that one manual entry in a hundred goes wrong, and no check makes a late confirmation arrive on time. LOOP does not replace DIWASS, the EU system for these documents, which stays voluntary until 1 September 2027 under an agreement of 25 November 2026 and is mandatory from then; the duties lie with the companies involved, not with a city.",
   "id": "paper-annex-vii",
   "inputs": [
     {
@@ -155,7 +155,7 @@
     "Contact details and signatures stay outside LOOP, so its check cannot see when they are missing. With two or fewer copy steps the check on typed-up paper forms leaves fewer unnoticed mistakes than the LOOP flow.",
     "The check cannot see a wrong but plausible value, for example another valid waste code. It finds missing entries, late dates and wrong retention dates.",
     "A late event is reported, not prevented. Late events are the same in every flow.",
-    "The flow with all fields uses a proposed block in Transfer.metadata. It is not part of LOOP v0.2.0. The schema accepts it only because metadata allows any content.",
+    "The flow with all fields uses the optional shipment block of schema 0.3.0. Receivers that know only 0.2.0 keep these fields but do not check them.",
     "The paper form has one date each in boxes 14 and 15. The two-day and 30-day rules also need the date of confirmation and the date recovery was completed. The scenario assumes that both are recorded.",
     "The life cycle assumes that a Transfer can be updated after handover. The lab backend can only create and read a Transfer.",
     "Eurostat gives national totals only. Routes, cities and operators in the sample are invented and no real city takes part.",
@@ -168,7 +168,7 @@
   ],
   "payloads": [
     {
-      "@context": "https://loop.urbnia.com/projects/loop-protocol/contexts/loop-v0.2.0.jsonld",
+      "@context": "https://loop.urbnia.com/projects/loop-protocol/contexts/loop-v0.3.0.jsonld",
       "@type": "MaterialDNA",
       "available_from": "2027-03-06T08:00:00Z",
       "category": "paper-mixed",
@@ -192,10 +192,11 @@
         "unit": "t",
         "value": 24.1
       },
-      "schema_version": "0.2.0"
+      "schema_version": "0.3.0",
+      "waste_status": "waste"
     },
     {
-      "@context": "https://loop.urbnia.com/projects/loop-protocol/contexts/loop-v0.2.0.jsonld",
+      "@context": "https://loop.urbnia.com/projects/loop-protocol/contexts/loop-v0.3.0.jsonld",
       "@type": "Offer",
       "available_until": "2027-03-15T18:00:00Z",
       "from_city": "DEMO Wien",
@@ -205,49 +206,29 @@
         "unit": "t",
         "value": 24.1
       },
-      "schema_version": "0.2.0",
+      "schema_version": "0.3.0",
       "status": "reserved",
       "to_city": "DEMO Köln"
     },
     {
-      "@context": "https://loop.urbnia.com/projects/loop-protocol/contexts/loop-v0.2.0.jsonld",
+      "@context": "https://loop.urbnia.com/projects/loop-protocol/contexts/loop-v0.3.0.jsonld",
       "@type": "Match",
       "from_city": "DEMO Wien",
       "id": "MCH-A7-000001",
       "matched_at": "2027-03-08T10:00:00Z",
       "material_id": "MAT-AT-VIE-2027-PAPER-000001",
       "offer_id": "OFR-A7-000001",
-      "schema_version": "0.2.0",
+      "schema_version": "0.3.0",
       "status": "accepted",
       "to_city": "DEMO Köln"
     },
     {
-      "@context": "https://loop.urbnia.com/projects/loop-protocol/contexts/loop-v0.2.0.jsonld",
+      "@context": "https://loop.urbnia.com/projects/loop-protocol/contexts/loop-v0.3.0.jsonld",
       "@type": "Transfer",
       "handoff_at": "2027-03-17T06:00:00Z",
       "id": "TRF-A7-000001",
       "match_id": "MCH-A7-000001",
       "material_id": "MAT-AT-VIE-2027-PAPER-000001",
-      "metadata": {
-        "annex_vii": {
-          "actual_quantity_t": 24.1,
-          "basel_code": "B3020",
-          "carrier_id": "OP-DEMO-AT-CAR-000001",
-          "certificate_on": "2027-06-19",
-          "completed_on": "2027-03-10",
-          "consignee_id": "OP-DEMO-DE-CNS-000001",
-          "destination_country": "DE",
-          "dispatch_country": "AT",
-          "dispatch_site_id": "SITE-DEMO-AT-000001",
-          "producer_id": "OP-DEMO-AT-PRO-000001",
-          "quantity_received_t": 24.1,
-          "quantity_recovered_t": 24.1,
-          "receipt_confirmed_on": "2027-03-23",
-          "recovery_code": "R3",
-          "recovery_completed_on": "2027-06-06",
-          "recovery_type": "recycled"
-        }
-      },
       "passport": {
         "access_scope": "restricted",
         "visible_to": "operator"
@@ -258,7 +239,36 @@
         "mode": "road",
         "to_city": "DEMO Köln"
       },
-      "schema_version": "0.2.0",
+      "schema_version": "0.3.0",
+      "shipment": {
+        "actual_quantity": {
+          "unit": "t",
+          "value": 24.1
+        },
+        "basel_code": "B3020",
+        "carrier_ids": [
+          "OP-DEMO-AT-CAR-000001"
+        ],
+        "certificate_on": "2027-06-19",
+        "completed_on": "2027-03-10",
+        "consignee_id": "OP-DEMO-DE-CNS-000001",
+        "destination_country": "DE",
+        "dispatch_country": "AT",
+        "dispatch_site_id": "SITE-DEMO-AT-000001",
+        "producer_id": "OP-DEMO-AT-PRO-000001",
+        "quantity_received": {
+          "unit": "t",
+          "value": 24.1
+        },
+        "quantity_recovered": {
+          "unit": "t",
+          "value": 24.1
+        },
+        "receipt_confirmed_on": "2027-03-23",
+        "recovery_code": "R3",
+        "recovery_completed_on": "2027-06-06",
+        "recovery_type": "prepared-for-reuse-or-recycled"
+      },
       "status": "completed",
       "traceability": {
         "facility_id": "FAC-DEMO-DE-000001",
@@ -268,7 +278,7 @@
       "waste_shipment_doc_ref": "https://example.org/demo/annex-vii/000001"
     },
     {
-      "@context": "https://loop.urbnia.com/projects/loop-protocol/contexts/loop-v0.2.0.jsonld",
+      "@context": "https://loop.urbnia.com/projects/loop-protocol/contexts/loop-v0.3.0.jsonld",
       "@type": "MaterialDNA",
       "available_from": "2026-11-07T08:00:00Z",
       "category": "paper-mixed",
@@ -292,10 +302,11 @@
         "unit": "t",
         "value": 23.8
       },
-      "schema_version": "0.2.0"
+      "schema_version": "0.3.0",
+      "waste_status": "waste"
     },
     {
-      "@context": "https://loop.urbnia.com/projects/loop-protocol/contexts/loop-v0.2.0.jsonld",
+      "@context": "https://loop.urbnia.com/projects/loop-protocol/contexts/loop-v0.3.0.jsonld",
       "@type": "Offer",
       "available_until": "2026-11-16T18:00:00Z",
       "from_city": "DEMO Leipzig",
@@ -305,49 +316,29 @@
         "unit": "t",
         "value": 23.8
       },
-      "schema_version": "0.2.0",
+      "schema_version": "0.3.0",
       "status": "reserved",
       "to_city": "DEMO Strasbourg"
     },
     {
-      "@context": "https://loop.urbnia.com/projects/loop-protocol/contexts/loop-v0.2.0.jsonld",
+      "@context": "https://loop.urbnia.com/projects/loop-protocol/contexts/loop-v0.3.0.jsonld",
       "@type": "Match",
       "from_city": "DEMO Leipzig",
       "id": "MCH-A7-000054",
       "matched_at": "2026-11-09T10:00:00Z",
       "material_id": "MAT-DE-LEJ-2026-PAPER-000054",
       "offer_id": "OFR-A7-000054",
-      "schema_version": "0.2.0",
+      "schema_version": "0.3.0",
       "status": "accepted",
       "to_city": "DEMO Strasbourg"
     },
     {
-      "@context": "https://loop.urbnia.com/projects/loop-protocol/contexts/loop-v0.2.0.jsonld",
+      "@context": "https://loop.urbnia.com/projects/loop-protocol/contexts/loop-v0.3.0.jsonld",
       "@type": "Transfer",
       "handoff_at": "2026-11-16T06:00:00Z",
       "id": "TRF-A7-000054",
       "match_id": "MCH-A7-000054",
       "material_id": "MAT-DE-LEJ-2026-PAPER-000054",
-      "metadata": {
-        "annex_vii": {
-          "actual_quantity_t": 23.8,
-          "basel_code": "B3020",
-          "carrier_id": "OP-DEMO-DE-CAR-000054",
-          "certificate_on": "2027-01-08",
-          "completed_on": "2026-11-12",
-          "consignee_id": "OP-DEMO-FR-CNS-000054",
-          "destination_country": "FR",
-          "dispatch_country": "DE",
-          "dispatch_site_id": "SITE-DEMO-DE-000054",
-          "producer_id": "OP-DEMO-DE-PRO-000054",
-          "quantity_received_t": 23.8,
-          "quantity_recovered_t": 23.8,
-          "receipt_confirmed_on": "2026-11-24",
-          "recovery_code": "R3",
-          "recovery_completed_on": "2027-01-04",
-          "recovery_type": "recycled"
-        }
-      },
       "passport": {
         "access_scope": "restricted",
         "visible_to": "operator"
@@ -358,7 +349,36 @@
         "mode": "road",
         "to_city": "DEMO Strasbourg"
       },
-      "schema_version": "0.2.0",
+      "schema_version": "0.3.0",
+      "shipment": {
+        "actual_quantity": {
+          "unit": "t",
+          "value": 23.8
+        },
+        "basel_code": "B3020",
+        "carrier_ids": [
+          "OP-DEMO-DE-CAR-000054"
+        ],
+        "certificate_on": "2027-01-08",
+        "completed_on": "2026-11-12",
+        "consignee_id": "OP-DEMO-FR-CNS-000054",
+        "destination_country": "FR",
+        "dispatch_country": "DE",
+        "dispatch_site_id": "SITE-DEMO-DE-000054",
+        "producer_id": "OP-DEMO-DE-PRO-000054",
+        "quantity_received": {
+          "unit": "t",
+          "value": 23.8
+        },
+        "quantity_recovered": {
+          "unit": "t",
+          "value": 23.8
+        },
+        "receipt_confirmed_on": "2026-11-24",
+        "recovery_code": "R3",
+        "recovery_completed_on": "2027-01-04",
+        "recovery_type": "prepared-for-reuse-or-recycled"
+      },
       "status": "completed",
       "traceability": {
         "facility_id": "FAC-DEMO-FR-000054",
@@ -390,30 +410,56 @@
         "imports": 192395,
         "total": 242984
       },
-      "conditional_fields_transfer_cannot_carry": [
+      "before_after": [
+        {
+          "after": 23,
+          "after_version": "0.3.0",
+          "before": 7,
+          "before_version": "0.2.0",
+          "measure": "Annex VII entries with a defined place in LOOP",
+          "total": 34,
+          "unit": "entries"
+        },
+        {
+          "after": 5,
+          "after_version": "0.3.0",
+          "before": 0,
+          "before_version": "0.2.0",
+          "measure": "Legal date rules that can be checked from a LOOP record",
+          "total": 5,
+          "unit": "rules"
+        }
+      ],
+      "conditional_fields": [
         {
           "box": "4a",
-          "label": "Container identification number"
+          "label": "Container identification number",
+          "path": "shipment.container_id"
         },
         {
           "box": "5(b), 5(c)",
-          "label": "Second, third and further carriers"
+          "label": "Second, third and further carriers",
+          "path": "shipment.carrier_ids"
         },
         {
           "box": "7, 8",
-          "label": "Follow-up facilities and R-codes after interim recovery (R12/R13)"
+          "label": "Follow-up facilities and R-codes after interim recovery (R12/R13)",
+          "path": null
         },
         {
           "box": "10(ii)-(iv), (vi), (vii)",
-          "label": "OECD, Annex IIIA, Annex IIIB, national and other codes"
+          "label": "OECD, Annex IIIA, Annex IIIB, national and other codes",
+          "path": null
         },
         {
           "box": "11",
-          "label": "Countries of transit"
+          "label": "Countries of transit",
+          "path": "shipment.transit_countries"
         },
         {
           "box": "13",
-          "label": "Receipt by the consignee if it is not the facility"
+          "label": "Receipt by the consignee if it is not the facility",
+          "path": null
         }
       ],
       "date_rules": [
@@ -438,60 +484,176 @@
           "id": "retention_5_years"
         }
       ],
-      "date_rules_checkable_from_defined_fields": 0,
-      "date_rules_checkable_with_proposed_fields": 5,
       "field_coverage": {
         "barred_personal_data_or_signature": 11,
-        "defined_on_linked_material": 2,
-        "defined_on_transfer": 5,
-        "entries_checked": 34,
-        "no_defined_field": 16
+        "defined_in_0_2_0": 7,
+        "defined_in_0_3_0": 23,
+        "entries_checked": 34
       },
-      "fields_transfer_can_carry": [
+      "fields_loop_can_carry": [
         {
           "box": "1",
           "key": "arranger_id",
           "label": "Person who arranges the shipment",
-          "path": "traceability.source_operator_id"
+          "path": "traceability.source_operator_id",
+          "since": "0.2.0"
+        },
+        {
+          "box": "2",
+          "key": "consignee_id",
+          "label": "Importer/consignee",
+          "path": "shipment.consignee_id",
+          "since": "0.3.0"
+        },
+        {
+          "box": "3",
+          "key": "actual_quantity_t",
+          "label": "Actual quantity",
+          "path": "shipment.actual_quantity",
+          "since": "0.3.0"
         },
         {
           "box": "4",
           "key": "shipped_on",
           "label": "Actual date of shipment",
-          "path": "handoff_at"
+          "path": "handoff_at",
+          "since": "0.2.0"
+        },
+        {
+          "box": "5(a)",
+          "key": "carrier_id",
+          "label": "First carrier",
+          "path": "shipment.carrier_ids",
+          "since": "0.3.0"
         },
         {
           "box": "5(a)",
           "key": "transport_mode",
           "label": "Means of transport",
-          "path": "route.mode"
+          "path": "route.mode",
+          "since": "0.2.0"
+        },
+        {
+          "box": "6",
+          "key": "producer_id",
+          "label": "Waste producer",
+          "path": "shipment.producer_id",
+          "since": "0.3.0"
+        },
+        {
+          "box": "6a",
+          "key": "dispatch_site_id",
+          "label": "Location from which the shipment starts",
+          "path": "shipment.dispatch_site_id",
+          "since": "0.3.0"
         },
         {
           "box": "7",
           "key": "facility_id",
           "label": "Recovery facility",
-          "path": "traceability.facility_id"
+          "path": "traceability.facility_id",
+          "since": "0.2.0"
+        },
+        {
+          "box": "8",
+          "key": "recovery_code",
+          "label": "Recovery operation (R-code)",
+          "path": "shipment.recovery_code",
+          "since": "0.3.0"
         },
         {
           "box": "9",
           "key": "waste_description",
           "label": "Usual description of the waste",
-          "path": "MaterialDNA.category"
+          "path": "MaterialDNA.category",
+          "since": "0.2.0"
+        },
+        {
+          "box": "10(i)",
+          "key": "basel_code",
+          "label": "Basel Annex IX code",
+          "path": "shipment.basel_code",
+          "since": "0.3.0"
         },
         {
           "box": "10(v)",
           "key": "ewc_code",
           "label": "EU list of wastes code",
-          "path": "MaterialDNA.classification.ewc_code"
+          "path": "MaterialDNA.classification.ewc_code",
+          "since": "0.2.0"
+        },
+        {
+          "box": "11",
+          "key": "dispatch_country",
+          "label": "Country of dispatch",
+          "path": "shipment.dispatch_country",
+          "since": "0.3.0"
+        },
+        {
+          "box": "11",
+          "key": "destination_country",
+          "label": "Country of destination",
+          "path": "shipment.destination_country",
+          "since": "0.3.0"
+        },
+        {
+          "box": "12",
+          "key": "completed_on",
+          "label": "Date the document was completed",
+          "path": "shipment.completed_on",
+          "since": "0.3.0"
         },
         {
           "box": "14",
           "key": "received_on",
           "label": "Date of receipt at the facility",
-          "path": "received_at"
+          "path": "received_at",
+          "since": "0.2.0"
+        },
+        {
+          "box": "14",
+          "key": "receipt_confirmed_on",
+          "label": "Date the receipt was confirmed (the form has one date only)",
+          "path": "shipment.receipt_confirmed_on",
+          "since": "0.3.0"
+        },
+        {
+          "box": "14",
+          "key": "quantity_received_t",
+          "label": "Quantity received",
+          "path": "shipment.quantity_received",
+          "since": "0.3.0"
+        },
+        {
+          "box": "none",
+          "key": "recovery_completed_on",
+          "label": "Date the recovery was completed (needed for the 30 days, not on the form)",
+          "path": "shipment.recovery_completed_on",
+          "since": "0.3.0"
+        },
+        {
+          "box": "15",
+          "key": "certificate_on",
+          "label": "Date of the recovery certificate",
+          "path": "shipment.certificate_on",
+          "since": "0.3.0"
+        },
+        {
+          "box": "15",
+          "key": "quantity_recovered_t",
+          "label": "Quantity recovered",
+          "path": "shipment.quantity_recovered",
+          "since": "0.3.0"
+        },
+        {
+          "box": "15",
+          "key": "recovery_type",
+          "label": "Prepared for re-use or recycled / other recovery",
+          "path": "shipment.recovery_type",
+          "since": "0.3.0"
         }
       ],
-      "fields_transfer_cannot_carry": [
+      "fields_loop_does_not_carry": [
         {
           "box": "1",
           "key": "arranger_contact",
@@ -500,27 +662,9 @@
         },
         {
           "box": "2",
-          "key": "consignee_id",
-          "label": "Importer/consignee",
-          "reason": "no defined property in Transfer v0.2.0"
-        },
-        {
-          "box": "2",
           "key": "consignee_contact",
           "label": "Contact person, telephone, email",
           "reason": "personal data or signature, barred by SPECIFICATION.md section 3.5"
-        },
-        {
-          "box": "3",
-          "key": "actual_quantity_t",
-          "label": "Actual quantity",
-          "reason": "no defined property in Transfer v0.2.0"
-        },
-        {
-          "box": "5(a)",
-          "key": "carrier_id",
-          "label": "First carrier",
-          "reason": "no defined property in Transfer v0.2.0"
         },
         {
           "box": "5(a)",
@@ -536,21 +680,9 @@
         },
         {
           "box": "6",
-          "key": "producer_id",
-          "label": "Waste producer",
-          "reason": "no defined property in Transfer v0.2.0"
-        },
-        {
-          "box": "6",
           "key": "producer_contact",
           "label": "Contact person, telephone, email",
           "reason": "personal data or signature, barred by SPECIFICATION.md section 3.5"
-        },
-        {
-          "box": "6a",
-          "key": "dispatch_site_id",
-          "label": "Location from which the shipment starts",
-          "reason": "no defined property in Transfer v0.2.0"
         },
         {
           "box": "6a",
@@ -563,36 +695,6 @@
           "key": "facility_contact",
           "label": "Contact person, telephone, email",
           "reason": "personal data or signature, barred by SPECIFICATION.md section 3.5"
-        },
-        {
-          "box": "8",
-          "key": "recovery_code",
-          "label": "Recovery operation (R-code)",
-          "reason": "no defined property in Transfer v0.2.0"
-        },
-        {
-          "box": "10(i)",
-          "key": "basel_code",
-          "label": "Basel Annex IX code",
-          "reason": "no defined property in Transfer v0.2.0"
-        },
-        {
-          "box": "11",
-          "key": "dispatch_country",
-          "label": "Country of dispatch",
-          "reason": "no defined property in Transfer v0.2.0"
-        },
-        {
-          "box": "11",
-          "key": "destination_country",
-          "label": "Country of destination",
-          "reason": "no defined property in Transfer v0.2.0"
-        },
-        {
-          "box": "12",
-          "key": "completed_on",
-          "label": "Date the document was completed",
-          "reason": "no defined property in Transfer v0.2.0"
         },
         {
           "box": "12",
@@ -608,45 +710,9 @@
         },
         {
           "box": "14",
-          "key": "receipt_confirmed_on",
-          "label": "Date the receipt was confirmed (the form has one date only)",
-          "reason": "no defined property in Transfer v0.2.0"
-        },
-        {
-          "box": "14",
-          "key": "quantity_received_t",
-          "label": "Quantity received",
-          "reason": "no defined property in Transfer v0.2.0"
-        },
-        {
-          "box": "14",
           "key": "receipt_signature",
           "label": "Signature of the facility",
           "reason": "personal data or signature, barred by SPECIFICATION.md section 3.5"
-        },
-        {
-          "box": "none",
-          "key": "recovery_completed_on",
-          "label": "Date the recovery was completed (needed for the 30 days, not on the form)",
-          "reason": "no defined property in Transfer v0.2.0"
-        },
-        {
-          "box": "15",
-          "key": "certificate_on",
-          "label": "Date of the recovery certificate",
-          "reason": "no defined property in Transfer v0.2.0"
-        },
-        {
-          "box": "15",
-          "key": "quantity_recovered_t",
-          "label": "Quantity recovered",
-          "reason": "no defined property in Transfer v0.2.0"
-        },
-        {
-          "box": "15",
-          "key": "recovery_type",
-          "label": "Prepared for re-use or recycled / other recovery",
-          "reason": "no defined property in Transfer v0.2.0"
         },
         {
           "box": "15",
@@ -715,7 +781,7 @@
           "wrong_values": 922,
           "wrong_values_found": 82
         },
-        "loop_defined_fields": {
+        "loop_0_2_0": {
           "documents_with_a_defect_closed_form_pct": 55.7,
           "documents_with_a_defect_nobody_pointed_out_pct": 55,
           "documents_with_a_defect_pct": 57.2,
@@ -730,7 +796,7 @@
           "wrong_values": 765,
           "wrong_values_found": 10
         },
-        "loop_with_extension": {
+        "loop_0_3_0": {
           "documents_with_a_defect_closed_form_pct": 40.1,
           "documents_with_a_defect_nobody_pointed_out_pct": 33.3,
           "documents_with_a_defect_pct": 43,
@@ -758,7 +824,7 @@
           "max": 35,
           "min": 33.5
         },
-        "loop_with_extension": {
+        "loop_0_3_0": {
           "max": 33.3,
           "min": 31
         }
@@ -850,10 +916,10 @@
       "hand_not_pointed_out_pct": 9.2,
       "hand_with_check_defect_pct": 9.2,
       "hand_with_check_not_pointed_out_pct": 4,
-      "loop_defined_fields_defect_pct": 7.2,
-      "loop_defined_fields_not_pointed_out_pct": 6.9,
-      "loop_with_extension_defect_pct": 4.6,
-      "loop_with_extension_not_pointed_out_pct": 3.2,
+      "loop_0_2_0_defect_pct": 7.2,
+      "loop_0_2_0_not_pointed_out_pct": 6.9,
+      "loop_0_3_0_defect_pct": 4.6,
+      "loop_0_3_0_not_pointed_out_pct": 3.2,
       "value": 0.001
     },
     {
@@ -862,10 +928,10 @@
       "hand_not_pointed_out_pct": 22.4,
       "hand_with_check_defect_pct": 22.4,
       "hand_with_check_not_pointed_out_pct": 10.5,
-      "loop_defined_fields_defect_pct": 18.9,
-      "loop_defined_fields_not_pointed_out_pct": 18,
-      "loop_with_extension_defect_pct": 12.7,
-      "loop_with_extension_not_pointed_out_pct": 9.2,
+      "loop_0_2_0_defect_pct": 18.9,
+      "loop_0_2_0_not_pointed_out_pct": 18,
+      "loop_0_3_0_defect_pct": 12.7,
+      "loop_0_3_0_not_pointed_out_pct": 9.2,
       "value": 0.0025
     },
     {
@@ -874,10 +940,10 @@
       "hand_not_pointed_out_pct": 40.4,
       "hand_with_check_defect_pct": 40.4,
       "hand_with_check_not_pointed_out_pct": 19.2,
-      "loop_defined_fields_defect_pct": 34.9,
-      "loop_defined_fields_not_pointed_out_pct": 33.4,
-      "loop_with_extension_defect_pct": 23.6,
-      "loop_with_extension_not_pointed_out_pct": 18.2,
+      "loop_0_2_0_defect_pct": 34.9,
+      "loop_0_2_0_not_pointed_out_pct": 33.4,
+      "loop_0_3_0_defect_pct": 23.6,
+      "loop_0_3_0_not_pointed_out_pct": 18.2,
       "value": 0.005
     },
     {
@@ -886,10 +952,10 @@
       "hand_not_pointed_out_pct": 64.1,
       "hand_with_check_defect_pct": 64.1,
       "hand_with_check_not_pointed_out_pct": 34.9,
-      "loop_defined_fields_defect_pct": 57.2,
-      "loop_defined_fields_not_pointed_out_pct": 55,
-      "loop_with_extension_defect_pct": 43,
-      "loop_with_extension_not_pointed_out_pct": 33.3,
+      "loop_0_2_0_defect_pct": 57.2,
+      "loop_0_2_0_not_pointed_out_pct": 55,
+      "loop_0_3_0_defect_pct": 43,
+      "loop_0_3_0_not_pointed_out_pct": 33.3,
       "value": 0.01
     },
     {
@@ -898,10 +964,10 @@
       "hand_not_pointed_out_pct": 86.6,
       "hand_with_check_defect_pct": 86.6,
       "hand_with_check_not_pointed_out_pct": 58.6,
-      "loop_defined_fields_defect_pct": 81.2,
-      "loop_defined_fields_not_pointed_out_pct": 79.3,
-      "loop_with_extension_defect_pct": 65.5,
-      "loop_with_extension_not_pointed_out_pct": 54.2,
+      "loop_0_2_0_defect_pct": 81.2,
+      "loop_0_2_0_not_pointed_out_pct": 79.3,
+      "loop_0_3_0_defect_pct": 65.5,
+      "loop_0_3_0_not_pointed_out_pct": 54.2,
       "value": 0.02
     },
     {
@@ -910,10 +976,10 @@
       "hand_not_pointed_out_pct": 99.5,
       "hand_with_check_defect_pct": 99.5,
       "hand_with_check_not_pointed_out_pct": 88.5,
-      "loop_defined_fields_defect_pct": 98.6,
-      "loop_defined_fields_not_pointed_out_pct": 98.2,
-      "loop_with_extension_defect_pct": 92.5,
-      "loop_with_extension_not_pointed_out_pct": 85.5,
+      "loop_0_2_0_defect_pct": 98.6,
+      "loop_0_2_0_not_pointed_out_pct": 98.2,
+      "loop_0_3_0_defect_pct": 92.5,
+      "loop_0_3_0_not_pointed_out_pct": 85.5,
       "value": 0.05
     },
     {
@@ -922,10 +988,10 @@
       "hand_not_pointed_out_pct": 31.5,
       "hand_with_check_defect_pct": 31.5,
       "hand_with_check_not_pointed_out_pct": 13,
-      "loop_defined_fields_defect_pct": 31.5,
-      "loop_defined_fields_not_pointed_out_pct": 27.6,
-      "loop_with_extension_defect_pct": 31.5,
-      "loop_with_extension_not_pointed_out_pct": 19.8,
+      "loop_0_2_0_defect_pct": 31.5,
+      "loop_0_2_0_not_pointed_out_pct": 27.6,
+      "loop_0_3_0_defect_pct": 31.5,
+      "loop_0_3_0_not_pointed_out_pct": 19.8,
       "value": 0
     },
     {
@@ -934,10 +1000,10 @@
       "hand_not_pointed_out_pct": 43.7,
       "hand_with_check_defect_pct": 43.7,
       "hand_with_check_not_pointed_out_pct": 20.3,
-      "loop_defined_fields_defect_pct": 40.7,
-      "loop_defined_fields_not_pointed_out_pct": 37.5,
-      "loop_with_extension_defect_pct": 35.4,
-      "loop_with_extension_not_pointed_out_pct": 24.4,
+      "loop_0_2_0_defect_pct": 40.7,
+      "loop_0_2_0_not_pointed_out_pct": 37.5,
+      "loop_0_3_0_defect_pct": 35.4,
+      "loop_0_3_0_not_pointed_out_pct": 24.4,
       "value": 1
     },
     {
@@ -946,10 +1012,10 @@
       "hand_not_pointed_out_pct": 54.5,
       "hand_with_check_defect_pct": 54.5,
       "hand_with_check_not_pointed_out_pct": 27.9,
-      "loop_defined_fields_defect_pct": 49.6,
-      "loop_defined_fields_not_pointed_out_pct": 46.9,
-      "loop_with_extension_defect_pct": 39.1,
-      "loop_with_extension_not_pointed_out_pct": 28.8,
+      "loop_0_2_0_defect_pct": 49.6,
+      "loop_0_2_0_not_pointed_out_pct": 46.9,
+      "loop_0_3_0_defect_pct": 39.1,
+      "loop_0_3_0_not_pointed_out_pct": 28.8,
       "value": 2
     },
     {
@@ -958,10 +1024,10 @@
       "hand_not_pointed_out_pct": 64.1,
       "hand_with_check_defect_pct": 64.1,
       "hand_with_check_not_pointed_out_pct": 34.9,
-      "loop_defined_fields_defect_pct": 57.2,
-      "loop_defined_fields_not_pointed_out_pct": 55,
-      "loop_with_extension_defect_pct": 43,
-      "loop_with_extension_not_pointed_out_pct": 33.3,
+      "loop_0_2_0_defect_pct": 57.2,
+      "loop_0_2_0_not_pointed_out_pct": 55,
+      "loop_0_3_0_defect_pct": 43,
+      "loop_0_3_0_not_pointed_out_pct": 33.3,
       "value": 3
     },
     {
@@ -970,10 +1036,10 @@
       "hand_not_pointed_out_pct": 72.6,
       "hand_with_check_defect_pct": 72.6,
       "hand_with_check_not_pointed_out_pct": 42.6,
-      "loop_defined_fields_defect_pct": 65.2,
-      "loop_defined_fields_not_pointed_out_pct": 63.6,
-      "loop_with_extension_defect_pct": 46.1,
-      "loop_with_extension_not_pointed_out_pct": 37.1,
+      "loop_0_2_0_defect_pct": 65.2,
+      "loop_0_2_0_not_pointed_out_pct": 63.6,
+      "loop_0_3_0_defect_pct": 46.1,
+      "loop_0_3_0_not_pointed_out_pct": 37.1,
       "value": 4
     },
     {
@@ -982,10 +1048,10 @@
       "hand_not_pointed_out_pct": 80,
       "hand_with_check_defect_pct": 80,
       "hand_with_check_not_pointed_out_pct": 50.1,
-      "loop_defined_fields_defect_pct": 72.5,
-      "loop_defined_fields_not_pointed_out_pct": 71.4,
-      "loop_with_extension_defect_pct": 49.4,
-      "loop_with_extension_not_pointed_out_pct": 41,
+      "loop_0_2_0_defect_pct": 72.5,
+      "loop_0_2_0_not_pointed_out_pct": 71.4,
+      "loop_0_3_0_defect_pct": 49.4,
+      "loop_0_3_0_not_pointed_out_pct": 41,
       "value": 5
     },
     {
@@ -994,10 +1060,10 @@
       "hand_not_pointed_out_pct": 64.1,
       "hand_with_check_defect_pct": 64.1,
       "hand_with_check_not_pointed_out_pct": 58.3,
-      "loop_defined_fields_defect_pct": 57.2,
-      "loop_defined_fields_not_pointed_out_pct": 56.6,
-      "loop_with_extension_defect_pct": 43,
-      "loop_with_extension_not_pointed_out_pct": 40.5,
+      "loop_0_2_0_defect_pct": 57.2,
+      "loop_0_2_0_not_pointed_out_pct": 56.6,
+      "loop_0_3_0_defect_pct": 43,
+      "loop_0_3_0_not_pointed_out_pct": 40.5,
       "value": 0
     },
     {
@@ -1006,10 +1072,10 @@
       "hand_not_pointed_out_pct": 64.1,
       "hand_with_check_defect_pct": 64.1,
       "hand_with_check_not_pointed_out_pct": 47.8,
-      "loop_defined_fields_defect_pct": 57.2,
-      "loop_defined_fields_not_pointed_out_pct": 56,
-      "loop_with_extension_defect_pct": 43,
-      "loop_with_extension_not_pointed_out_pct": 36.9,
+      "loop_0_2_0_defect_pct": 57.2,
+      "loop_0_2_0_not_pointed_out_pct": 56,
+      "loop_0_3_0_defect_pct": 43,
+      "loop_0_3_0_not_pointed_out_pct": 36.9,
       "value": 0.25
     },
     {
@@ -1018,10 +1084,10 @@
       "hand_not_pointed_out_pct": 64.1,
       "hand_with_check_defect_pct": 64.1,
       "hand_with_check_not_pointed_out_pct": 34.9,
-      "loop_defined_fields_defect_pct": 57.2,
-      "loop_defined_fields_not_pointed_out_pct": 55,
-      "loop_with_extension_defect_pct": 43,
-      "loop_with_extension_not_pointed_out_pct": 33.3,
+      "loop_0_2_0_defect_pct": 57.2,
+      "loop_0_2_0_not_pointed_out_pct": 55,
+      "loop_0_3_0_defect_pct": 43,
+      "loop_0_3_0_not_pointed_out_pct": 33.3,
       "value": 0.5
     },
     {
@@ -1030,10 +1096,10 @@
       "hand_not_pointed_out_pct": 64.1,
       "hand_with_check_defect_pct": 64.1,
       "hand_with_check_not_pointed_out_pct": 20.2,
-      "loop_defined_fields_defect_pct": 57.2,
-      "loop_defined_fields_not_pointed_out_pct": 53.9,
-      "loop_with_extension_defect_pct": 43,
-      "loop_with_extension_not_pointed_out_pct": 29.5,
+      "loop_0_2_0_defect_pct": 57.2,
+      "loop_0_2_0_not_pointed_out_pct": 53.9,
+      "loop_0_3_0_defect_pct": 43,
+      "loop_0_3_0_not_pointed_out_pct": 29.5,
       "value": 0.75
     },
     {
@@ -1042,10 +1108,10 @@
       "hand_not_pointed_out_pct": 64.1,
       "hand_with_check_defect_pct": 64.1,
       "hand_with_check_not_pointed_out_pct": 0,
-      "loop_defined_fields_defect_pct": 57.2,
-      "loop_defined_fields_not_pointed_out_pct": 52.7,
-      "loop_with_extension_defect_pct": 43,
-      "loop_with_extension_not_pointed_out_pct": 25.3,
+      "loop_0_2_0_defect_pct": 57.2,
+      "loop_0_2_0_not_pointed_out_pct": 52.7,
+      "loop_0_3_0_defect_pct": 43,
+      "loop_0_3_0_not_pointed_out_pct": 25.3,
       "value": 1
     },
     {
@@ -1054,10 +1120,10 @@
       "hand_not_pointed_out_pct": 62,
       "hand_with_check_defect_pct": 62,
       "hand_with_check_not_pointed_out_pct": 33.5,
-      "loop_defined_fields_defect_pct": 55.2,
-      "loop_defined_fields_not_pointed_out_pct": 53.7,
-      "loop_with_extension_defect_pct": 40.1,
-      "loop_with_extension_not_pointed_out_pct": 31.2,
+      "loop_0_2_0_defect_pct": 55.2,
+      "loop_0_2_0_not_pointed_out_pct": 53.7,
+      "loop_0_3_0_defect_pct": 40.1,
+      "loop_0_3_0_not_pointed_out_pct": 31.2,
       "value": 20371
     },
     {
@@ -1066,10 +1132,10 @@
       "hand_not_pointed_out_pct": 64.2,
       "hand_with_check_defect_pct": 64.2,
       "hand_with_check_not_pointed_out_pct": 34.3,
-      "loop_defined_fields_defect_pct": 56.5,
-      "loop_defined_fields_not_pointed_out_pct": 54.6,
-      "loop_with_extension_defect_pct": 39.7,
-      "loop_with_extension_not_pointed_out_pct": 31,
+      "loop_0_2_0_defect_pct": 56.5,
+      "loop_0_2_0_not_pointed_out_pct": 54.6,
+      "loop_0_3_0_defect_pct": 39.7,
+      "loop_0_3_0_not_pointed_out_pct": 31,
       "value": 20471
     },
     {
@@ -1078,18 +1144,18 @@
       "hand_not_pointed_out_pct": 62.7,
       "hand_with_check_defect_pct": 62.7,
       "hand_with_check_not_pointed_out_pct": 35,
-      "loop_defined_fields_defect_pct": 55.8,
-      "loop_defined_fields_not_pointed_out_pct": 54,
-      "loop_with_extension_defect_pct": 39.7,
-      "loop_with_extension_not_pointed_out_pct": 31.3,
+      "loop_0_2_0_defect_pct": 55.8,
+      "loop_0_2_0_not_pointed_out_pct": 54,
+      "loop_0_3_0_defect_pct": 39.7,
+      "loop_0_3_0_not_pointed_out_pct": 31.3,
       "value": 20571
     },
     {
       "assumption": "late_rate",
       "found_hand": 0,
       "found_hand_with_check": 0,
-      "found_loop_defined_fields": 0,
-      "found_loop_with_extension": 0,
+      "found_loop_0_2_0": 0,
+      "found_loop_0_3_0": 0,
       "late_events_in_every_flow": 0,
       "value": 0
     },
@@ -1097,8 +1163,8 @@
       "assumption": "late_rate",
       "found_hand": 0,
       "found_hand_with_check": 294,
-      "found_loop_defined_fields": 0,
-      "found_loop_with_extension": 300,
+      "found_loop_0_2_0": 0,
+      "found_loop_0_3_0": 300,
       "late_events_in_every_flow": 306,
       "value": 0.05
     },
@@ -1106,8 +1172,8 @@
       "assumption": "late_rate",
       "found_hand": 0,
       "found_hand_with_check": 580,
-      "found_loop_defined_fields": 0,
-      "found_loop_with_extension": 597,
+      "found_loop_0_2_0": 0,
+      "found_loop_0_3_0": 597,
       "late_events_in_every_flow": 607,
       "value": 0.1
     },
@@ -1115,8 +1181,8 @@
       "assumption": "late_rate",
       "found_hand": 0,
       "found_hand_with_check": 1131,
-      "found_loop_defined_fields": 0,
-      "found_loop_with_extension": 1158,
+      "found_loop_0_2_0": 0,
+      "found_loop_0_3_0": 1158,
       "late_events_in_every_flow": 1174,
       "value": 0.2
     },
@@ -1124,32 +1190,32 @@
       "assumption": "retention_error_rate",
       "hand_retention_wrong": 0,
       "hand_with_check_retention_wrong": 0,
-      "loop_defined_fields_retention_wrong": 0,
-      "loop_with_extension_retention_wrong": 6,
+      "loop_0_2_0_retention_wrong": 0,
+      "loop_0_3_0_retention_wrong": 6,
       "value": 0
     },
     {
       "assumption": "retention_error_rate",
       "hand_retention_wrong": 102,
       "hand_with_check_retention_wrong": 102,
-      "loop_defined_fields_retention_wrong": 102,
-      "loop_with_extension_retention_wrong": 6,
+      "loop_0_2_0_retention_wrong": 102,
+      "loop_0_3_0_retention_wrong": 6,
       "value": 0.05
     },
     {
       "assumption": "retention_error_rate",
       "hand_retention_wrong": 219,
       "hand_with_check_retention_wrong": 219,
-      "loop_defined_fields_retention_wrong": 219,
-      "loop_with_extension_retention_wrong": 6,
+      "loop_0_2_0_retention_wrong": 219,
+      "loop_0_3_0_retention_wrong": 6,
       "value": 0.1
     },
     {
       "assumption": "retention_error_rate",
       "hand_retention_wrong": 623,
       "hand_with_check_retention_wrong": 623,
-      "loop_defined_fields_retention_wrong": 623,
-      "loop_with_extension_retention_wrong": 6,
+      "loop_0_2_0_retention_wrong": 623,
+      "loop_0_3_0_retention_wrong": 6,
       "value": 0.3
     }
   ],

@@ -3,7 +3,7 @@
 This directory contains conformance vectors for `profiles/waste-shipment/README.md`'s documented
 field mapping. Unlike `profiles/core-dp/conformance/`, there is no envelope, choreography, or
 signing machinery here — each vector's payload is a `MaterialDNA` or `Transfer` record validated
-directly against the pinned core v0.2.0 schemas, plus one profile-specific semantic check.
+directly against the pinned core v0.3.0 schemas, plus one profile-specific semantic check.
 
 Run with `npm run conformance:waste-shipment` (from the repository root).
 

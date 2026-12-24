@@ -8,6 +8,7 @@
 import { createHash } from 'node:crypto';
 import { join } from 'node:path';
 import { readJson, round, sum } from '../../lib/core.mjs';
+import { change, defines } from '../../lib/schema-fields.mjs';
 
 const ID = 'home-battery-second-life';
 const FIXTURE = `fixtures/${ID}/mastr-battery-cohorts.json`;
@@ -116,29 +117,29 @@ const yearly = (sim) =>
     total: round(r.total, 1),
   }));
 
-// What someone deciding on second life needs, and where LOOP v0.2.0 ProductDNA
-// holds it. `field` = null means: no field of its own. It fits only into free
-// metadata or a generic conformity claim, so two nodes may name it differently.
+// What someone deciding on second life needs, and where a LOOP ProductDNA holds
+// it. The battery block came with schema 0.3.0; before, these facts fitted only
+// into free metadata, so two nodes could name them differently.
 export const RECORD_FIELDS = [
   ['manufacturer and model', 'manufacturer, model'],
   ['serial number', 'serial_number'],
   ['date or year of manufacture', 'manufacture_year'],
-  ['date of putting into service', null],
-  ['rated capacity', null],
-  ['remaining capacity', null],
-  ['state of health', null],
-  ['full equivalent cycles or energy throughput', null],
-  ['harmful events (deep discharge, heat, accident)', null],
-  ['cell chemistry', null],
-  ['battery category (industrial, portable, ...)', null],
-  ['battery status (original, re-used, repurposed, remanufactured, waste)', null],
+  ['date of putting into service', 'battery.put_into_service_on'],
+  ['rated capacity', 'battery.rated_capacity_kwh'],
+  ['remaining capacity', 'battery.remaining_capacity_kwh'],
+  ['state of health', 'battery.state_of_health_percent'],
+  ['full equivalent cycles or energy throughput', 'battery.full_equivalent_cycles'],
+  ['harmful events (deep discharge, heat, accident)', 'battery.harmful_events'],
+  ['cell chemistry', 'battery.chemistry'],
+  ['battery category (industrial, portable, ...)', 'battery.category'],
+  ['battery status (original, re-used, repurposed, remanufactured, waste)', 'battery.status'],
   ['works or does not work', 'functional_status'],
   ['weight', 'dimensions.weight_kg'],
   ['hazard flag', 'passport.hazardous'],
   ['link to a test record', 'passport.verification_evidence_url'],
   ['dismantling instructions', 'passport.disassembly_instructions'],
   ['responsible economic operator', 'passport.economic_operator_id'],
-  ['link to the record of the original battery', null],
+  ['link to the record of the original battery', 'battery.predecessor_id'],
 ].map(([need, field]) => ({ need, product_dna_field: field }));
 
 function assumptions() {
@@ -179,7 +180,7 @@ const REGULATION = [
 const uid = (label) => createHash('sha256').update(`${ID}/${label}`).digest('hex').slice(0, 8).toUpperCase();
 
 function payloads(wasteUnits, p) {
-  const head = (type) => ({ '@context': 'https://loop.urbnia.com/projects/loop-protocol/contexts/loop-v0.2.0.jsonld', '@type': type, schema_version: '0.2.0' });
+  const head = (type) => ({ '@context': 'https://loop.urbnia.com/projects/loop-protocol/contexts/loop-v0.3.0.jsonld', '@type': type, schema_version: '0.3.0' });
   const from = 'DEMO Munich';
   const reuseTo = 'DEMO Berlin';
   const label = 'modelled scenario, lab demo only';
@@ -198,13 +199,13 @@ function payloads(wasteUnits, p) {
       dimensions: { weight_kg: p.kwhPerUnit * p.kgPerKwh },
       reuse_potential: 'Illustrative record. Assumed to be a used product, not waste, because it was tested as fully functional before shipping and is passed on by contract for direct re-use. No test took place; the values are invented.',
       passport: { passport_status: 'not_applicable', access_scope: 'role-based', visible_to: 'operator', hazardous: true, verified_ratio: 0 },
+      waste_status: 'non-waste',
+      battery: {
+        category: 'industrial', status: 'original', chemistry: 'lithium-based', put_into_service_on: '2023-05-02', rated_capacity_kwh: p.kwhPerUnit,
+        remaining_capacity_kwh: round(p.kwhPerUnit * 0.8, 1), state_of_health_percent: 80, full_equivalent_cycles: 900, harmful_events: [],
+      },
       metadata: {
-        label,
-        battery: {
-          values: 'illustrative, not measured', battery_category: 'industrial', battery_status: 'original', chemistry: 'lithium-based',
-          placed_on_market_before_passport_date: true, commissioning_period: '2021-2026', rated_capacity_kwh: p.kwhPerUnit,
-          remaining_capacity_kwh: round(p.kwhPerUnit * 0.8, 1), state_of_health_percent: 80, state_of_health_source: 'test before hand-over (illustrative)',
-        },
+        label, battery_values: 'illustrative, not measured',
         note: 'Voluntary record. It is not a battery passport under Regulation (EU) 2023/1542. Whether the second-life operator has to create a passport for a battery that never had one is an open legal question.',
       },
     },
@@ -299,7 +300,8 @@ export async function run() {
   const leaving = sum(base.rows.map((r) => r.total));
   const munich2027 = simulate(own.munich, BASE).rows[0].total;
   const wasteLot = Math.max(1, round((munich2027 / 12) * (1 - BASE.secondLifeShare)));
-  const named = RECORD_FIELDS.filter((f) => f.product_dna_field).length;
+  const namedIn = (version) => RECORD_FIELDS.filter((f) => defines(version, 'ProductDNA', ...f.product_dna_field.split(', '))).length;
+  const [named, namedNow] = [namedIn('0.2.0'), namedIn('0.3.0')];
   const pct = (x) => Math.round(x * 100);
   const at2026 = { ...BASE, newInstallFactor: mb[2026] / recentPace(mb) }; // 2026 counted to 23 December
   const at2026Pace = summarise(simulate(mb, at2026), at2026).share_placed_before_passport_date;
@@ -316,7 +318,7 @@ export async function run() {
       `Munich and Berlin have ${n(total(mb))} battery storage units in operation with a usable commissioning year, and ${pct(since2021(mb))} percent of them date from 2021 or later, so few should leave first use soon: about ${tens(s0)} in 2027 under our assumed service life, and between ${tens(byScale(20))} and ${tens(byScale(10))} if units last a third longer or a third less. ` +
       `Most exits come later, and their timing is uncertain: exits of today's units peak around ${s0.registered_units_peak_year} in the model, but around ${byScale(10).registered_units_peak_year} or ${byScale(20).registered_units_peak_year} with the shorter or longer life. ` +
       `None of today's units had to carry a battery passport; if new installations continue at the average of 2023 to 2025, units from before the passport date make up ${pct(s0.share_placed_before_passport_date)} percent of everything leaving first use up to 2045, or ${pct(at2026Pace)} percent at the higher pace of 2026 (${pct(Math.min(...exact))} to ${pct(Math.max(...exact))} percent in the combinations we tested). ` +
-      `A voluntary LOOP record could hold type, age and a link to test results, but it does not test a battery, extend its life or find a buyer, and today's LOOP product record has named fields for only ${named} of the ${RECORD_FIELDS.length} facts we listed for a second-life decision.`,
+      `A voluntary LOOP record could hold type, age and a link to test results, but it does not test a battery, extend its life or find a buyer, and of the ${RECORD_FIELDS.length} facts we listed for a second-life decision, schema 0.2.0 named ${named} and schema 0.3.0 names ${namedNow === RECORD_FIELDS.length ? 'all' : namedNow}.`,
     inputs: [{ ...source, export_file: { file: fx.export.file, date: fx.export.date, download: fx.export.download, bytes: fx.export.bytes, members_read: fx.export.members.length, note: 'Size, CRC-32 and sha256 of every member read are in the fixture.' }, fixture: FIXTURE }],
     assumptions: assumptions(),
     results: {
@@ -332,7 +334,8 @@ export async function run() {
         average_units_commissioned_per_year_2023_2025: perPlace((u) => round(recentPace(u), 1)),
         units_2026_to_23_december_relative_to_that_average: perPlace((u) => round(u[2026] / recentPace(u), 3)),
         registered_units_put_into_service_before_passport_date_percent: 100,
-        product_dna_field_check: { named_fields: named, metadata_only: RECORD_FIELDS.length - named, items: RECORD_FIELDS },
+        product_dna_fields: RECORD_FIELDS,
+        before_after: [change('Facts for a second-life decision with a named field', 'facts', RECORD_FIELDS.length, named, namedNow)],
       },
       modelled: {
         base_case: perPlace((u) => summarise(simulate(u, BASE), BASE)),

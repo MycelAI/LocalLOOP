@@ -3,7 +3,7 @@
   "profile_version": "0.1.0-lab",
   "base_specification": {
     "path": "SPECIFICATION.md",
-    "version": "0.2.0"
+    "version": "0.3.0"
   },
   "requirements": [
     {

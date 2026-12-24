@@ -17,7 +17,8 @@ loop-protocol/
 ├── package-lock.json
 ├── contexts/
 │   ├── loop-v0.1.1.jsonld
-│   └── loop-v0.2.0.jsonld
+│   ├── loop-v0.2.0.jsonld
+│   └── loop-v0.3.0.jsonld
 ├── schemas/
 │   ├── federate-accepted.schema.json
 │   ├── handshake.schema.json

@@ -8,6 +8,7 @@
 import { createHash } from 'node:crypto';
 import { join } from 'node:path';
 import { readJson, round, sum } from '../../lib/core.mjs';
+import { categories, change } from '../../lib/schema-fields.mjs';
 import { drawYear, gapDays, matchYear, orderLead, pairProbability } from './model.mjs';
 
 const ID = 'construction-loop';
@@ -44,10 +45,10 @@ const LABELS_EN = {
   190112: 'incineration bottom ash and slag', 191202: 'ferrous metal from sorting', 19120500: 'glass from sorting', 19120900: 'minerals (sand, stones) from sorting',
   191212: 'other sorting residues', 200201: 'biodegradable garden and park waste', 200202: 'soil and stones (municipal)', 200303: 'street sweepings', 200306: 'sewer cleaning waste',
 };
-// The only waste codes in the plants' input that an existing section 4.4 category can describe.
+// The only waste codes in the plants' input that a category of schema 0.2.0 can describe.
 const EXISTING_CATEGORY = { 170201: 'organic-wood', 170202: 'glass-mixed', 170405: 'metal-steel', 191202: 'metal-steel', 19120500: 'glass-mixed', 200201: 'organic-garden' };
-// Names below are a suggestion for an RFC, not part of the specification.
-const SUGGESTED = {
+// Described by the mineral categories that came with schema 0.3.0. Hazardous and minor codes stay without one.
+const ADDED = {
   170101: 'mineral-concrete', 101314: 'mineral-concrete', 170102: 'mineral-masonry', 170103: 'mineral-masonry', 170107: 'mineral-mixed',
   170302: 'mineral-asphalt', 170504: 'mineral-soil', 200202: 'mineral-soil', 170508: 'mineral-ballast',
 };
@@ -71,31 +72,35 @@ export function addRemovals(rows) {
 }
 
 function categoryGap(ewc) {
+  const [old, current] = [categories('0.2.0'), categories('0.3.0')];
+  const inSchema = (set, name) => (name && set.has(name) ? name : null);
   const pretty = (code) => code.slice(0, 6).replace(/(..)(..)(..)/, '$1 $2 $3');
   const codes = ewc.codes
     .filter((c) => c.input_kt > 0)
     .map((c) => ({
       ewc_code: pretty(c.code), national_code: c.code, label: LABELS_EN[c.code], hazardous: c.hazardous, input_kt: c.input_kt,
-      existing_category: EXISTING_CATEGORY[c.code] ?? null, suggested_category: SUGGESTED[c.code] ?? null,
+      category_0_2_0: inSchema(old, EXISTING_CATEGORY[c.code]), category_0_3_0: inSchema(current, EXISTING_CATEGORY[c.code] ?? ADDED[c.code]),
     }))
     .sort((a, b) => b.input_kt - a.input_kt || a.national_code.localeCompare(b.national_code));
   const kt = (f) => round(sum(codes.filter(f).map((c) => c.input_kt)), 1);
   const chapters = round(sum(ewc.chapters.map((c) => c.input_kt)), 1);
   const listed = kt(() => true);
-  const described = kt((c) => c.existing_category);
-  const bySuggestion = {};
-  for (const c of codes) if (c.suggested_category) bySuggestion[c.suggested_category] = round((bySuggestion[c.suggested_category] ?? 0) + c.input_kt, 1);
+  const described = kt((c) => c.category_0_2_0);
+  const describedNow = kt((c) => c.category_0_3_0);
+  const added = {};
+  for (const c of codes) if (c.category_0_3_0 && !c.category_0_2_0) added[c.category_0_3_0] = round((added[c.category_0_3_0] ?? 0) + c.input_kt, 1);
   return {
     codes,
     chapter_total_kt: chapters,
     listed_codes_kt: listed,
     not_attributable_to_a_listed_code_kt: round(chapters - listed, 1),
-    with_existing_category_kt: described,
-    without_category_kt: round(listed - described, 1),
-    without_category_share_of_listed: round((listed - described) / listed, 4),
-    hazardous_without_category_kt: kt((c) => c.hazardous && !c.existing_category),
-    suggested_categories_kt: bySuggestion,
-    share_covered_if_suggested_categories_existed: round((described + sum(Object.values(bySuggestion))) / listed, 4),
+    with_category_0_2_0_kt: described,
+    without_category_0_2_0_kt: round(listed - described, 1),
+    with_category_0_3_0_kt: describedNow,
+    without_category_0_3_0_kt: round(listed - describedNow, 1),
+    share_with_category_0_3_0: round(describedNow / listed, 4),
+    hazardous_without_category_kt: kt((c) => c.hazardous && !c.category_0_3_0),
+    added_categories_kt: added,
   };
 }
 
@@ -104,9 +109,9 @@ const EPOCH = Date.UTC(2027, 0, 1); // day 0 of the synthetic year
 const isoDay = (day, hour = 8) => new Date(EPOCH + day * MS_PER_DAY + hour * 3_600_000).toISOString().replace('.000Z', 'Z');
 const hash6 = (text) => createHash('sha256').update(`${ID}|${text}`).digest('hex').slice(0, 6).toUpperCase();
 
-/** Real v0.2.0 documents for one matched and one unmatched lot of synthetic year `year`. */
+/** Real v0.3.0 documents for one matched and one unmatched lot, and one lot of crushed concrete, of synthetic year `year`. */
 function buildPayloads(year, leadDays) {
-  const head = (type) => ({ '@context': 'https://loop.urbnia.com/projects/loop-protocol/contexts/loop-v0.2.0.jsonld', '@type': type, schema_version: '0.2.0' });
+  const head = (type) => ({ '@context': 'https://loop.urbnia.com/projects/loop-protocol/contexts/loop-v0.3.0.jsonld', '@type': type, schema_version: '0.3.0' });
   const note = { synthetic: true, scenario: ID, label: 'modelled scenario, lab demo only' };
   const node = (city) => `DEMO ${city}`;
   const pooled = matchYear(year, CLASSES, leadDays, BASE, 'pooled');
@@ -150,7 +155,12 @@ function buildPayloads(year, leadDays) {
     ...head('Transfer'), id: `TRF-${hash6(`transfer|${match.id}`)}-DEMO`, match_id: match.id, product_id: product.id, status: 'scheduled',
     handoff_at: isoDay(install), route: { ...route, mode: 'road' }, metadata: note,
   };
-  return [product, offer, match, transfer, ...documents(open, CLASSES[0], 'Steel and timber beams (demo lot)', 'BEAM', 'open', 'any')];
+  const concrete = {
+    ...head('MaterialDNA'), id: `MAT-DE-BER-${isoDay(d.day).slice(0, 4)}-MINERAL-${hash6(`concrete|${d.index}`)}`, category: 'mineral-concrete',
+    quantity: { value: 250, unit: 't' }, origin_city: node('Berlin'), current_city: node('Berlin'), available_from: isoDay(d.day),
+    classification: { ewc_code: '17 01 01' }, waste_status: 'waste', metadata: { ...note, notes: 'Invented lot. Mineral waste could not be named before schema 0.3.0.' },
+  };
+  return [product, offer, match, transfer, concrete, ...documents(open, CLASSES[0], 'Steel and timber beams (demo lot)', 'BEAM', 'open', 'any')];
 }
 
 export async function run() {
@@ -282,7 +292,7 @@ export async function run() {
     `With our unsourced placeholder factors it is about ${hundreds(bothT(CLASSES))} t, and our own ranges run from about ${hundreds(bothT(LOW))} to ${hundreds(bothT(HIGH))} t, so the first benefit of a shared inventory would be to replace a guess.`,
     `In a model with invented dates and the best possible matching, about ${pct(at(local, 21).matched_share_mean)} of that mass finds a buyer in its own city when offers appear 3 weeks before demolition (the minimum in an EU proposal that is not law), against ${pct(at(local, 91).matched_share_mean)} at 3 months and ${pct(at(local, 365).matched_share_mean)} at 12 months.`,
     `This gain comes from our assumption that builders order 1 to 9 months ahead, not from LOOP: if they order within 2 months, 3 weeks of notice already gives ${pct(setting('buyer order lead', 'low', 21))}, and any public register with the same notice would do as well.`,
-    `LOOP also has a gap: it has no material category for concrete, bricks, asphalt or soil, so about ${round(gap.without_category_kt / 1000, 1)} of the ${round(landRow('laender', 'Deutschland').input_kt / 1000, 1)} million tonnes that German rubble plants took in during 2024 fit none, although most of the plants' output already leaves as products and is not spare supply.`,
+    `The model also exposed a gap in LOOP: schema 0.2.0 had no material category for concrete, bricks, asphalt or soil, so about ${round(gap.without_category_0_2_0_kt / 1000, 1)} of the ${round(landRow('laender', 'Deutschland').input_kt / 1000, 1)} million tonnes that German rubble plants took in during 2024 fitted none; the six mineral categories of schema 0.3.0 leave ${round(gap.without_category_0_3_0_kt / 1000, 1)} million tonnes without one, although most of the plants' output already leaves as products and is not spare supply.`,
   ].join(' ');
 
   return {
@@ -318,6 +328,7 @@ export async function run() {
         removals_2025_by_land: removals,
         audit_threshold_1000m2: auditThreshold,
         category_gap_2024: gap,
+        before_after: [change('Input of German rubble plants in 2024 that fits a LOOP category', 'million tonnes', round(gap.listed_codes_kt / 1000, 1), round(gap.with_category_0_2_0_kt / 1000, 2), round(gap.with_category_0_3_0_kt / 1000, 1))],
         recycled_products_2024_total_kt: round(sum(Object.values(products)), 1),
       },
       modelled: {
@@ -343,7 +354,7 @@ export async function run() {
       'Completions are from 2023 and permits from 2025. They are listed separately and must not be read as one flow or as a ratio.',
       'The comparison of removed and permitted floor area sets usable plus living area against living area only. It is a scale, not a balance.',
       'Mineral processing figures are for 2024 and for the location of the plant, not the origin of the waste. They include road and soil works. They must not be divided by the 2025 component figures. Processed tonnage is not tradeable surplus.',
-      'The suggested mineral-* names are an idea for an RFC. They are not part of LOOP v0.2.0. Waste codes describe the source stream and do not show whether a load is suitable for reuse.',
+      'A category names a material and says nothing about its quality or legal status. Hazardous and rare codes still have no category. Waste codes describe the source stream and do not show whether a load is suitable for reuse.',
       'Two Destatis tables differ slightly in the total input (61,911.4 and 61,911.9 thousand t), and about 160 thousand t cannot be assigned to a listed waste code.',
       'The cap on buildings above 1,000 m2 covers only entries with published figures; suppressed entries could add more. It uses single entries. The proposed threshold refers to the affected floor area of the works, which may join several buildings.',
     ],
@@ -357,7 +368,7 @@ export async function run() {
       {
         instrument: 'Ersatzbaustoffverordnung (EBV), section 25',
         status_today: 'In force since 1 August 2023, last technical change of 19 November 2026. A wider amendment is only a ministry draft of July 2026.',
-        relevance: 'A signed delivery note must travel with mineral substitute building materials (material and class, waste code, testing body, tonnes, date). It may be omitted for certain low-risk classes up to 200 t in total. A LOOP record could supplement the signed note but not replace it, and LOOP has no category for these materials.',
+        relevance: 'A signed delivery note must travel with mineral substitute building materials (material and class, waste code, testing body, tonnes, date). It may be omitted for certain low-risk classes up to 200 t in total. A LOOP record could supplement the signed note but not replace it.',
         source_url: 'https://www.gesetze-im-internet.de/ersatzbaustoffv/__25.html',
       },
       {

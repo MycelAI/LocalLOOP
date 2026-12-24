@@ -56,13 +56,14 @@ const CHARTS = {
   }),
   'paper-annex-vii': (r) => {
     const c = r.results.derived.field_coverage;
+    const row = (label, held) => {
+      const barred = need(c.barred_personal_data_or_signature, 'barred');
+      return { label, values: [need(held, label), need(c.entries_checked, 'entries') - held - barred, barred] };
+    };
     return {
-      kind: 'one-stacked-bar', unit: 'entries', title: `Annex VII entries LOOP can hold (${need(c.entries_checked, 'entries')} checked)`,
-      rows: [
-        { label: 'Defined place in LOOP', value: need(c.defined_on_transfer, 'transfer') + need(c.defined_on_linked_material, 'material') },
-        { label: 'No defined place', value: need(c.no_defined_field, 'none') },
-        { label: 'Personal data or signature, kept out on purpose', value: need(c.barred_personal_data_or_signature, 'barred') },
-      ],
+      kind: 'stacked-bars', unit: 'entries', title: `Annex VII entries LOOP can hold (${need(c.entries_checked, 'entries')} checked)`,
+      series: ['Defined place in LOOP', 'No defined place', 'Personal data or signature, kept out on purpose'],
+      rows: [row('Schema 0.2.0', c.defined_in_0_2_0), row('Schema 0.3.0', c.defined_in_0_3_0)],
     };
   },
 };
@@ -110,7 +111,7 @@ const scenarios = readdirSync(join(here, 'scenarios')).sort().map((id) => {
   if (!CHARTS[id]) throw new Error(`no chart defined for ${id}`);
   return {
     id, title: r.title, question: r.question, status: r.status, finding: r.finding,
-    chart: CHARTS[id](r), assumptions: r.assumptions.map(assumption), limits: r.limits, regulation: r.regulation,
+    chart: CHARTS[id](r), before_after: r.results.derived.before_after ?? [], assumptions: r.assumptions.map(assumption), limits: r.limits, regulation: r.regulation,
     sources: r.inputs.map(({ name, publisher, table, year, url, licence, attribution, retrieved }) => ({ name, publisher, table, year, url, licence, attribution, retrieved })),
   };
 });

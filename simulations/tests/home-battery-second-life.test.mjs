@@ -3,7 +3,7 @@
 
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
-import { existsSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import test from 'node:test';
 import { assertResult, readJson, stableJson, sum } from '../lib/core.mjs';
@@ -162,7 +162,9 @@ test('field check matches the ProductDNA schema', { skip }, () => {
       for (const key of path.split('.')) node = node?.properties?.[key];
       assert.ok(node, `${path} is not in the schema`);
     }
-  // the gaps: none of these exists as a named property anywhere in the schema
-  const text = JSON.stringify(schema);
-  for (const key of ['battery_category', 'state_of_health', 'chemistry', 'capacity', 'battery_status', 'cycles', 'predecessor', 'put_into_service']) assert.ok(!text.includes(key), key);
+  const [row] = readJson(join(import.meta.dirname, '..', 'scenarios', 'home-battery-second-life', 'result.json')).results.derived.before_after;
+  assert.deepEqual([row.total, row.before, row.after], [19, 9, 19]);
+  // before: none of these existed as a named property anywhere in the schema
+  const old = readFileSync(join(PROTOCOL_DIR, 'schemas', 'v0.2.0', 'product-dna.schema.json'), 'utf8');
+  for (const key of ['battery_category', 'state_of_health', 'chemistry', 'capacity', 'battery_status', 'cycles', 'predecessor', 'put_into_service']) assert.ok(!old.includes(key), key);
 });

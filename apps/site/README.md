@@ -5,7 +5,7 @@
 **The official website of localLOOP and home of the LOOP protocol, MaterialDNA, ProductDNA, city portals, and governance.**
 
 [![Site](https://img.shields.io/badge/site-loop.urbnia.com-4f46e5?logo=github)](https://loop.urbnia.com)
-[![Protocol](https://img.shields.io/badge/protocol-spec%20v0.2.0-10b981)](../../protocol/README.md)
+[![Protocol](https://img.shields.io/badge/protocol-spec%20v0.3.0-10b981)](../../protocol/README.md)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](#licensing)
 [![Low TRL](https://img.shields.io/badge/status-lab%20demo%20only-orange)](https://loop.urbnia.com/protocol/spec)
 

@@ -3,7 +3,7 @@
 **Status:** Extension guidance with scoped conformance vectors — not a full conformance
 profile like `core-dp/`. Like `battery/` and `packaging/`, this directory defines no
 schemas of its own; it documents how to use fields that already exist in the pinned
-`SPECIFICATION.md` v0.2.0 schemas for cross-border waste-shipment flows.
+`SPECIFICATION.md` v0.3.0 schemas for cross-border waste-shipment flows.
 [`conformance/`](conformance/README.md) (`npm run conformance:waste-shipment`) checks that
 this documented field usage validates against the core schemas and is internally
 consistent — it does not check full LOOP conformance (see `core-dp/` for that), does not
@@ -22,7 +22,7 @@ to authenticated, pre-registered economic operators and competent authorities.
 
 ## Field mapping
 
-| WSR/DIWASS need | v0.2.0 field | Notes |
+| WSR/DIWASS need | LOOP field | Notes |
 |:-------------------|:---------------|:------|
 | Waste-shipment notification/movement document reference | `Transfer.waste_shipment_doc_ref` | Already a dedicated top-level field on `Transfer` — this is the most direct existing mapping in this entire round of guidance. Populate it with a stable reference into the shipping node's own DIWASS/TRACES NT record, not a copy of the document itself. |
 | General evidence references | `traceability.document_refs` | Use alongside `waste_shipment_doc_ref` for supporting documents (e.g., pre-consent correspondence, financial guarantee references) that aren't the notification/movement document itself. |
@@ -31,6 +31,7 @@ to authenticated, pre-registered economic operators and competent authorities.
 | Waste classification | `MaterialDNA.classification.ewc_code`, `waste_framework_code` | WSR shipment procedures (Green/Amber list, prior informed consent) turn on Basel/OECD and EWC-derived codes; see [category-classification-mapping.md](../../docs/category-classification-mapping.md) for candidate EWC chapters per LOOP `category`. |
 | Retention of shipment documentation | `traceability.retention_until` | WSR sets a minimum 5-year retention from the date the recovery/disposal completion certificate is issued (Art. 20; the certificate is the one under Art. 15(4) or 16(6) for notified shipments and Art. 18(9) for Annex VII shipments). See [Retention and Evidence Guidance](../../docs/retention-and-evidence-guidance.md) for how this relates to the Core-DP evidence log's own, separate retention concept. |
 | Marking this regime explicitly | `passport.supported_regimes: ["waste-shipment"]` (on `MaterialDNA`/`ProductDNA`) | |
+| Parties, quantities, codes and dates of a shipment | `Transfer.shipment` (since 0.3.0) | Organisation and site ids only; no names, contact details or signatures. The four `_on` dates are calendar days. Not an Annex VII document. |
 | Audience tiering | `passport.visible_to` | See [Access-Scope Model](../../docs/access-scope-model.md). DIWASS's real access model (authenticated operators and competent authorities only, no public tier at all) maps most directly to this model's `operator`/`regulator` tiers — a waste-shipment record with a populated `waste_shipment_doc_ref` should generally not be marked `visible_to: public`. |
 
 ## What this does not model
@@ -57,6 +58,8 @@ shipment of e-waste, with `waste_shipment_doc_ref`, `traceability.retention_unti
 a 5-year window. The referenced `MaterialDNA` (`MAT-DE-MUC-2026-EWASTE-9C3F02`), with
 `classification.ewc_code` populated, is in
 `profiles/waste-shipment/conformance/vectors/waste-shipment-vectors.json`.
+
+`examples/23-annex-vii-transfer.json` shows the `shipment` block for a load of waste paper.
 
 ## Sources
 

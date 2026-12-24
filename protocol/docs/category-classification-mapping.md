@@ -46,6 +46,12 @@ hazard status in `passport.hazardous`.
 | `textile-cotton`, `textile-wool`, `textile-synthetic`, `textile-mixed` | 20 01 11 (separately collected textiles) or 04 02 (textile industry process waste) | Chapters 50–63 (raw/manufactured textiles by fiber); worn clothing/textile waste typically HS 6309/6310 | |
 | `ewaste-computers`, `ewaste-phones`, `ewaste-mixed` | 16 02 (waste electrical/electronic equipment) or 20 01 35*/20 01 36; 20 01 21* only for lamps in a mixed stream | 84/85 (machinery, electrical equipment); electronic waste and scrap specifically HS 8549 (introduced in the HS2022 nomenclature) | Falls under the WEEE Directive (2012/19/EU) chain, tracked separately from this roadmap's current regulatory-signal scope. |
 | `ewaste-batteries` | 16 06 (since December 9, 2026: chemistry-specific entries, e.g. 16 06 07* lithium-based) or, for separately collected municipal batteries, the new 20 01 entries, e.g. 20 01 43* lithium (the former entries 20 01 33* and 20 01 34 were deleted) | Waste batteries: 8549; batteries placed on the market as goods: 8506/8507; see also `classification.battery_category` | See [battery extension guidance](../profiles/battery/README.md) — `ewaste-batteries` at end-of-life is the same physical object the Battery Passport tracks from placing-on-market. |
+| `mineral-concrete` | 17 01 01 | No dedicated heading identified | Mineral categories exist since schema 0.3.0. |
+| `mineral-masonry` | 17 01 02 (bricks) or 17 01 03 (tiles and ceramics) | No dedicated heading identified | |
+| `mineral-mixed` | 17 01 07; 17 01 06* if it contains hazardous substances | No dedicated heading identified | |
+| `mineral-asphalt` | 17 03 02 | No dedicated heading identified | Mixtures containing coal tar are 17 03 01* and do not belong in this category. |
+| `mineral-soil` | 17 05 04, or 20 02 02 from gardens and parks; 17 05 03* if it contains hazardous substances | No dedicated heading identified | |
+| `mineral-ballast` | 17 05 08; 17 05 07* if it contains hazardous substances | No dedicated heading identified | |
 
 `nace_code` classifies the *reporting operator's economic activity* (e.g., materials recovery:
 class 38.21 in NACE Rev. 2.1, formerly 38.32 in Rev. 2), not the material itself — there is no sound 1:1

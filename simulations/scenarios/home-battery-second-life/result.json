@@ -73,7 +73,7 @@
       "why": "Declared, including housing. No verified source; tonnage scales in proportion."
     }
   ],
-  "finding": "Munich and Berlin have 48,019 battery storage units in operation with a usable commissioning year, and 94 percent of them date from 2021 or later, so few should leave first use soon: about 540 in 2027 under our assumed service life, and between 230 and 1,750 if units last a third longer or a third less. Most exits come later, and their timing is uncertain: exits of today's units peak around 2037 in the model, but around 2033 or 2042 with the shorter or longer life. None of today's units had to carry a battery passport; if new installations continue at the average of 2023 to 2025, units from before the passport date make up 47 percent of everything leaving first use up to 2045, or 42 percent at the higher pace of 2026 (21 to 85 percent in the combinations we tested). A voluntary LOOP record could hold type, age and a link to test results, but it does not test a battery, extend its life or find a buyer, and today's LOOP product record has named fields for only 9 of the 19 facts we listed for a second-life decision.",
+  "finding": "Munich and Berlin have 48,019 battery storage units in operation with a usable commissioning year, and 94 percent of them date from 2021 or later, so few should leave first use soon: about 540 in 2027 under our assumed service life, and between 230 and 1,750 if units last a third longer or a third less. Most exits come later, and their timing is uncertain: exits of today's units peak around 2037 in the model, but around 2033 or 2042 with the shorter or longer life. None of today's units had to carry a battery passport; if new installations continue at the average of 2023 to 2025, units from before the passport date make up 47 percent of everything leaving first use up to 2045, or 42 percent at the higher pace of 2026 (21 to 85 percent in the combinations we tested). A voluntary LOOP record could hold type, age and a link to test results, but it does not test a battery, extend its life or find a buyer, and of the 19 facts we listed for a second-life decision, schema 0.2.0 named 9 and schema 0.3.0 names all.",
   "id": "home-battery-second-life",
   "inputs": [
     {
@@ -117,9 +117,20 @@
   ],
   "payloads": [
     {
-      "@context": "https://loop.urbnia.com/projects/loop-protocol/contexts/loop-v0.2.0.jsonld",
+      "@context": "https://loop.urbnia.com/projects/loop-protocol/contexts/loop-v0.3.0.jsonld",
       "@type": "ProductDNA",
       "available_from": "2027-06-01T08:00:00Z",
+      "battery": {
+        "category": "industrial",
+        "chemistry": "lithium-based",
+        "full_equivalent_cycles": 900,
+        "harmful_events": [],
+        "put_into_service_on": "2023-05-02",
+        "rated_capacity_kwh": 8,
+        "remaining_capacity_kwh": 6.4,
+        "state_of_health_percent": 80,
+        "status": "original"
+      },
       "condition": "good",
       "current_city": "DEMO Munich",
       "dimensions": {
@@ -129,18 +140,7 @@
       "id": "PRD-DE-MUC-2027-BATTERY-B024F0AF",
       "lifecycle_stage": "end-of-first-use",
       "metadata": {
-        "battery": {
-          "battery_category": "industrial",
-          "battery_status": "original",
-          "chemistry": "lithium-based",
-          "commissioning_period": "2021-2026",
-          "placed_on_market_before_passport_date": true,
-          "rated_capacity_kwh": 8,
-          "remaining_capacity_kwh": 6.4,
-          "state_of_health_percent": 80,
-          "state_of_health_source": "test before hand-over (illustrative)",
-          "values": "illustrative, not measured"
-        },
+        "battery_values": "illustrative, not measured",
         "label": "modelled scenario, lab demo only",
         "note": "Voluntary record. It is not a battery passport under Regulation (EU) 2023/1542. Whether the second-life operator has to create a passport for a battery that never had one is an open legal question."
       },
@@ -159,10 +159,11 @@
         "value": 1
       },
       "reuse_potential": "Illustrative record. Assumed to be a used product, not waste, because it was tested as fully functional before shipping and is passed on by contract for direct re-use. No test took place; the values are invented.",
-      "schema_version": "0.2.0"
+      "schema_version": "0.3.0",
+      "waste_status": "non-waste"
     },
     {
-      "@context": "https://loop.urbnia.com/projects/loop-protocol/contexts/loop-v0.2.0.jsonld",
+      "@context": "https://loop.urbnia.com/projects/loop-protocol/contexts/loop-v0.3.0.jsonld",
       "@type": "Offer",
       "available_until": "2027-07-01T08:00:00Z",
       "from_city": "DEMO Munich",
@@ -175,13 +176,13 @@
         "unit": "piece",
         "value": 1
       },
-      "schema_version": "0.2.0",
+      "schema_version": "0.3.0",
       "status": "reserved",
       "terms": "For operators that take responsibility for second-life batteries. Contract, test record and dangerous-goods papers are kept outside LOOP.",
       "to_city": "DEMO Berlin"
     },
     {
-      "@context": "https://loop.urbnia.com/projects/loop-protocol/contexts/loop-v0.2.0.jsonld",
+      "@context": "https://loop.urbnia.com/projects/loop-protocol/contexts/loop-v0.3.0.jsonld",
       "@type": "Match",
       "from_city": "DEMO Munich",
       "id": "MCH-PRD-C15E9592",
@@ -191,12 +192,12 @@
       },
       "offer_id": "OFR-PRD-C7ED8AC3",
       "product_id": "PRD-DE-MUC-2027-BATTERY-B024F0AF",
-      "schema_version": "0.2.0",
+      "schema_version": "0.3.0",
       "status": "accepted",
       "to_city": "DEMO Berlin"
     },
     {
-      "@context": "https://loop.urbnia.com/projects/loop-protocol/contexts/loop-v0.2.0.jsonld",
+      "@context": "https://loop.urbnia.com/projects/loop-protocol/contexts/loop-v0.3.0.jsonld",
       "@type": "Transfer",
       "handoff_at": "2027-06-15T08:00:00Z",
       "id": "TRF-PRD-FDF654CB",
@@ -212,11 +213,11 @@
         "mode": "road",
         "to_city": "DEMO Berlin"
       },
-      "schema_version": "0.2.0",
+      "schema_version": "0.3.0",
       "status": "completed"
     },
     {
-      "@context": "https://loop.urbnia.com/projects/loop-protocol/contexts/loop-v0.2.0.jsonld",
+      "@context": "https://loop.urbnia.com/projects/loop-protocol/contexts/loop-v0.3.0.jsonld",
       "@type": "MaterialDNA",
       "available_from": "2027-06-30T08:00:00Z",
       "category": "ewaste-batteries",
@@ -242,10 +243,10 @@
         "unit": "kg",
         "value": 960
       },
-      "schema_version": "0.2.0"
+      "schema_version": "0.3.0"
     },
     {
-      "@context": "https://loop.urbnia.com/projects/loop-protocol/contexts/loop-v0.2.0.jsonld",
+      "@context": "https://loop.urbnia.com/projects/loop-protocol/contexts/loop-v0.3.0.jsonld",
       "@type": "Offer",
       "available_until": "2027-07-31T08:00:00Z",
       "from_city": "DEMO Munich",
@@ -258,7 +259,7 @@
         "unit": "kg",
         "value": 960
       },
-      "schema_version": "0.2.0",
+      "schema_version": "0.3.0",
       "status": "open",
       "terms": "Hazardous waste: only for authorised battery treatment operators. Official waste records are kept outside LOOP.",
       "to_city": "any"
@@ -320,88 +321,95 @@
         "munich": 3014,
         "munich_and_berlin": 9525
       },
-      "product_dna_field_check": {
-        "items": [
-          {
-            "need": "manufacturer and model",
-            "product_dna_field": "manufacturer, model"
-          },
-          {
-            "need": "serial number",
-            "product_dna_field": "serial_number"
-          },
-          {
-            "need": "date or year of manufacture",
-            "product_dna_field": "manufacture_year"
-          },
-          {
-            "need": "date of putting into service",
-            "product_dna_field": null
-          },
-          {
-            "need": "rated capacity",
-            "product_dna_field": null
-          },
-          {
-            "need": "remaining capacity",
-            "product_dna_field": null
-          },
-          {
-            "need": "state of health",
-            "product_dna_field": null
-          },
-          {
-            "need": "full equivalent cycles or energy throughput",
-            "product_dna_field": null
-          },
-          {
-            "need": "harmful events (deep discharge, heat, accident)",
-            "product_dna_field": null
-          },
-          {
-            "need": "cell chemistry",
-            "product_dna_field": null
-          },
-          {
-            "need": "battery category (industrial, portable, ...)",
-            "product_dna_field": null
-          },
-          {
-            "need": "battery status (original, re-used, repurposed, remanufactured, waste)",
-            "product_dna_field": null
-          },
-          {
-            "need": "works or does not work",
-            "product_dna_field": "functional_status"
-          },
-          {
-            "need": "weight",
-            "product_dna_field": "dimensions.weight_kg"
-          },
-          {
-            "need": "hazard flag",
-            "product_dna_field": "passport.hazardous"
-          },
-          {
-            "need": "link to a test record",
-            "product_dna_field": "passport.verification_evidence_url"
-          },
-          {
-            "need": "dismantling instructions",
-            "product_dna_field": "passport.disassembly_instructions"
-          },
-          {
-            "need": "responsible economic operator",
-            "product_dna_field": "passport.economic_operator_id"
-          },
-          {
-            "need": "link to the record of the original battery",
-            "product_dna_field": null
-          }
-        ],
-        "metadata_only": 10,
-        "named_fields": 9
-      },
+      "before_after": [
+        {
+          "after": 19,
+          "after_version": "0.3.0",
+          "before": 9,
+          "before_version": "0.2.0",
+          "measure": "Facts for a second-life decision with a named field",
+          "total": 19,
+          "unit": "facts"
+        }
+      ],
+      "product_dna_fields": [
+        {
+          "need": "manufacturer and model",
+          "product_dna_field": "manufacturer, model"
+        },
+        {
+          "need": "serial number",
+          "product_dna_field": "serial_number"
+        },
+        {
+          "need": "date or year of manufacture",
+          "product_dna_field": "manufacture_year"
+        },
+        {
+          "need": "date of putting into service",
+          "product_dna_field": "battery.put_into_service_on"
+        },
+        {
+          "need": "rated capacity",
+          "product_dna_field": "battery.rated_capacity_kwh"
+        },
+        {
+          "need": "remaining capacity",
+          "product_dna_field": "battery.remaining_capacity_kwh"
+        },
+        {
+          "need": "state of health",
+          "product_dna_field": "battery.state_of_health_percent"
+        },
+        {
+          "need": "full equivalent cycles or energy throughput",
+          "product_dna_field": "battery.full_equivalent_cycles"
+        },
+        {
+          "need": "harmful events (deep discharge, heat, accident)",
+          "product_dna_field": "battery.harmful_events"
+        },
+        {
+          "need": "cell chemistry",
+          "product_dna_field": "battery.chemistry"
+        },
+        {
+          "need": "battery category (industrial, portable, ...)",
+          "product_dna_field": "battery.category"
+        },
+        {
+          "need": "battery status (original, re-used, repurposed, remanufactured, waste)",
+          "product_dna_field": "battery.status"
+        },
+        {
+          "need": "works or does not work",
+          "product_dna_field": "functional_status"
+        },
+        {
+          "need": "weight",
+          "product_dna_field": "dimensions.weight_kg"
+        },
+        {
+          "need": "hazard flag",
+          "product_dna_field": "passport.hazardous"
+        },
+        {
+          "need": "link to a test record",
+          "product_dna_field": "passport.verification_evidence_url"
+        },
+        {
+          "need": "dismantling instructions",
+          "product_dna_field": "passport.disassembly_instructions"
+        },
+        {
+          "need": "responsible economic operator",
+          "product_dna_field": "passport.economic_operator_id"
+        },
+        {
+          "need": "link to the record of the original battery",
+          "product_dna_field": "battery.predecessor_id"
+        }
+      ],
       "registered_units_put_into_service_before_passport_date_percent": 100,
       "share_commissioned_2021_or_later": {
         "berlin": 0.9435,

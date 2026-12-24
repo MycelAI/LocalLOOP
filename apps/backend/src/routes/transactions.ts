@@ -20,7 +20,7 @@ import { sendSpecError, specErrorResponseSchema } from '../specErrors';
 import { CoreDpError, sendCoreDpError } from '../errors';
 import { idempotencyHeaderSchema, withIdempotency } from '../idempotency';
 import { useStrictBodyValidation } from '../strictBody';
-import { LOOP_V0_2_CONTEXT } from './signals';
+import { PROTOCOL_CONTEXT, PROTOCOL_VERSION } from '../version';
 
 const transactionStatusResponseSchema = {
   type: 'object',
@@ -65,9 +65,9 @@ type DbLikeError = Error & { code?: string };
 
 function transactionStatusBody(transactionId: string, status: string, updatedAt: string) {
   return {
-    '@context': LOOP_V0_2_CONTEXT,
+    '@context': PROTOCOL_CONTEXT,
     '@type': 'TransactionStatus',
-    schema_version: '0.2.0',
+    schema_version: PROTOCOL_VERSION,
     transaction_id: transactionId,
     status,
     updated_at: updatedAt,

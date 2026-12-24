@@ -41,7 +41,7 @@ script. With Bun as your package manager, `bun install --frozen-lockfile` and
 - Lab backend API: https://loop.urbnia.com/api/ (Redoc at https://loop.urbnia.com/api/docs)
 - JSON-LD contexts, terms and schema `$id`s live under
   `https://loop.urbnia.com/projects/loop-protocol/`, e.g.
-  `https://loop.urbnia.com/projects/loop-protocol/contexts/loop-v0.2.0.jsonld`.
+  `https://loop.urbnia.com/projects/loop-protocol/contexts/loop-v0.3.0.jsonld`.
 
 ## Contributing
 - Use `rfcs/` for feedback and proposals; see [CONTRIBUTING.md](CONTRIBUTING.md) and the [governance charter](docs/governance/GOVERNANCE.md).

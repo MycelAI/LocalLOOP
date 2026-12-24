@@ -3,9 +3,9 @@
   "profile_status": "extension-guidance-with-scoped-conformance-vectors",
   "base_specification": {
     "path": "SPECIFICATION.md",
-    "version": "0.2.0"
+    "version": "0.3.0"
   },
-  "scope_note": "These requirement IDs capture claims documented in profiles/battery/README.md's field-mapping table — not RFC2119 normative clauses from SPECIFICATION.md the way profiles/core-dp/requirements/core-dp-requirements.json does. A pass in this harness means 'this profile's documented field usage validates against the core v0.2.0 schemas and is internally consistent,' not full LOOP conformance (see profiles/core-dp/ for that) and not regulatory compliance or Battery Passport certification (see docs/governance/CLAIMS-AND-MATURITY.md). Article 77's implementing/delegated acts remain unadopted; nothing here depends on their still-pending mechanics.",
+  "scope_note": "These requirement IDs capture claims documented in profiles/battery/README.md's field-mapping table — not RFC2119 normative clauses from SPECIFICATION.md the way profiles/core-dp/requirements/core-dp-requirements.json does. A pass in this harness means 'this profile's documented field usage validates against the core v0.3.0 schemas and is internally consistent,' not full LOOP conformance (see profiles/core-dp/ for that) and not regulatory compliance or Battery Passport certification (see docs/governance/CLAIMS-AND-MATURITY.md). Article 77's implementing/delegated acts remain unadopted; nothing here depends on their still-pending mechanics.",
   "requirements": [
     {
       "id": "BATTERY-REQ-CATEGORY-MAPPING",
@@ -65,6 +65,16 @@
       "positive_test_location": "profiles/battery/conformance/vectors/battery-vectors.json",
       "negative_test_location": "profiles/battery/conformance/vectors/battery-vectors.json",
       "evidence_output": "schemas/material-dna.schema.json and schemas/product-dna.schema.json passport block"
+    },
+    {
+      "id": "BATTERY-REQ-SECOND-LIFE-FACTS",
+      "contract_location": "profiles/battery/README.md#field-mapping (Facts for a second-life decision row)",
+      "summary": "ProductDNA.battery names type, status, age, capacity, state of health, use and harmful events of a used battery (schema 0.3.0).",
+      "rationale": "Before 0.3.0 these facts fitted only into free metadata, so two nodes could name them differently. They are statements of the sender, not measurements LOOP verifies.",
+      "testability_statement": "Vector-testable: enums, numeric ranges and the calendar-day format of the battery block.",
+      "positive_test_location": "profiles/battery/conformance/vectors/battery-vectors.json",
+      "negative_test_location": "profiles/battery/conformance/vectors/battery-vectors.json",
+      "evidence_output": "schemas/product-dna.schema.json battery block"
     }
   ]
 }

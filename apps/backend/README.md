@@ -135,7 +135,7 @@ not implemented in this lab preview.
 ## Spec conformance
 
 This service aims to be the reference implementation of the LOOP protocol
-([`protocol/`](../../protocol/README.md) in this monorepo) v0.2.0: every
+([`protocol/`](../../protocol/README.md) in this monorepo) v0.3.0: every
 endpoint required by SPECIFICATION.md §8 and `openapi.json` is implemented and
 validated against the canonical JSON schemas (synced byte-identical into
 `src/schemas/`).

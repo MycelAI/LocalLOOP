@@ -1,0 +1,55 @@
+{
+  "@context": "https://loop.urbnia.com/projects/loop-protocol/contexts/loop-v0.3.0.jsonld",
+  "@type": "Transfer",
+  "handoff_at": "2027-03-17T06:00:00Z",
+  "id": "TRF-A7-000001",
+  "match_id": "MCH-A7-000001",
+  "material_id": "MAT-AT-VIE-2027-PAPER-000001",
+  "passport": {
+    "access_scope": "restricted",
+    "visible_to": "operator"
+  },
+  "received_at": "2027-03-22T14:00:00Z",
+  "route": {
+    "from_city": "DEMO Wien",
+    "mode": "road",
+    "to_city": "DEMO Köln"
+  },
+  "schema_version": "0.3.0",
+  "shipment": {
+    "actual_quantity": {
+      "unit": "t",
+      "value": 24.1
+    },
+    "basel_code": "B3020",
+    "carrier_ids": [
+      "OP-DEMO-AT-CAR-000001"
+    ],
+    "certificate_on": "2027-06-19",
+    "completed_on": "2027-03-10",
+    "consignee_id": "OP-DEMO-DE-CNS-000001",
+    "destination_country": "DE",
+    "dispatch_country": "AT",
+    "dispatch_site_id": "SITE-DEMO-AT-000001",
+    "producer_id": "OP-DEMO-AT-PRO-000001",
+    "quantity_received": {
+      "unit": "t",
+      "value": 24.1
+    },
+    "quantity_recovered": {
+      "unit": "t",
+      "value": 24.1
+    },
+    "receipt_confirmed_on": "2027-03-23",
+    "recovery_code": "R3",
+    "recovery_completed_on": "2027-06-06",
+    "recovery_type": "prepared-for-reuse-or-recycled"
+  },
+  "status": "completed",
+  "traceability": {
+    "facility_id": "FAC-DEMO-DE-000001",
+    "retention_until": "2032-06-19T23:59:59Z",
+    "source_operator_id": "OP-DEMO-AT-ARR-000001"
+  },
+  "waste_shipment_doc_ref": "https://example.org/demo/annex-vii/000001"
+}
