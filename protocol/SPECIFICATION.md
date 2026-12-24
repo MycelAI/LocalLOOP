@@ -6,7 +6,7 @@
 
 **Version:** 0.3.0
 **Status:** Draft (DPP-Compatible Lab Baseline)
-**Updated:** October 2026
+**Updated:** December 2026
 **License:** CC BY-SA 4.0  
 
 ## Table of Contents

@@ -13,9 +13,9 @@ This monorepo holds the LOOP specification and schemas, the public documentation
 
 [![Status: lab demo only](https://img.shields.io/badge/status-lab%20demo%20only-c2410c)](#limitations-and-status)
 [![Spec v0.3.0](https://img.shields.io/badge/spec-v0.3.0-0d9488)](protocol/SPECIFICATION.md)
-[![protocol 0.7.0](https://img.shields.io/badge/protocol-0.7.0-475569)](protocol/CHANGELOG.md)
+[![protocol 0.7.1](https://img.shields.io/badge/protocol-0.7.1-475569)](protocol/CHANGELOG.md)
 [![backend 0.17.0](https://img.shields.io/badge/backend-0.17.0-475569)](apps/backend/CHANGELOG.md)
-[![site 0.19.0](https://img.shields.io/badge/site-0.19.0-475569)](apps/site/CHANGELOG.md)
+[![site 0.19.1](https://img.shields.io/badge/site-0.19.1-475569)](apps/site/CHANGELOG.md)
 [![Licences: MIT, CC BY-SA 4.0](https://img.shields.io/badge/licences-MIT%20%C2%B7%20CC%20BY--SA%204.0-1d4ed8)](#licensing)
 
 [**Live site**](https://loop.urbnia.com) ·
@@ -95,7 +95,7 @@ Read the full model in the [specification](protocol/SPECIFICATION.md) and the
 <table>
   <tr>
     <td width="50%"><a href="https://loop.urbnia.com"><img alt="Home page of loop.urbnia.com: the headline 'A draft protocol for circular material exchange between cities' over a map of central Europe with demo city nodes such as Munich, Berlin and Vienna" src="docs/assets/screenshots/home.webp"></a></td>
-    <td width="50%"><a href="https://loop.urbnia.com/protocol/spec/"><img alt="Specification page on loop.urbnia.com showing 'Specification v0.2.0' with the protocol sidebar and a summary of endpoints, compliance and security" src="docs/assets/screenshots/protocol-spec.webp"></a></td>
+    <td width="50%"><a href="https://loop.urbnia.com/protocol/spec/"><img alt="Specification page on loop.urbnia.com showing 'Specification v0.3.0' with the protocol sidebar and a summary of endpoints, compliance and security" src="docs/assets/screenshots/protocol-spec.webp"></a></td>
   </tr>
   <tr>
     <td align="center"><a href="https://loop.urbnia.com">Home</a></td>
@@ -285,14 +285,14 @@ database or Valkey probe fails.
 
 ```console
 $ curl -s https://loop.urbnia.com/api/v1/node/info
-{"@context":"https://loop.urbnia.com/projects/loop-protocol/contexts/loop-v0.2.0.jsonld",
- "@type":"NodeInfo","id":"lab-hub.loop","name":"localLOOP Lab Hub","version":"0.6.4",
+{"@context":"https://loop.urbnia.com/projects/loop-protocol/contexts/loop-v0.3.0.jsonld",
+ "@type":"NodeInfo","id":"lab-hub.loop","name":"localLOOP Lab Hub","version":"0.3.0",
  "location":{"lat":48.1351,"lon":11.582,"city":"Munich","country":"DE"},
  "endpoint":"https://loop.urbnia.com/api/v1","capabilities":["material-registry","loopsignal"],
- "lab_only":true,"schema_version":"0.2.0"}
+ "lab_only":true,"schema_version":"0.3.0"}
 ```
 
-(Line breaks added; `version` reports the deployed backend.)
+(Line breaks added; `version` is the LOOP version the node implements.)
 
 **A protocol payload.** An Offer from
 [`protocol/examples/06-offer.json`](protocol/examples/06-offer.json), valid

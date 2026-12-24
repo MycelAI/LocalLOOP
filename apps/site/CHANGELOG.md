@@ -7,6 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.19.1] - 2026-12-24
+
+### Fixed
+- Wide tables in the rendered documents scroll in their own box. On a phone they made the specification page wider than the screen.
+
 ## [0.19.0] - 2026-12-24
 
 ### Added
@@ -949,7 +954,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
-[Unreleased]: https://github.com/MycelAI/LocalLOOP/compare/site/v0.19.0...HEAD
+[Unreleased]: https://github.com/MycelAI/LocalLOOP/compare/site/v0.19.1...HEAD
+[0.19.1]: https://github.com/MycelAI/LocalLOOP/compare/site/v0.19.0...site/v0.19.1
 [0.19.0]: https://github.com/MycelAI/LocalLOOP/compare/site/v0.18.0...site/v0.19.0
 [0.18.0]: https://github.com/MycelAI/LocalLOOP/compare/site/v0.17.3...site/v0.18.0
 [0.17.3]: https://github.com/MycelAI/LocalLOOP/compare/site/v0.17.2...site/v0.17.3
