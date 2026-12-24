@@ -11,7 +11,7 @@ Record for the page [Modelled scenarios](https://loop.urbnia.com/platform/scenar
 
 | Field | Value |
 | --- | --- |
-| Status | Approved by the owner on 2026-12-24, for publication from 2026-12-25 |
+| Status | Approved by the owner on 2026-12-24 and published the same day |
 | Scope | The five scenario texts and charts on the page. They are generated from `simulations/scenarios/*/result.json` |
 | Claim | Published figures are quoted from the named public sources. Everything else is the output of a model with listed assumptions |
 | Not claimed | Any saving, reuse or emission reduction achieved by LOOP, any participating city or company, any compliance with a law |
@@ -35,5 +35,7 @@ Record for the page [Modelled scenarios](https://loop.urbnia.com/platform/scenar
 
 - The owner received a written summary of the five scenarios with their data sources and main assumptions, the location of screenshots of the whole page, and two passages marked for their judgement: LoopCoin as possible e-money, and the DIWASS date. The owner answered "approved for all". They did not say whether they had read the full page, and they added no review text of their own.
 - An automated agent prepared the page and checked points 1, 2, 3 and 5 against the built page. For point 4 it looked up the DIWASS date and the state of the Circular Economy Act proposal again on 2026-12-24; the other legal lines date from 2026-12-23. These checks are preparation, not a review by a second person.
+
+- Publication was first planned for 2026-12-25, so that a day would pass between drafting and publishing. Later on 2026-12-24 the owner gave the instruction to publish at once ("GO LIVE NOW"). About three hours lay between the first commit of the page (15:10 UTC) and that instruction. The addendum asks for a few hours, ideally 24, and a fresh reading before publication; no fresh reading by the owner is recorded.
 
 On expiry, renew the review or remove the page.
