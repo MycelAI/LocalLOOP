@@ -95,3 +95,22 @@ for (const width of [360, 1440]) {
     expect(await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)).toBeLessThanOrEqual(0);
   });
 }
+
+for (const width of [1100, 1280, 1536, 1920, 2560]) {
+  test(`the headline and the scene share the full page width at ${width}px`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 1000 });
+    await page.goto('/');
+    const box = async (selector: string) => {
+      const found = await page.locator(selector).boundingBox();
+      if (!found) throw new Error(`${selector} has no box`);
+      return found;
+    };
+    const content = await box('.hero-content');
+    const title = await box('.hero-title');
+    const figure = await box('.hero-figure');
+    expect(content.width).toBeGreaterThan(width * 0.9);
+    expect(title.x + title.width).toBeLessThanOrEqual(figure.x);
+    expect(figure.x + figure.width).toBeGreaterThan(width * 0.94);
+    expect(figure.width).toBeGreaterThan(width * 0.45);
+  });
+}

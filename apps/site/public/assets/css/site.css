@@ -4206,8 +4206,7 @@ a.card h3:not(.card-title) {
 @media (min-width: 1280px) {
   .hero-section {
     display: grid;
-    /* The motion graphic is a full-bleed layer behind the hero, so the
-       content keeps a single column. */
+    /* One column: .hero-content places the text and the scene side by side. */
     grid-template-columns: minmax(0, 1fr);
     align-items: center;
     justify-content: stretch;
@@ -4257,13 +4256,6 @@ a.card h3:not(.card-title) {
     justify-content: flex-start;
   }
 
-}
-
-@media (min-width: 1536px) {
-  .hero-section {
-    grid-template-columns: minmax(0, 1.25fr) minmax(320px, 0.75fr);
-    column-gap: clamp(48px, 5vw, 96px);
-  }
 }
 
 /* Header already shares --page-max with content + footer. */
@@ -6091,12 +6083,12 @@ a.card h3:not(.card-title) {
   }
   .hero-content > * { grid-column: 1; }
   .hero-badge { grid-row: 2; }
-  .hero-title { grid-row: 3; font-size: clamp(2.6rem, 3.9vw, 4rem); }
+  .hero-title { grid-row: 3; font-size: clamp(2.6rem, 3.9vw, 5.5rem); }
   .hero-description { grid-row: 4; margin-left: 0; margin-right: 0; }
   .hero-actions { grid-row: 5; justify-content: flex-start; }
   .hero-stats { grid-row: 6; justify-content: flex-start; }
   .hero-content > .hero-figure { grid-column: 2; grid-row: 1 / -1; align-self: center; margin: 0; }
-  .hero-stage { max-width: min(860px, 80vh); }
+  .hero-stage { max-width: min(1200px, 80vh); }
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -697,6 +697,23 @@ test('the hero stays light and needs no 3D library', () => {
   assert.ok(!('three' in JSON.parse(read(['package.json'])).dependencies));
 });
 
+test('the hero island stays inside its box during the whole animation', async () => {
+  const { GRID, hexCenter, insideIsland } = await import('../app/components/hero/map.js');
+  const { TOTAL, cameraAt, project } = await import('../app/components/hero/timeline.js');
+  const tiles = [];
+  for (let row = 0; row < GRID.rows; row += 1) {
+    for (let col = 0; col < GRID.cols; col += 1) {
+      const [x, z] = hexCenter(col, row);
+      if (insideIsland(x, z)) tiles.push([x - 0.22, z], [x + 0.22, z]);
+    }
+  }
+  for (let time = 0; time < TOTAL; time += 0.3) {
+    const { matrix } = cameraAt(time);
+    const across = tiles.map(([x, z]) => project(matrix, [x, 0.3, z])[0]);
+    assert.ok(Math.min(...across) > 0.03 && Math.max(...across) < 0.98, `the island is cut off at ${time.toFixed(1)} s`);
+  }
+});
+
 test('security.txt carries the mandatory Expires field and is not about to lapse', () => {
   const txt = read(['public', '.well-known', 'security.txt']);
   const match = txt.match(/^Expires: (\d{4}-\d{2}-\d{2}T[^\s]+)/m);
