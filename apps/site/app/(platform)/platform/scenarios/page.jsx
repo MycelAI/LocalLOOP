@@ -37,6 +37,9 @@ function Table({ head, rows, caption }) {
   );
 }
 
+// These stand next to the finding; the others are one click away.
+const SHOWN_LIMITS = 3;
+
 function Scenario({ scenario }) {
   const { id, title, question, finding, chart, before_after: changes, assumptions, limits, regulation } = scenario;
   const table = chartTable(chart);
@@ -50,55 +53,67 @@ function Scenario({ scenario }) {
         <div>
           <figure className="scenario-figure">
             <figcaption><strong>{chart.title}</strong> ({chart.unit})</figcaption>
-            <ScenarioChart chart={chart} />
+            <ScenarioChart chart={chart} width={380} />
           </figure>
-          <Table head={table.head} rows={table.rows} caption={`Numbers of the chart: ${chart.title}`} />
-          {table.note && <p className="text-soft">{table.note.label}: {formatNumber(table.note.value)} {chart.unit}</p>}
+          <details>
+            <summary>The numbers of the chart</summary>
+            <Table head={table.head} rows={table.rows} caption={`Numbers of the chart: ${chart.title}`} />
+            {table.note && <p className="text-soft">{table.note.label}: {formatNumber(table.note.value)} {chart.unit}</p>}
+          </details>
         </div>
-        <div>
+        <div className="scenario-says">
           <h3>What the model suggests</h3>
-          <p data-scenario-finding={id}>{finding}</p>
+          <p className="scenario-finding" data-scenario-finding={id}>{finding}</p>
+
+          <h3>What this does not show</h3>
+          <ul>{limits.slice(0, SHOWN_LIMITS).map((l) => <li key={l}>{l}</li>)}</ul>
+
+          {changes.length > 0 && (
+            <>
+              <h3>What LOOP changed because of this</h3>
+              <p>The model showed what a LOOP record could not say. Schema 0.3.0 adds optional fields for it. The numbers are read from both schema versions.</p>
+              <Table
+                caption={`Before and after schema 0.3.0: ${title}`}
+                head={['Measure', 'Schema 0.2.0', 'Schema 0.3.0', 'Out of']}
+                rows={changes.map((c) => [c.measure, String(c.before), String(c.after), `${c.total} ${c.unit}`])}
+              />
+            </>
+          )}
+        </div>
+        <div className="scenario-assumed">
+          <h3>What we assumed</h3>
+          <p>These values have no published source. We set them ourselves, and the result depends on them:</p>
+          <ul className="scenario-factors">
+            {open.map((a) => <li key={a.name}>{a.name}: <strong>{plain(a.value)}</strong> (tested: {range(a.range)})</li>)}
+          </ul>
         </div>
       </div>
 
-      {changes.length > 0 && (
-        <>
-          <h3>What LOOP changed because of this</h3>
-          <p>The model showed what a LOOP record could not say. Schema 0.3.0 adds optional fields for it. The numbers are read from both schema versions.</p>
+      <div className="scenario-more">
+        <details>
+          <summary>{limits.length - SHOWN_LIMITS} more limits of this model</summary>
+          <ul>{limits.slice(SHOWN_LIMITS).map((l) => <li key={l}>{l}</li>)}</ul>
+        </details>
+        <details>
+          <summary>All {assumptions.length} assumptions and the reason for each</summary>
           <Table
-            caption={`Before and after schema 0.3.0: ${title}`}
-            head={['Measure', 'Schema 0.2.0', 'Schema 0.3.0', 'Out of']}
-            rows={changes.map((c) => [c.measure, String(c.before), String(c.after), `${c.total} ${c.unit}`])}
+            caption={`Assumptions: ${title}`}
+            head={['Assumption', 'Value', 'Range tested', 'Why']}
+            rows={assumptions.map((a) => [a.name, plain(a.value), range(a.range), a.why])}
           />
-        </>
-      )}
-
-      <h3>What we assumed</h3>
-      <p>These values have no published source. We set them ourselves, and the result depends on them:</p>
-      <ul className="scenario-factors">
-        {open.map((a) => <li key={a.name}>{a.name}: <strong>{plain(a.value)}</strong> (tested: {range(a.range)})</li>)}
-      </ul>
-      <details>
-        <summary>All {assumptions.length} assumptions and the reason for each</summary>
-        <Table
-          caption={`Assumptions: ${title}`}
-          head={['Assumption', 'Value', 'Range tested', 'Why']}
-          rows={assumptions.map((a) => [a.name, plain(a.value), range(a.range), a.why])}
-        />
-      </details>
-
-      <h3>What this does not show</h3>
-      <ul>{limits.map((l) => <li key={l}>{l}</li>)}</ul>
-
-      <h3>Rules that matter here</h3>
-      <p>Context for the scenario, not legal advice and not a statement that LOOP meets these rules.</p>
-      <ul>
-        {regulation.map((r) => (
-          <li key={r.instrument}>
-            <a href={r.source_url}>{r.instrument}</a>. <strong>Status:</strong> {r.status_today} <strong>Here:</strong> {r.relevance}
-          </li>
-        ))}
-      </ul>
+        </details>
+        <details>
+          <summary>Rules that matter here ({regulation.length})</summary>
+          <p>Context for the scenario, not legal advice and not a statement that LOOP meets these rules.</p>
+          <ul>
+            {regulation.map((r) => (
+              <li key={r.instrument}>
+                <a href={r.source_url}>{r.instrument}</a>. <strong>Status:</strong> {r.status_today} <strong>Here:</strong> {r.relevance}
+              </li>
+            ))}
+          </ul>
+        </details>
+      </div>
 
       <p>
         <a href={`${SOURCE}/blob/main/simulations/scenarios/${id}/result.json`}>Full result</a>
