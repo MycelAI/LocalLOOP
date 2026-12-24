@@ -87,8 +87,11 @@ for (const [name, path] of [['React', '/'], ['static', '/projects/loop-protocol/
 
     await docs.focus();
     await expect(menu).toBeVisible();
-    await page.keyboard.press('Escape');
-    await expect(menu).toBeHidden();
+    // CSS opens the menu before the page script runs, so the first key press can come too early.
+    await expect(async () => {
+      await page.keyboard.press('Escape');
+      await expect(menu).toBeHidden({ timeout: 500 });
+    }).toPass();
     await expect(docs).toBeFocused();
 
     // From inside the menu, focus returns to the section link.
