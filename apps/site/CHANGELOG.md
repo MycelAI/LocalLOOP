@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.16.0] - 2026-12-24
+
 ### Fixed
 - JSON-LD term IRIs under `/projects/loop-protocol/terms/` redirect to the
   glossary; they answered 404.
@@ -886,7 +888,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
-[Unreleased]: https://github.com/MycelAI/LocalLOOP/compare/site/v0.15.0...HEAD
+[Unreleased]: https://github.com/MycelAI/LocalLOOP/compare/site/v0.16.0...HEAD
+[0.16.0]: https://github.com/MycelAI/LocalLOOP/compare/site/v0.15.0...site/v0.16.0
 [0.15.0]: https://github.com/MycelAI/LocalLOOP/compare/site/v0.14.1...site/v0.15.0
 [0.14.1]: https://github.com/MycelAI/LocalLOOP/compare/site/v0.14.0...site/v0.14.1
 [0.14.0]: https://github.com/MycelAI/LocalLOOP/compare/site/v0.13.1...site/v0.14.0
