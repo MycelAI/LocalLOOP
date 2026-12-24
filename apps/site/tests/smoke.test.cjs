@@ -153,6 +153,8 @@ test('canonical route inventory includes hidden docs and generated library detai
   for (const expected of [
     '/docs/threat-model',
     '/docs/dpia-lite',
+    '/impressum',
+    '/privacy',
     '/library/schemas/material-dna',
     '/library/examples/product-registration',
   ]) assert.ok(paths.includes(expected), expected);
@@ -184,6 +186,21 @@ test('interest success copy says whether the entry is listed publicly', () => {
   const interest = read(['public', 'assets', 'js', 'interest.js']);
   assert.ok(interest.includes('Submission received. It is not listed publicly.'));
   assert.ok(interest.includes('Submission received and listed publicly. To have it removed, email dev@mycel-ai.de.'));
+});
+
+test('the legal notice and privacy notice are complete and linked from every page', () => {
+  const impressum = read(['app', '(legal)', 'impressum', 'page.jsx']);
+  for (const fact of ['Mycel UG (haftungsbeschränkt)', '10435 Berlin', 'Managing directors', 'mailto:', 'tel:', 'HRB ', 'VAT ID']) {
+    assert.ok(impressum.includes(fact), `Impressum lacks ${fact}`);
+  }
+  const privacy = read(['app', '(legal)', 'privacy', 'page.jsx']);
+  for (const fact of ['Controller', '24 months', 'Art. 6(1)(a)', 'Art. 6(1)(f)', 'Art. 77', 'IP address', 'Recipients', 'withdraw']) {
+    assert.ok(privacy.includes(fact), `privacy notice lacks ${fact}`);
+  }
+  for (const page of [impressum, privacy]) assert.doesNotMatch(page, /TODO|TBD|PLACEHOLDER|\[\[|example\.com/i);
+  const footers = [read(['app', 'components', 'SiteFooter.jsx']), read(['public', 'projects', 'loop-protocol', 'index.html'])];
+  for (const footer of footers) for (const href of ['/impressum/', '/privacy/']) assert.ok(footer.includes(`href="${href}"`), href);
+  assert.equal(read(['app', '(engage)', 'interest', 'page.jsx']).match(/href="\/privacy\/"/g)?.length, 2);
 });
 
 test('root layout and feature scripts provide the accessibility and route-scoping primitives', () => {

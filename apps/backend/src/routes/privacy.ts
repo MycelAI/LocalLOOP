@@ -13,6 +13,7 @@ const privacyPayload = {
     'Interest submissions are optional, and private unless the submitter asks for a public listing.',
   ],
   retention: `Interest submissions are deleted after ${INTEREST_RETENTION_MONTHS} months, or earlier on request; copies in backups expire within a further 16 days. Other lab demo records are kept only for validation. The evidence log is append-only and holds record identifiers, event types, timestamps and hashes, not payloads.`,
+  notice: 'https://loop.urbnia.com/privacy/',
   contact: 'dev@mycel-ai.de',
 };
 
@@ -26,6 +27,7 @@ export async function registerPrivacyRoutes(app: FastifyInstance) {
             scope: { type: 'string' },
             dataMinimization: { type: 'array', items: { type: 'string' } },
             retention: { type: 'string' },
+            notice: { type: 'string' },
             contact: { type: 'string' },
           },
         },

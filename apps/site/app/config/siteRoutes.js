@@ -26,6 +26,8 @@ const documentationRoutes = [
   '/docs/threat-model',
   '/docs/dpia-lite',
   '/docs/licenses',
+  '/impressum',
+  '/privacy',
 ];
 
 export const navigationSections = navigationSectionsData;

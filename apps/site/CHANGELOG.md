@@ -7,6 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+- An Impressum (`/impressum/`) and a privacy notice (`/privacy/`), linked from
+  every page. The interest form links the privacy notice instead of the
+  data-protection assessment.
+
 ## [0.14.1] - 2026-12-24
 
 ### Changed

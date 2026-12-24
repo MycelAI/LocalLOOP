@@ -24,7 +24,8 @@ export function SiteFooter() {
           <a href="/protocol/">Protocol</a>
           <a href="/docs/">Documentation</a>
           <a href="/governance/">Governance</a>
-          <a href="/docs/dpia-lite/">Privacy &amp; data handling</a>
+          <a href="/privacy/">Privacy</a>
+          <a href="/impressum/">Impressum</a>
           <a href="mailto:dev@mycel-ai.de">Contact</a>
           <a
             href="https://github.com/MycelAI/LocalLOOP"

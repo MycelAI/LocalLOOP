@@ -34,6 +34,8 @@ describe('utility routes', () => {
     expect(response.statusCode).toBe(200);
     const payload = response.json();
     expect(payload.scope).toBe('Lab demo only');
+    expect(payload.notice).toBe('https://loop.urbnia.com/privacy/');
+    expect(payload.notice).toBe('https://loop.urbnia.com/privacy/');
     expect(response.headers['cache-control']).toBe('no-store');
   });
 });
