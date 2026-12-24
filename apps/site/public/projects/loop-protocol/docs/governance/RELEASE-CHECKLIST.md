@@ -12,6 +12,7 @@ Use this checklist for any public artifact, protocol, backend, site, or coordina
 | Compatibility and migrations | compatibility decision, migration/rollback path, and affected versions | |
 | Security and privacy | scoped review, secret handling, data/PII impact, and unresolved-risk decision | |
 | Licensing and legal material | `reuse lint` compliant; `node scripts/third-party-notices.mjs` rerun after dependency changes and `scripts/sync-legal.sh --check` clean (LICENSE, NOTICE, THIRD_PARTY_NOTICES.md and licence texts ship in the site's `/licenses/` and the backend image) | |
+| Dependency audit | `.github/workflows/audit.yml` is enabled, and its last run is recent and successful (GitHub disables scheduled workflows after 60 days without repository activity) | |
 | SBOM | CycloneDX SBOM from `scripts/release-sbom.sh <tree>` (written to `dist/sbom/`) attached to the release record | |
 | Accessibility | applicable accessibility checks, known limits, and remediation owner | |
 | Conformance and tests | applicable conformance, schema, unit/integration, and manual test results | |

@@ -24,6 +24,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   `transaction_id` (SPECIFICATION.md §3.6), and lists the `400`, `404`
   (unknown transaction) and `409` (duplicate id, or leaving a terminal state)
   responses it can return; only `201` was listed.
+- The profile conformance runners exit with an error when a vector is skipped,
+  when it names an unknown requirement id, or when no vector uses a requirement
+  or a registered semantic check. They exited 0, so a mistyped name silently
+  switched a rule's tests off. (The Core-DP runner fails on skips only; its
+  lab-only requirement has no vectors by design.)
 
 ### Changed
 - The protocol is developed in the public monorepo
