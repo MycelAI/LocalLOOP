@@ -180,10 +180,10 @@ test('public demo remains read-only and unsafe claims do not return', () => {
   assert.ok(!platformCopy.includes('dpp readiness'));
 });
 
-test('interest success copy does not claim immediate public listing', () => {
+test('interest success copy says whether the entry is listed publicly', () => {
   const interest = read(['public', 'assets', 'js', 'interest.js']);
-  assert.ok(interest.includes('Submission received. Public-list visibility depends on consent and service processing.'));
-  assert.ok(!interest.includes('Your submission is now public.'));
+  assert.ok(interest.includes('Submission received. It is not listed publicly.'));
+  assert.ok(interest.includes('Submission received and listed publicly. To have it removed, email dev@mycel-ai.de.'));
 });
 
 test('root layout and feature scripts provide the accessibility and route-scoping primitives', () => {
