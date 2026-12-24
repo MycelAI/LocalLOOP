@@ -372,7 +372,7 @@ secrets live in the git-ignored `apps/backend/.env` / `.env.docker`; data in
   `github.com/local-loop-io/*` repositories, which are archived and
   read-only (their history is included here).
 - **Operations.** Nightly database dumps stay on the host (nothing is copied
-  off-host yet) and a periodic restore drill is still an open follow-up. The
+  off-host yet); a restore drill runs monthly. The
   pilot-readiness claim in
   [`protocol/docs/governance/pilot-readiness/`](protocol/docs/governance/pilot-readiness/README.md)
   expired on 2026-12-04 and has not been renewed.

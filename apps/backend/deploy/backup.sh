@@ -30,32 +30,35 @@ require_file() {
 require_command docker
 require_file "$COMPOSE_FILE"
 
-# The compose redis (Valkey) service always runs with --requirepass, so the
-# SAVE below must authenticate; unauthenticated it returns NOAUTH with exit
-# status 0 and the copied dump.rdb is silently whatever the last automatic
-# save wrote. REDIS_PASSWORD comes from the project .env (the same file the
-# compose stack reads), unless already exported by the caller.
-if [[ -z "${REDIS_PASSWORD:-}" && -f "$PROJECT_DIR/.env" ]]; then
-  REDIS_PASSWORD="$(grep -E '^REDIS_PASSWORD=' "$PROJECT_DIR/.env" | tail -n1 | cut -d= -f2- | tr -d "\"'")"
-fi
-if [[ -z "${REDIS_PASSWORD:-}" ]]; then
-  echo "REDIS_PASSWORD is not set (export it or define it in $PROJECT_DIR/.env)" >&2
-  exit 1
-fi
-
 mkdir -p "$RUN_DIR/postgres" "$RUN_DIR/redis" "$RUN_DIR/seaweedfs" "$RUN_DIR/manifests"
 
 echo "Creating backup at $RUN_DIR"
 
 cd "$PROJECT_DIR"
 
-docker compose -f "$COMPOSE_FILE" exec -T postgres sh -lc \
+dc() { docker compose -f "$COMPOSE_FILE" "$@"; }
+
+dc exec -T postgres sh -lc \
   'PGPASSWORD="$POSTGRES_PASSWORD" pg_dump -U "$POSTGRES_USER" -d "$POSTGRES_DB" -Fc' \
   > "$RUN_DIR/postgres/localloop.dump"
+# Row counts at backup time, for restore-drill.sh.
+dc exec -T postgres sh -lc \
+  'PGPASSWORD="$POSTGRES_PASSWORD" psql -X -q -At -F " " -v ON_ERROR_STOP=1 -U "$POSTGRES_USER" -d "$POSTGRES_DB"' \
+  < "$PROJECT_DIR/deploy/row-counts.sql" > "$RUN_DIR/manifests/row-counts.txt"
 
-save_result="$(docker compose -f "$COMPOSE_FILE" exec -T redis valkey-cli --no-auth-warning -a "$REDIS_PASSWORD" SAVE)"
+# A dump counts only if pg_restore can read it. (No pipe into `grep -q`: under
+# pipefail its early exit would make a good dump look like a failure.)
+dc exec -T postgres pg_restore -l < "$RUN_DIR/postgres/localloop.dump" > "$RUN_DIR/manifests/postgres-toc.txt"
+if ! grep -q 'TABLE DATA' "$RUN_DIR/manifests/postgres-toc.txt"; then
+  echo "The database dump contains no table data" >&2
+  exit 1
+fi
+
+# The container has REDIS_PASSWORD in its environment. A failed login still
+# exits with status 0, so only "OK" counts.
+save_result="$(dc exec -T redis sh -c 'VALKEYCLI_AUTH="$REDIS_PASSWORD" valkey-cli SAVE')"
 if [[ "$save_result" != "OK" ]]; then
-  echo "Redis SAVE failed: $save_result" >&2
+  echo "Valkey SAVE failed: $save_result" >&2
   exit 1
 fi
 cp "$PROJECT_DIR/data/redis/dump.rdb" "$RUN_DIR/redis/dump.rdb"
@@ -69,7 +72,16 @@ printf '%s\n' \
   "retention_days=$RETENTION_DAYS" \
   > "$RUN_DIR/manifests/backup.env"
 
+(cd "$RUN_DIR" && find postgres redis seaweedfs -type f -print0 | xargs -0 sha256sum > manifests/SHA256SUMS)
+
 ln -sfn "$RUN_DIR" "$BACKUP_ROOT/latest"
+
+# Optional copy to another host, e.g. an encrypted restic or rclone call that
+# reads $RUN_DIR. A failing copy fails the run.
+if [[ -n "${BACKUP_REMOTE_CMD:-}" ]]; then
+  echo "Copying the backup off this host"
+  RUN_DIR="$RUN_DIR" bash -c "$BACKUP_REMOTE_CMD"
+fi
 
 # Retention: never delete the run `latest` points at, even if it is older than
 # RETENTION_DAYS (e.g. after a long gap in runs), so the symlink cannot dangle.

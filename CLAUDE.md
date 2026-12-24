@@ -90,7 +90,7 @@ npm run test                  # Validate schemas with AJV
 - This checkout runs on the production VPS. The shared Traefik routes `loop.urbnia.com/api/*` to the `apps/backend` api container (router `localloop-api`, priority 100, over the dedicated `localloop-edge` network 10.250.250.0/29 that only Traefik and the API join; the API is not on `proxy`) and everything else on `loop.urbnia.com` to the `apps/site` nginx (router `localloop-site`, 50 req/s per IP; `localloop-site-static` gives `/_next/static/` and `/assets/` a looser 300/s bucket so pages never lose CSS/JS to 429s); the site nginx answers `/api/*` with a JSON 503 only while the API router is absent. The site stack's labels also 308-redirect `localloop.urbnia.com/*` → `loop.urbnia.com/*` and `loop-api.urbnia.com/*` → `loop.urbnia.com/api/*`. Compose project names are pinned, so containers are `localloop-backend-{api,postgres,redis,seaweedfs}-1` and `localloop-site-site-1`.
 - `apps/backend/.env` and `.env.docker` hold production secrets (git-ignored). `apps/backend/data/` holds the live Postgres/Valkey/SeaweedFS data (root/container-owned); `apps/backend/backups/` holds nightly dumps.
 - `bun test` in `apps/backend` applies migrations to whatever `DATABASE_URL` points at — the default `.env` is **production**. Use a scratch DB (`localloop_test`) and an explicit `REDIS_URL` with the password.
-- systemd: `localloop-backend-backup.timer` (02:30 nightly) and `localloop-backend-healthcheck.timer` run `apps/backend/deploy/{backup.sh,healthcheck-alert.sh}` from this checkout.
+- systemd: `localloop-backend-backup.timer` (02:30 nightly), `localloop-backend-restore-drill.timer` (monthly) and `localloop-backend-healthcheck.timer` run `apps/backend/deploy/{backup,restore-drill,healthcheck-alert}.sh` from this checkout. Failed backups and drills start `localloop-backend-alert@.service`.
 - Rebuild/redeploy: `cd apps/backend && docker compose up -d --build` (same for `apps/site`). Traefik router/middleware/service names (`localloop-api` in the backend stack; `localloop-site`, `localloop-site-static`, `localloop-legacy-site`, `localloop-legacy-api`, `localloop-legacy-*-redirect` in the site stack) are global on this host — keep them unique. Each stack deploys independently; a site restart no longer interrupts the API.
 
 ## Environment Variables (Backend)
@@ -177,7 +177,7 @@ Authoritative list: `apps/backend/README.md` and `apps/backend/docs/SPEC-COMPLIA
 ## Known Issues & Technical Debt (Top)
 - Protocol §8 endpoint implementation status: `apps/backend/docs/SPEC-COMPLIANCE.md`.
 - Pilot-readiness claim (`protocol/docs/governance/pilot-readiness/`) expired 2026-12-04; not renewed (renewal is an owner decision). Do not cite it.
-- Open follow-up: periodic backup **restore** drill; nothing is copied off-host.
+- Nothing is copied off-host: `BACKUP_REMOTE_CMD` in `apps/backend/.env` is the hook, waiting for a target.
 
 ## Claims Policy
 No public pilots or deployments. Use “lab demo only” language for all outward-facing content.

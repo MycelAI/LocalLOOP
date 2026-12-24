@@ -1,0 +1,19 @@
+# SPDX-FileCopyrightText: 2025-2026 Alphin Tom / Mycel UG (haftungsbeschränkt)
+# SPDX-License-Identifier: MIT
+
+[Unit]
+Description=localLOOP restore drill (latest backup, own container)
+After=docker.service network.target
+Requires=docker.service
+OnFailure=localloop-backend-alert@%n.service
+
+[Service]
+Type=oneshot
+# /opt/localloop-backend is a placeholder, rewritten on installation (deploy/setup.sh).
+WorkingDirectory=/opt/localloop-backend
+ExecStart=/opt/localloop-backend/deploy/restore-drill.sh
+User=root
+Group=root
+NoNewPrivileges=yes
+ProtectSystem=strict
+PrivateTmp=yes

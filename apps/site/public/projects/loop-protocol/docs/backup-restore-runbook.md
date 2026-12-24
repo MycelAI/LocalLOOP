@@ -1,161 +1,140 @@
-# Backup & Restore Runbook (VPS / Docker)
+# Backup and Restore Runbook (VPS / Docker)
 
-**Generated:** 2025-12-24. **Corrected 2026-08-14:** the object-storage
-service was renamed from `minio` to `seaweedfs` (with a `storage-proxy`
-nginx front end) at some point after this runbook was written; Section 3
-and 4.3 below referenced the old `minio` service/path name and would have
-failed if followed literally. Fixed after being caught by an actual drill
-run — the drill record is kept in the project's internal ledger
-(`ops/ledger/evidence/pilot-readiness-2026-08-14/` in the localLOOP monorepo,
-formerly the local-only `localloop-agent` repository; not published).
+This runbook covers the localLOOP backend stack: Postgres, Valkey and the
+object store. Run every command from `apps/backend` of the checkout that the
+stack runs from. The containers and `backups/` belong to root, so the commands
+use `sudo`. Lab demo only.
 
-This runbook covers backups for the localLOOP backend stack (Postgres, Redis, object storage). Adjust paths if your compose file or data volumes differ.
+## 1) Take a backup
 
-## 0) Preconditions
-- Access to the VPS host running Docker + `apps/backend/docker-compose.yml` (formerly `localloop-backend/docker-compose.yml`).
-- Sufficient free disk space for snapshots.
-- Backups stored off-host (recommended) or on a mounted backup volume.
+A systemd timer runs `deploy/backup.sh` every night at 02:30. To run it now:
 
-## 1) Postgres Backup
-
-### 1.1 Create a logical backup
 ```bash
-cd /home/alphin/code/MycelAI/localLOOP/apps/backend
-mkdir -p ./backups/postgres
-
-docker compose exec -T postgres \
-  pg_dump -U "$POSTGRES_USER" -d "$POSTGRES_DB" -Fc \
-  > ./backups/postgres/localloop-$(date +%F).dump
+sudo systemctl start localloop-backend-backup.service
+systemctl show localloop-backend-backup.service -p Result   # Result=success
 ```
 
-### 1.2 Verify backup integrity
+Each run writes one directory and points `backups/latest` at it:
+
+| Path in `backups/<UTC time>/` | Content |
+| --- | --- |
+| `postgres/localloop.dump` | `pg_dump` custom format |
+| `redis/dump.rdb` | Valkey snapshot |
+| `seaweedfs/seaweedfs-data.tar.gz` | object store files (`data/seaweedfs`) |
+| `manifests/row-counts.txt` | rows per table at backup time |
+| `manifests/SHA256SUMS` | checksums of the files above |
+
+The run fails if `pg_restore` cannot read the dump or Valkey does not confirm
+the snapshot. Runs older than 14 days are deleted. The dumps hold personal data
+from the interest form: keep them readable by root only, and encrypt any copy
+that leaves the host.
+
+For a copy on another host, set `BACKUP_REMOTE_CMD` in `.env`. It runs after each
+backup with `RUN_DIR` set, and a failure fails the backup.
+
+## 2) Test a backup
+
 ```bash
-pg_restore -l ./backups/postgres/localloop-YYYY-MM-DD.dump | head -n 20
+sudo deploy/restore-drill.sh                     # the latest backup
+sudo deploy/restore-drill.sh backups/<UTC time>  # another one
 ```
 
-## 2) Redis Backup
+The drill checks the checksums, restores the dump into its own container without
+network access, compares the row counts and deletes the container with its data.
+It never touches the live database. A timer runs it on the first day of each
+month. Record a drill with its date and result line, never with row contents.
 
-Redis uses RDB/AOF persistence. For a manual snapshot (ensure `./data/redis` is mounted as a volume):
+## 3) Restore
+
+Restoring replaces live data. Take a backup of the current state first (section
+1) if the database still answers, and choose the backup **before** you do,
+because `backups/latest` moves:
 
 ```bash
-cd /home/alphin/code/MycelAI/localLOOP/apps/backend
-mkdir -p ./backups/redis
-
-docker compose exec -T redis redis-cli SAVE
-cp ./data/redis/dump.rdb ./backups/redis/dump-$(date +%F).rdb
+RUN=$(sudo readlink -f backups/latest)      # or: RUN=$PWD/backups/<UTC time>
+sudo sh -c "cd '$RUN' && sha256sum -c manifests/SHA256SUMS"
+sudo docker compose stop api                # stops all writes
 ```
 
-If AOF is enabled, also back up `appendonly.aof`.
+Restore only what is damaged.
 
-## 3) Object Storage Backup (seaweedfs)
-
-Object storage data lives in `./data/seaweedfs` (SeaweedFS, S3-compatible;
-service name in `docker-compose.yml` is `seaweedfs`, not `minio`; its S3
-gateway is published on `127.0.0.1:9200`. The `storage-proxy` nginx front end
-was removed on 2026-10-14).
+**Postgres**
 
 ```bash
-cd /home/alphin/code/MycelAI/localLOOP/apps/backend
-mkdir -p ./backups/seaweedfs
-
-tar -czf ./backups/seaweedfs/seaweedfs-data-$(date +%F).tar.gz ./data/seaweedfs
+sudo cat "$RUN/postgres/localloop.dump" | sudo docker compose exec -T postgres sh -c \
+  'PGPASSWORD="$POSTGRES_PASSWORD" pg_restore -U "$POSTGRES_USER" -d "$POSTGRES_DB" --clean --if-exists --exit-on-error'
 ```
 
-## 4) Restore Procedures
+**Valkey**
 
-### 4.1 Postgres Restore (logical dump)
 ```bash
-cd /home/alphin/code/MycelAI/localLOOP/apps/backend
+sudo docker compose stop redis
+sudo cp "$RUN/redis/dump.rdb" data/redis/dump.rdb
+sudo docker compose start redis
+```
 
-docker compose exec -T postgres \
-  pg_restore -U "$POSTGRES_USER" -d "$POSTGRES_DB" --clean --if-exists \
-  < ./backups/postgres/localloop-YYYY-MM-DD.dump
+**Object store** (no API route uses it)
+
+```bash
+sudo docker compose stop seaweedfs
+sudo mv data/seaweedfs "data/seaweedfs.before-restore"
+sudo tar -xzf "$RUN/seaweedfs/seaweedfs-data.tar.gz" -C .
+sudo docker compose start seaweedfs
+```
+
+Then start the API and check it:
+
+```bash
+sudo docker compose start api
+sudo docker compose ps
+curl -sf http://127.0.0.1:8088/health
+curl -sf http://127.0.0.1:8088/api/interest
+curl -sf http://127.0.0.1:8088/api/v1/node/info
 ```
 
 A dump brings back interest entries deleted after it was taken. Delete them
 again with `bun run interest:delete -- <id>` (backend README, "Deleting an
 interest entry").
 
-### 4.2 Redis Restore
-```bash
-cd /home/alphin/code/MycelAI/localLOOP/apps/backend
+## 4) Roll back a release
 
-docker compose stop redis
-cp ./backups/redis/dump-YYYY-MM-DD.rdb ./data/redis/dump.rdb
-docker compose start redis
+Keep the running image before every deploy, and roll back to it. Do not check out
+an old tag in the live checkout: the timers run from it.
+
+```bash
+IMG=$(sudo docker inspect -f '{{.Config.Image}}' localloop-backend-api-1)
+sudo docker tag "$(sudo docker inspect -f '{{.Image}}' localloop-backend-api-1)" "${IMG%%:*}:rollback"
+
+# to roll back:
+sudo docker tag "${IMG%%:*}:rollback" "$IMG"
+sudo docker compose up -d --no-build --no-deps api
 ```
 
-### 4.3 Object Storage Restore (seaweedfs)
+Never print the full `docker inspect` output, because it contains secrets.
+Migrations only go forward. Restore a dump only if data was damaged; the backend
+changelog names any release that needs a database step for a rollback.
+
+## 5) Install the timers
+
+The unit files contain the placeholder path `/opt/localloop-backend`. Copying
+them unchanged breaks the backup. `deploy/setup.sh` rewrites the path on a new
+host. On an existing one:
+
 ```bash
-cd /home/alphin/code/MycelAI/localLOOP/apps/backend
-
-docker compose stop seaweedfs
-rm -rf ./data/seaweedfs
-mkdir -p ./data/seaweedfs
-
-tar -xzf ./backups/seaweedfs/seaweedfs-data-YYYY-MM-DD.tar.gz -C ./
-docker compose start seaweedfs
-```
-
-## 5) Verification Checklist
-- [ ] API health check: `curl -sf http://127.0.0.1:8088/health`
-- [ ] Interest list loads: `curl -sf http://127.0.0.1:8088/api/interest`
-- [ ] Object storage (seaweedfs) S3 gateway reachable on `127.0.0.1:9200`
-
-## 6) Scheduled Backup Automation
-
-The repo now includes:
-- `apps/backend/deploy/backup.sh`
-- `apps/backend/deploy/localloop-backend-backup.service`
-- `apps/backend/deploy/localloop-backend-backup.timer`
-
-### 6.1 Install the systemd units
-```bash
-cd /home/alphin/code/MycelAI/localLOOP/apps/backend
-
-sudo cp deploy/localloop-backend-backup.service /etc/systemd/system/
-sudo cp deploy/localloop-backend-backup.timer /etc/systemd/system/
+for u in backup.service backup.timer restore-drill.service restore-drill.timer \
+         healthcheck.service healthcheck.timer alert@.service; do
+  sed "s#/opt/localloop-backend#$PWD#g" "deploy/localloop-backend-$u" |
+    sudo tee "/etc/systemd/system/localloop-backend-$u" >/dev/null
+done
 sudo systemctl daemon-reload
-sudo systemctl enable --now localloop-backend-backup.timer
+sudo systemctl enable --now localloop-backend-{backup,restore-drill,healthcheck}.timer
+systemctl list-timers 'localloop-backend-*'
 ```
 
-### 6.2 Run a manual backup job
+A failed backup or drill starts `localloop-backend-alert@.service`, which posts to
+`ALERT_WEBHOOK_URL` from `.env`. Without that address, failures show only in
+`systemctl --failed` and the journal. Test the message without sending it:
+
 ```bash
-cd /home/alphin/code/MycelAI/localLOOP/apps/backend
-sudo PROJECT_DIR=/home/alphin/code/MycelAI/localLOOP/apps/backend deploy/backup.sh
+NOTIFY_DRY_RUN=1 deploy/notify-failure.sh test
 ```
-
-### 6.3 Inspect timer status
-```bash
-sudo systemctl status localloop-backend-backup.timer
-sudo systemctl list-timers | grep localloop-backend-backup
-```
-
-The backup script writes timestamped directories under `./backups/` and updates `./backups/latest`.
-
-## 7) Rollback Procedure
-
-### 7.1 Application rollback
-```bash
-cd /home/alphin/code/MycelAI/localLOOP/apps/backend
-git fetch origin
-git checkout <previous-known-good-commit>
-bun install
-sudo systemctl restart localloop-backend
-```
-
-### 7.2 Database-safe rollback sequence
-1. Stop incoming writes: `sudo systemctl stop localloop-backend`
-2. Confirm a recent backup exists under `./backups/latest`
-3. Restore Postgres, Redis, and object storage using Section 4
-4. Restart the backend: `sudo systemctl start localloop-backend`
-5. Run the verification checklist below before reopening traffic
-
-### 7.3 Verification checklist after rollback
-- [ ] `systemctl status localloop-backend`
-- [ ] `curl -sf http://127.0.0.1:8088/health`
-- [ ] `curl -sf http://127.0.0.1:8088/api/v1/node/info`
-- [ ] `curl -sf http://127.0.0.1:8088/api/interest`
-
-## 8) Recommended Next Step
-- Add offsite sync for `./backups/` after each scheduled run.

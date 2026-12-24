@@ -5,12 +5,13 @@
 Description=localLOOP Backend Backup
 After=docker.service network.target
 Requires=docker.service
+OnFailure=localloop-backend-alert@%n.service
 
 [Service]
 Type=oneshot
 # /opt/localloop-backend is a placeholder: deploy/setup.sh rewrites every
 # occurrence in this file to INSTALL_DIR (the checkout docker-compose.yml runs
-# from) when installing the unit, so all three units agree on one path.
+# from) when installing the unit, so all units agree on one path.
 WorkingDirectory=/opt/localloop-backend
 EnvironmentFile=-/opt/localloop-backend/.env
 # ProtectSystem=strict resolves ReadWritePaths= when the unit's mount namespace

@@ -69,51 +69,51 @@ elif [[ -f "src/index.ts" ]]; then
     fi
 fi
 
-# Set ownership of the application files only: not data/ and backups/ (see
-# above), and not the secrets, which the service user may read but not change.
-echo "Setting ownership to $SERVICE_USER:$SERVICE_GROUP..."
-chown "$SERVICE_USER:$SERVICE_GROUP" "$INSTALL_DIR"
-find "$INSTALL_DIR" -mindepth 1 -maxdepth 1 \
-    ! -name data ! -name backups ! -name .env ! -name .env.docker \
-    -exec chown -R "$SERVICE_USER:$SERVICE_GROUP" {} +
-for secrets in "$INSTALL_DIR/.env" "$INSTALL_DIR/.env.docker"; do
-    if [[ -f "$secrets" ]]; then
-        chown "root:$SERVICE_GROUP" "$secrets"
-        chmod 640 "$secrets"
-    fi
-done
+# Skipped when the script runs from INSTALL_DIR itself: a live checkout and its
+# .env files keep their owners.
+if [[ "$(pwd -P)" != "$(cd "$INSTALL_DIR" && pwd -P)" ]]; then
+    # Set ownership of the application files only: not data/ and backups/ (see
+    # above), and not the secrets, which the service user may read but not change.
+    echo "Setting ownership to $SERVICE_USER:$SERVICE_GROUP..."
+    chown "$SERVICE_USER:$SERVICE_GROUP" "$INSTALL_DIR"
+    find "$INSTALL_DIR" -mindepth 1 -maxdepth 1 \
+        ! -name data ! -name backups ! -name .env ! -name .env.docker \
+        -exec chown -R "$SERVICE_USER:$SERVICE_GROUP" {} +
+    for secrets in "$INSTALL_DIR/.env" "$INSTALL_DIR/.env.docker"; do
+        if [[ -f "$secrets" ]]; then
+            chown "root:$SERVICE_GROUP" "$secrets"
+            chmod 640 "$secrets"
+        fi
+    done
+fi
 
-# Install systemd units. The unit files in deploy/ reference the placeholder
-# path /opt/localloop-backend; rewrite it to the actual INSTALL_DIR so every
-# installed unit (app, backup, health check) points at the same checkout.
-if [[ -f "deploy/localloop-backend.service" ]]; then
+# Install systemd units. The unit files in deploy/ use the placeholder path
+# /opt/localloop-backend; rewrite it to INSTALL_DIR.
+units=(localloop-backend-backup.service localloop-backend-backup.timer
+       localloop-backend-restore-drill.service localloop-backend-restore-drill.timer
+       localloop-backend-healthcheck.service localloop-backend-healthcheck.timer
+       localloop-backend-alert@.service)
+if [[ -f "deploy/localloop-backend-backup.service" ]]; then
+    installed="$(sed -n 's/^WorkingDirectory=//p' /etc/systemd/system/localloop-backend-backup.service 2>/dev/null || true)"
+    if [[ -n "$installed" && "$installed" != "$INSTALL_DIR" && "${FORCE_UNITS:-}" != 1 ]]; then
+        echo "Error: the installed units run from $installed. Set FORCE_UNITS=1 to replace them." >&2
+        exit 1
+    fi
     echo "Installing systemd units for $INSTALL_DIR..."
-    for unit in localloop-backend.service localloop-backend-backup.service localloop-backend-backup.timer \
-                localloop-backend-healthcheck.service localloop-backend-healthcheck.timer; do
+    for unit in "${units[@]}"; do
         sed "s#/opt/localloop-backend#$INSTALL_DIR#g" "deploy/$unit" > "/etc/systemd/system/$unit"
     done
     systemctl daemon-reload
-    echo "Service installed. Enable with: systemctl enable localloop-backend"
-    echo "Start with: systemctl start localloop-backend"
-    echo "Enable backups with: systemctl enable --now localloop-backend-backup.timer"
-    echo "Enable health-check alerting with: systemctl enable --now localloop-backend-healthcheck.timer"
-    echo "  (optional: set ALERT_WEBHOOK_URL in $INSTALL_DIR/.env for push notifications; journal logging works without it)"
-fi
-
-# Verify bun is installed
-if ! command -v bun &>/dev/null; then
-    echo ""
-    echo "WARNING: bun is not installed. Install it with:"
-    echo "  curl -fsSL https://bun.sh/install | bash"
+    echo "Units installed (backup, restore drill, health check, failure alert)."
 fi
 
 echo ""
 echo "=== Setup Complete ==="
 echo ""
 echo "Next steps:"
-echo "1. Edit $INSTALL_DIR/.env with production credentials"
-echo "2. Run 'cd $INSTALL_DIR && bun install' as $SERVICE_USER"
-echo "3. Run 'systemctl enable --now localloop-backend'"
-echo "4. Check status with 'systemctl status localloop-backend'"
-echo "5. Enable nightly backups with 'systemctl enable --now localloop-backend-backup.timer'"
-echo "6. Enable health-check alerting with 'systemctl enable --now localloop-backend-healthcheck.timer'"
+echo "1. Edit $INSTALL_DIR/.env and .env.docker with production credentials"
+echo "2. Create the edge network: docker network create --subnet 10.250.250.0/29 localloop-edge"
+echo "3. Start the stack: cd $INSTALL_DIR && docker compose up -d --build"
+echo "4. Check it: curl -sf http://127.0.0.1:8088/health"
+echo "5. Enable the timers: systemctl enable --now localloop-backend-{backup,restore-drill,healthcheck}.timer"
+echo "   (set ALERT_WEBHOOK_URL in $INSTALL_DIR/.env to be told about failures; otherwise see systemctl --failed)"
