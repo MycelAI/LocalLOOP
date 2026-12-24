@@ -177,7 +177,7 @@ See `.env.example` for the full list with descriptions. Key variables:
 | `TRUSTED_PROXY_CIDRS` | `10.250.250.0/29` | Peers whose `X-Forwarded-For` is trusted for `request.ip` (and so for the per-IP limits): the `localloop-edge` network that only Traefik and the API join |
 | `RUN_MIGRATIONS` | `true` | Auto-run DB migrations on startup |
 | `WORKER_ENABLED` | `false` | Queue a job for each `POST /api/interest` and consume it. A job carries only the entry's id and timestamp. With the default `false` nothing is queued. |
-| `ALERT_WEBHOOK_URL` | — | Optional. Read by `deploy/healthcheck-alert.sh` (not the app process / not in `src/config.ts`) — if set, a failed `/health` check POSTs a JSON `{text: ...}` payload here (Slack/Discord/generic-webhook compatible) in addition to the always-on journal/exit-code failure signal. See `deploy/localloop-backend-healthcheck.timer`. |
+| `ALERT_WEBHOOK_URL` | — | Optional, read by the scripts in `deploy/`, not by the API. The health check (local API, then the public addresses in `PUBLIC_URLS`) and failed backup or restore-drill units post a JSON `{text: ...}` here (Slack/Discord/generic webhook). Without it, failures are visible only in `systemctl --failed` and the journal |
 
 In `NODE_ENV=production` the server refuses to start with missing or weak secrets.
 
@@ -232,7 +232,7 @@ src/
   realtime/        SSE stream handlers
   security/        API key middleware
 scripts/           lab demo + federation scripts
-deploy/            backup + health-check scripts, systemd units
+deploy/            backup, restore-drill, health-check and alert scripts, systemd units
 vendor/redoc/      pinned Redoc bundle served by /api/docs
 tests/             Bun test suite
 ```

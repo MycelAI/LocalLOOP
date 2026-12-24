@@ -42,6 +42,8 @@ describe('docker-compose routing', () => {
       expect(line).toMatch(/@sha256:[0-9a-f]{64}$/);
     }
     expect(compose).not.toContain('--requirepass');
+    const backup = readFileSync(join(import.meta.dir, '..', 'deploy', 'backup.sh'), 'utf8');
+    for (const text of [compose, backup]) expect(text).not.toMatch(/valkey-cli[^\n]* -a /);
     expect(compose).toContain('/tmp/valkey-auth.conf');
   });
 

@@ -7,6 +7,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+- The backup and restore runbook is rewritten: its commands used unset variables
+  and an unauthenticated Valkey client, restarted a service that does not exist,
+  and would have broken the installed backup unit.
+- The incident-response playbook names the service, a contact and the steps for a
+  personal data breach (GDPR Articles 33 and 34).
+
 ## [0.6.1] - 2026-12-24
 
 ### Fixed

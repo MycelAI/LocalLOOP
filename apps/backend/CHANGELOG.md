@@ -7,6 +7,26 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+- A backup fails if the dump cannot be read, and records checksums and row counts.
+- `deploy/setup.sh` installs only the backup, drill, health-check and alert units,
+  leaves the ownership of a live checkout alone, and refuses to replace units of
+  another checkout unless `FORCE_UNITS=1` is set.
+
+### Added
+- `deploy/restore-drill.sh` with a monthly timer: restores the latest backup into
+  its own container without network access and compares row counts.
+- Failed backups and drills start `localloop-backend-alert@.service`, which posts to
+  `ALERT_WEBHOOK_URL`. The health check also tests the public addresses.
+- `BACKUP_REMOTE_CMD` runs after each backup, for an encrypted copy on another host.
+
+### Removed
+- The legacy bare-metal unit `localloop-backend.service`; the API runs in Docker.
+
+### Security
+- The Valkey password no longer appears in process arguments of the health check
+  and the backup.
+
 ## [0.13.0] - 2026-12-24
 
 ### Changed

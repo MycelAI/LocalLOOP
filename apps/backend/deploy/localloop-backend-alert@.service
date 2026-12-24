@@ -1,0 +1,14 @@
+# SPDX-FileCopyrightText: 2025-2026 Alphin Tom / Mycel UG (haftungsbeschränkt)
+# SPDX-License-Identifier: MIT
+
+[Unit]
+Description=Report the failure of %i
+
+[Service]
+Type=oneshot
+# /opt/localloop-backend is a placeholder, rewritten on installation (deploy/setup.sh).
+EnvironmentFile=-/opt/localloop-backend/.env
+ExecStart=/opt/localloop-backend/deploy/notify-failure.sh %i
+NoNewPrivileges=yes
+ProtectSystem=strict
+PrivateTmp=yes

@@ -3,14 +3,14 @@
 # SPDX-License-Identifier: MIT
 
 # The static part of the required Gate workflow, which also runs the DB-backed
-# backend tests. No Playwright (site.yml). Usage: scripts/ci-local.sh [backend|site|protocol|conformance|org-profile|reuse|links|domains]...
+# backend tests. No Playwright (site.yml). Usage: scripts/ci-local.sh [backend|site|protocol|conformance|org-profile|reuse|links|domains|notices]...
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 NPM="${NPM:-$(command -v /home/alphin/.volta/bin/npm || command -v npm)}"
 source "$ROOT/scripts/lib/install-deps.sh"
 targets=("$@")
-[[ ${#targets[@]} -eq 0 ]] && targets=(protocol conformance backend site org-profile reuse links domains)
+[[ ${#targets[@]} -eq 0 ]] && targets=(protocol conformance backend site org-profile reuse links domains notices)
 
 step() { printf '\n==> %s\n' "$*"; }
 
@@ -99,6 +99,17 @@ for t in "${targets[@]}"; do
       cd "$ROOT"
       step "links: relative links and anchors in Markdown"
       node scripts/check-links.mjs
+      ;;
+    notices)
+      step "notices: THIRD_PARTY_NOTICES.md matches the lockfiles"
+      # The listed packages include linux-x64 binaries.
+      if [[ "$(uname -sm)" == "Linux x86_64" ]]; then
+        install_deps "$ROOT/apps/site"
+        install_deps "$ROOT/apps/backend"
+        node "$ROOT/scripts/third-party-notices.mjs" --check
+      else
+        echo "SKIP: only on Linux x86_64"
+      fi
       ;;
     reuse)
       cd "$ROOT"

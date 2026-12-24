@@ -2,7 +2,8 @@
 # SPDX-FileCopyrightText: 2025-2026 Alphin Tom / Mycel UG (haftungsbeschränkt)
 # SPDX-License-Identifier: MIT
 
-# Basic health-check alerting: polls the local API's /health endpoint and
+# Basic health-check alerting: polls the local API's /health endpoint, then the
+# public addresses in PUBLIC_URLS (Traefik, certificate, site container), and
 # reports failure two ways — (1) a non-zero exit, so the systemd service
 # that runs this script is marked failed and shows up in `systemctl
 # --failed` / `journalctl -u localloop-backend-healthcheck`, and (2) an
@@ -17,6 +18,8 @@ set -euo pipefail
 HEALTH_URL="${HEALTH_URL:-http://127.0.0.1:8088/health}"
 TIMEOUT_SECONDS="${TIMEOUT_SECONDS:-5}"
 ALERT_WEBHOOK_URL="${ALERT_WEBHOOK_URL:-}"
+# Space-separated; set it empty to check only the local API.
+PUBLIC_URLS="${PUBLIC_URLS-https://loop.urbnia.com/ https://loop.urbnia.com/api/health}"
 
 require_command() {
   if ! command -v "$1" >/dev/null 2>&1; then
@@ -67,5 +70,12 @@ if [[ "$http_code" != "200" || "$status" != "ok" ]]; then
   send_alert "http=$http_code status=${status:-unknown} db=${db:-unknown} redis=${redis:-unknown} (full body: $body)"
   exit 1
 fi
+
+for url in $PUBLIC_URLS; do
+  if ! error="$(curl -fsS -m "$TIMEOUT_SECONDS" --retry 2 --retry-delay 3 --retry-all-errors -o /dev/null "$url" 2>&1)"; then
+    send_alert "public address $url: ${error##*$'\n'}"
+    exit 1
+  fi
+done
 
 echo "localLOOP backend healthy: status=$status db=$db redis=$redis"

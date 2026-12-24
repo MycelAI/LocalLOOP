@@ -1,0 +1,13 @@
+# SPDX-FileCopyrightText: 2025-2026 Alphin Tom / Mycel UG (haftungsbeschränkt)
+# SPDX-License-Identifier: MIT
+
+[Unit]
+Description=Monthly localLOOP restore drill
+
+[Timer]
+OnCalendar=*-*-01 03:30:00
+Persistent=true
+Unit=localloop-backend-restore-drill.service
+
+[Install]
+WantedBy=timers.target

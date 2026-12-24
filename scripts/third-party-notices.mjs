@@ -172,7 +172,7 @@ async function spdxText(id) {
   mkdirSync(CACHE, { recursive: true });
   const cached = join(CACHE, `${id}.txt`);
   if (existsSync(cached)) return readFileSync(cached, 'utf8');
-  const url = `https://raw.githubusercontent.com/spdx/license-list-data/main/text/${id}.txt`;
+  const url = `https://raw.githubusercontent.com/spdx/license-list-data/v3.29.0/text/${id}.txt`;
   const res = await fetch(url);
   if (!res.ok) throw new Error(`cannot fetch licence text ${id} (${res.status}) from ${url}`);
   const text = await res.text();
