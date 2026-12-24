@@ -11,13 +11,17 @@ import { runMigrations } from '../src/db/migrate';
  * show up as *skipped* in the run summary. The previous
  * `if (!dbReady) return;` pattern reported them as passed, which made a run
  * against an unreachable database look green.
+ *
+ * In CI nothing may be skipped: a missing service or a broken migration fails
+ * the test file, otherwise a run without a database would count as a pass.
  */
 export async function probeDatabase(label: string): Promise<boolean> {
   try {
     await runMigrations();
     return true;
   } catch (error) {
-    console.warn(`[${label}] Postgres unavailable — DB-backed tests are skipped:`, (error as Error).message);
+    if (process.env.CI) throw error;
+    console.warn(`[${label}] database probe or migrations failed — DB-backed tests are skipped:`, (error as Error).message);
     return false;
   }
 }
@@ -31,6 +35,7 @@ export async function probeRedis(label: string): Promise<boolean> {
     await redis.ping();
     return true;
   } catch (error) {
+    if (process.env.CI) throw error;
     console.warn(`[${label}] Redis unavailable — Redis-backed tests are skipped:`, (error as Error).message);
     return false;
   } finally {
