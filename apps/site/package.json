@@ -48,10 +48,10 @@
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.14.1",
-    "@biomejs/biome": "2.6.6",
-    "@playwright/test": "^1.65.0",
-    "@types/node": "^26.6.6",
-    "typescript": "^7.0.2"
+    "@biomejs/biome": "2.6.11",
+    "@playwright/test": "^1.66.1",
+    "@types/node": "^26.6.12",
+    "typescript": "^7.1.2"
   },
   "overrides": {
     "dompurify": "^3.5.0",
