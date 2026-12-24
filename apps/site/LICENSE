@@ -31,10 +31,8 @@ It does not cover the following files, which are under their own terms:
   public/favicon.ico, public/favicon.svg and the concept images
   public/assets/images/localloop-0*-16x9.webp.
 - Third-party material (see public/licenses/THIRD_PARTY_NOTICES.md):
-  public/assets/fonts/** (SIL Open Font License 1.1),
-  public/assets/icons/phosphor/** (Phosphor Icons, MIT) and
-  public/assets/loop-basemap.webp (map data (c) OpenStreetMap contributors,
-  Open Database License 1.0).
+  public/assets/fonts/** (SIL Open Font License 1.1) and
+  public/assets/icons/phosphor/** (Phosphor Icons, MIT).
 - public/projects/loop-protocol/**: a generated copy of the LOOP protocol
   tree, under the terms in public/projects/loop-protocol/LICENSE (MIT for
   code and machine-readable artefacts, CC-BY-SA-4.0 for specification prose).

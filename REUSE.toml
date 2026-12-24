@@ -159,12 +159,12 @@ precedence = "override"
 SPDX-FileCopyrightText = "2020-2021 Phosphor Icons"
 SPDX-License-Identifier = "MIT"
 
-# Hero basemap baked from OpenStreetMap raster tiles (see THIRD_PARTY_NOTICES.md).
+# Still image of the hero scene, rendered by apps/site/scripts/render-hero-still.mjs.
 [[annotations]]
-path = "apps/site/public/assets/loop-basemap.webp"
-precedence = "override"
-SPDX-FileCopyrightText = "OpenStreetMap contributors"
-SPDX-License-Identifier = "ODbL-1.0"
+path = "apps/site/public/assets/hero/**"
+precedence = "closest"
+SPDX-FileCopyrightText = "2025-2026 Alphin Tom / Mycel UG (haftungsbeschränkt)"
+SPDX-License-Identifier = "MIT"
 
 # ---------------------------------------------------------------------------
 # 6. Brand assets: all rights reserved (LICENSES/LicenseRef-Mycel-Brand.txt).
@@ -183,16 +183,6 @@ path = [
 precedence = "override"
 SPDX-FileCopyrightText = "2025-2026 Alphin Tom / Mycel UG (haftungsbeschränkt)"
 SPDX-License-Identifier = "LicenseRef-Mycel-Brand"
-
-# The home screenshot shows the OpenStreetMap-derived hero basemap.
-[[annotations]]
-path = "docs/assets/screenshots/home.webp"
-precedence = "override"
-SPDX-FileCopyrightText = [
-  "2025-2026 Alphin Tom / Mycel UG (haftungsbeschränkt)",
-  "OpenStreetMap contributors",
-]
-SPDX-License-Identifier = "LicenseRef-Mycel-Brand AND ODbL-1.0"
 
 # ---------------------------------------------------------------------------
 # Public data extracts used by the simulations. Publisher, terms, attribution

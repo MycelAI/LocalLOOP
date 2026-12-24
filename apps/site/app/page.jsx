@@ -5,7 +5,7 @@ import { SiteHeader } from './components/SiteHeader';
 import { SiteFooter } from './components/SiteFooter';
 import { Card } from './components/ui/Card';
 import { CardGrid } from './components/ui/CardGrid';
-import { LoopHeroAnimation } from '@/app/components/LoopHeroAnimation';
+import { HeroStage } from './components/hero/HeroStage';
 import { KeyConceptsShowcase } from './components/KeyConceptsShowcase';
 import { createMetadata } from './config/metadata';
 
@@ -35,6 +35,9 @@ export default function HomePage() {
             A draft protocol for<br />
             <span className="hero-title-accent">circular material exchange between cities</span>
           </h1>
+          <div className="hero-figure">
+            <HeroStage />
+          </div>
           <p className="hero-description">
             An open draft protocol that explores how cities could discover, exchange, and trace
             material and product flows across city boundaries.
@@ -65,9 +68,6 @@ export default function HomePage() {
               <span className="hero-stat-label">Demo only</span>
             </div>
           </div>
-        </div>
-        <div className="hero-figure">
-          <LoopHeroAnimation />
         </div>
       </section>
 

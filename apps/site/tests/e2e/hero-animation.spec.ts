@@ -1,19 +1,97 @@
 // SPDX-FileCopyrightText: 2025-2026 Alphin Tom / Mycel UG (haftungsbeschränkt)
 // SPDX-License-Identifier: MIT
 
-import { test, expect } from '@playwright/test';
+import { test, expect, type Page } from '@playwright/test';
 
-test('the first click on Play counts although the scene is still loading', async ({ page }) => {
+// None of these tests needs WebGL to work: a runner without it shows the still
+// image, and that has to be a complete hero as well.
+
+const sceneRequests = (page: Page) => {
+  const urls: string[] = [];
+  page.on('request', (request) => {
+    if (request.resourceType() !== 'image' && /worker/i.test(request.url())) urls.push(request.url());
+  });
+  return urls;
+};
+
+test('the scene starts without any interaction', async ({ page }) => {
+  const worker = page.waitForEvent('worker', { timeout: 15_000 });
+  await page.goto('/');
+  await worker;
+});
+
+test('with reduced motion only the still image loads until Play is pressed', async ({ page }) => {
+  const requests = sceneRequests(page);
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto('/');
-  // Everything requested from now on is the lazily loaded scene.
-  await page.route('**/_next/static/**', async (route) => {
-    await new Promise((resolve) => setTimeout(resolve, 500));
-    await route.continue();
-  });
-  const caption = page.locator('.loop-anim-copy');
-  await expect(caption).toHaveAttribute('aria-live', 'polite');
+  await page.waitForLoadState('networkidle');
+  await page.waitForTimeout(3000); // longer than the idle start
+  await expect(page.locator('canvas.hero-stage-canvas')).toHaveCount(0);
+  expect(requests).toEqual([]);
+  const still = page.locator('.hero-stage-still img');
+  expect(await still.evaluate((image: HTMLImageElement) => image.complete && image.naturalWidth > 0)).toBe(true);
+  await expect(page.locator('.hero-label', { hasText: 'Munich' }).first()).toBeVisible();
+
+  const worker = page.waitForEvent('worker', { timeout: 15_000 });
   await page.getByRole('button', { name: 'Play the animation' }).click();
-  await expect(page.getByRole('button', { name: 'Pause the animation' })).toBeVisible({ timeout: 15_000 });
-  await expect(caption).toHaveAttribute('aria-live', 'off');
+  await worker;
 });
+
+test('without WebGL the still image stays and the steps tell the story', async ({ page }) => {
+  await page.addInitScript(() => {
+    Object.defineProperty(HTMLCanvasElement.prototype, 'transferControlToOffscreen', { value: undefined });
+    HTMLCanvasElement.prototype.getContext = () => null;
+  });
+  await page.goto('/');
+  await expect(async () => {
+    await page.getByRole('button', { name: 'Step 3: LoopCost' }).click();
+    await expect(page.locator('.hero-story-line')).toContainText('LoopCost', { timeout: 500 });
+  }).toPass();
+  await expect(page.locator('.hero-stage')).not.toHaveClass(/is-drawn/);
+  await expect(page.locator('.hero-stage-still img')).toBeVisible();
+  // A button that cannot do anything is not offered.
+  await expect(page.getByRole('button', { name: 'Play the animation' })).toHaveCount(0);
+});
+
+test('a browser whose worker cannot draw waits for Play, then draws on the page', async ({ page }) => {
+  await page.addInitScript(() => {
+    window.Worker = class extends EventTarget {
+      onmessage: ((event: { data: string }) => void) | null = null;
+      postMessage() { setTimeout(() => this.onmessage?.({ data: 'failed' }), 0); }
+      terminate() {}
+    } as unknown as typeof Worker;
+  });
+  const player: string[] = [];
+  await page.goto('/');
+  await page.waitForLoadState('networkidle');
+  await page.waitForTimeout(3000);
+  await expect(page.locator('canvas.hero-stage-canvas')).toHaveCount(0);
+  page.on('request', (request) => player.push(request.url()));
+  await page.getByRole('button', { name: 'Play the animation' }).click();
+  await expect.poll(() => player.filter((url) => url.includes('/_next/static/')).length).toBeGreaterThan(0);
+});
+
+test('the bid adds up to the LoopCost of the worked example', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto('/');
+  await expect(async () => {
+    await page.getByRole('button', { name: 'Step 3: LoopCost' }).click();
+    await expect(page.locator('.hero-cost')).toBeVisible({ timeout: 500 });
+  }).toPass();
+  const values = (await page.locator('.hero-cost dd').allTextContents()).slice(1).map(Number);
+  expect(values).toEqual([60, 24, 12, 8, 104]);
+  expect(values.slice(0, 4).reduce((sum, value) => sum + value)).toBe(values[4]);
+});
+
+for (const width of [360, 1440]) {
+  test(`hero controls are large enough and nothing overflows at ${width}px`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 800 });
+    await page.goto('/');
+    for (const button of await page.locator('.hero-play, .hero-step').all()) {
+      const box = await button.boundingBox();
+      expect(box?.width).toBeGreaterThanOrEqual(24);
+      expect(box?.height).toBeGreaterThanOrEqual(24);
+    }
+    expect(await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)).toBeLessThanOrEqual(0);
+  });
+}

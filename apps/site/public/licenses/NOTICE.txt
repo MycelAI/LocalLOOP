@@ -11,12 +11,6 @@ LICENSES/LicenseRef-Mycel-Brand.txt).
 This product includes the following third-party material, which requires
 the attributions below.
 
-OpenStreetMap
-  The hero basemap (apps/site/public/assets/loop-basemap.webp) is derived
-  from OpenStreetMap. Map data (c) OpenStreetMap contributors, available
-  under the Open Database License 1.0 (https://opendatacommons.org/licenses/odbl/1-0/).
-  See https://www.openstreetmap.org/copyright.
-
 Fonts (SIL Open Font License 1.1, text in LICENSES/OFL-1.1.txt)
   Fraunces - Copyright 2018 The Fraunces Project Authors
     (https://github.com/undercasetype/Fraunces)
