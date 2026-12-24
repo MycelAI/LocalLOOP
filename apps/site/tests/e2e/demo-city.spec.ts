@@ -126,6 +126,7 @@ test('SSE messages refresh their matching panel and the stream indicator recover
       onmessage: ((event: MessageEvent) => void) | null = null;
       onerror: (() => void) | null = null;
       onopen: (() => void) | null = null;
+      readyState = 1;
       constructor() { TestEventSource.instances.push(this); }
       addEventListener(type: string, listener: (event: MessageEvent) => void) {
         this.listeners.set(type, [...(this.listeners.get(type) || []), listener]);
@@ -184,4 +185,20 @@ test('SSE messages refresh their matching panel and the stream indicator recover
 
   await page.evaluate(() => (window as any).testEventSource.instances.at(-1).onopen?.());
   await expect(dot).toHaveClass(/demo-stream-dot-live/);
+
+  // A non-200 answer closes the EventSource for good: the page has to open a
+  // new one, and reload the lists because missed events are not replayed.
+  const opened = await page.evaluate(() => {
+    const streams = (window as any).testEventSource.instances;
+    streams.at(-1).readyState = 2;
+    streams.at(-1).onerror?.();
+    return streams.length;
+  });
+  await expect.poll(() => page.evaluate(() => (window as any).testEventSource.instances.length), { timeout: 7000 }).toBe(opened + 1);
+  const lists = ['/api/v1/offer', '/api/v1/match', '/api/v1/transfer'];
+  const before = lists.map((path) => requestCounts[path] || 0);
+  await page.evaluate(() => (window as any).testEventSource.instances.at(-1).onopen?.());
+  for (const [index, path] of lists.entries()) {
+    await expect.poll(() => requestCounts[path] || 0).toBeGreaterThan(before[index]);
+  }
 });

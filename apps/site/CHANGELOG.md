@@ -12,6 +12,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   glossary; they answered 404.
 - LoopSignal is described as how strongly a community wants a material to
   circulate locally, and LoopCost as a formula for material transfers.
+- The DEMO City page reconnects its live stream after an error answer and
+  reloads its lists after a reconnect, as does the interest list.
 
 ## [0.15.0] - 2026-12-24
 

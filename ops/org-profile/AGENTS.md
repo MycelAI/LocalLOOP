@@ -112,7 +112,7 @@ cd localloop-backend
 bun install
 bun run test
 bun run lab:demo
-bun run lab:federation
+bun run lab:federation  # needs API_KEY
 ```
 
 The `lab:*` commands TRUNCATE all `loop_*` entity and event tables of the database `DATABASE_URL` points at. They refuse to run on a non-empty database unless `LAB_RESET=1` is set, so repeat runs on a scratch database need `LAB_RESET=1`.
