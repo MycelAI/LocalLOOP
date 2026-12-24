@@ -10,6 +10,25 @@ Statuses after skeptic remediation: DONE only when a **fresh** per-cycle re-veri
 
 ---
 
+## Audit and corrections, December 2026 (2026-12-24)
+
+| Field | Value |
+|-------|-------|
+| **Item** | Audit of specification, backend, site, operations and governance: 158 confirmed findings |
+| **Outcome** | [findings.md](evidence/audit-2026-12/findings.md): one line per finding |
+| **Releases** | [releases-2026-12-24.md](evidence/audit-2026-12/releases-2026-12-24.md) |
+| **Restore evidence** | [restore-2026-12-24.md](evidence/audit-2026-12/restore-2026-12-24.md) |
+| **Status** | Fixes released. Open items below |
+
+### Open items
+- Owner: accounts for a backup copy on another host, an alert webhook and an external monitor.
+- Owner: self-review of the releases, signature on the scenarios claim record, review of the DPIA, threat model and legal pages.
+- Owner: decide on the unused files `data/interest.sqlite`, `data/minio` and `data/seaweedfs` on the host.
+- RFC-0006 to RFC-0008: review period until 2026-12-29 at the earliest, RFC-0006 first. Schema 0.3.0 follows them.
+- Planned updates: PostGIS 3.7 (needs an extension update on the live database), mermaid 13.
+
+---
+
 ## Estate defect sweep — 2026-09-04/05 — DONE
 
 | Field | Value |
@@ -54,7 +73,7 @@ Statuses after skeptic remediation: DONE only when a **fresh** per-cycle re-veri
 - Releases: loop-protocol v0.5.2, backend v0.6.4, site v0.5.3 — all deployed.
 
 ### Open items (carried)
-- **Periodic backup restore drill** — the nightly backup timer now runs, but a scheduled *restore* test is still open (from `evidence/pilot-readiness-2026-08-14/backup-restore-drill.md`).
+- **Periodic backup restore drill** — closed 2026-12-24, monthly timer (from `evidence/pilot-readiness-2026-08-14/backup-restore-drill.md`).
 - **Remote/offsite backups** — deferred by the user ("no remote backup server yet").
 - **Pilot-readiness claim** expired 2026-12-04; not renewed (renewal is an
   owner decision).
