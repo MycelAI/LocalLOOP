@@ -110,7 +110,7 @@ export default function InterestPage() {
           <div className="interest-pane">
             <h2>Public interest list</h2>
             <div className="status-banner" data-api-status>
-              Checking backend status…
+              Checking the lab node…
             </div>
             <div className="interest-list" data-interest-list></div>
           </div>

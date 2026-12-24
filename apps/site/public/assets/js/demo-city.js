@@ -55,22 +55,23 @@
         return response;
       };
       const notice = (element, message) => { if (!disposed && element) element.innerHTML = `<div class="notice">${message}</div>`; };
+      const SHOWN_ROWS = 10;
       const fmtDate = (iso) => {
         try {
           if (!iso) return '—';
           const date = new Date(iso);
           if (Number.isNaN(date.getTime())) return esc(iso);
-          return date.toISOString().replace(/\.\d{3}Z$/, 'Z');
+          return date.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' });
         } catch {
           return esc(iso);
         }
       };
       const statusBadge = (status) => `<span class="demo-status demo-status-${['open', 'proposed', 'accepted', 'completed', 'scheduled', 'cancelled', 'rejected'].includes(status) ? status : 'unknown'}">${esc(status || 'unknown')}</span>`;
       const rows = (data, type) => {
-        if (type === 'materials') return data.slice(0, 25).map((item) => `<tr><td class="demo-id">${esc(item.id)}</td><td>${esc((item.category || '—').replace(/-/g, ' '))}</td><td>${esc(item.quantity_value)} <span class="demo-unit">${esc(item.quantity_unit)}</span></td><td>${esc(item.origin_city || '—')}</td><td>${fmtDate(item.created_at)}</td></tr>`).join('');
-        if (type === 'offers') return data.slice(0, 15).map((item) => `<tr><td class="demo-id">${esc(item.id)}</td><td class="demo-id">${esc(item.material_id || item.product_id || '—')}</td><td>${esc(item.from_city || '—')} &rarr; ${esc(item.to_city || '—')}</td><td>${esc(item.quantity_value || '—')} <span class="demo-unit">${esc(item.quantity_unit)}</span></td><td>${statusBadge(item.status)}</td><td>${fmtDate(item.available_until)}${Date.parse(item.available_until) < Date.now() ? ' <span class="demo-unit">(past)</span>' : ''}</td></tr>`).join('');
-        if (type === 'matches') return data.slice(0, 15).map((item) => `<tr><td class="demo-id">${esc(item.id)}</td><td class="demo-id">${esc(item.material_id || item.product_id || '—')}</td><td>${esc(item.from_city || '—')} &rarr; ${esc(item.to_city || '—')}</td><td>${statusBadge(item.status)}</td><td>${fmtDate(item.matched_at)}</td></tr>`).join('');
-        return data.slice(0, 15).map((item) => `<tr><td class="demo-id">${esc(item.id)}</td><td class="demo-id">${esc(item.material_id || item.product_id || '—')}</td><td>${statusBadge(item.status)}</td><td>${fmtDate(item.handoff_at)}</td><td>${fmtDate(item.received_at)}</td></tr>`).join('');
+        if (type === 'materials') return data.slice(0, SHOWN_ROWS).map((item) => `<tr><td class="demo-id">${esc(item.id)}</td><td>${esc((item.category || '—').replace(/-/g, ' '))}</td><td>${esc(item.quantity_value)} <span class="demo-unit">${esc(item.quantity_unit)}</span></td><td>${esc(item.origin_city || '—')}</td><td>${fmtDate(item.created_at)}</td></tr>`).join('');
+        if (type === 'offers') return data.slice(0, SHOWN_ROWS).map((item) => `<tr><td class="demo-id">${esc(item.id)}</td><td class="demo-id">${esc(item.material_id || item.product_id || '—')}</td><td>${esc(item.from_city || '—')} &rarr; ${esc(item.to_city || '—')}</td><td>${esc(item.quantity_value || '—')} <span class="demo-unit">${esc(item.quantity_unit)}</span></td><td>${statusBadge(item.status)}</td><td>${fmtDate(item.available_until)}${Date.parse(item.available_until) < Date.now() ? ' <span class="demo-unit">(past)</span>' : ''}</td></tr>`).join('');
+        if (type === 'matches') return data.slice(0, SHOWN_ROWS).map((item) => `<tr><td class="demo-id">${esc(item.id)}</td><td class="demo-id">${esc(item.material_id || item.product_id || '—')}</td><td>${esc(item.from_city || '—')} &rarr; ${esc(item.to_city || '—')}</td><td>${statusBadge(item.status)}</td><td>${fmtDate(item.matched_at)}</td></tr>`).join('');
+        return data.slice(0, SHOWN_ROWS).map((item) => `<tr><td class="demo-id">${esc(item.id)}</td><td class="demo-id">${esc(item.material_id || item.product_id || '—')}</td><td>${statusBadge(item.status)}</td><td>${fmtDate(item.handoff_at)}</td><td>${fmtDate(item.received_at)}</td></tr>`).join('');
       };
       const RATE_LIMITED = 'Demo refresh paused — API request limit reached. Retrying in a few minutes.';
       const loadHeartbeat = async () => {
@@ -99,7 +100,7 @@
       const LISTS = {
         materials: { label: 'Materials', path: '/api/v1/material', element: materialsEl, headings: ['Material ID', 'Category', 'Quantity', 'City', 'Registered'] },
         offers: { label: 'Offers', path: '/api/v1/offer', element: offersEl, headings: ['Offer ID', 'Material / product', 'Route', 'Quantity', 'Status', 'Until'] },
-        matches: { label: 'Matches', path: '/api/v1/match', element: matchesEl, headings: ['Match ID', 'Material / product', 'Route', 'Status', 'Matched At'] },
+        matches: { label: 'Matches', path: '/api/v1/match', element: matchesEl, headings: ['Match ID', 'Material / product', 'Route', 'Status', 'Matched'] },
         transfers: { label: 'Transfers', path: '/api/v1/transfer', element: transfersEl, headings: ['Transfer ID', 'Material / product', 'Status', 'Handoff', 'Received'] },
       };
       // List routes return 20 records by default and at most 100, so ask for
@@ -114,7 +115,7 @@
         const { element, headings } = LISTS[type];
         if (disposed || !element) return;
         const filtered = type === 'materials' && currentFilter !== 'all' ? data.filter((item) => ((item.origin_city || item.current_city || '').toLowerCase()).includes(currentFilter)) : data;
-        if (!filtered.length) { notice(element, `No ${type} available.`); return; }
+        if (!filtered.length) { notice(element, `No ${type} on this node right now.`); return; }
         element.innerHTML = `<div class="demo-table-wrap"><table class="demo-table"><thead><tr>${headings.map((heading) => `<th>${heading}</th>`).join('')}</tr></thead><tbody>${rows(filtered, type)}</tbody></table></div>`;
       };
       const renderListError = (type, error) => {

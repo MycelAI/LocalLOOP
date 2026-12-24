@@ -3,6 +3,7 @@
 
 'use client';
 
+import { useEffect, useRef } from 'react';
 import { usePathname } from 'next/navigation';
 import { sectionConfigs } from '../../config/sections';
 
@@ -68,13 +69,21 @@ export function Sidebar({ section }) {
   );
 }
 
-/** The pages of a section in one row; it scrolls sideways where there is no room. */
-export function SectionTabs({ section }) {
+/**
+ * The pages of a section in one row; it scrolls sideways where there is no room.
+ * `narrowOnly`: only where the sidebar would push the page's own title down.
+ */
+export function SectionTabs({ section, narrowOnly = false }) {
   const current = normalizePath(usePathname());
+  const row = useRef(null);
+  useEffect(() => {
+    const here = row.current?.querySelector('[aria-current]');
+    if (here) row.current.scrollLeft = here.offsetLeft - (row.current.clientWidth - here.offsetWidth) / 2;
+  }, []);
   const { title, href, groups } = sectionConfigs[section];
   const links = [...(groups.some((group) => group.links.some((link) => link.href === href)) ? [] : [{ href, label: 'Overview' }]), ...groups.flatMap((group) => group.links)];
   return (
-    <nav aria-label={title} className="section-tabs">
+    <nav aria-label={title} className={`section-tabs${narrowOnly ? ' section-tabs--narrow' : ''}`} ref={row}>
       <ul>
         {links.map((link) => (
           <li key={link.href}>

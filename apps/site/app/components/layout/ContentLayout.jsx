@@ -12,7 +12,7 @@ import { SectionTabs, Sidebar } from './Sidebar';
  * @param {string} subtitle - Header subtitle text (the section name). Each page renders its
  *   own title as the document's single <h1 className="hub-heading">.
  * @param {'sidebar'|'tabs'|'none'} nav - How the section's pages are listed: beside the page
- *   (reference documents), as a row above it (introducing pages), or not at all
+ *   (reference documents; a row on narrow screens), as a row above it (introducing pages), or not at all
  * @param {React.ReactNode} children - Page content
  */
 export function ContentLayout({
@@ -25,7 +25,7 @@ export function ContentLayout({
     <>
       <SiteHeader subtitle={subtitle} />
       <main id="main-content" className="content-main" tabIndex={-1}>
-        {nav === 'tabs' && <SectionTabs section={section} />}
+        {nav !== 'none' && <SectionTabs narrowOnly={nav === 'sidebar'} section={section} />}
         {nav === 'sidebar' ? (
           <div className="content-layout">
             <Sidebar section={section} />
