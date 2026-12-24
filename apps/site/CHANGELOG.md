@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.15.0] - 2026-12-24
+
 ### Added
 - An Impressum (`/impressum/`) and a privacy notice (`/privacy/`), linked from
   every page. The interest form links the privacy notice instead of the
@@ -876,7 +878,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
-[Unreleased]: https://github.com/MycelAI/LocalLOOP/compare/site/v0.14.1...HEAD
+[Unreleased]: https://github.com/MycelAI/LocalLOOP/compare/site/v0.15.0...HEAD
+[0.15.0]: https://github.com/MycelAI/LocalLOOP/compare/site/v0.14.1...site/v0.15.0
 [0.14.1]: https://github.com/MycelAI/LocalLOOP/compare/site/v0.14.0...site/v0.14.1
 [0.14.0]: https://github.com/MycelAI/LocalLOOP/compare/site/v0.13.1...site/v0.14.0
 [0.13.1]: https://github.com/MycelAI/LocalLOOP/compare/site/v0.13.0...site/v0.13.1
