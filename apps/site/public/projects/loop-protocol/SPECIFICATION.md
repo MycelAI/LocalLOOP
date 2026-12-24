@@ -253,7 +253,7 @@ The per-entity transitions above are not independent. Creating a downstream enti
 - **One active Match per Offer.** At most one Match in an active state (`proposed` or `accepted`) may exist for a given Offer at any time. A concurrent or duplicate attempt MUST be rejected with `409 Conflict`. A Match reaching a terminal state (`rejected`, `expired`) releases the Offer.
 - **Transfer requires an accepted Match.** A Transfer MAY be created only against a Match whose status is `accepted`. Otherwise it MUST be rejected with `400`.
 - **One live Transfer per Match.** At most one non-`cancelled` Transfer may exist for a given Match. A duplicate attempt MUST be rejected with `409 Conflict`.
-- **Offer quantity is bounded by its subject.** An Offer's quantity MUST NOT exceed the available quantity of the MaterialDNA it references.
+- **Offer quantity is bounded by its subject.** An Offer's quantity MUST NOT exceed the available quantity of the MaterialDNA or ProductDNA it references, compared after conversion to the same unit; an Offer whose unit cannot be converted to the record's unit is rejected with `400`. Available quantity is the subject's quantity less its reserved Offers and its open Offers that have not passed `available_until`.
 
 These invariants are the contract the lab reference backend enforces at the database level (partial unique indexes plus row-level locking); other implementations SHOULD enforce them equivalently to remain interoperable.
 
@@ -893,7 +893,7 @@ Response: 201 Created
 }
 ```
 
-The offer quantity MUST NOT exceed the referenced material's quantity.
+The offer quantity MUST NOT exceed the available quantity of the referenced material or product (§3.6.1), compared after conversion to the same unit.
 
 **POST /api/v1/match**
 

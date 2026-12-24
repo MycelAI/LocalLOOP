@@ -73,6 +73,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   contain, the battery vectors include an invalid `backup_copy_url`, and
   `federation-handshake.md` lists every required field.
 - RFC statuses use the values of `GOVERNANCE.md`.
+- SPECIFICATION.md §3.6.1 and §8.1: the offer bound covers products as well as
+  materials, compares quantities after unit conversion, and defines available
+  quantity as the subject's quantity less its reserved offers and unexpired
+  open offers. Two clauses of the Core-DP normative manifest are re-pinned.
 
 ### Changed
 - The protocol is developed in the public monorepo

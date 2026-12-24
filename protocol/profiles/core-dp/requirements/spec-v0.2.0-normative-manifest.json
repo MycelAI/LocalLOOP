@@ -504,13 +504,13 @@
       "test_status": "scaffolded"
     },
     {
-      "id": "REQ-361_CROSS_ENTITY_LIFECYCLE_INVARIANTS-MUST_NOT-2F9E70F8FFB4",
+      "id": "REQ-361_CROSS_ENTITY_LIFECYCLE_INVARIANTS-MUST_NOT-C2F8EFA5CAC3",
       "keyword": "MUST NOT",
       "source_path": "SPECIFICATION.md",
       "source_line": 256,
       "source_anchor": "361-cross-entity-lifecycle-invariants",
-      "statement_hash": "2f9e70f8ffb41ef84d2b8d712e8701f517ed21e80691e1527eea8111685ffdb5",
-      "statement": "Offer quantity is bounded by its subject. An Offer's quantity MUST NOT exceed the available quantity of the MaterialDNA it references.",
+      "statement_hash": "c2f8efa5cac329b8f9b1137b18f8577399eaafa1aa6845904b4bd918f9ba0eb5",
+      "statement": "Offer quantity is bounded by its subject. An Offer's quantity MUST NOT exceed the available quantity of the MaterialDNA or ProductDNA it references, compared after conversion to the same unit; an Offer whose unit cannot be converted to the record's unit is rejected with `400`. Available quantity is the subject's quantity less its reserved Offers and its open Offers that have not passed `available_until`.",
       "classification": "IN",
       "rationale": "Used by Core-DP Offer -> Match -> Transfer choreography.",
       "contract_location": "profiles/core-dp/README.md#two-node-authority-and-convergence",
@@ -686,13 +686,13 @@
       "test_status": "not_applicable"
     },
     {
-      "id": "REQ-MINIMAL_INTEROP_FLOW_OFFER_MATCH_TRANSFER-MUST_NOT-1469531A4ADE",
+      "id": "REQ-MINIMAL_INTEROP_FLOW_OFFER_MATCH_TRANSFER-MUST_NOT-B8E54FF114B0",
       "keyword": "MUST NOT",
       "source_path": "SPECIFICATION.md",
       "source_line": 896,
       "source_anchor": "minimal-interop-flow-offer-match-transfer",
-      "statement_hash": "1469531a4adea3648b176e88b0cf4489f31f6cd8ec76b5f0ea2c00269910c036",
-      "statement": "The offer quantity MUST NOT exceed the referenced material's quantity.",
+      "statement_hash": "b8e54ff114b0e078bb870590fc1acfd57d83f2b81b147e59822559b2ca14b6ee",
+      "statement": "The offer quantity MUST NOT exceed the available quantity of the referenced material or product (§3.6.1), compared after conversion to the same unit.",
       "classification": "OUT",
       "rationale": "Baseline §3.5 lab interop flow endpoint (Offer/Match/Transfer) is outside Core-DP, which covers envelope, DNA operations, cross-node search, and evidence.",
       "contract_location": "profiles/core-dp/README.md#scope-classification",
