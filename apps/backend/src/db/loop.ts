@@ -690,6 +690,9 @@ async function runEntitySearch(entityConfig: EntitySearchConfig, opts: LoopSearc
   if (filters.updated_since) {
     push('updated_at >= ?', filters.updated_since);
   }
+  // Ties a cursor to the entity type and filters it was issued for.
+  const filterDigest = canonicalHash({ table: entityConfig.table, filters }).slice(0, 16);
+
   // The cursor carries updated_at as epoch seconds (double) rather than a JS
   // Date/ISO-string round trip: `timestamptz` has microsecond precision but JS
   // Date only keeps milliseconds, so two rows within the same millisecond
@@ -700,9 +703,12 @@ async function runEntitySearch(entityConfig: EntitySearchConfig, opts: LoopSearc
   // from migration 012 can serve the continuation; wrapping the column in
   // EXTRACT(EPOCH ...) made every page after the first a full scan.
   if (cursor) {
-    const decoded = decodeCursor<{ u: unknown; i: unknown }>(cursor);
+    const decoded = decodeCursor<{ u: unknown; i: unknown; f: unknown }>(cursor);
     if (typeof decoded.u !== 'number' || !Number.isFinite(decoded.u) || typeof decoded.i !== 'string') {
       throw new CoreDpError('invalid_request', 'Invalid cursor: malformed cursor payload');
+    }
+    if (decoded.f !== filterDigest) {
+      throw new CoreDpError('invalid_request', 'Cursor does not belong to this search');
     }
     values.push(decoded.u, decoded.i);
     conditions.push(`(updated_at, id) > (to_timestamp($${values.length - 1}::double precision), $${values.length})`);
@@ -733,6 +739,7 @@ async function runEntitySearch(entityConfig: EntitySearchConfig, opts: LoopSearc
     ? encodeCursor({
         u: Number((page[page.length - 1] as Record<string, unknown>).updated_at_epoch),
         i: (page[page.length - 1] as Record<string, unknown>).id as string,
+        f: filterDigest,
       })
     : undefined;
 
@@ -930,6 +937,7 @@ export async function searchLoopMaterialsProtocol(
   filters: ProtocolMaterialSearchFilters,
   nodeLocation: { lat: number; lon: number },
   limit = 50,
+  offset = 0,
 ): Promise<ProtocolMaterialSearchResult> {
   const conditions: string[] = [];
   const values: unknown[] = [];
@@ -981,10 +989,10 @@ export async function searchLoopMaterialsProtocol(
   const total = (countRows[0] as { total: number }).total;
 
   const cappedLimit = Math.min(Math.max(limit, 1), 100);
-  values.push(cappedLimit);
+  values.push(cappedLimit, offset);
   const { rows } = await pool.query(
     `SELECT payload FROM loop_materials ${whereClause}
-     ORDER BY created_at DESC, id ASC LIMIT $${values.length}`,
+     ORDER BY created_at DESC, id ASC LIMIT $${values.length - 1} OFFSET $${values.length}`,
     values,
   );
 

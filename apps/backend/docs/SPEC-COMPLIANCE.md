@@ -10,14 +10,14 @@ end-to-end against the running lab node", not production readiness.
 
 ## Endpoint matrix
 
-Checked against loop-protocol **v0.5.1** (SPECIFICATION.md v0.2.0 baseline, `openapi.json` with 14 paths) on 2026-09-04; version tags in the Notes column record the backend release that first implemented or fixed a row.
+Checked against loop-protocol **v0.5.1** (SPECIFICATION.md v0.2.0 baseline, `openapi.json` with 15 paths) on 2026-09-04; version tags in the Notes column record the backend release that first implemented or fixed a row.
 
 | Spec endpoint | Requirement | Status | Notes |
 | --- | --- | --- | --- |
-| `POST /api/v1/material` | MUST (§8.1) | ✅ Implemented | Canonical material-dna schema validation |
+| `POST /api/v1/material` | MUST (§8.1) | ✅ Implemented | Canonical material-dna schema validation; answers with the registered document plus `status` and `created_at` over `application/ld+json`, validated against the canonical schema in `tests/specResponses.test.ts` |
 | `GET /api/v1/material/{id}` | MUST (§8.1) | ✅ Implemented | Returns the stored canonical MaterialDNA document over `application/ld+json` (fixed v0.4.4: previously leaked the internal DB row); response validated against the canonical schema in `tests/specResponses.test.ts` |
-| `POST /api/v1/material/search` | MUST (§8.1) | ✅ Implemented | Dual contract: protocol shape `{category, radius_km, min_quantity, max_loop_cost}` → `{results, total}` and additive Core-DP shape (`limit` + filters + cursor). `max_loop_cost` rejected with `400 INVALID_REQUEST` (LoopCost needs offer pricing; MaterialDNA carries none). `radius_km` measured from the node's published location (PostGIS). |
-| `POST /api/v1/product` | MUST (§8.1, v0.2.0) | ✅ Implemented | Canonical product-dna schema validation |
+| `POST /api/v1/material/search` | MUST (§8.1) | ✅ Implemented | Dual contract: protocol shape `{category, radius_km, min_quantity, max_loop_cost}` → `{results, total, next?}` with a page size of 50 (`?page=N`) and additive Core-DP shape (`limit` + filters + cursor). `max_loop_cost` rejected with `400 INVALID_REQUEST` (LoopCost needs offer pricing; MaterialDNA carries none). `radius_km` measured from the node's published location (PostGIS). |
+| `POST /api/v1/product` | MUST (§8.1, v0.2.0) | ✅ Implemented | Canonical product-dna schema validation; answers with the registered document plus `status` and `created_at` over `application/ld+json`, validated against the canonical schema in `tests/specResponses.test.ts` |
 | `GET /api/v1/product/{id}` | MUST (§8.1, v0.2.0) | ✅ Implemented | Returns the stored canonical ProductDNA document over `application/ld+json` (fixed v0.4.4); canonical-schema validated in `tests/specResponses.test.ts` |
 | `POST /api/v1/offer` | MUST (§8.1, §3.5 flow) | ✅ Implemented | Canonical offer schema; quantity bounded by the subject material (400 `INVALID_REQUEST`); `Idempotency-Key` honoured; duplicate id → 409 (v0.6.2: listed in §8.1/`openapi.json` since loop-protocol v0.5.1) |
 | `POST /api/v1/match` | MUST (§8.1, §3.5 flow) | ✅ Implemented | Canonical match schema; offer must be `open` and is moved to `reserved`; an already-reserved offer → 409 `CONFLICT`, withdrawn → 400; `Idempotency-Key` honoured |
@@ -29,7 +29,7 @@ Checked against loop-protocol **v0.5.1** (SPECIFICATION.md v0.2.0 baseline, `ope
 | `POST /api/v1/federate/announce` | MUST (§8.2) | ✅ Implemented (v0.4.0) | §9.2 headers enforced (see below) |
 | `POST /api/v1/federate/offer` | MUST (§8.2) | ✅ Implemented (v0.4.0) | §9.2 headers enforced; material must be hosted locally; expired offers rejected |
 | `POST /api/v1/material-status` | Optional (lab ext) | ✅ Implemented | Lab-only extension, excluded from protocol openapi.json |
-| `GET /api/v1/transaction/{id}` | — (additive) | ✅ Implemented (v0.4.0) | Makes `settlement_url` resolvable; not in openapi.json |
+| `GET /api/v1/transaction/{id}` | MUST (§8.1) | ✅ Implemented (v0.4.0) | Makes `settlement_url` resolvable; in §8.1 and `openapi.json` since loop-protocol 0.6.1 |
 
 ## §9.2 node-to-node headers
 
@@ -215,6 +215,7 @@ management or trust.
 | Transfer requires accepted Match | ✅ DB-enforced |
 | One live Transfer per Match | ✅ DB-enforced (partial unique index) and pre-checked under the match row lock → 409 `CONFLICT` |
 | Offer quantity bounded by subject material | ✅ DB-enforced |
+| Offer/Match/Transfer status changes after creation (accept, reject, expire, withdraw, dispatch, cancel) and release of the Offer by a terminal Match | ⚠️ Not implemented: records are created in their stated status and never change, except Offer open → reserved. A `proposed` match keeps its offer reserved. The protocol defines no update operation (§8.1) |
 | Transaction status values | ✅ DB CHECK constraint (migration 015); transition enforcement is lab-scope (create/read only) |
 
 ## Conformance gate

@@ -13,6 +13,10 @@ production federation.
 Schema: `schemas/handshake.schema.json` (`NodeHandshake`).
 
 Required fields:
+- `@context`
+- `@type` (`NodeHandshake`)
+- `schema_version`
+- `name`
 - `node_id` (e.g., `munich.loop`)
 - `endpoint` (lab API URL)
 - `capabilities` (string array)
@@ -22,6 +26,10 @@ Required fields:
 Schema: `schemas/handshake.schema.json` (`NodeHandshakeResponse`).
 
 Required fields:
+- `@context`
+- `@type` (`NodeHandshakeResponse`)
+- `schema_version`
+- `capabilities` (string array)
 - `status` (`accepted` or `rejected`)
 - `peer_id`
 - `received_at`

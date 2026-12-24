@@ -32,9 +32,9 @@ Core-DP does not claim blockchain permanence, production security, public pilot 
 
 ## Version Reconciliation
 
-The repository package release is `0.3.0`, while the normative base specification remains pinned at `0.2.0`. Core-DP treats this as:
+The package release is recorded in `package.json` and is versioned separately from the normative base specification, which remains pinned at `0.2.0`. Core-DP treats this as:
 
-- package `0.3.0`: repository maintenance release containing docs, examples, schema corrections, and validation tooling;
+- package release: repository maintenance release containing docs, examples, schema corrections, and validation tooling;
 - spec `0.2.0`: pinned normative text inventoried by `profiles/core-dp/requirements/spec-v0.2.0-normative-manifest.json`;
 - profile `0.1.0-lab`: additive applicability profile that narrows v0.2.0 for lab delivery without changing v0.2.0 semantics or schema IDs.
 
@@ -44,7 +44,7 @@ Core-DP has exactly two nodes: `origin_node` and `counterparty_node`. Each chore
 
 | Step | Authoritative node | Accepted inputs | Terminal states | Convergence rule |
 | --- | --- | --- | --- | --- |
-| `capabilities.announce` | Origin node advertises; receiving node decides compatibility | `capabilities.response` | `capabilities-confirmed`, `offer-rejected` via version error | Both nodes converge when each stores the same accepted profile version and peer key id. |
+| `capabilities.announce` | Origin node advertises; receiving node decides compatibility | `capabilities.response` | `capabilities-confirmed` (a version mismatch is answered with a Core-DP error, not a choreography state) | Both nodes converge when each stores the same accepted profile version and peer key id. |
 | `offer.publish` | Origin node that owns the MaterialDNA/ProductDNA record | `offer.ack` or `offer.reject` authored by the counterparty/receiver | `offer-acked`, `offer-rejected`, `timed-out` | Publication is origin-authored. Offer ack/reject is receiver-authored and authoritative for the receiver's acceptance decision. |
 | `match.propose` | Origin node proposes the selected match after offer acknowledgement | `match.accept` or `match.reject` authored by the counterparty/receiver | `match-accepted`, `match-rejected`, `timed-out` | A match is active only after the receiver accepts and both nodes store the matching evidence hash. |
 | `transfer.dispatch` | Origin node dispatches; receiving node records receipt facts | `transfer.receive` authored by the counterparty/receiver, then `transfer.ack` authored by the origin | `transfer-acked`, `timed-out`, `partitioned` | Dispatch facts are authoritative at origin; receipt facts are authoritative at receiver; final ack is `origin-confirms-receiver-receipt` and requires matching transfer id, subject id, and evidence hashes on both nodes. |
@@ -61,7 +61,7 @@ Core-DP defines local and cross-node search for MaterialDNA and ProductDNA throu
 
 Allowed filters are `category_prefix`, `id_prefix`, `origin_city`, `current_city`, `available_from_gte`, `available_from_lt`, `quantity_min`, `condition`, and `updated_since`. Product search may use `condition`; material search ignores it with `invalid_request` if strict filtering is enabled.
 
-Authorization modes are `public-lab`, `bearer`, and `node-signature`. Cross-node search requires an `auth` object with `auth.mode=node-signature`; local search keeps `public-lab` and `bearer` modes. Results are limited to 100 records. Ordering is by `updated_at_asc` with `id_asc` as the stable tie-break. Cursors are opaque `cur_...` tokens bound to the original filters, ordering, and consistency mode.
+Authorization modes are `public-lab`, `bearer`, and `node-signature`. Cross-node search requires an `auth` object with `auth.mode=node-signature`; local search keeps `public-lab` and `bearer` modes. Results are limited to 100 records. Ordering is by `updated_at_asc` with `id_asc` as the stable tie-break. Cursors are opaque `cur_...` tokens bound to the entity type and the original filters; ordering is fixed.
 
 Local search can be `snapshot` or `eventual`. Cross-node requests are `eventual`; a cross-node response may claim `snapshot` only when it includes a shared `snapshot_id`. Every result carries `source_node`, `record_hash_sha256`, and `updated_at`; responses list queried and omitted nodes.
 

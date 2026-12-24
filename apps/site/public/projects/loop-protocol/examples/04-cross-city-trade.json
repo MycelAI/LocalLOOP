@@ -11,8 +11,8 @@
     "loop_cost": 156,
     "breakdown": {
       "export_penalty": 24,
-      "import_penalty": 12,
-      "distance_cost": 0
+      "import_penalty": 0,
+      "distance_cost": 12
     }
   },
   "timestamp": "2025-05-27T16:00:00Z",

@@ -1,0 +1,24 @@
+{
+  "@context": "https://loop.urbnia.com/projects/loop-protocol/contexts/loop-v0.2.0.jsonld",
+  "@type": "InterNodeSettlement",
+  "schema_version": "0.2.0",
+  "from_node": "munich.loop",
+  "to_node": "berlin.loop",
+  "transfers": [
+    {
+      "from": "business:brewery@munich.loop",
+      "to": "business:biogas@berlin.loop",
+      "amount": 65,
+      "from_currency": "LC-MUC",
+      "to_currency": "LC-BER",
+      "exchange_rate": 1.0,
+      "fees": {
+        "export_penalty": 26,
+        "import_penalty": 0,
+        "distance_cost": 12
+      }
+    }
+  ],
+  "settlement_method": "clearing",
+  "settlement_period": "daily"
+}

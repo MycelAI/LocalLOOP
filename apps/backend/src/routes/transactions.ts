@@ -138,7 +138,7 @@ export async function registerTransactionRoutes(app: FastifyInstance, deps: Tran
   });
 
   // Companion read so the TransactionStatus `settlement_url` returned above is
-  // resolvable (additive to the spec's required surface).
+  // resolvable (SPECIFICATION.md §8.1).
   app.get('/api/v1/transaction/:id', {
     schema: {
       response: {

@@ -12,7 +12,7 @@ export default function LoopCostPage() {
       <div className="content-panel">
         <h1 className="hub-heading">LoopCost</h1>
         <p>
-          LoopCost is a draft formula for comparing material or product transfer scenarios. It combines
+          LoopCost is a draft formula for comparing material transfer scenarios. It combines
           a stated base price with illustrative export and import penalties and a distance input. It is a lab model whose parameters and results
           require local validation; it does not guarantee locality, price, or cost outcomes.
         </p>

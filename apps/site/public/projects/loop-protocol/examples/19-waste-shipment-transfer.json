@@ -25,6 +25,6 @@
     "visible_to": "regulator"
   },
   "metadata": {
-    "notes": "Lab-demo example for profiles/waste-shipment/README.md — waste_shipment_doc_ref points at a DIWASS/TRACES NT record resolvable only by authenticated operators and competent authorities; retention_until reflects WSR's 5-year minimum from completion certificate."
+    "notes": "Lab-demo example for profiles/waste-shipment/README.md — waste_shipment_doc_ref points at a DIWASS/TRACES NT record resolvable only by authenticated operators and competent authorities; retention_until is a placeholder five years after handoff; WSR counts the period from the completion certificate, so it has to be recomputed when that certificate is issued."
   }
 }

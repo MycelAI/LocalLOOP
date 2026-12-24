@@ -246,6 +246,24 @@ describe('canonical schema conformance of protocol responses', () => {
     expect(valid).toBe(true);
   });
 
+  for (const [path, document, validate] of [
+    ['/api/v1/material', validMaterialDoc, validateMaterialDna],
+    ['/api/v1/product', validProductDoc, validateProductDna],
+  ] as const) {
+    it(`POST ${path} answers with the registered document`, async () => {
+      const app = await buildLoopAppWithDocs();
+
+      const response = await app.inject({ method: 'POST', url: path, headers: apiKeyHeader, payload: document });
+      expect(response.statusCode).toBe(201);
+      expect(response.headers['content-type']).toContain('application/ld+json');
+      const valid = validate(response.json());
+      expect(validate.errors ?? []).toEqual([]);
+      expect(valid).toBe(true);
+      expect(response.json()).toMatchObject({ ...document, status: 'registered' });
+      expect(typeof response.json().created_at).toBe('string');
+    });
+  }
+
   it('GET /api/v1/product/:id validates against product-dna.schema.json', async () => {
     const app = await buildLoopAppWithDocs();
 

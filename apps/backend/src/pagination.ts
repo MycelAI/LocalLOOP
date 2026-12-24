@@ -5,7 +5,7 @@ import { CoreDpError } from './errors';
 
 /**
  * Opaque cursor helpers shared by search and evidence listing. Format matches
- * profiles/core-dp/schemas/search-contract.schema.json's `cur_[A-Za-z0-9_-]{16,200}`
+ * profiles/core-dp/schemas/search-contract.schema.json's `cur_[A-Za-z0-9_-]{16,1024}`
  * pattern: a `cur_` prefix over base64url JSON, which is exactly Node's base64url
  * alphabet, so no further escaping is needed.
  */

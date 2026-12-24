@@ -68,12 +68,12 @@ const nodeHeaders = () => ({
   'x-timestamp': new Date().toISOString(),
 });
 
-async function post(path: string, payload: Record<string, unknown>, headers: Record<string, string>) {
+async function post(path: string, payload: Record<string, unknown>, headers: Record<string, string>, getLoopMaterial: (id: string) => Promise<{ id: string } | undefined> = async (id) => ({ id })) {
   const app = Fastify({ logger: false });
   registerLoopProtocolParsers(app);
   await registerFederateRoutes(app, {
     insertLoopEvent: async () => ({ id: 1, created_at: new Date().toISOString() }),
-    getLoopMaterial: async (id: string) => ({ id }),
+    getLoopMaterial,
     broadcastLoopEvent: () => undefined,
   });
   try {
@@ -104,4 +104,10 @@ describe.skipIf(!hasProtocol)('openapi.json documents the §9.2 federation heade
       expect(Object.keys(operation.responses)).toContain('401');
     });
   }
+
+  it('/api/v1/federate/offer answers 404, a documented status, for a material this node does not host', async () => {
+    const { path, payload } = cases[1]!;
+    expect((await post(path, payload, nodeHeaders(), async () => undefined)).statusCode).toBe(404);
+    expect(Object.keys(openapi!.paths[path]!.post.responses)).toContain('404');
+  });
 });

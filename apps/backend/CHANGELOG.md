@@ -7,11 +7,21 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+- `POST /api/v1/material` and `/product` answer with the registered document
+  plus `status` and `created_at` as `application/ld+json`, as the protocol
+  documents; they returned only `id` and `created_at`.
+- The protocol form of `POST /api/v1/material/search` pages with `?page=N` (50
+  results) and returns `next` while there are more.
+
 ### Fixed
 - The DIWASS adapter holds the end of the paper transition for green-listed
   waste in one dated constant (1 September 2027), with
   `isGreenListPaperEligible()` to check a shipment date; a comment said
   31 December 2026.
+- A Core-DP search cursor is accepted for record ids of any practical length and
+  only for the search it was issued for; reusing it with other filters or for
+  the other entity type answers `400` instead of skipping records.
 
 ### Added
 - `GET /api/privacy` returns `notice`, the address of the privacy notice.

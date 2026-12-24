@@ -483,6 +483,12 @@ test('nginx serves Core-DP profile schemas at their versioned $id paths', () => 
   assert.ok(envelope.$id.startsWith('https://loop.urbnia.com/projects/loop-protocol/profiles/core-dp/0.1.0-lab/schemas/'));
 });
 
+test('nginx redirects JSON-LD term IRIs to the glossary', () => {
+  const conf = read(['nginx.conf']);
+  assert.ok(conf.includes('location ^~ /projects/loop-protocol/terms/'));
+  assert.ok(conf.includes('return 303 /docs/glossary/;'));
+});
+
 test('nginx serves JSON-LD contexts as application/ld+json with CORS', () => {
   const conf = read(['nginx.conf']);
   const block = conf.slice(conf.indexOf('location ~* \\.jsonld$'));

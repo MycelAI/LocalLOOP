@@ -49,6 +49,30 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   pattern lacked the `MAT-` prefix.
 - The threat model lists which write routes always need the API key, the
   unverified node signature and the per-client SSE limit.
+- LoopCost and settlement add up (SPECIFICATION.md §7): the seller receives the
+  base price and the buyer pays the export penalty on top (§7.4 deducted it from
+  the seller as well), the reference code charges no distance inside one node,
+  and §3.3 selects the lowest LoopCost. Examples 04 and 05 carry the matching
+  numbers; example 05's signals are valid on the day of its transaction.
+- Matching a reserved Offer is a `409` in §3.6.1 too; the clause said `400`,
+  against §8.1, `openapi.json` and the reference backend.
+- §3.6 lists the missing transitions (a released Offer reopens, a proposed Match
+  can expire, any open Transaction can be cancelled or disputed), and
+  `MaterialTransaction.status` accepts `in_transit` and `delivered`.
+- `openapi.json` lists the `400`, `401`, `404` and `409` responses the endpoints
+  give, the Core-DP error body where it can occur, the `Idempotency-Key` header,
+  the `page` parameter of the material search, and no authentication for public
+  reads. The §8.2 examples show the `Authorization` header.
+- Specification examples: product ids with a six-character unique part, the
+  0.2.0 schema version in §4.2 and §4.3, a valid product category, and a
+  pseudonymous LoopCoin user id.
+- Core-DP: the README and requirements describe the current release and backend.
+  Search cursors may be up to 1024 characters (long record ids produced cursors
+  the contract rejected) and are bound to the entity type and filters.
+- The packaging and waste-shipment guides describe what examples 18 and 19
+  contain, the battery vectors include an invalid `backup_copy_url`, and
+  `federation-handshake.md` lists every required field.
+- RFC statuses use the values of `GOVERNANCE.md`.
 
 ### Changed
 - The protocol is developed in the public monorepo
@@ -72,9 +96,25 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   and say that LoopCoin and signal voting are not implemented.
 - The secure-coding guide asks implementers to preserve unknown fields, as
   SPECIFICATION.md does; it asked them to reject them.
+- `GET /api/v1/transaction/{id}` is part of §8.1 and `openapi.json`;
+  `settlement_url` already pointed to it.
+- The specification says what v0.2.0 leaves open: no status updates for existing
+  Offers, Matches and Transfers, no pricing or settlement of products, a flat
+  distance charge, direct peers only for announcements, the untyped dates and
+  missing base IRI in the JSON-LD context, and LoopCoin as a draft accounting
+  unit.
+- A LoopSignal is defined as how strongly a community wants a material to
+  circulate locally; "attract" contradicted the cost formula.
+- RFC-0003 lists the releases that did not keep its compatibility guarantees;
+  they apply from 0.6.0 onward.
 
 ### Security
 - Development dependency `fast-uri` is held at ≥ 4.2.3 (open advisories).
+
+### Added
+- `npm test` validates the complete JSON examples in SPECIFICATION.md, the
+  LoopCost and settlement sums, and the signal categories.
+- Example 20, an `InterNodeSettlement`.
 
 ## [0.6.0] - 2026-10-14
 
@@ -451,7 +491,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 | Version | Date | Status | Key Changes |
 |---------|------|---------|------------|
-| 0.5.2 | 2026-09-05 | **Current** | `transaction` evidence subject type; pilot claim re-review |
+| 0.6.0 | 2026-10-14 | **Current** | All identifiers moved to loop.urbnia.com (breaking for old context URLs) |
+| 0.5.2 | 2026-09-05 | Superseded | `transaction` evidence subject type; pilot claim re-review |
 | 0.5.1 | 2026-09-04 | Superseded | Offer/Match/Transfer endpoints in §8.1 and openapi.json; spec example and docs corrections |
 | 0.5.0 | 2026-08-15 | Superseded | Solo-operator governance override, pilot-readiness docs, DPIA/threat-model reassessment |
 | 0.4.0 | 2026-08-14 | Superseded | Horizon 2/3 regulatory extension guidance and profiles, consolidated agent-marker guard |
@@ -507,6 +548,7 @@ This changelog is maintained by the LOOP maintainer (see `docs/governance/GOVERN
 
 ---
 
+[0.6.0]: https://github.com/MycelAI/LocalLOOP/compare/protocol/v0.5.2...protocol/v0.6.0
 [0.5.2]: https://github.com/local-loop-io/loop-protocol/compare/v0.5.1...v0.5.2
 [0.5.1]: https://github.com/local-loop-io/loop-protocol/compare/v0.5.0...v0.5.1
 [0.5.0]: https://github.com/local-loop-io/loop-protocol/compare/v0.4.0...v0.5.0

@@ -1,6 +1,6 @@
 # RFC-0002: Federation Handshake (Lab Only)
 
-- **Status**: Implemented
+- **Status**: Accepted (implemented in the lab backend)
 
 ## Summary
 Introduce a minimal federation handshake payload for lab environments to

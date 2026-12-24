@@ -180,15 +180,15 @@
           ]
         },
         "from": {
-          "description": "Sender identifier",
+          "description": "Sender identifier. For user: identifiers the local part is a node-issued pseudonym, never a name, email address or other personal data.",
           "type": "string",
           "pattern": "^(user|business|node):[^@]+@[a-z0-9\\-]+\\.loop$",
           "examples": [
-            "user:maria@munich.loop"
+            "user:u-7f3a9c@munich.loop"
           ]
         },
         "to": {
-          "description": "Recipient identifier",
+          "description": "Recipient identifier. For user: identifiers the local part is a node-issued pseudonym, never a name, email address or other personal data.",
           "type": "string",
           "pattern": "^(user|business|node):[^@]+@[a-z0-9\\-]+\\.loop$",
           "examples": [

@@ -55,7 +55,8 @@ packaging data carrier to map to.** What follows maps what PPWR does establish t
 
 `examples/18-packaging-transfer.json` shows a `Transfer` payload for a reusable
 transport-packaging unit moving between two nodes, with `traceability.batch_id` used as
-the pooling-cycle identifier and `passport.supported_regimes` marking PPWR relevance.
+the pooling-cycle identifier. PPWR relevance (`passport.supported_regimes`) is marked on the
+ProductDNA record, not on the Transfer.
 
 ## Sources
 

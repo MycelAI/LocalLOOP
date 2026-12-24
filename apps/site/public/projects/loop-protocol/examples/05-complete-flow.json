@@ -28,8 +28,8 @@
       "plastic-pet": 0.2,
       "default": 0.05
     },
-    "valid_from": "2025-06-01T00:00:00Z",
-    "valid_until": "2025-06-30T23:59:59Z"
+    "valid_from": "2025-05-01T00:00:00Z",
+    "valid_until": "2025-05-31T23:59:59Z"
   },
   {
     "@context": "https://loop.urbnia.com/projects/loop-protocol/contexts/loop-v0.2.0.jsonld",
@@ -68,10 +68,10 @@
     "buyer": "vienna.loop",
     "final_cost": 104,
     "distribution": {
-      "seller_receives": 36,
+      "seller_receives": 60,
       "seller_community_fund": 24,
       "buyer_community_fund": 12,
-      "transport_cost": 32
+      "transport_cost": 8
     },
     "settled_at": "2025-05-27T11:00:00Z"
   },
