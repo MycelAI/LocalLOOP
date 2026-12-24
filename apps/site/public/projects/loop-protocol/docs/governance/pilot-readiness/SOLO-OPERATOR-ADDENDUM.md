@@ -1,14 +1,15 @@
 # Solo-Operator Addendum to GOVERNANCE.md
 
-**Enacted by:** [RFC-0005](../../../rfcs/0005-solo-operator-governance-override.md).
+**Enacted by:** [RFC-0005](../../../rfcs/0005-solo-operator-governance-override.md),
+amended by [RFC-0006](../../../rfcs/0006-solo-operator-override-scope.md).
 **Status:** In effect. **Owner:** `alpha912`.
 **Applies while:** the project has fewer than two active, eligible,
 non-recused maintainers under [GOVERNANCE.md](../GOVERNANCE.md) §1.
-**Last reviewed:** 2026-08-14.
+**Last reviewed:** 2026-12-24.
 
 ## What this overrides, precisely
 
-This addendum supersedes exactly three quorum mechanics, and nothing else:
+This addendum supersedes exactly six rules, and nothing else:
 
 1. GOVERNANCE.md §2's requirement that release, cross-area, and high-risk
    claim decisions have "quorum... exactly two distinct eligible, non-recused
@@ -19,13 +20,24 @@ This addendum supersedes exactly three quorum mechanics, and nothing else:
    outward claim must be reviewed by a distinct eligible, non-recused
    maintainer who is neither its author nor its owner" (and the high-risk
    variant of the same rule).
+4. GOVERNANCE.md §1's sentence keeping releases and high-risk claims blocked
+   until a second person approves (the appointment process itself is
+   unchanged).
+5. GOVERNANCE.md §3's rule that no approval, release or high-risk claim may
+   proceed without two eligible non-recused people, and its
+   authorship-conflict recusal, only for releases and outward claims by the
+   sole maintainer. Recusal for personal, financial, employer or vendor
+   conflicts still applies and blocks the decision.
+6. GOVERNANCE.md §2's quorum for RFC, compatibility and governance decisions.
+   While RFC-0005 is in effect, the steward may enact an RFC after its full
+   review period of at least 5 calendar days if no objection is open. Its
+   status is "Self-enacted under documented necessity, not Accepted".
 
 Everything else in both documents remains in full force, unmodified,
 including: the evidence-backed status vocabulary and claim rules in
 CLAIMS-AND-MATURITY.md §1-2 and §4; GOVERNANCE.md §1's maintainer-appointment
 process (a second maintainer is appointed exactly as §1 describes — this
-addendum creates no shortcut for that); and GOVERNANCE.md §3's recusal and
-continuity rules.
+addendum creates no shortcut for that); and the rest of GOVERNANCE.md §3.
 
 ## What replaces the missing second reviewer
 

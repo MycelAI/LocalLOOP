@@ -150,6 +150,7 @@ loop-protocol/
 │   ├── 0003-schema-versioning-policy.md
 │   ├── 0004-smart-contract-integration.md
 │   ├── 0005-solo-operator-governance-override.md
+│   ├── 0006-solo-operator-override-scope.md
 │   ├── 0009-identifier-move-0-6-0.md
 │   └── README.md
 └── scripts/

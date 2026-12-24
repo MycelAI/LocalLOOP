@@ -3,7 +3,7 @@
 - **Status**: Self-enacted under documented necessity — **not** `Accepted`. No
 quorum was available to accept this RFC through the normal process; see
 Motivation. See [SOLO-OPERATOR-ADDENDUM.md](../docs/governance/pilot-readiness/SOLO-OPERATOR-ADDENDUM.md) for the
-operative policy this RFC adopts.
+operative policy this RFC adopts. Amended by [RFC-0006](0006-solo-operator-override-scope.md).
 **Owner:** `alpha912` (project steward, sole active maintainer).
 **Date:** 2026-08-14.
 
