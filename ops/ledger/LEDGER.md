@@ -26,7 +26,6 @@ Statuses after skeptic remediation: DONE only when a **fresh** per-cycle re-veri
 - Owner: decide on the unused files `data/interest.sqlite`, `data/minio` and `data/seaweedfs` on the host.
 - RFC-0006 to RFC-0008: review period until 2026-12-29 at the earliest, RFC-0006 first. Schema 0.3.0 follows them.
 - Owner: read the rule added to section 3.6.1 of the specification in protocol 0.6.3 (an expired offer cannot be matched). It was not part of an RFC.
-- Planned updates: PostGIS 3.7 (#35: the workflows must use the same image, and the live database needs a check first), mermaid 13 (#43).
 
 ---
 

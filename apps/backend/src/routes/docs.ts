@@ -10,7 +10,7 @@ import { setPublicShortCache } from '../httpCache';
 // the docs page used to load the unversioned CDN bundle, which broke when
 // Redoc 3 shipped an ES-module standalone build. The versioned file name makes
 // the bundle URL safe to cache immutably.
-export const REDOC_VERSION = '3.0.1';
+export const REDOC_VERSION = '3.4.2';
 export const REDOC_BUNDLE = `redoc-${REDOC_VERSION}.standalone.js`;
 const redocBundle = readFileSync(join(import.meta.dir, '..', '..', 'vendor', 'redoc', REDOC_BUNDLE));
 

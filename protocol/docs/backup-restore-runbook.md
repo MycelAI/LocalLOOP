@@ -64,6 +64,11 @@ sudo cat "$RUN/postgres/localloop.dump" | sudo docker compose exec -T postgres s
   'PGPASSWORD="$POSTGRES_PASSWORD" pg_restore -U "$POSTGRES_USER" -d "$POSTGRES_DB" --clean --if-exists --exit-on-error'
 ```
 
+A backup made before backend 0.16.0 contains the extension
+`postgis_tiger_geocoder`, which the PostGIS 3.7 image does not have. Restore it
+with the image `postgis/postgis:18-3.6`, then follow "Upgrading from 0.15" in the
+backend changelog. The drill (section 2) fails for such a backup for the same reason.
+
 **Valkey**
 
 ```bash

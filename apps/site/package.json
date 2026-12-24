@@ -1,7 +1,7 @@
 {
   "name": "localloop-site",
   "private": true,
-  "version": "0.17.2",
+  "version": "0.17.3",
   "description": "localLOOP hub and city landing pages",
   "author": "Mycel UG (haftungsbeschränkt) <dev@mycel-ai.de>",
   "license": "MIT",
@@ -18,7 +18,7 @@
     "node": ">=24.19.0"
   },
   "volta": {
-    "node": "24.21.0"
+    "node": "26.15.1"
   },
   "scripts": {
     "dev": "next dev",
@@ -36,7 +36,7 @@
   },
   "dependencies": {
     "highlight.js": "^11.13.0",
-    "mermaid": "^12.2.0",
+    "mermaid": "^13.0.0",
     "next": "16.5.3",
     "react": "19.3.1",
     "react-dom": "19.3.1",
@@ -48,7 +48,7 @@
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.14.1",
-    "@biomejs/biome": "2.6.11",
+    "@biomejs/biome": "2.6.12",
     "@playwright/test": "^1.66.1",
     "@types/node": "^26.6.12",
     "typescript": "^7.1.2"

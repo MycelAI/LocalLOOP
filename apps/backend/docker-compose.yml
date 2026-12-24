@@ -75,7 +75,7 @@ services:
       - localloop-edge
 
   postgres:
-    image: postgis/postgis:18-3.6@sha256:60f6ad1d21ea86a67d47780b9a0d1e1d200500f62b19293fa834d0dea80b8677
+    image: postgis/postgis:18-3.7@sha256:5444531ee802df86c55f9c9b36f95b1c56b99768278c48105e9e927fe8359a7a
     security_opt:
       - no-new-privileges:true
     deploy:
@@ -113,7 +113,7 @@ services:
           memory: 64M
     # Valkey 9.2 (pinned by digest). Invoked by its own binary names; the
     # redis-* compatibility symlinks are not relied on.
-    image: valkey/valkey:9.2@sha256:247b5e730bdc9dc29fddb8274d1731b203a1a1a46af63eae3a9d55b4bf74853f
+    image: valkey/valkey:9.2@sha256:4f4df4329a2987d49cc51196136f523cbba2f8bd331cca23a7d85ca058e2d28d
     security_opt:
       - no-new-privileges:true
     # The password reaches Valkey through a mode-600 config file written at

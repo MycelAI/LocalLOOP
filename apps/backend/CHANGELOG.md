@@ -7,6 +7,27 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.16.0] - 2026-12-24
+
+### Changed
+- PostGIS 3.7 (PostgreSQL 18.7). An existing database needs two commands, see
+  "Upgrading from 0.15". A database that starts empty needs nothing.
+- Dependencies: `@fastify/ajv-compiler` 5, better-auth 1.7.32, bullmq 6.9.1,
+  Biome 2.6.12, a newer Valkey 9.2 image. Redoc 3.4.2 renders `/api/docs`.
+- Volta pins Node.js 26.15.1, the current LTS line. Node.js 24.19 still works.
+
+### Upgrading from 0.15
+The PostGIS 3.7 image no longer contains `postgis_tiger_geocoder`, a geocoder for
+addresses in the United States that the older image installed and LocalLOOP never
+used. While it stays in the database, new backups cannot be restored.
+
+1. Take a backup, then stop the API.
+2. On the old image: `DROP EXTENSION IF EXISTS postgis_tiger_geocoder;`
+3. Start the new image: `docker compose up -d postgres`
+4. `SELECT postgis_extensions_upgrade();`, then start the API and take a new backup.
+
+To go back, start the 3.6 image and restore the backup from step 1.
+
 ## [0.15.1] - 2026-12-24
 
 ### Changed
@@ -902,7 +923,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Lab demo scripts (seed + simulate + one-command runner).
 - Privacy notice endpoint and in-memory metrics snapshot.
 
-[Unreleased]: https://github.com/MycelAI/LocalLOOP/compare/backend/v0.15.1...HEAD
+[Unreleased]: https://github.com/MycelAI/LocalLOOP/compare/backend/v0.16.0...HEAD
+[0.16.0]: https://github.com/MycelAI/LocalLOOP/compare/backend/v0.15.1...backend/v0.16.0
 [0.15.1]: https://github.com/MycelAI/LocalLOOP/compare/backend/v0.15.0...backend/v0.15.1
 [0.15.0]: https://github.com/MycelAI/LocalLOOP/compare/backend/v0.14.0...backend/v0.15.0
 [0.14.0]: https://github.com/MycelAI/LocalLOOP/compare/backend/v0.13.0...backend/v0.14.0

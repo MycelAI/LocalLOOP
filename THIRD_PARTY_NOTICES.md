@@ -30,7 +30,7 @@ changes those terms. The project's own terms are in `LICENSE` (`LICENSE.txt` in 
 | Space Grotesk (web font, latin + latin-ext subsets, weights 400/500/600/700) | Google Fonts download of 2026-09-04 (font version 2.000) | OFL-1.1 | Copyright 2020 The Space Grotesk Project Authors (https://github.com/floriankarsten/space-grotesk) | https://github.com/floriankarsten/space-grotesk, https://fonts.google.com/specimen/Space+Grotesk | `apps/site/public/assets/fonts/space-grotesk-*.woff2` | site image |
 | IBM Plex Mono (web font, latin + latin-ext subsets, weights 400/600) | Google Fonts download of 2026-09-04 (font version 2.3) | OFL-1.1 | Copyright © 2017 IBM Corp. with Reserved Font Name "Plex" | https://github.com/IBM/plex, https://fonts.google.com/specimen/IBM+Plex+Mono | `apps/site/public/assets/fonts/ibm-plex-mono-*.woff2` | site image |
 | Phosphor Icons web font (bold weight; the site serves a subset of the icons it uses, built by `apps/site/scripts/subset-phosphor.sh` from the full copy in `apps/site/assets-src/phosphor/`) | 2.1.2 (@phosphor-icons/web) | MIT | Copyright (c) 2020-2021 Phosphor Icons | https://github.com/phosphor-icons/web | `apps/site/public/assets/icons/phosphor/**` | site image |
-| Redoc standalone bundle (API reference renderer for `/api/docs`; bundles React, DOMPurify and other MIT-licensed runtime code) | 3.0.1 (npm `redoc`) | MIT | Copyright (c) 2015-present, Rebilly, Inc. | https://github.com/Redocly/redoc | `apps/backend/vendor/redoc/` | backend image |
+| Redoc standalone bundle (API reference renderer for `/api/docs`; bundles React, DOMPurify and other MIT-licensed runtime code) | 3.4.2 (npm `redoc`) | MIT | Copyright (c) 2015-present, Rebilly, Inc. | https://github.com/Redocly/redoc | `apps/backend/vendor/redoc/` | backend image |
 | OpenStreetMap basemap (stitched, cropped and tinted from OpenStreetMap raster tiles, zoom 5, Web Mercator window centred on Munich) | baked 2026-09 | Map data: ODbL-1.0 | © OpenStreetMap contributors | https://www.openstreetmap.org/copyright | `apps/site/public/assets/loop-basemap.webp` | site image |
 | Contributor Covenant (Code of Conduct, adapted) | 3.0 | CC-BY-SA-4.0 | Organization for Ethical Source (steward) | https://www.contributor-covenant.org/version/3/0/ | `**/CODE_OF_CONDUCT.md` | site image (protocol copy under `/projects/loop-protocol/`) |
 
@@ -48,8 +48,8 @@ Notes:
   package's stylesheet reduced to the woff2 source; the served font and
   stylesheet are subsets of them (fonttools pyftsubset), unmodified otherwise.
 - The Redoc bundle is byte-identical to `bundles/redoc.standalone.js` in the
-  redoc 3.0.1 npm tarball (SHA-256
-  8c70c2de83d33e33a75b225e573d6d9fe851f066f824b44b1637d831d52d7543); its
+  redoc 3.4.2 npm tarball (SHA-256
+  a60dc97315cf40eec8edbcd52a2798c157761ca26cbaa253f22bac8d9c9c2b5a); its
   licence is in `apps/backend/vendor/redoc/LICENSE`. The docs page sets
   `disable-telemetry` and a CSP limited to the same origin, so the bundle's
   optional telemetry and the Redocly badge image are never requested.
@@ -73,170 +73,102 @@ split into chunks that load only on pages that need them.
 
 | Package | Version | Licence | Copyright | Source |
 | --- | --- | --- | --- | --- |
-| @antfu/install-pkg | 2.1.0 | MIT | Copyright (c) 2021 Anthony Fu &lt;https://github.com/antfu> | https://github.com/antfu-collective/install-pkg |
-| @braintree/sanitize-url | 7.1.2 | MIT | Copyright (c) 2017 Braintree | https://github.com/braintree/sanitize-url |
-| @chevrotain/cst-dts-gen | 13.2.0 | Apache-2.0 | (no copyright line in the licence file) | https://github.com/Chevrotain/chevrotain |
-| @chevrotain/gast | 13.2.0 | Apache-2.0 | (no copyright line in the licence file) | https://github.com/Chevrotain/chevrotain |
-| @chevrotain/regexp-to-ast | 13.2.0 | Apache-2.0 | (no copyright line in the licence file) | https://github.com/Chevrotain/chevrotain |
-| @chevrotain/types | 13.2.0 | Apache-2.0 | (no copyright line in the licence file; author: Shahar Soel) | https://github.com/Chevrotain/chevrotain |
-| @chevrotain/utils | 13.2.0 | Apache-2.0 | (no copyright line in the licence file; author: Shahar Soel) | https://github.com/Chevrotain/chevrotain |
-| @iconify/types | 2.0.0 | MIT | Copyright (c) 2021 - 2022 Vjacheslav Trushkin / Iconify OÜ | https://github.com/iconify/iconify |
-| @iconify/utils | 3.1.7 | MIT | Copyright (c) 2021-PRESENT Vjacheslav Trushkin | https://github.com/iconify/iconify |
-| @mermaid-js/parser | 2.0.1 | MIT | Copyright (c) 2023 Yokozuna59 | https://github.com/mermaid-js/mermaid |
+| @mermaid-js/core | 13.0.0 | MIT | Copyright (c) 2014 - 2026 Knut Sveidqvist | https://github.com/mermaid-js/mermaid |
+| @mermaid-js/diagram-agentflow | 13.0.0 | MIT | Copyright (c) 2014 - 2026 Knut Sveidqvist | https://github.com/mermaid-js/mermaid |
+| @mermaid-js/diagram-architecture | 13.0.0 | MIT | Copyright (c) 2014 - 2026 Knut Sveidqvist | https://github.com/mermaid-js/mermaid |
+| @mermaid-js/diagram-block | 13.0.0 | MIT | Copyright (c) 2014 - 2026 Knut Sveidqvist | https://github.com/mermaid-js/mermaid |
+| @mermaid-js/diagram-c4 | 13.0.0 | MIT | Copyright (c) 2014 - 2026 Knut Sveidqvist | https://github.com/mermaid-js/mermaid |
+| @mermaid-js/diagram-class | 13.0.0 | MIT | Copyright (c) 2014 - 2026 Knut Sveidqvist | https://github.com/mermaid-js/mermaid |
+| @mermaid-js/diagram-cynefin | 13.0.0 | MIT | Copyright (c) 2014 - 2026 Knut Sveidqvist | https://github.com/mermaid-js/mermaid |
+| @mermaid-js/diagram-er | 13.0.0 | MIT | Copyright (c) 2014 - 2026 Knut Sveidqvist | https://github.com/mermaid-js/mermaid |
+| @mermaid-js/diagram-eventmodeling | 13.0.0 | MIT | Copyright (c) 2014 - 2026 Knut Sveidqvist | https://github.com/mermaid-js/mermaid |
+| @mermaid-js/diagram-flowchart | 13.0.0 | MIT | Copyright (c) 2014 - 2026 Knut Sveidqvist | https://github.com/mermaid-js/mermaid |
+| @mermaid-js/diagram-gantt | 13.0.0 | MIT | Copyright (c) 2014 - 2026 Knut Sveidqvist | https://github.com/mermaid-js/mermaid |
+| @mermaid-js/diagram-gitgraph | 13.0.0 | MIT | Copyright (c) 2014 - 2026 Knut Sveidqvist | https://github.com/mermaid-js/mermaid |
+| @mermaid-js/diagram-info | 13.0.0 | MIT | Copyright (c) 2014 - 2026 Knut Sveidqvist | https://github.com/mermaid-js/mermaid |
+| @mermaid-js/diagram-ishikawa | 13.0.0 | MIT | Copyright (c) 2014 - 2026 Knut Sveidqvist | https://github.com/mermaid-js/mermaid |
+| @mermaid-js/diagram-journey | 13.0.0 | MIT | Copyright (c) 2014 - 2026 Knut Sveidqvist | https://github.com/mermaid-js/mermaid |
+| @mermaid-js/diagram-json | 13.0.0 | MIT | Copyright (c) 2014 - 2026 Knut Sveidqvist | https://github.com/mermaid-js/mermaid |
+| @mermaid-js/diagram-kanban | 13.0.0 | MIT | Copyright (c) 2014 - 2026 Knut Sveidqvist | https://github.com/mermaid-js/mermaid |
+| @mermaid-js/diagram-mindmap | 13.0.0 | MIT | Copyright (c) 2014 - 2026 Knut Sveidqvist | https://github.com/mermaid-js/mermaid |
+| @mermaid-js/diagram-packet | 13.0.0 | MIT | Copyright (c) 2014 - 2026 Knut Sveidqvist | https://github.com/mermaid-js/mermaid |
+| @mermaid-js/diagram-pie | 13.0.0 | MIT | Copyright (c) 2014 - 2026 Knut Sveidqvist | https://github.com/mermaid-js/mermaid |
+| @mermaid-js/diagram-quadrant | 13.0.0 | MIT | Copyright (c) 2014 - 2026 Knut Sveidqvist | https://github.com/mermaid-js/mermaid |
+| @mermaid-js/diagram-radar | 13.0.0 | MIT | Copyright (c) 2014 - 2026 Knut Sveidqvist | https://github.com/mermaid-js/mermaid |
+| @mermaid-js/diagram-railroad | 13.0.0 | MIT | Copyright (c) 2014 - 2026 Knut Sveidqvist | https://github.com/mermaid-js/mermaid |
+| @mermaid-js/diagram-requirement | 13.0.0 | MIT | Copyright (c) 2014 - 2026 Knut Sveidqvist | https://github.com/mermaid-js/mermaid |
+| @mermaid-js/diagram-sankey | 13.0.0 | MIT | Copyright (c) 2014 - 2026 Knut Sveidqvist | https://github.com/mermaid-js/mermaid |
+| @mermaid-js/diagram-sequence | 13.0.0 | MIT | Copyright (c) 2014 - 2026 Knut Sveidqvist | https://github.com/mermaid-js/mermaid |
+| @mermaid-js/diagram-state | 13.0.0 | MIT | Copyright (c) 2014 - 2026 Knut Sveidqvist | https://github.com/mermaid-js/mermaid |
+| @mermaid-js/diagram-timeline | 13.0.0 | MIT | Copyright (c) 2014 - 2026 Knut Sveidqvist | https://github.com/mermaid-js/mermaid |
+| @mermaid-js/diagram-treemap | 13.0.0 | MIT | Copyright (c) 2014 - 2026 Knut Sveidqvist | https://github.com/mermaid-js/mermaid |
+| @mermaid-js/diagram-treeview | 13.0.0 | MIT | Copyright (c) 2014 - 2026 Knut Sveidqvist | https://github.com/mermaid-js/mermaid |
+| @mermaid-js/diagram-usecase | 13.0.0 | MIT | Copyright (c) 2014 - 2026 Knut Sveidqvist | https://github.com/mermaid-js/mermaid |
+| @mermaid-js/diagram-venn | 13.0.0 | MIT | Copyright (c) 2014 - 2026 Knut Sveidqvist | https://github.com/mermaid-js/mermaid |
+| @mermaid-js/diagram-wardley | 13.0.0 | MIT | Copyright (c) 2014 - 2026 Knut Sveidqvist | https://github.com/mermaid-js/mermaid |
+| @mermaid-js/diagram-xychart | 13.0.0 | MIT | Copyright (c) 2014 - 2026 Knut Sveidqvist | https://github.com/mermaid-js/mermaid |
+| @mermaid-js/diagram-zenuml | 13.0.0 | MIT | Copyright (c) 2014 - 2026 Knut Sveidqvist | https://github.com/mermaid-js/mermaid |
+| @mermaid-js/mermaid-base | 13.0.0 | MIT | Copyright (c) 2014 - 2026 Knut Sveidqvist | https://github.com/mermaid-js/mermaid |
+| @mermaid-js/shared | 13.0.0 | MIT | Copyright (c) 2014 - 2026 Knut Sveidqvist | https://github.com/mermaid-js/mermaid |
 | @swc/helpers | 0.5.24 | Apache-2.0 | Copyright 2024 SWC contributors. | https://github.com/swc-project/swc |
-| @types/d3 | 7.4.3 | MIT | Copyright (c) Microsoft Corporation. | https://github.com/DefinitelyTyped/DefinitelyTyped |
-| @types/d3-array | 3.2.2 | MIT | Copyright (c) Microsoft Corporation. | https://github.com/DefinitelyTyped/DefinitelyTyped |
-| @types/d3-axis | 3.0.6 | MIT | Copyright (c) Microsoft Corporation. | https://github.com/DefinitelyTyped/DefinitelyTyped |
-| @types/d3-brush | 3.0.6 | MIT | Copyright (c) Microsoft Corporation. | https://github.com/DefinitelyTyped/DefinitelyTyped |
-| @types/d3-chord | 3.0.6 | MIT | Copyright (c) Microsoft Corporation. | https://github.com/DefinitelyTyped/DefinitelyTyped |
-| @types/d3-color | 3.1.3 | MIT | Copyright (c) Microsoft Corporation. | https://github.com/DefinitelyTyped/DefinitelyTyped |
-| @types/d3-contour | 3.0.6 | MIT | Copyright (c) Microsoft Corporation. | https://github.com/DefinitelyTyped/DefinitelyTyped |
-| @types/d3-delaunay | 6.0.4 | MIT | Copyright (c) Microsoft Corporation. | https://github.com/DefinitelyTyped/DefinitelyTyped |
-| @types/d3-dispatch | 3.0.7 | MIT | Copyright (c) Microsoft Corporation. | https://github.com/DefinitelyTyped/DefinitelyTyped |
-| @types/d3-drag | 3.0.7 | MIT | Copyright (c) Microsoft Corporation. | https://github.com/DefinitelyTyped/DefinitelyTyped |
-| @types/d3-dsv | 3.0.7 | MIT | Copyright (c) Microsoft Corporation. | https://github.com/DefinitelyTyped/DefinitelyTyped |
-| @types/d3-ease | 3.0.2 | MIT | Copyright (c) Microsoft Corporation. | https://github.com/DefinitelyTyped/DefinitelyTyped |
-| @types/d3-fetch | 3.0.7 | MIT | Copyright (c) Microsoft Corporation. | https://github.com/DefinitelyTyped/DefinitelyTyped |
-| @types/d3-force | 3.0.10 | MIT | Copyright (c) Microsoft Corporation. | https://github.com/DefinitelyTyped/DefinitelyTyped |
-| @types/d3-format | 3.0.4 | MIT | Copyright (c) Microsoft Corporation. | https://github.com/DefinitelyTyped/DefinitelyTyped |
-| @types/d3-geo | 3.1.1 | MIT | Copyright (c) Microsoft Corporation. | https://github.com/DefinitelyTyped/DefinitelyTyped |
-| @types/d3-hierarchy | 3.1.7 | MIT | Copyright (c) Microsoft Corporation. | https://github.com/DefinitelyTyped/DefinitelyTyped |
-| @types/d3-interpolate | 3.0.4 | MIT | Copyright (c) Microsoft Corporation. | https://github.com/DefinitelyTyped/DefinitelyTyped |
-| @types/d3-path | 3.1.1 | MIT | Copyright (c) Microsoft Corporation. | https://github.com/DefinitelyTyped/DefinitelyTyped |
-| @types/d3-polygon | 3.0.2 | MIT | Copyright (c) Microsoft Corporation. | https://github.com/DefinitelyTyped/DefinitelyTyped |
-| @types/d3-quadtree | 3.0.6 | MIT | Copyright (c) Microsoft Corporation. | https://github.com/DefinitelyTyped/DefinitelyTyped |
-| @types/d3-random | 3.0.4 | MIT | Copyright (c) Microsoft Corporation. | https://github.com/DefinitelyTyped/DefinitelyTyped |
-| @types/d3-scale | 4.0.9 | MIT | Copyright (c) Microsoft Corporation. | https://github.com/DefinitelyTyped/DefinitelyTyped |
-| @types/d3-scale-chromatic | 3.1.0 | MIT | Copyright (c) Microsoft Corporation. | https://github.com/DefinitelyTyped/DefinitelyTyped |
-| @types/d3-selection | 3.0.12 | MIT | Copyright (c) Microsoft Corporation. | https://github.com/DefinitelyTyped/DefinitelyTyped |
-| @types/d3-shape | 3.2.0 | MIT | Copyright (c) Microsoft Corporation. | https://github.com/DefinitelyTyped/DefinitelyTyped |
-| @types/d3-time | 3.0.4 | MIT | Copyright (c) Microsoft Corporation. | https://github.com/DefinitelyTyped/DefinitelyTyped |
-| @types/d3-time-format | 4.0.3 | MIT | Copyright (c) Microsoft Corporation. | https://github.com/DefinitelyTyped/DefinitelyTyped |
-| @types/d3-timer | 3.0.2 | MIT | Copyright (c) Microsoft Corporation. | https://github.com/DefinitelyTyped/DefinitelyTyped |
-| @types/d3-transition | 3.0.9 | MIT | Copyright (c) Microsoft Corporation. | https://github.com/DefinitelyTyped/DefinitelyTyped |
-| @types/d3-zoom | 3.0.9 | MIT | Copyright (c) Microsoft Corporation. | https://github.com/DefinitelyTyped/DefinitelyTyped |
 | @types/debug | 4.1.13 | MIT | Copyright (c) Microsoft Corporation. | https://github.com/DefinitelyTyped/DefinitelyTyped |
-| @types/estree | 1.0.9 | MIT | Copyright (c) Microsoft Corporation. | https://github.com/DefinitelyTyped/DefinitelyTyped |
+| @types/estree | 1.0.11 | MIT | Copyright (c) Microsoft Corporation. | https://github.com/DefinitelyTyped/DefinitelyTyped |
 | @types/estree-jsx | 1.0.5 | MIT | Copyright (c) Microsoft Corporation. | https://github.com/DefinitelyTyped/DefinitelyTyped |
-| @types/geojson | 7946.0.16 | MIT | Copyright (c) Microsoft Corporation. | https://github.com/DefinitelyTyped/DefinitelyTyped |
 | @types/hast | 3.0.5 | MIT | Copyright (c) Microsoft Corporation. | https://github.com/DefinitelyTyped/DefinitelyTyped |
 | @types/mdast | 4.0.4 | MIT | Copyright (c) Microsoft Corporation. | https://github.com/DefinitelyTyped/DefinitelyTyped |
 | @types/ms | 2.1.0 | MIT | Copyright (c) Microsoft Corporation. | https://github.com/DefinitelyTyped/DefinitelyTyped |
-| @types/react | 19.3.0 | MIT | Copyright (c) Microsoft Corporation. | https://github.com/DefinitelyTyped/DefinitelyTyped |
-| @types/trusted-types | 2.0.7 | MIT | Copyright (c) Microsoft Corporation. | https://github.com/DefinitelyTyped/DefinitelyTyped |
+| @types/react | 19.3.4 | MIT | Copyright (c) Microsoft Corporation. | https://github.com/DefinitelyTyped/DefinitelyTyped |
 | @types/unist | 2.0.11 | MIT | Copyright (c) Microsoft Corporation. | https://github.com/DefinitelyTyped/DefinitelyTyped |
 | @types/unist | 3.0.3 | MIT | Copyright (c) Microsoft Corporation. | https://github.com/DefinitelyTyped/DefinitelyTyped |
-| @ungap/structured-clone | 1.4.0 | ISC | Copyright (c) 2021, Andrea Giammarchi, @WebReflection | https://github.com/ungap/structured-clone |
-| @upsetjs/venn.js | 2.0.0 | MIT | Copyright (c) 2013 Ben Frederickson<br>Copyright (c) 2021 Samuel Gratzl | https://github.com/upsetjs/venn.js |
+| @ungap/structured-clone | 1.4.1 | ISC | Copyright (c) 2021, Andrea Giammarchi, @WebReflection | https://github.com/ungap/structured-clone |
 | bail | 2.0.2 | MIT | Copyright (c) 2015 Titus Wormer &lt;tituswormer@gmail.com> | https://github.com/wooorm/bail |
 | ccount | 2.0.1 | MIT | Copyright (c) 2015 Titus Wormer &lt;tituswormer@gmail.com> | https://github.com/wooorm/ccount |
 | character-entities | 2.0.2 | MIT | Copyright (c) 2015 Titus Wormer &lt;tituswormer@gmail.com> | https://github.com/wooorm/character-entities |
 | character-entities-html4 | 2.1.0 | MIT | Copyright (c) 2015 Titus Wormer &lt;tituswormer@gmail.com> | https://github.com/wooorm/character-entities-html4 |
 | character-entities-legacy | 3.0.0 | MIT | Copyright (c) 2015 Titus Wormer &lt;tituswormer@gmail.com> | https://github.com/wooorm/character-entities-legacy |
 | character-reference-invalid | 2.0.1 | MIT | Copyright (c) 2015 Titus Wormer &lt;tituswormer@gmail.com> | https://github.com/wooorm/character-reference-invalid |
-| chevrotain | 13.2.0 | Apache-2.0 | (no copyright line in the licence file; author: Shahar Soel) | https://github.com/Chevrotain/chevrotain |
 | comma-separated-tokens | 2.0.3 | MIT | Copyright (c) 2016 Titus Wormer &lt;tituswormer@gmail.com> | https://github.com/wooorm/comma-separated-tokens |
-| commander | 15.0.0 | MIT | Copyright (c) 2011 TJ Holowaychuk &lt;tj@vision-media.ca> | https://github.com/tj/commander.js |
-| commander | 7.2.0 | MIT | Copyright (c) 2011 TJ Holowaychuk &lt;tj@vision-media.ca> | https://github.com/tj/commander.js |
-| cose-base | 1.0.3 | MIT | Copyright (c) 2019 - present, iVis@Bilkent. | https://github.com/iVis-at-Bilkent/cose-base |
-| cose-base | 2.2.0 | MIT | Copyright (c) 2019 - present, iVis@Bilkent. | https://github.com/iVis-at-Bilkent/cose-base |
-| csstype | 3.2.3 | MIT | Copyright (c) 2017-2018 Fredrik Nicol | https://github.com/frenic/csstype |
-| cytoscape | 3.34.3 | MIT | Copyright (c) 2016-2026, The Cytoscape Consortium.<br>const license = `Copyright (c) 2016-${year}, The Cytoscape Consortium. | https://github.com/cytoscape/cytoscape.js |
-| cytoscape-cose-bilkent | 4.1.0 | MIT | Copyright (c) 2016-2018, The Cytoscape Consortium. | https://github.com/cytoscape/cytoscape.js-cose-bilkent |
-| cytoscape-fcose | 2.2.0 | MIT | Copyright (c) 2018 - present, iVis-at-Bilkent. | https://github.com/iVis-at-Bilkent/cytoscape.js-fcose |
-| d3 | 7.9.0 | ISC | Copyright 2010-2023 Mike Bostock | https://github.com/d3/d3 |
-| d3-array | 2.12.1 | BSD-3-Clause | Copyright 2010-2020 Mike Bostock | https://github.com/d3/d3-array |
-| d3-array | 3.2.4 | ISC | Copyright 2010-2023 Mike Bostock | https://github.com/d3/d3-array |
-| d3-axis | 3.0.0 | ISC | Copyright 2010-2021 Mike Bostock | https://github.com/d3/d3-axis |
-| d3-brush | 3.0.0 | ISC | Copyright 2010-2021 Mike Bostock | https://github.com/d3/d3-brush |
-| d3-chord | 3.0.1 | ISC | Copyright 2010-2021 Mike Bostock | https://github.com/d3/d3-chord |
-| d3-color | 3.1.0 | ISC | Copyright 2010-2022 Mike Bostock | https://github.com/d3/d3-color |
-| d3-contour | 4.0.2 | ISC | Copyright 2012-2023 Mike Bostock | https://github.com/d3/d3-contour |
-| d3-delaunay | 6.0.4 | ISC | Copyright 2018-2021 Observable, Inc.<br>Copyright 2021 Mapbox | https://github.com/d3/d3-delaunay |
-| d3-dispatch | 3.0.1 | ISC | Copyright 2010-2021 Mike Bostock | https://github.com/d3/d3-dispatch |
-| d3-drag | 3.0.0 | ISC | Copyright 2010-2021 Mike Bostock | https://github.com/d3/d3-drag |
-| d3-dsv | 3.0.1 | ISC | Copyright 2013-2021 Mike Bostock | https://github.com/d3/d3-dsv |
-| d3-ease | 3.0.1 | BSD-3-Clause | Copyright 2010-2021 Mike Bostock<br>Copyright 2001 Robert Penner | https://github.com/d3/d3-ease |
-| d3-fetch | 3.0.1 | ISC | Copyright 2016-2021 Mike Bostock | https://github.com/d3/d3-fetch |
-| d3-force | 3.0.0 | ISC | Copyright 2010-2021 Mike Bostock | https://github.com/d3/d3-force |
-| d3-format | 3.1.2 | ISC | Copyright 2010-2026 Mike Bostock | https://github.com/d3/d3-format |
-| d3-geo | 3.1.1 | ISC | Copyright 2010-2024 Mike Bostock<br>Copyright 2008-2012 Charles Karney | https://github.com/d3/d3-geo |
-| d3-hierarchy | 3.1.2 | ISC | Copyright 2010-2021 Mike Bostock | https://github.com/d3/d3-hierarchy |
-| d3-interpolate | 3.0.1 | ISC | Copyright 2010-2021 Mike Bostock | https://github.com/d3/d3-interpolate |
-| d3-path | 1.0.9 | BSD-3-Clause | Copyright 2015-2016 Mike Bostock | https://github.com/d3/d3-path |
-| d3-path | 3.1.0 | ISC | Copyright 2015-2022 Mike Bostock | https://github.com/d3/d3-path |
-| d3-polygon | 3.0.1 | ISC | Copyright 2010-2021 Mike Bostock | https://github.com/d3/d3-polygon |
-| d3-quadtree | 3.0.1 | ISC | Copyright 2010-2021 Mike Bostock | https://github.com/d3/d3-quadtree |
-| d3-random | 3.0.1 | ISC | Copyright 2010-2021 Mike Bostock | https://github.com/d3/d3-random |
-| d3-sankey | 0.12.3 | BSD-3-Clause | Copyright 2015, Mike Bostock | https://github.com/d3/d3-sankey |
-| d3-scale | 4.0.2 | ISC | Copyright 2010-2021 Mike Bostock | https://github.com/d3/d3-scale |
-| d3-scale-chromatic | 3.1.0 | ISC | Copyright 2010-2024 Mike Bostock<br>Copyright 2002 Cynthia Brewer, Mark Harrower, and The Pennsylvania State University | https://github.com/d3/d3-scale-chromatic |
-| d3-selection | 3.0.0 | ISC | Copyright 2010-2021 Mike Bostock | https://github.com/d3/d3-selection |
-| d3-shape | 1.3.7 | BSD-3-Clause | Copyright 2010-2015 Mike Bostock | https://github.com/d3/d3-shape |
-| d3-shape | 3.2.0 | ISC | Copyright 2010-2022 Mike Bostock | https://github.com/d3/d3-shape |
-| d3-time | 3.1.0 | ISC | Copyright 2010-2022 Mike Bostock | https://github.com/d3/d3-time |
-| d3-time-format | 4.1.0 | ISC | Copyright 2010-2021 Mike Bostock | https://github.com/d3/d3-time-format |
-| d3-timer | 3.0.1 | ISC | Copyright 2010-2021 Mike Bostock | https://github.com/d3/d3-timer |
-| d3-transition | 3.0.1 | ISC | Copyright 2010-2021 Mike Bostock | https://github.com/d3/d3-transition |
-| d3-zoom | 3.0.0 | ISC | Copyright 2010-2021 Mike Bostock | https://github.com/d3/d3-zoom |
-| dagre-d3-es | 7.0.14 | MIT | Original dagre-d3 copyright: Copyright (c) 2013 Chris Pettitt<br>Original dagre copyright: Copyright (c) 2012-2014 Chris Pettitt<br>Original graphlib copyright: Copyright (c) 2012-2014 Chris Pettitt<br>Copyright (c) 2022-2024 Thibaut Lassalle, David Newell, Alois Klink, Sidharth Vinod and dagre-es contributors | https://github.com/tbo47/dagre-es |
-| dayjs | 1.11.23 | MIT | Copyright (c) 2018-present, iamkun | https://github.com/iamkun/dayjs |
+| csstype | 3.2.4 | MIT | Copyright (c) 2017-2018 Fredrik Nicol | https://github.com/frenic/csstype |
 | debug | 4.4.3 | MIT | Copyright (c) 2014-2017 TJ Holowaychuk &lt;tj@vision-media.ca><br>Copyright (c) 2018-2021 Josh Junon | https://github.com/debug-js/debug |
 | decode-named-character-reference | 1.3.0 | MIT | Copyright (c) Titus Wormer &lt;tituswormer@gmail.com> | https://github.com/wooorm/decode-named-character-reference |
-| delaunator | 5.1.0 | ISC | Copyright (c) 2026, Mapbox | https://github.com/mapbox/delaunator |
 | dequal | 2.0.3 | MIT | Copyright (c) Luke Edwards &lt;luke.edwards05@gmail.com> (lukeed.com) | https://github.com/lukeed/dequal |
 | devlop | 1.1.0 | MIT | Copyright (c) 2023 Titus Wormer &lt;tituswormer@gmail.com> | https://github.com/wooorm/devlop |
-| dompurify | 3.5.0 | (MPL-2.0 OR Apache-2.0) | (no copyright line in the licence file; author: Dr.-Ing. Mario Heiderich, Cure53) | https://github.com/cure53/DOMPurify |
-| elkjs | 0.9.3 | EPL-2.0 | Copyright (c) 2017 Kiel University and others | https://github.com/kieler/elkjs |
-| es-toolkit | 1.53.1 | MIT | Copyright (c) 2024 Viva Republica, Inc. | https://github.com/toss/es-toolkit |
 | escape-string-regexp | 5.0.0 | MIT | Copyright (c) Sindre Sorhus &lt;sindresorhus@gmail.com> (https://sindresorhus.com) | https://github.com/sindresorhus/escape-string-regexp |
 | estree-util-is-identifier-name | 3.0.0 | MIT | Copyright (c) 2020 Titus Wormer &lt;tituswormer@gmail.com> | https://github.com/syntax-tree/estree-util-is-identifier-name |
 | extend | 3.0.2 | MIT | Copyright (c) 2014 Stefan Thomas | https://github.com/justmoon/node-extend |
-| hachure-fill | 0.5.2 | MIT | Copyright (c) 2023 Preet Shihn | https://github.com/pshihn/hachure-fill |
-| hast-util-is-element | 3.0.0 | MIT | Copyright (c) 2016 Titus Wormer &lt;tituswormer@gmail.com> | https://github.com/syntax-tree/hast-util-is-element |
-| hast-util-to-html | 9.0.5 | MIT | Copyright (c) Titus Wormer &lt;tituswormer@gmail.com> | https://github.com/syntax-tree/hast-util-to-html |
-| hast-util-to-jsx-runtime | 2.3.6 | MIT | Copyright (c) Titus Wormer &lt;tituswormer@gmail.com> | https://github.com/syntax-tree/hast-util-to-jsx-runtime |
-| hast-util-to-text | 4.0.2 | MIT | Copyright (c) 2019 Titus Wormer &lt;tituswormer@gmail.com> | https://github.com/syntax-tree/hast-util-to-text |
+| hast-util-to-html | 9.0.7 | MIT | Copyright (c) Titus Wormer &lt;tituswormer@gmail.com> | https://github.com/syntax-tree/hast-util-to-html |
+| hast-util-to-jsx-runtime | 2.3.7 | MIT | Copyright (c) Titus Wormer &lt;tituswormer@gmail.com> | https://github.com/syntax-tree/hast-util-to-jsx-runtime |
+| hast-util-to-text | 4.0.5 | MIT | Copyright (c) Titus Wormer &lt;tituswormer@gmail.com> | https://github.com/syntax-tree/hast-util-to-text |
 | hast-util-whitespace | 3.0.0 | MIT | Copyright (c) 2016 Titus Wormer &lt;tituswormer@gmail.com> | https://github.com/syntax-tree/hast-util-whitespace |
 | highlight.js | 11.11.2 | BSD-3-Clause | Copyright (c) 2006, Ivan Sagalaev. | https://github.com/highlightjs/highlight.js |
 | highlight.js | 11.13.0 | BSD-3-Clause | Copyright (c) 2006, Ivan Sagalaev. | https://github.com/highlightjs/highlight.js |
 | html-url-attributes | 3.0.1 | MIT | Copyright (c) Titus Wormer | https://github.com/rehypejs/rehype-minify/tree/main/packages/html-url-attributes |
 | html-void-elements | 3.0.0 | MIT | Copyright (c) 2016 Titus Wormer &lt;tituswormer@gmail.com> | https://github.com/wooorm/html-void-elements |
-| iconv-lite | 0.6.3 | MIT | Copyright (c) 2011 Alexander Shtuchkin | https://github.com/ashtuchkin/iconv-lite |
-| import-meta-resolve | 4.2.0 | MIT | Copyright (c) Titus Wormer &lt;mailto:tituswormer@gmail.com><br>Copyright Node.js contributors. All rights reserved.<br>Copyright Joyent, Inc. and other Node contributors. All rights reserved. | https://github.com/wooorm/import-meta-resolve |
-| inline-style-parser | 0.2.7 | MIT | Copyright (c) 2012 TJ Holowaychuk &lt;tj@vision-media.ca> | https://github.com/remarkablemark/inline-style-parser |
-| internmap | 1.0.1 | ISC | Copyright 2021 Mike Bostock | https://github.com/mbostock/internmap |
-| internmap | 2.0.3 | ISC | Copyright 2021 Mike Bostock | https://github.com/mbostock/internmap |
+| inline-style-parser | 0.2.10 | MIT | Copyright (c) 2012 TJ Holowaychuk &lt;tj@vision-media.ca> | https://github.com/remarkablemark/inline-style-parser |
 | is-alphabetical | 2.0.1 | MIT | Copyright (c) 2016 Titus Wormer &lt;tituswormer@gmail.com> | https://github.com/wooorm/is-alphabetical |
 | is-alphanumerical | 2.0.1 | MIT | Copyright (c) 2016 Titus Wormer &lt;tituswormer@gmail.com> | https://github.com/wooorm/is-alphanumerical |
 | is-decimal | 2.0.1 | MIT | Copyright (c) 2016 Titus Wormer &lt;tituswormer@gmail.com> | https://github.com/wooorm/is-decimal |
 | is-hexadecimal | 2.0.1 | MIT | Copyright (c) 2016 Titus Wormer &lt;tituswormer@gmail.com> | https://github.com/wooorm/is-hexadecimal |
 | is-plain-obj | 4.1.0 | MIT | Copyright (c) Sindre Sorhus &lt;sindresorhus@gmail.com> (https://sindresorhus.com) | https://github.com/sindresorhus/is-plain-obj |
-| katex | 0.18.11 | MIT | Copyright (c) 2013-2020 Khan Academy and other contributors | https://github.com/KaTeX/KaTeX |
-| khroma | 2.1.0 | MIT | Copyright (c) 2019-present Fabio Spampinato, Andrew Maney | https://github.com/fabiospampinato/khroma |
-| layout-base | 1.0.2 | MIT | Copyright (c) 2019 iVis@Bilkent | https://github.com/iVis-at-Bilkent/layout-base |
-| layout-base | 2.0.1 | MIT | Copyright (c) 2019 iVis@Bilkent | https://github.com/iVis-at-Bilkent/layout-base |
-| lodash-es | 4.18.1 | MIT | Copyright OpenJS Foundation and other contributors &lt;https://openjsf.org/> | https://github.com/lodash/lodash |
 | longest-streak | 3.1.0 | MIT | Copyright (c) 2015 Titus Wormer &lt;mailto:tituswormer@gmail.com> | https://github.com/wooorm/longest-streak |
 | lowlight | 3.3.0 | MIT | Copyright (c) Titus Wormer &lt;tituswormer@gmail.com> | https://github.com/wooorm/lowlight |
-| markdown-table | 3.0.4 | MIT | Copyright (c) Titus Wormer &lt;tituswormer@gmail.com> | https://github.com/wooorm/markdown-table |
-| marked | 16.4.2 | MIT | Copyright (c) 2018+, MarkedJS (https://github.com/markedjs/)<br>Copyright (c) 2011-2018, Christopher Jeffrey (https://github.com/chjj/)<br>Copyright © 2004, John Gruber | https://github.com/markedjs/marked |
-| mdast-util-find-and-replace | 3.0.3 | MIT | Copyright (c) Titus Wormer &lt;tituswormer@gmail.com> | https://github.com/syntax-tree/mdast-util-find-and-replace |
+| markdown-table | 3.1.0 | MIT | Copyright (c) Titus Wormer &lt;tituswormer@gmail.com> | https://github.com/wooorm/markdown-table |
+| mdast-util-find-and-replace | 3.0.5 | MIT | Copyright (c) Titus Wormer &lt;tituswormer@gmail.com> | https://github.com/syntax-tree/mdast-util-find-and-replace |
 | mdast-util-from-markdown | 2.1.0 | MIT | Copyright (c) Titus Wormer &lt;tituswormer@gmail.com> | https://github.com/syntax-tree/mdast-util-from-markdown |
 | mdast-util-gfm | 3.1.0 | MIT | Copyright (c) Titus Wormer &lt;tituswormer@gmail.com> | https://github.com/syntax-tree/mdast-util-gfm |
-| mdast-util-gfm-autolink-literal | 2.0.1 | MIT | Copyright (c) 2020 Titus Wormer &lt;tituswormer@gmail.com> | https://github.com/syntax-tree/mdast-util-gfm-autolink-literal |
+| mdast-util-gfm-autolink-literal | 2.1.2 | MIT | Copyright (c) Titus Wormer &lt;tituswormer@gmail.com> | https://github.com/syntax-tree/mdast-util-gfm-autolink-literal |
 | mdast-util-gfm-footnote | 2.1.0 | MIT | Copyright (c) Titus Wormer &lt;tituswormer@gmail.com> | https://github.com/syntax-tree/mdast-util-gfm-footnote |
 | mdast-util-gfm-strikethrough | 2.0.1 | MIT | Copyright (c) Titus Wormer &lt;tituswormer@gmail.com> | https://github.com/syntax-tree/mdast-util-gfm-strikethrough |
-| mdast-util-gfm-table | 2.0.0 | MIT | Copyright (c) 2020 Titus Wormer &lt;tituswormer@gmail.com> | https://github.com/syntax-tree/mdast-util-gfm-table |
-| mdast-util-gfm-task-list-item | 2.0.0 | MIT | Copyright (c) 2020 Titus Wormer &lt;tituswormer@gmail.com> | https://github.com/syntax-tree/mdast-util-gfm-task-list-item |
+| mdast-util-gfm-table | 2.0.1 | MIT | Copyright (c) Titus Wormer &lt;tituswormer@gmail.com> | https://github.com/syntax-tree/mdast-util-gfm-table |
+| mdast-util-gfm-task-list-item | 2.0.1 | MIT | Copyright (c) Titus Wormer &lt;tituswormer@gmail.com> | https://github.com/syntax-tree/mdast-util-gfm-task-list-item |
 | mdast-util-mdx-expression | 2.0.1 | MIT | Copyright (c) 2020 Titus Wormer &lt;tituswormer@gmail.com> | https://github.com/syntax-tree/mdast-util-mdx-expression |
-| mdast-util-mdx-jsx | 3.2.0 | MIT | Copyright (c) 2020 Titus Wormer &lt;tituswormer@gmail.com> | https://github.com/syntax-tree/mdast-util-mdx-jsx |
+| mdast-util-mdx-jsx | 3.2.2 | MIT | Copyright (c) Titus Wormer &lt;tituswormer@gmail.com> | https://github.com/syntax-tree/mdast-util-mdx-jsx |
 | mdast-util-mdxjs-esm | 2.0.1 | MIT | Copyright (c) 2020 Titus Wormer &lt;tituswormer@gmail.com> | https://github.com/syntax-tree/mdast-util-mdxjs-esm |
 | mdast-util-phrasing | 4.1.0 | MIT | Copyright (c) 2017 Titus Wormer &lt;tituswormer@gmail.com><br>Copyright (c) 2017 Victor Felder &lt;victor@draft.li> | https://github.com/syntax-tree/mdast-util-phrasing |
-| mdast-util-to-hast | 13.2.1 | MIT | Copyright (c) 2016 Titus Wormer &lt;tituswormer@gmail.com> | https://github.com/syntax-tree/mdast-util-to-hast |
-| mdast-util-to-markdown | 2.2.0 | MIT | Copyright (c) Titus Wormer &lt;tituswormer@gmail.com> | https://github.com/syntax-tree/mdast-util-to-markdown |
+| mdast-util-to-hast | 13.2.2 | MIT | Copyright (c) Titus Wormer &lt;tituswormer@gmail.com> | https://github.com/syntax-tree/mdast-util-to-hast |
+| mdast-util-to-markdown | 2.2.6 | MIT | Copyright (c) Titus Wormer &lt;tituswormer@gmail.com> | https://github.com/syntax-tree/mdast-util-to-markdown |
 | mdast-util-to-string | 4.0.0 | MIT | Copyright (c) 2015 Titus Wormer &lt;tituswormer@gmail.com> | https://github.com/syntax-tree/mdast-util-to-string |
-| mermaid | 12.2.0 | MIT | Copyright (c) 2014 - 2022 Knut Sveidqvist | https://github.com/mermaid-js/mermaid |
+| mermaid | 13.0.0 | MIT | Copyright (c) 2014 - 2026 Knut Sveidqvist | https://github.com/mermaid-js/mermaid |
 | micromark | 4.0.3 | MIT | Copyright (c) Titus Wormer &lt;tituswormer@gmail.com> | https://github.com/micromark/micromark/tree/main/packages/micromark |
 | micromark-core-commonmark | 2.0.4 | MIT | Copyright (c) Titus Wormer &lt;tituswormer@gmail.com> | https://github.com/micromark/micromark/tree/main/packages/micromark-core-commonmark |
 | micromark-extension-gfm | 3.0.0 | MIT | Copyright (c) 2020 Titus Wormer &lt;tituswormer@gmail.com> | https://github.com/micromark/micromark-extension-gfm |
@@ -268,11 +200,7 @@ split into chunks that load only on pages that need them.
 | micromark-util-types | 2.0.3 | MIT | Copyright (c) Titus Wormer &lt;tituswormer@gmail.com> | https://github.com/micromark/micromark/tree/main/packages/micromark-util-types |
 | ms | 2.1.3 | MIT | Copyright (c) 2020 Vercel, Inc. | https://github.com/vercel/ms |
 | next | 16.5.3 | MIT | Copyright (c) 2025 Vercel, Inc. | https://github.com/vercel/next.js |
-| package-manager-detector | 1.9.0 | MIT | Copyright (c) 2020-PRESENT Anthony Fu &lt;https://github.com/antfu> | https://github.com/antfu-collective/package-manager-detector |
 | parse-entities | 4.0.2 | MIT | Copyright (c) Titus Wormer &lt;mailto:tituswormer@gmail.com> | https://github.com/wooorm/parse-entities |
-| path-data-parser | 0.1.0 | MIT | Copyright (c) 2020 Preet Shihn | https://github.com/pshihn/path-data-parser |
-| points-on-curve | 0.2.0 | MIT | Copyright (c) 2020 Preet Shihn | https://github.com/pshihn/bezier-points |
-| points-on-path | 0.2.1 | MIT | Copyright (c) 2020 Preet | https://github.com/pshihn/points-on-path |
 | property-information | 7.2.0 | MIT | Copyright (c) Titus Wormer &lt;mailto:tituswormer@gmail.com> | https://github.com/wooorm/property-information |
 | react | 19.3.1 | MIT | Copyright (c) Meta Platforms, Inc. and affiliates. | https://github.com/react/react |
 | react-dom | 19.3.1 | MIT | Copyright (c) Meta Platforms, Inc. and affiliates. | https://github.com/react/react |
@@ -283,31 +211,21 @@ split into chunks that load only on pages that need them.
 | remark-parse | 11.0.0 | MIT | Copyright (c) 2014 Titus Wormer &lt;tituswormer@gmail.com> | https://github.com/remarkjs/remark/tree/main/packages/remark-parse |
 | remark-rehype | 11.1.2 | MIT | Copyright (c) Titus Wormer &lt;tituswormer@gmail.com> | https://github.com/remarkjs/remark-rehype |
 | remark-stringify | 11.0.0 | MIT | Copyright (c) 2014 Titus Wormer &lt;tituswormer@gmail.com> | https://github.com/remarkjs/remark/tree/main/packages/remark-stringify |
-| robust-predicates | 3.0.3 | Unlicense | (no copyright line in the licence file; author: Vladimir Agafonkin) | https://github.com/mourner/robust-predicates |
-| roughjs | 4.6.6 | MIT | Copyright (c) 2019 Preet Shihn | https://github.com/pshihn/rough |
-| rw | 1.3.3 | BSD-3-Clause | Copyright (c) 2014-2016, Michael Bostock | http://github.com/mbostock/rw |
-| safer-buffer | 2.1.2 | MIT | Copyright (c) 2018 Nikita Skovoroda &lt;chalkerx@gmail.com> | https://github.com/ChALkeR/safer-buffer |
 | scheduler | 0.28.0 | MIT | Copyright (c) Meta Platforms, Inc. and affiliates. | https://github.com/react/react |
 | space-separated-tokens | 2.0.2 | MIT | Copyright (c) 2016 Titus Wormer &lt;tituswormer@gmail.com> | https://github.com/wooorm/space-separated-tokens |
-| stringify-entities | 4.0.4 | MIT | Copyright (c) 2015 Titus Wormer &lt;mailto:tituswormer@gmail.com> | https://github.com/wooorm/stringify-entities |
-| style-to-js | 1.1.21 | MIT | Copyright (c) 2020 Menglin "Mark" Xu &lt;mark@remarkablemark.org> | https://github.com/remarkablemark/style-to-js |
-| style-to-object | 1.0.14 | MIT | Copyright (c) 2017 Menglin "Mark" Xu &lt;mark@remarkablemark.org> | https://github.com/remarkablemark/style-to-object |
-| stylis | 4.4.0 | MIT | Copyright (c) 2016-present Sultan Tarimo | https://github.com/thysultan/stylis.js |
+| stringify-entities | 4.0.5 | MIT | Copyright (c) Titus Wormer &lt;mailto:tituswormer@gmail.com> | https://github.com/wooorm/stringify-entities |
+| style-to-object | 2.0.3 | MIT | Copyright (c) 2017 Menglin "Mark" Xu &lt;mark@remarkablemark.org> | https://github.com/remarkablemark/style-to-object |
 | three | 0.188.0 | MIT | Copyright © 2010-2026 three.js authors | https://github.com/mrdoob/three.js |
-| tinyexec | 1.3.1 | MIT | Copyright (c) 2024 Tinylibs | https://github.com/tinylibs/tinyexec |
 | trim-lines | 3.0.1 | MIT | Copyright (c) 2015 Titus Wormer &lt;mailto:tituswormer@gmail.com> | https://github.com/wooorm/trim-lines |
 | trough | 2.2.0 | MIT | Copyright (c) 2016 Titus Wormer &lt;tituswormer@gmail.com> | https://github.com/wooorm/trough |
-| ts-dedent | 2.3.0 | MIT | Copyright (c) 2018 Tamino Martinius | https://github.com/tamino-martinius/node-ts-dedent |
 | unified | 11.0.5 | MIT | Copyright (c) 2015 Titus Wormer &lt;tituswormer@gmail.com> | https://github.com/unifiedjs/unified |
-| unist-util-find-after | 5.0.0 | MIT | Copyright (c) 2015 Titus Wormer &lt;tituswormer@gmail.com> | https://github.com/syntax-tree/unist-util-find-after |
 | unist-util-is | 6.0.1 | MIT | Copyright (c) 2015 Titus Wormer &lt;tituswormer@gmail.com> | https://github.com/syntax-tree/unist-util-is |
 | unist-util-position | 5.0.0 | MIT | Copyright (c) 2015 Titus Wormer &lt;tituswormer@gmail.com> | https://github.com/syntax-tree/unist-util-position |
 | unist-util-stringify-position | 4.0.0 | MIT | Copyright (c) 2016 Titus Wormer &lt;tituswormer@gmail.com> | https://github.com/syntax-tree/unist-util-stringify-position |
-| unist-util-visit | 5.1.0 | MIT | Copyright (c) 2015 Titus Wormer &lt;tituswormer@gmail.com> | https://github.com/syntax-tree/unist-util-visit |
-| unist-util-visit-parents | 6.0.2 | MIT | Copyright (c) 2016 Titus Wormer &lt;tituswormer@gmail.com> | https://github.com/syntax-tree/unist-util-visit-parents |
-| uuid | 14.0.3 | MIT | Copyright (c) 2010-2020 Robert Kieffer and other contributors | https://github.com/uuidjs/uuid |
+| unist-util-visit | 5.2.0 | MIT | Copyright (c) Titus Wormer &lt;tituswormer@gmail.com> | https://github.com/syntax-tree/unist-util-visit |
+| unist-util-visit-parents | 6.1.0 | MIT | Copyright (c) Titus Wormer &lt;tituswormer@gmail.com> | https://github.com/syntax-tree/unist-util-visit-parents |
 | vfile | 6.0.3 | MIT | Copyright (c) 2015 Titus Wormer &lt;tituswormer@gmail.com> | https://github.com/vfile/vfile |
-| vfile-message | 4.0.3 | MIT | Copyright (c) Titus Wormer &lt;tituswormer@gmail.com> | https://github.com/vfile/vfile-message |
+| vfile-message | 4.0.4 | MIT | Copyright (c) Titus Wormer &lt;tituswormer@gmail.com> | https://github.com/vfile/vfile-message |
 | zwitch | 2.0.4 | MIT | Copyright (c) 2016 Titus Wormer &lt;tituswormer@gmail.com> | https://github.com/wooorm/zwitch |
 
 ### 2.2 Build-time only (not shipped)
@@ -315,26 +233,24 @@ split into chunks that load only on pages that need them.
 | Package | Version | Licence | Copyright | Source |
 | --- | --- | --- | --- | --- |
 | @img/colour | 1.1.0 | MIT | Copyright (c) 2012 Heather Arthur<br>Copyright (c) 2011-2016 Heather Arthur &lt;fayearthur@gmail.com>.<br>Copyright (c) 2016-2021 Josh Junon &lt;josh@junon.me>.<br>Copyright (c) 2011 Heather Arthur &lt;fayearthur@gmail.com><br>Copyright (c) 2015 Dmitry Ivanov | https://github.com/lovell/colour |
-| @img/sharp-libvips-linux-x64 | 1.3.4 | LGPL-3.0-or-later | (no copyright line in the licence file; author: Lovell Fuller) | https://github.com/lovell/sharp-libvips |
-| @img/sharp-libvips-linuxmusl-x64 | 1.3.4 | LGPL-3.0-or-later | (no copyright line in the licence file; author: Lovell Fuller) | https://github.com/lovell/sharp-libvips |
-| @img/sharp-linux-x64 | 0.35.5 | Apache-2.0 | (no copyright line in the licence file; author: Lovell Fuller) | https://github.com/lovell/sharp |
-| @img/sharp-linuxmusl-x64 | 0.35.5 | Apache-2.0 | (no copyright line in the licence file; author: Lovell Fuller) | https://github.com/lovell/sharp |
+| @img/sharp-libvips-linux-x64 | 1.3.5 | LGPL-3.0-or-later | (no copyright line in the licence file; author: Lovell Fuller) | https://github.com/lovell/sharp-libvips |
+| @img/sharp-linux-x64 | 0.35.6 | Apache-2.0 | (no copyright line in the licence file; author: Lovell Fuller) | https://github.com/lovell/sharp |
 | @next/env | 16.5.3 | MIT | Copyright (c) 2025 Vercel, Inc. | https://github.com/vercel/next.js |
 | @next/safe-image-optimization | 0.0.5 | MIT | Copyright (c) 2026 Vercel, Inc. | https://github.com/vercel-labs/next-safe-image-optimization |
 | @next/safe-image-optimization-linux-x64-gnu | 0.0.5 | MIT | Copyright (c) 2026 Vercel, Inc. | https://github.com/vercel-labs/next-safe-image-optimization |
 | @next/safe-image-optimization-linux-x64-musl | 0.0.5 | MIT | Copyright (c) 2026 Vercel, Inc. | https://github.com/vercel-labs/next-safe-image-optimization |
 | @next/swc-linux-x64-gnu | 16.5.3 | MIT | Copyright (c) 2025 Vercel, Inc. | https://github.com/vercel/next.js |
 | @next/swc-linux-x64-musl | 16.5.3 | MIT | Copyright (c) 2025 Vercel, Inc. | https://github.com/vercel/next.js |
-| baseline-browser-mapping | 2.11.28 | Apache-2.0 | (no copyright line in the licence file) | https://github.com/web-platform-dx/baseline-browser-mapping |
-| caniuse-lite | 1.0.30001816 | CC-BY-4.0 | (no copyright line in the licence file; author: Ben Briggs) | https://github.com/browserslist/caniuse-lite |
+| baseline-browser-mapping | 2.11.46 | Apache-2.0 | (no copyright line in the licence file) | https://github.com/web-platform-dx/baseline-browser-mapping |
+| caniuse-lite | 1.0.30001835 | CC-BY-4.0 | (no copyright line in the licence file; author: Ben Briggs) | https://github.com/browserslist/caniuse-lite |
 | client-only | 0.0.1 | MIT | (no copyright line in the licence file) | https://reactjs.org/ |
 | detect-libc | 2.1.2 | Apache-2.0 | Copyright {yyyy} {name of copyright owner} | https://github.com/lovell/detect-libc |
 | nanoid | 3.3.20 | MIT | Copyright 2017 Andrey Sitnik &lt;andrey@sitnik.ru> | https://github.com/ai/nanoid |
 | picocolors | 1.1.1 | ISC | Copyright (c) 2021-2024 Oleksii Raspopov, Kostiantyn Denysov, Anton Verinov | https://github.com/alexeyraspopov/picocolors |
-| postcss | 8.5.30 | MIT | Copyright 2013 Andrey Sitnik &lt;andrey@sitnik.es> | https://github.com/postcss/postcss |
+| postcss | 8.5.35 | MIT | Copyright 2013 Andrey Sitnik &lt;andrey@sitnik.es> | https://github.com/postcss/postcss |
 | semver | 7.8.6 | ISC | Copyright (c) Isaac Z. Schlueter and Contributors | https://github.com/npm/node-semver |
-| sharp | 0.35.5 | Apache-2.0 | (no copyright line in the licence file; author: Lovell Fuller) | https://github.com/lovell/sharp |
-| source-map-js | 1.2.2 | BSD-3-Clause | Copyright (c) 2009-2011, Mozilla Foundation and contributors | https://github.com/7rulnik/source-map-js |
+| sharp | 0.35.6 | Apache-2.0 | (no copyright line in the licence file; author: Lovell Fuller) | https://github.com/lovell/sharp |
+| source-map-js | 1.3.0 | BSD-3-Clause | Copyright (c) 2009-2011, Mozilla Foundation and contributors | https://github.com/7rulnik/source-map-js |
 | styled-jsx | 5.1.6 | MIT | Copyright (c) 2016-present Vercel, Inc. | https://github.com/vercel/styled-jsx |
 
 ## 3. Backend (apps/backend, ships in the backend image)
@@ -353,22 +269,23 @@ Production dependency closure of `apps/backend/package.json`
 | @better-auth/telemetry | 1.7.32 | MIT | Copyright (c) 2024 - present, Bereket Engida | https://github.com/better-auth/better-auth |
 | @better-auth/utils | 0.5.3 | MIT | Copyright (c) 2024 - present, Bereket Engida | https://github.com/better-auth/utils |
 | @better-fetch/fetch | 1.3.3 | MIT | Copyright (c) Bereket Engida | https://github.com/better-auth/better-fetch |
-| @fastify/ajv-compiler | 4.0.7 | MIT | Copyright (c) 2022-present The Fastify team &lt;https://github.com/fastify/fastify#team> | https://github.com/fastify/ajv-compiler |
+| @fastify/ajv-compiler | 4.0.9 | MIT | Copyright (c) 2022-present The Fastify team &lt;https://github.com/fastify/fastify#team> | https://github.com/fastify/ajv-compiler |
+| @fastify/ajv-compiler | 5.0.0 | MIT | Copyright (c) 2022-present The Fastify team &lt;https://github.com/fastify/fastify#team> | https://github.com/fastify/ajv-compiler |
 | @fastify/cors | 11.4.3 | MIT | Copyright (c) 2018-present The Fastify team &lt;https://github.com/fastify/fastify#team> | https://github.com/fastify/fastify-cors |
-| @fastify/deepmerge | 3.2.2 | MIT | Copyright (c) 2022-present The Fastify team &lt;https://github.com/fastify/fastify#team> | https://github.com/fastify/deepmerge |
-| @fastify/error | 4.2.1 | MIT | Copyright (c) 2020-present The Fastify team &lt;https://github.com/fastify/fastify#team> | https://github.com/fastify/fastify-error |
-| @fastify/fast-json-stringify-compiler | 5.1.1 | MIT | Copyright (c) 2022-present The Fastify team &lt;https://github.com/fastify/fastify#team> | https://github.com/fastify/fast-json-stringify-compiler |
-| @fastify/forwarded | 3.1.1 | MIT | Copyright (c) 2014-2017 Douglas Christopher Wilson<br>Copyright (c) 2021-present The Fastify team &lt;https://github.com/fastify/fastify#team> | https://github.com/fastify/forwarded |
+| @fastify/deepmerge | 3.2.4 | MIT | Copyright (c) 2022-present The Fastify team &lt;https://github.com/fastify/fastify#team> | https://github.com/fastify/deepmerge |
+| @fastify/error | 4.3.0 | MIT | Copyright (c) 2020-present The Fastify team &lt;https://github.com/fastify/fastify#team> | https://github.com/fastify/fastify-error |
+| @fastify/fast-json-stringify-compiler | 5.2.0 | MIT | Copyright (c) 2022-present The Fastify team &lt;https://github.com/fastify/fastify#team> | https://github.com/fastify/fast-json-stringify-compiler |
+| @fastify/forwarded | 3.1.2 | MIT | Copyright (c) 2014-2017 Douglas Christopher Wilson<br>Copyright (c) 2021-present The Fastify team &lt;https://github.com/fastify/fastify#team> | https://github.com/fastify/forwarded |
 | @fastify/helmet | 13.2.1 | MIT | Copyright (c) 2017-present The Fastify team &lt;https://github.com/fastify/fastify#team><br>Copyright (c) 2012-2017 Evan Hahn, Adam Baldwin | https://github.com/fastify/fastify-helmet |
 | @fastify/merge-json-schemas | 0.2.2 | MIT | Copyright (c) 2024-present The Fastify team &lt;https://github.com/fastify/fastify#team> | https://github.com/fastify/merge-json-schemas |
-| @fastify/proxy-addr | 5.1.2 | MIT | Copyright (c) 2014-2016 Douglas Christopher Wilson<br>Copyright (c) 2021-present The Fastify team &lt;https://github.com/fastify/fastify#team> | https://github.com/fastify/proxy-addr |
+| @fastify/proxy-addr | 5.1.3 | MIT | Copyright (c) 2014-2016 Douglas Christopher Wilson<br>Copyright (c) 2021-present The Fastify team &lt;https://github.com/fastify/fastify#team> | https://github.com/fastify/proxy-addr |
 | @fastify/rate-limit | 11.3.1 | MIT | Copyright (c) 2018-present The Fastify team &lt;https://github.com/fastify/fastify#team> | https://github.com/fastify/fastify-rate-limit |
 | @fastify/swagger | 9.10.0 | MIT | Copyright (c) 2017-present The Fastify team &lt;https://github.com/fastify/fastify#team> | https://github.com/fastify/fastify-swagger |
 | @ioredis/commands | 2.4.0 | MIT | Copyright (c) 2022 Zihua Li<br>Copyright (c) 2015 NodeRedis | https://github.com/ioredis/commands |
 | @lukeed/ms | 2.0.2 | MIT | Copyright (c) Luke Edwards &lt;luke.edwards05@gmail.com> (lukeed.com) | https://github.com/lukeed/ms |
 | @msgpackr-extract/msgpackr-extract-linux-x64 | 3.0.7 | MIT | (no copyright line in the licence file; author: Kris Zyp) | http://github.com/kriszyp/msgpackr-extract |
-| @noble/ciphers | 2.4.0 | MIT | Copyright (c) 2022 Paul Miller (https://paulmillr.com)<br>Copyright (c) 2016 Thomas Pornin &lt;pornin@bolet.org> | https://github.com/paulmillr/noble-ciphers |
-| @noble/hashes | 2.4.0 | MIT | Copyright (c) 2022 Paul Miller (https://paulmillr.com) | https://github.com/paulmillr/noble-hashes |
+| @noble/ciphers | 2.5.0 | MIT | Copyright (c) 2022 Paul Miller (https://paulmillr.com)<br>Copyright (c) 2016 Thomas Pornin &lt;pornin@bolet.org> | https://github.com/paulmillr/noble-ciphers |
+| @noble/hashes | 2.5.1 | MIT | Copyright (c) 2022 Paul Miller (https://paulmillr.com) | https://github.com/paulmillr/noble-hashes |
 | @pinojs/redact | 0.4.0 | MIT | Copyright (c) 2025 pinojs contributors | https://github.com/pinojs/redact |
 | @standard-schema/spec | 1.1.0 | MIT | Copyright (c) 2024 Colin McDonnell | https://github.com/standard-schema/standard-schema |
 | abstract-logging | 2.0.1 | MIT | (no copyright line in the licence file; author: James Sumners) | https://github.com/jsumners/abstract-logging |
@@ -379,7 +296,7 @@ Production dependency closure of `apps/backend/package.json`
 | better-auth | 1.7.32 | MIT | Copyright (c) 2024 - present, Bereket Engida | https://github.com/better-auth/better-auth |
 | better-call | 1.4.6 | MIT | Copyright (c) 2025 Bereket Engida | https://github.com/better-auth/better-call |
 | bullmq | 6.9.1 | MIT | Copyright (c) 2018 BullForce Labs AB and contributors. | https://github.com/taskforcesh/bullmq |
-| cookie | 2.0.1 | MIT | Copyright (c) 2012-2014 Roman Shtylman &lt;shtylman@gmail.com><br>Copyright (c) 2015 Douglas Christopher Wilson &lt;doug@somethingdoug.com> | https://github.com/jshttp/cookie |
+| cookie | 2.0.2 | MIT | Copyright (c) 2012-2014 Roman Shtylman &lt;shtylman@gmail.com><br>Copyright (c) 2015 Douglas Christopher Wilson &lt;doug@somethingdoug.com> | https://github.com/jshttp/cookie |
 | cron-parser | 5.10.7 | MIT | Copyright (c) 2014-2023 Harri Siirak | https://github.com/harrisiirak/cron-parser |
 | debug | 4.4.3 | MIT | Copyright (c) 2014-2017 TJ Holowaychuk &lt;tj@vision-media.ca><br>Copyright (c) 2018-2021 Josh Junon | https://github.com/debug-js/debug |
 | defu | 6.1.7 | MIT | Copyright (c) Pooya Parsa &lt;pooya@pi0.io> | https://github.com/unjs/defu |
@@ -388,23 +305,23 @@ Production dependency closure of `apps/backend/package.json`
 | detect-libc | 2.1.2 | Apache-2.0 | Copyright {yyyy} {name of copyright owner} | https://github.com/lovell/detect-libc |
 | fast-decode-uri-component | 1.0.1 | MIT | Copyright (c) 2018 Tomas Della Vedova<br>Copyright (c) 2017 Justin Ridgewell<br>Copyright (c) 2008-2009 Bjoern Hoehrmann &lt;bjoern@hoehrmann.de> | https://github.com/delvedor/fast-decode-uri-component |
 | fast-deep-equal | 3.1.3 | MIT | Copyright (c) 2017 Evgeny Poberezkin | https://github.com/epoberezkin/fast-deep-equal |
-| fast-json-stringify | 7.1.0 | MIT | Copyright (c) 2016-present Matteo Collina<br>Copyright (c) 2016-present The Fastify team &lt;https://github.com/fastify/fastify#team> | https://github.com/fastify/fast-json-stringify |
+| fast-json-stringify | 7.4.2 | MIT | Copyright (c) 2016-present Matteo Collina<br>Copyright (c) 2016-present The Fastify team &lt;https://github.com/fastify/fastify#team> | https://github.com/fastify/fast-json-stringify |
 | fast-querystring | 1.1.2 | MIT | Copyright (c) 2022 Yagiz Nizipli | https://github.com/anonrig/fast-querystring |
 | fast-uri | 4.2.4 | BSD-3-Clause | Copyright (c) 2011-2021, Gary Court until https://github.com/garycourt/uri-js/commit/a1acf730b4bba3f1097c9f52e7d9d3aba8cdcaae<br>Copyright (c) 2021-present The Fastify team &lt;https://github.com/fastify/fastify#team> | https://github.com/fastify/fast-uri |
 | fastify | 5.12.10 | MIT | Copyright (c) 2016-present The Fastify team &lt;https://github.com/fastify/fastify#team> | https://github.com/fastify/fastify |
 | fastify-plugin | 6.0.1 | MIT | Copyright (c) 2017-present The Fastify team &lt;https://github.com/fastify/fastify#team> | https://github.com/fastify/fastify-plugin |
-| fastq | 1.20.3 | ISC | Copyright (c) 2015-2020, Matteo Collina &lt;matteo.collina@gmail.com> | https://github.com/mcollina/fastq |
-| find-my-way | 9.10.0 | MIT | Copyright (c) 2017-2019 Tomas Della Vedova | https://github.com/delvedor/find-my-way |
-| helmet | 8.3.0 | MIT | Copyright (c) 2012-2026 Evan Hahn, Adam Baldwin | https://github.com/helmetjs/helmet |
+| fastq | 1.20.5 | ISC | Copyright (c) 2015-2020, Matteo Collina &lt;matteo.collina@gmail.com> | https://github.com/mcollina/fastq |
+| find-my-way | 9.11.0 | MIT | Copyright (c) 2017-2019 Tomas Della Vedova | https://github.com/delvedor/find-my-way |
+| helmet | 8.3.1 | MIT | Copyright (c) 2012-2026 Evan Hahn, Adam Baldwin | https://github.com/helmetjs/helmet |
 | ioredis | 6.2.0 | MIT | Copyright (c) 2015-2022 Zihua Li | https://github.com/redis/ioredis |
-| ip-address | 10.7.4 | MIT | Copyright (C) 2011 by Beau Gunderson | https://github.com/beaugunderson/ip-address |
+| ip-address | 10.7.8 | MIT | Copyright (C) 2011 by Beau Gunderson | https://github.com/beaugunderson/ip-address |
 | ipaddr.js | 2.5.0 | MIT | Copyright (C) 2011-2017 whitequark &lt;whitequark@whitequark.org> | https://github.com/whitequark/ipaddr.js |
-| jose | 6.2.12 | MIT | Copyright (c) 2018 Filip Skokan | https://github.com/panva/jose |
+| jose | 6.3.1 | MIT | Copyright (c) 2018 Filip Skokan | https://github.com/panva/jose |
 | json-schema-ref-resolver | 3.0.1 | MIT | Copyright (c) 2023-present The Fastify team &lt;https://github.com/fastify/fastify#team> | https://github.com/fastify/json-schema-ref-resolver |
 | json-schema-resolver | 3.0.0 | MIT | Copyright (c) 2020 Manuel Spigolon | https://github.com/Eomm/json-schema-resolver |
 | json-schema-traverse | 1.0.0 | MIT | Copyright (c) 2017 Evgeny Poberezkin | https://github.com/epoberezkin/json-schema-traverse |
-| kysely | 0.29.6 | MIT | Copyright (c) 2022 Sami Koskimäki | https://github.com/kysely-org/kysely |
-| light-my-request | 6.8.0 | BSD-3-Clause | Copyright (c) 2012-2014, Walmart<br>Copyright (c) 2012-2017, Project contributors<br>Copyright (c) 2017-present The Fastify team &lt;https://github.com/fastify/fastify#team> | https://github.com/fastify/light-my-request |
+| kysely | 0.29.10 | MIT | Copyright (c) 2022 Sami Koskimäki | https://github.com/kysely-org/kysely |
+| light-my-request | 6.8.4 | BSD-3-Clause | Copyright (c) 2012-2014, Walmart<br>Copyright (c) 2012-2017, Project contributors<br>Copyright (c) 2017-present The Fastify team &lt;https://github.com/fastify/fastify#team> | https://github.com/fastify/light-my-request |
 | luxon | 3.7.2 | MIT | Copyright 2019 JS Foundation and other contributors | https://github.com/moment/luxon |
 | ms | 2.1.3 | MIT | Copyright (c) 2020 Vercel, Inc. | https://github.com/vercel/ms |
 | msgpackr | 2.1.4 | MIT | Copyright (c) 2020 Kris Zyp | http://github.com/kriszyp/msgpackr |
@@ -434,7 +351,7 @@ Production dependency closure of `apps/backend/package.json`
 | real-require | 1.0.0 | MIT | Copyright (c) 2021 Paolo Insogna and the real-require contributors | https://github.com/pinojs/real-require |
 | redis-errors | 1.2.0 | MIT | Copyright (c) 2017 Ruben Bridgewater | https://github.com/NodeRedis/redis-errors |
 | require-from-string | 2.0.2 | MIT | Copyright (c) Vsevolod Strukchinsky &lt;floatdrop@gmail.com> (github.com/floatdrop) | https://github.com/floatdrop/require-from-string |
-| ret | 0.5.0 | MIT | Copyright (C) 2011 by fent | https://github.com/fent/ret.js |
+| ret | 0.5.1 | MIT | Copyright (C) 2011 by fent | https://github.com/fent/ret.js |
 | reusify | 1.1.0 | MIT | Copyright (c) 2015-2024 Matteo Collina | https://github.com/mcollina/reusify |
 | rfdc | 1.4.1 | MIT | Copyright 2019 "David Mark Clements &lt;david.mark.clements@gmail.com>" | https://github.com/davidmarkclements/rfdc |
 | rou3 | 0.9.2 | MIT | Copyright (c) Pooya Parsa &lt;pooya@pi0.io> | https://github.com/h3js/rou3 |
@@ -442,11 +359,12 @@ Production dependency closure of `apps/backend/package.json`
 | safe-stable-stringify | 2.5.0 | MIT | Copyright (c) Ruben Bridgewater | https://github.com/BridgeAR/safe-stable-stringify |
 | secure-json-parse | 4.1.1 | BSD-3-Clause | Copyright (c) 2019, Sideway Inc, and project contributors<br>Copyright (c) 2019-present The Fastify team &lt;https://github.com/fastify/fastify#team> | https://github.com/fastify/secure-json-parse |
 | semver | 7.8.6 | ISC | Copyright (c) Isaac Z. Schlueter and Contributors | https://github.com/npm/node-semver |
-| set-cookie-parser | 3.1.3 | MIT | Copyright (c) 2015 Nathan Friedly &lt;nathan@nfriedly.com> (http://nfriedly.com/) | https://github.com/nfriedly/set-cookie-parser |
+| set-cookie-parser | 3.2.3 | MIT | Copyright (c) 2015 Nathan Friedly &lt;nathan@nfriedly.com> (http://nfriedly.com/) | https://github.com/nfriedly/set-cookie-parser |
+| set-cookie-parser | 4.1.1 | MIT | Copyright (c) 2015 Nathan Friedly &lt;nathan@nfriedly.com> (http://nfriedly.com/) | https://github.com/nfriedly/set-cookie-parser |
 | sonic-boom | 4.2.1 | MIT | Copyright (c) 2017 Matteo Collina | https://github.com/pinojs/sonic-boom |
 | split2 | 4.2.0 | ISC | Copyright (c) 2014-2018, Matteo Collina &lt;hello@matteocollina.com> | https://github.com/mcollina/split2 |
 | standard-as-callback | 2.1.0 | MIT | Copyright (c) 2018 Zihua Li<br>Copyright (c) 2013-2017 Petka Antonov | https://github.com/luin/asCallback |
-| thread-stream | 4.2.0 | MIT | Copyright (c) 2021 Matteo Collina | https://github.com/mcollina/thread-stream |
+| thread-stream | 4.2.1 | MIT | Copyright (c) 2021 Matteo Collina | https://github.com/mcollina/thread-stream |
 | toad-cache | 3.7.4 | MIT | Copyright (c) 2023 Igor Savin | https://github.com/kibertoad/toad-cache |
 | tslib | 2.9.1 | 0BSD | Copyright (c) Microsoft Corporation. | https://github.com/Microsoft/tslib |
 | xtend | 4.0.2 | MIT | Copyright (c) 2012-2014 Raynos. | https://github.com/Raynos/xtend |
@@ -455,49 +373,7 @@ Production dependency closure of `apps/backend/package.json`
 
 ## 4. NOTICE files of shipped Apache-2.0 components
 
-### es-toolkit 1.53.1
-
-```text
-es-toolkit
-
-Parts of the test suite and compatibility layer in es-toolkit/compat are
-derived from Lodash (https://github.com/lodash/lodash).
-
-Lodash copyright notice and MIT permission notice:
-
-Copyright OpenJS Foundation and other contributors <https://openjsf.org/>
-
-Based on Underscore.js, copyright Jeremy Ashkenas,
-DocumentCloud and Investigative Reporters & Editors <http://underscorejs.org/>
-
-This software consists of voluntary contributions made by many
-individuals. For exact contribution history, see the revision history
-available at https://github.com/lodash/lodash
-
-The following license applies to all parts of this software except as
-documented below:
-
-====
-
-Permission is hereby granted, free of charge, to any person obtaining
-a copy of this software and associated documentation files (the
-"Software"), to deal in the Software without restriction, including
-without limitation the rights to use, copy, modify, merge, publish,
-distribute, sublicense, and/or sell copies of the Software, and to
-permit persons to whom the Software is furnished to do so, subject to
-the following conditions:
-
-The above copyright notice and this permission notice shall be
-included in all copies or substantial portions of the Software.
-
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
-EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF
-MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND
-NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE
-LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION
-OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION
-WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
-```
+None of the shipped packages include a NOTICE file.
 
 ## 5. Licence texts
 
@@ -612,91 +488,6 @@ Redistribution and use in source and binary forms, with or without modification,
 THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT HOLDER OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 ```
 
-### EPL-2.0
-
-```text
-Eclipse Public License - v 2.0
-THE ACCOMPANYING PROGRAM IS PROVIDED UNDER THE TERMS OF THIS ECLIPSE PUBLIC LICENSE (“AGREEMENT”). ANY USE, REPRODUCTION OR DISTRIBUTION OF THE PROGRAM CONSTITUTES RECIPIENT'S ACCEPTANCE OF THIS AGREEMENT.
-
-1. DEFINITIONS
-“Contribution” means:
-
-a) in the case of the initial Contributor, the initial content Distributed under this Agreement, and
-b) in the case of each subsequent Contributor:
-i) changes to the Program, and
-ii) additions to the Program;
-where such changes and/or additions to the Program originate from and are Distributed by that particular Contributor. A Contribution “originates” from a Contributor if it was added to the Program by such Contributor itself or anyone acting on such Contributor's behalf. Contributions do not include changes or additions to the Program that are not Modified Works.
-“Contributor” means any person or entity that Distributes the Program.
-
-“Licensed Patents” mean patent claims licensable by a Contributor which are necessarily infringed by the use or sale of its Contribution alone or when combined with the Program.
-
-“Program” means the Contributions Distributed in accordance with this Agreement.
-
-“Recipient” means anyone who receives the Program under this Agreement or any Secondary License (as applicable), including Contributors.
-
-“Derivative Works” shall mean any work, whether in Source Code or other form, that is based on (or derived from) the Program and for which the editorial revisions, annotations, elaborations, or other modifications represent, as a whole, an original work of authorship.
-
-“Modified Works” shall mean any work in Source Code or other form that results from an addition to, deletion from, or modification of the contents of the Program, including, for purposes of clarity any new file in Source Code form that contains any contents of the Program. Modified Works shall not include works that contain only declarations, interfaces, types, classes, structures, or files of the Program solely in each case in order to link to, bind by name, or subclass the Program or Modified Works thereof.
-
-“Distribute” means the acts of a) distributing or b) making available in any manner that enables the transfer of a copy.
-
-“Source Code” means the form of a Program preferred for making modifications, including but not limited to software source code, documentation source, and configuration files.
-
-“Secondary License” means either the GNU General Public License, Version 2.0, or any later versions of that license, including any exceptions or additional permissions as identified by the initial Contributor.
-
-2. GRANT OF RIGHTS
-a) Subject to the terms of this Agreement, each Contributor hereby grants Recipient a non-exclusive, worldwide, royalty-free copyright license to reproduce, prepare Derivative Works of, publicly display, publicly perform, Distribute and sublicense the Contribution of such Contributor, if any, and such Derivative Works.
-b) Subject to the terms of this Agreement, each Contributor hereby grants Recipient a non-exclusive, worldwide, royalty-free patent license under Licensed Patents to make, use, sell, offer to sell, import and otherwise transfer the Contribution of such Contributor, if any, in Source Code or other form. This patent license shall apply to the combination of the Contribution and the Program if, at the time the Contribution is added by the Contributor, such addition of the Contribution causes such combination to be covered by the Licensed Patents. The patent license shall not apply to any other combinations which include the Contribution. No hardware per se is licensed hereunder.
-c) Recipient understands that although each Contributor grants the licenses to its Contributions set forth herein, no assurances are provided by any Contributor that the Program does not infringe the patent or other intellectual property rights of any other entity. Each Contributor disclaims any liability to Recipient for claims brought by any other entity based on infringement of intellectual property rights or otherwise. As a condition to exercising the rights and licenses granted hereunder, each Recipient hereby assumes sole responsibility to secure any other intellectual property rights needed, if any. For example, if a third party patent license is required to allow Recipient to Distribute the Program, it is Recipient's responsibility to acquire that license before distributing the Program.
-d) Each Contributor represents that to its knowledge it has sufficient copyright rights in its Contribution, if any, to grant the copyright license set forth in this Agreement.
-e) Notwithstanding the terms of any Secondary License, no Contributor makes additional grants to any Recipient (other than those set forth in this Agreement) as a result of such Recipient's receipt of the Program under the terms of a Secondary License (if permitted under the terms of Section 3).
-3. REQUIREMENTS
-3.1 If a Contributor Distributes the Program in any form, then:
-
-a) the Program must also be made available as Source Code, in accordance with section 3.2, and the Contributor must accompany the Program with a statement that the Source Code for the Program is available under this Agreement, and informs Recipients how to obtain it in a reasonable manner on or through a medium customarily used for software exchange; and
-b) the Contributor may Distribute the Program under a license different than this Agreement, provided that such license:
-i) effectively disclaims on behalf of all other Contributors all warranties and conditions, express and implied, including warranties or conditions of title and non-infringement, and implied warranties or conditions of merchantability and fitness for a particular purpose;
-ii) effectively excludes on behalf of all other Contributors all liability for damages, including direct, indirect, special, incidental and consequential damages, such as lost profits;
-iii) does not attempt to limit or alter the recipients' rights in the Source Code under section 3.2; and
-iv) requires any subsequent distribution of the Program by any party to be under a license that satisfies the requirements of this section 3.
-3.2 When the Program is Distributed as Source Code:
-
-a) it must be made available under this Agreement, or if the Program (i) is combined with other material in a separate file or files made available under a Secondary License, and (ii) the initial Contributor attached to the Source Code the notice described in Exhibit A of this Agreement, then the Program may be made available under the terms of such Secondary Licenses, and
-b) a copy of this Agreement must be included with each copy of the Program.
-3.3 Contributors may not remove or alter any copyright, patent, trademark, attribution notices, disclaimers of warranty, or limitations of liability (‘notices’) contained within the Program from any copy of the Program which they Distribute, provided that Contributors may add their own appropriate notices.
-
-4. COMMERCIAL DISTRIBUTION
-Commercial distributors of software may accept certain responsibilities with respect to end users, business partners and the like. While this license is intended to facilitate the commercial use of the Program, the Contributor who includes the Program in a commercial product offering should do so in a manner which does not create potential liability for other Contributors. Therefore, if a Contributor includes the Program in a commercial product offering, such Contributor (“Commercial Contributor”) hereby agrees to defend and indemnify every other Contributor (“Indemnified Contributor”) against any losses, damages and costs (collectively “Losses”) arising from claims, lawsuits and other legal actions brought by a third party against the Indemnified Contributor to the extent caused by the acts or omissions of such Commercial Contributor in connection with its distribution of the Program in a commercial product offering. The obligations in this section do not apply to any claims or Losses relating to any actual or alleged intellectual property infringement. In order to qualify, an Indemnified Contributor must: a) promptly notify the Commercial Contributor in writing of such claim, and b) allow the Commercial Contributor to control, and cooperate with the Commercial Contributor in, the defense and any related settlement negotiations. The Indemnified Contributor may participate in any such claim at its own expense.
-
-For example, a Contributor might include the Program in a commercial product offering, Product X. That Contributor is then a Commercial Contributor. If that Commercial Contributor then makes performance claims, or offers warranties related to Product X, those performance claims and warranties are such Commercial Contributor's responsibility alone. Under this section, the Commercial Contributor would have to defend claims against the other Contributors related to those performance claims and warranties, and if a court requires any other Contributor to pay any damages as a result, the Commercial Contributor must pay those damages.
-
-5. NO WARRANTY
-EXCEPT AS EXPRESSLY SET FORTH IN THIS AGREEMENT, AND TO THE EXTENT PERMITTED BY APPLICABLE LAW, THE PROGRAM IS PROVIDED ON AN “AS IS” BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, EITHER EXPRESS OR IMPLIED INCLUDING, WITHOUT LIMITATION, ANY WARRANTIES OR CONDITIONS OF TITLE, NON-INFRINGEMENT, MERCHANTABILITY OR FITNESS FOR A PARTICULAR PURPOSE. Each Recipient is solely responsible for determining the appropriateness of using and distributing the Program and assumes all risks associated with its exercise of rights under this Agreement, including but not limited to the risks and costs of program errors, compliance with applicable laws, damage to or loss of data, programs or equipment, and unavailability or interruption of operations.
-
-6. DISCLAIMER OF LIABILITY
-EXCEPT AS EXPRESSLY SET FORTH IN THIS AGREEMENT, AND TO THE EXTENT PERMITTED BY APPLICABLE LAW, NEITHER RECIPIENT NOR ANY CONTRIBUTORS SHALL HAVE ANY LIABILITY FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING WITHOUT LIMITATION LOST PROFITS), HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OR DISTRIBUTION OF THE PROGRAM OR THE EXERCISE OF ANY RIGHTS GRANTED HEREUNDER, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGES.
-
-7. GENERAL
-If any provision of this Agreement is invalid or unenforceable under applicable law, it shall not affect the validity or enforceability of the remainder of the terms of this Agreement, and without further action by the parties hereto, such provision shall be reformed to the minimum extent necessary to make such provision valid and enforceable.
-
-If Recipient institutes patent litigation against any entity (including a cross-claim or counterclaim in a lawsuit) alleging that the Program itself (excluding combinations of the Program with other software or hardware) infringes such Recipient's patent(s), then such Recipient's rights granted under Section 2(b) shall terminate as of the date such litigation is filed.
-
-All Recipient's rights under this Agreement shall terminate if it fails to comply with any of the material terms or conditions of this Agreement and does not cure such failure in a reasonable period of time after becoming aware of such noncompliance. If all Recipient's rights under this Agreement terminate, Recipient agrees to cease use and distribution of the Program as soon as reasonably practicable. However, Recipient's obligations under this Agreement and any licenses granted by Recipient relating to the Program shall continue and survive.
-
-Everyone is permitted to copy and distribute copies of this Agreement, but in order to avoid inconsistency the Agreement is copyrighted and may only be modified in the following manner. The Agreement Steward reserves the right to publish new versions (including revisions) of this Agreement from time to time. No one other than the Agreement Steward has the right to modify this Agreement. The Eclipse Foundation is the initial Agreement Steward. The Eclipse Foundation may assign the responsibility to serve as the Agreement Steward to a suitable separate entity. Each new version of the Agreement will be given a distinguishing version number. The Program (including Contributions) may always be Distributed subject to the version of the Agreement under which it was received. In addition, after a new version of the Agreement is published, Contributor may elect to Distribute the Program (including its Contributions) under the new version.
-
-Except as expressly stated in Sections 2(a) and 2(b) above, Recipient receives no rights or licenses to the intellectual property of any Contributor under this Agreement, whether expressly, by implication, estoppel or otherwise. All rights in the Program not expressly granted under this Agreement are reserved. Nothing in this Agreement is intended to be enforceable by any entity that is not a Contributor or Recipient. No third-party beneficiary rights are created under this Agreement.
-
-Exhibit A – Form of Secondary Licenses Notice
-“This Source Code may also be made available under the following Secondary Licenses when the conditions for such availability set forth in the Eclipse Public License, v. 2.0 are satisfied: {name license(s), version(s), and exceptions or additional permissions here}.”
-
-Simply including a copy of this Agreement, including this Exhibit A is not sufficient to license the Source Code under Secondary Licenses.
-
-If it is not possible or desirable to put the notice in a particular file, then You may include the notice in a location (such as a LICENSE file in a relevant directory) where a recipient would be likely to look for such a notice.
-
-You may add additional accurate notices of copyright ownership.
-```
-
 ### ISC
 
 ```text
@@ -730,19 +521,4 @@ LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE A
 EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER
 IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE
 USE OR OTHER DEALINGS IN THE SOFTWARE.
-```
-
-### Unlicense
-
-```text
-This is free and unencumbered software released into the public domain.
-
-Anyone is free to copy, modify, publish, use, compile, sell, or distribute this software, either in source code form or as a compiled binary, for any purpose, commercial or non-commercial, and by any means.
-
-In jurisdictions that recognize copyright laws, the author or authors of this software dedicate any and all copyright interest in the software to the public domain. We make this dedication for the benefit of the public at large and to the detriment of our heirs and
-successors. We intend this dedication to be an overt act of relinquishment in perpetuity of all present and future rights to this software under copyright law.
-
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
-
-For more information, please refer to <http://unlicense.org/>
 ```
