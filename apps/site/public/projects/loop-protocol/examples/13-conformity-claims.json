@@ -11,10 +11,9 @@
   "available_from": "2026-03-10T09:00:00Z",
   "conformity_claims": [
     {
-      "claim_id": "CLM-ESPR-DUR-001",
-      "description": "Textile durability exceeds minimum cycles",
+      "claim_id": "CLM-DEMO-DUR-001",
+      "description": "Pilling resistance declared per EN ISO 12945-2 (illustrative)",
       "reference_standard": "EN ISO 12945-2",
-      "reference_regulation": "Regulation (EU) 2024/1781",
       "conformity_topic": "quality",
       "declared_value": {
         "metric": "pilling_resistance_cycles",
@@ -28,8 +27,7 @@
     },
     {
       "claim_id": "CLM-SAFETY-SOC-001",
-      "description": "No substances of concern above threshold",
-      "reference_regulation": "Regulation (EU) 2024/1781 Art. 7(5)",
+      "description": "No substances of concern declared by the operator (illustrative)",
       "conformity_topic": "safety",
       "conformance": true,
       "assessment_date": "2026-02-15T14:00:00Z"
@@ -59,6 +57,6 @@
   },
   "metadata": {
     "source": "industrial",
-    "notes": "Conformity claims example for ESPR textile declarations"
+    "notes": "Illustrative conformity-claim records for a lab demo; no ESPR textile act has been adopted"
   }
 }

@@ -83,7 +83,7 @@ flowchart LR
 | **MaterialDNA** | Identity and metadata of a material batch (`MAT-…` ids), optionally with passport-style fields |
 | **ProductDNA** | Draft product-identity record that references the materials it is made from |
 | **Offer, Match, Transfer** | The three exchange steps between nodes (spec §8.1) |
-| **Node** | A federation peer; nodes exchange signed announcements (spec §8.2, §9.2) |
+| **Node** | A federation peer; nodes exchange announcements with a signature header (spec §8.2, §9.2; not verified in the lab) |
 | **Interest** | Public expression of interest collected by the site (not part of the protocol) |
 | **City** | Seeded demo data for the lab UI |
 

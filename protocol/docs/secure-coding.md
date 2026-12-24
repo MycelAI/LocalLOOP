@@ -2,7 +2,7 @@
 
 ## Input validation
 - Validate all incoming payloads against JSON schemas.
-- Reject unknown fields that are not part of the schema or contract.
+- Preserve or ignore unknown fields in protocol payloads, as SPECIFICATION.md §3.5 recommends; never execute, interpolate or trust them. Reject fields the schema explicitly forbids (for example `contact`).
 - Normalize and sanitize user-provided strings.
 
 ## Output encoding

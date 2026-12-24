@@ -9,7 +9,8 @@ import { SITE_URL, createMetadata } from '@/app/config/metadata';
 
 const PAGE_URL = `${SITE_URL}/protocol/what-is-loop/`;
 const PUBLISHED = '2026-09-06';
-const REGULATORY_STATUS_DATE = 'September 2026';
+const MODIFIED = '2026-12-24';
+const REGULATORY_STATUS_DATE = 'December 2026';
 
 export const metadata = createMetadata({
   title: 'What is LOOP?',
@@ -67,7 +68,7 @@ const concepts = [
     role: 'Material identity',
     icon: 'ph-atom',
     href: '/platform/materialdna/',
-    body: 'The digital identity of a physical material or batch: what it is made of, its category, quantity, quality, where it came from, and every hand it has passed through.',
+    body: 'The digital identity of a physical material or batch: what it is made of, its category, quantity, quality, where it came from, and optional custody references.',
     tag: 'Implemented',
     tone: 'live',
   },
@@ -85,7 +86,7 @@ const concepts = [
     role: 'The network shape',
     icon: 'ph-share-network',
     href: '/docs/federation/',
-    body: 'One node per city, holding its own records, signing its own messages, choosing its own peers. Announcements travel a limited number of hops.',
+    body: 'One node per city, holding its own records and choosing its own peers. Announcements travel a limited number of hops in the draft design.',
     tag: 'Two-node demo',
     tone: 'soon',
   },
@@ -104,8 +105,8 @@ const concepts = [
     icon: 'ph-broadcast',
     href: '/platform/loopsignal/',
     body: 'A number between zero and one per material category, expressing how strongly a community wants to keep or attract that material.',
-    tag: 'Design only',
-    tone: 'draft',
+    tag: 'Read-only demo data',
+    tone: 'soon',
   },
   {
     name: 'LoopCost',
@@ -140,7 +141,7 @@ const wireFacts = [
   { label: 'Payload', value: 'JSON-LD' },
   { label: 'Transport', value: 'HTTPS / TLS 1.3' },
   { label: 'Timestamps', value: 'ISO 8601 UTC' },
-  { label: 'Auth', value: 'Signed requests' },
+  { label: 'Auth', value: 'Signature header (draft)' },
 ];
 
 const categories = [
@@ -163,7 +164,7 @@ const costLines = [
 const operatorDuties = [
   { icon: 'ph-map-pin', label: 'Data residency', note: 'Records stay in municipal infrastructure, under municipal jurisdiction' },
   { icon: 'ph-lock-key', label: 'Transport security', note: 'Current TLS, with forward secrecy expected' },
-  { icon: 'ph-clock-countdown', label: 'Token expiry', note: 'Access tokens must expire; nodes sign their own requests' },
+  { icon: 'ph-clock-countdown', label: 'Token expiry', note: 'Access tokens must expire; the draft spec requires nodes to sign their requests' },
   { icon: 'ph-gauge', label: 'Rate limits', note: 'Per-user, per-node, and per-search ceilings' },
   { icon: 'ph-list-checks', label: 'Immutable log', note: 'Registrations, settlements, signal changes, node interactions' },
 ];
@@ -190,7 +191,7 @@ const glossary = [
   ['LoopSignal', 'A draft model for a community preference value between 0 and 1 for a material category.'],
   ['LoopCost', 'A draft routing-cost formula combining base price, export and import penalties, and distance.'],
   ['Overflow', 'The routing idea the protocol is named after: what happens to surplus when local demand cannot absorb it.'],
-  ['Settlement', 'The step confirming a transfer and its payment. Modelled in the specification, not implemented.'],
+  ['Settlement', 'The step confirming a transfer and its payment. Modelled in the specification; the lab API only records it.'],
   ['Audit trail', 'The recorded sequence of registration, offer, match, and transfer events held by a node.'],
   ['Evidence log', 'An append-only record of protocol events, each with a hash and a retention date.'],
   ['Data residency', 'The property that a city keeps its own records in its own infrastructure.'],
@@ -206,7 +207,7 @@ const timeline = [
   { date: '20 Jul 2026', title: 'EU DPP Registry live', state: 'done', note: 'Indexes identifiers and metadata only. Passport content stays with whoever holds it.' },
   { date: '12 Aug 2026', title: 'PPWR applies', state: 'done', note: 'Packaging identification and conformity documentation. The harmonised data-carrier format is still unadopted.' },
   { date: '27 Sep 2026', title: 'Green claims rules bind', state: 'done', note: 'Tightened substantiation for sustainability claims shown to consumers.' },
-  { date: '18 Feb 2027', title: 'Battery passports required', state: 'pending', note: 'EV, light means of transport, and industrial batteries above 2 kWh. Format and access acts are overdue.' },
+  { date: '18 Feb 2027', title: 'Battery passports required', state: 'pending', note: 'EV, light means of transport, and industrial batteries above 2 kWh. The act on access rights is overdue.' },
   { date: '2027 onward', title: 'First ESPR product groups', state: 'pending', note: 'No product-specific delegated act adopted yet. Iron and steel is furthest along.' },
 ];
 
@@ -248,7 +249,7 @@ const regulations = [
     ref: '(EU) 2023/1542',
     date: '18 Feb 2027',
     tone: 'soon',
-    action: 'Audit fleet and depot batteries now; treat exact data requirements as unconfirmed.',
+    action: 'Audit fleet and depot batteries now; the rules on who may access which data are still open.',
     loop: 'Battery category, passport identifier, backup copy location, due-diligence reference.',
   },
   {
@@ -272,7 +273,7 @@ const exists = [
 
 const doesNotExist = [
   'Any public pilot or production deployment.',
-  'Any settlement, currency, or payment behaviour.',
+  'Any executed settlement, currency, or payment behaviour.',
   'Collection of community preferences, or routing decided from them.',
   'Generalised federation beyond two nodes.',
   'Any certification, conformity assessment, or regulatory approval.',
@@ -298,11 +299,11 @@ const faqs = [
   },
   {
     q: 'Where does our data live, and who can see it?',
-    a: 'Each node stores its own records in its own infrastructure, under its own jurisdiction. Federation exchanges agreed material-flow metadata, not raw records. Protocol payloads are designed to carry no personal data: node identifiers, city names, and organisation identifiers are permitted, while names, emails, and phone numbers are not.',
+    a: 'Each node stores its own records in its own infrastructure, under its own jurisdiction. Federation shares the material, offer, match and transfer records a node chooses to send. Protocol payloads are designed to carry no personal data: node identifiers, city names, and organisation identifiers are permitted, while names, emails, and phone numbers are not.',
   },
   {
     q: 'Does LOOP require a blockchain or a cryptocurrency?',
-    a: 'No. Nodes exchange signed JSON-LD messages over ordinary HTTPS and keep an append-only evidence log. That log is append-only storage, not a distributed ledger. LoopCoin is a design sketch for a local unit of account with expiry properties; it is not implemented, and no value is issued or settled anywhere.',
+    a: 'No. The draft specification has nodes exchange JSON-LD messages over ordinary HTTPS with a request signature; the lab backend checks only that the signature is present and the timestamp is recent, not that the signature is valid. Records are kept in an append-only evidence log. That log is append-only storage, not a distributed ledger. LoopCoin is a design sketch for a local unit of account with expiry properties; it is not implemented, and no value is issued or settled anywhere.',
   },
   {
     q: 'How is this different from the waste-management system we already have?',
@@ -326,7 +327,7 @@ export default function WhatIsLoopPage() {
         inLanguage: 'en',
         url: PAGE_URL,
         datePublished: PUBLISHED,
-        dateModified: PUBLISHED,
+        dateModified: MODIFIED,
         about: ['Circular economy', 'Digital Product Passport', 'Municipal interoperability'],
         isPartOf: { '@type': 'WebSite', name: 'localLOOP', url: SITE_URL },
       },
@@ -558,8 +559,8 @@ export default function WhatIsLoopPage() {
         <h2 id="concepts">The six core concepts</h2>
         <p>
           The specification names six concepts. Two are implemented and exercised in the lab
-          demonstration; the economic three, and the metric derived from them, are design models on
-          paper. Each card below states which.
+          demonstration. LoopSignal exists only as seeded, read-only demo data; LoopCoin and
+          LoopCost are design models on paper. Each card below states which.
         </p>
         <div className="concepts-grid">
           {concepts.map((concept) => (
@@ -600,10 +601,11 @@ export default function WhatIsLoopPage() {
           denominated in, with expiry and decay built in to discourage hoarding.
         </p>
         <div className="notice">
-          <strong>None of this is implemented.</strong> LoopCoin, LoopSignal, LoopCost, and
-          settlement have no route, no data model, and no running code, and they are out of scope in
-          the current delivery profile. Treat them as published design intent, not as behaviour you
-          could rely on.
+          <strong>The economic layer is not implemented.</strong> The lab backend has no currency
+          engine, wallet, signal voting, LoopCost computation, or settlement execution; the
+          calculator above runs only in your browser. The backend serves one seeded, read-only
+          signal configuration and stores transaction and settlement messages as records. Treat
+          the rest as published design intent, not as behaviour you could rely on.
         </div>
       </div>
 
@@ -732,9 +734,8 @@ export default function WhatIsLoopPage() {
         <h2 id="data">Data, privacy, and residency</h2>
         <p>
           The most consequential design decision in LOOP is what it refuses to carry. If personal
-          data is never in the shared payload, cross-boundary exchange does not become a
-          personal-data transfer question: the awkward part of the assessment disappears instead of
-          being managed.
+          data is kept out of the shared payload, cross-boundary exchange raises fewer
+          personal-data questions. Each city still needs its own assessment.
         </p>
         <div className="wil-split">
           <div className="wil-panel wil-panel--cool">
@@ -777,7 +778,7 @@ export default function WhatIsLoopPage() {
         <p className="wil-lead">
           <i className="ph-bold ph-shield-check" aria-hidden="true" />
           <span>
-            Federation exchanges agreed material-flow metadata, not raw records. Nothing is pooled
+            Federation shares the material, offer, match and transfer records a node chooses to send. Nothing is pooled
             centrally because there is no centre. A baseline data-protection assessment for the lab
             demonstration is published at <a href="/docs/dpia-lite/">the DPIA Lite page</a>; any
             real deployment would need its own.
@@ -808,8 +809,9 @@ export default function WhatIsLoopPage() {
         <p className="wil-lead">
           <i className="ph-bold ph-graph" aria-hidden="true" />
           <span>
-            Nodes discover each other through a registry of peers and sign requests with a node
-            identifier, a signature, and a recent timestamp. Announcements propagate with a limited
+            In the draft spec, nodes discover each other through a registry of peers and send a
+            node identifier, a signature, and a recent timestamp; the lab does not verify the
+            signature yet. Announcements propagate with a limited
             hop count rather than flooding the network, so a working node needs to know its
             immediate neighbours, not the whole world.
           </span>
@@ -903,9 +905,8 @@ export default function WhatIsLoopPage() {
             </p>
             <p>
               Several acts that would define exact data formats are late. The packaging
-              data-carrier format, and the battery passport format and access rules, are all still
-              unadopted. Any vendor telling you today exactly which fields you will need is
-              guessing. Keep your data structured and your format commitments loose.
+              data-carrier format and the rules on who may access battery-passport data are still
+              unadopted. Treat any final field list as provisional. Keep your data structured and your format commitments loose.
             </p>
           </div>
           <div className="wil-panel wil-panel--warm">

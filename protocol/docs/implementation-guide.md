@@ -6,7 +6,7 @@ This guide summarizes the minimum steps to build a compatibility-oriented LOOP l
 
 This section is for city procurement, IT, and sustainability leads assessing LOOP before engaging with technical detail.
 
-**What LOOP provides**: An open protocol for tracking material and product flows between city nodes — addressing traceability requirements under DIWASS, DPP readiness under ESPR, and packaging identification under PPWR, without locking cities into a proprietary platform.
+**What LOOP provides**: An open, draft protocol for describing material and product flows between city nodes, with optional fields for researching how such records could relate to DIWASS, ESPR/DPP and PPWR data, without locking cities into a proprietary platform. No compliance or readiness is claimed.
 
 **Staffing**: Running a lab node requires one to two technically capable staff (Linux / container administration). Integration with an existing ERP or waste-management system requires additional developer time; scope depends on the system.
 
@@ -14,7 +14,7 @@ This section is for city procurement, IT, and sustainability leads assessing LOO
 
 **Cost**: Infrastructure is equivalent to a small web server. LOOP is open-source and royalty-free. Integration and customisation cost depends on existing systems.
 
-**Data residency**: All city data stays on the city's own node. Federation exchanges anonymised material-flow metadata only — no raw records leave the node.
+**Data residency**: Each node stores its own records. Federation shares the material, offer, match and transfer records a node chooses to send; these can include organisation and facility identifiers and must not include personal data.
 
 **Compliance note**: LOOP is a lab-demo project — not a certified compliance product. See the [Regulatory Alignment Roadmap](https://loop.urbnia.com/docs/regulatory-alignment/) for how LOOP maps to EU regulations, and the [DPIA Lite](https://loop.urbnia.com/docs/dpia-lite/) for the baseline data protection assessment.
 

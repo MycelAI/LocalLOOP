@@ -36,7 +36,7 @@ Only the latest protocol release (0.6.0) and the lab services at `https://loop.u
 
 ## 🛡️ Security Considerations
 
-The requirements below describe the target security posture for LOOP node operators. They are not a statement that the lab reference backend meets all of them; its implementation status is tracked in [`apps/backend/docs/SPEC-COMPLIANCE.md`](https://github.com/MycelAI/LocalLOOP/blob/main/apps/backend/docs/SPEC-COMPLIANCE.md) in the localLOOP repository.
+The requirements below describe the target security posture for LOOP node operators. They are not a statement that the lab reference backend meets all of them; its implementation status is tracked in [`apps/backend/docs/SPEC-COMPLIANCE.md`](https://github.com/MycelAI/LocalLOOP/blob/main/apps/backend/docs/SPEC-COMPLIANCE.md) in the localLOOP repository. In particular, the lab backend accepts any non-empty `X-Node-Signature` without verifying it; its federation writes also require the API key.
 
 ### Node Security
 
@@ -81,7 +81,7 @@ The requirements below describe the target security posture for LOOP node operat
 ```javascript
 // Example validation middleware
 const validateMaterialDNA = (req, res, next) => {
-  const pattern = /^[A-Z]{2}-[A-Z]{3}-\d{4}-[A-Z]+-[A-Z0-9]{6,}$/;
+  const pattern = /^MAT-[A-Z]{2}-[A-Z]{3}-\d{4}-[A-Z]+-[A-Z0-9]{6,}$/;
   if (!pattern.test(req.body.id)) {
     return res.status(400).json({error: 'Invalid MaterialDNA format'});
   }

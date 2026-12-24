@@ -35,7 +35,7 @@ export default function MaterialDNAPage() {
       </div>
 
       <div className="content-panel">
-        <h2>Why cities adopt MaterialDNA</h2>
+        <h2>What MaterialDNA is meant to explore</h2>
         <div className="table-list">
           <div><span>Traceability research</span><div>Explore how source, collection, and by-product metadata could support traceability; records are not a permanent audit trail.</div></div>
           <div><span>Circular procurement</span><div>Assess whether shared metadata could inform local procurement workflows; it does not prove sourcing or eligibility.</div></div>

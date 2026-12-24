@@ -35,7 +35,7 @@ export default function ProductDNAPage() {
       </div>
 
       <div className="content-panel">
-        <h2>Why cities adopt ProductDNA</h2>
+        <h2>What ProductDNA is meant to explore</h2>
         <div className="table-list">
           <div><span>DPP research</span><div>Explore data fields that may be relevant to ESPR Art. 9-10; no readiness, mandate coverage, or compliance outcome is claimed.</div></div>
           <div><span>Circular procurement</span><div>Use lab examples to discuss product condition, composition, and lifecycle fields; they do not verify procurement requirements.</div></div>

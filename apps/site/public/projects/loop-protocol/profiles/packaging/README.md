@@ -11,10 +11,12 @@ lab-demo project with no public pilots or production deployments. See
 [CLAIMS-AND-MATURITY.md](../../docs/governance/CLAIMS-AND-MATURITY.md).
 
 **Regulatory basis:** Regulation (EU) 2025/40 (the Packaging and Packaging Waste
-Regulation, PPWR). PPWR applied EU-wide from August 12, 2026, on schedule, with no general
-delay. However, the Article 12 implementing act — which would define the harmonized
-label and data-carrier format for reusable/grouped packaging — was itself due on that same
-August 12, 2026 date and had **not** been adopted as of this writing. The Commission's
+Regulation, PPWR). PPWR applies EU-wide since August 12, 2026. The Article 12 implementing
+acts, which will define the harmonized label and data-carrier format, were due the same
+day; on December 23, 2026 the Commission was still preparing them. The material label
+applies from August 12, 2028 or 24 months after the act enters into force, and the
+reusable-packaging label with a data carrier from February 12, 2029 or 30 months after,
+whichever is later in each case. The Commission's
 Guidance Notice C/2026/3084 (OJ June 10, 2026) is interpretive only and does not fix a
 binding data-carrier format. Industry is converging informally around GS1 Digital Link
 plus an ISO/IEC 18004 QR code, but this is not yet Commission-endorsed. This is the
@@ -45,8 +47,7 @@ packaging data carrier to map to.** What follows maps what PPWR does establish t
 - The staggered PPWR obligations that apply later than the current baseline: material
   composition labeling (August 12, 2028), reusable-packaging QR labels and deposit-return
   system marking (February 12, 2029), and design-for-recycling/reuse-target rules
-  (January 1, 2030) — each of these dates itself shifts if its own implementing act slips,
-  as Article 12's already has.
+  (January 1, 2030) — the two label dates move later if the Article 12 act does.
 - A single EU-wide registry for reusable-packaging economic operators — only national EPR
   registers exist today.
 

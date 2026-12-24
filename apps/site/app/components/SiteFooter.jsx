@@ -17,7 +17,7 @@ export function SiteFooter() {
             local<span className="footer-wordmark-accent">LOOP</span>
           </span>
           <span className="footer-tagline">
-            Open protocol for circular economy infrastructure
+            Open draft protocol for circular material exchange
           </span>
         </div>
         <nav className="footer-links" aria-label="Footer">

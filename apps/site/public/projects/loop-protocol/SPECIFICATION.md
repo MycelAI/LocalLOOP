@@ -121,10 +121,10 @@ The following expanded definitions constitute the canonical reference for LOOP's
 LOOP is an open, federated protocol standard for tracking material and product flows between autonomous municipal nodes. It enables cities to register materials and products, publish surplus and demand signals, compute transfer costs, and settle cross-boundary transactions — all while preserving local data sovereignty and economic autonomy. The protocol is built on four foundational primitives (MaterialDNA, ProductDNA, LoopCoin, LoopSignal) and one derived metric (LoopCost), each defined below.
 
 **MaterialDNA.**
-MaterialDNA is a globally unique digital identity assigned to a physical material or material batch within the LOOP protocol. Each MaterialDNA record captures the material's composition, category, origin, quantity, quality metrics, and chain of custody, providing a complete provenance trail from source through every subsequent transfer. MaterialDNA serves as the primary identifier in the protocol's material lifecycle: registration, offer, match, and transfer. It is distinct from ProductDNA, which operates at the product layer; a single product may reference multiple MaterialDNA entries as its constituent materials.
+MaterialDNA is a globally unique digital identity assigned to a physical material or material batch within the LOOP protocol. Each MaterialDNA record captures the material's composition, category, origin, quantity, quality metrics, and chain of custody, as declared by the emitting node. MaterialDNA serves as the primary identifier in the protocol's material lifecycle: registration, offer, match, and transfer. It is distinct from ProductDNA, which operates at the product layer; a single product may reference multiple MaterialDNA entries as its constituent materials.
 
 **ProductDNA.**
-ProductDNA is a globally unique digital identity for a finished or semi-finished product (or product batch) within the LOOP protocol. It is aligned with the EU Digital Product Passport framework (ESPR Art. 9–10) and captures product category, name, condition, manufacturer, model, manufacture year, functional status, and lifecycle stage. A ProductDNA entry MAY reference zero or more MaterialDNA identifiers via a composition link (`material_ids`), enabling full traceability from product to constituent materials. ProductDNA is the product layer in LOOP's two-tier identity hierarchy; MaterialDNA is the composition layer. The same lifecycle flow (Offer, Match, Transfer) applies to both MaterialDNA and ProductDNA entities.
+ProductDNA is a globally unique digital identity for a finished or semi-finished product (or product batch) within the LOOP protocol. Its fields are informed by the EU Digital Product Passport framework (ESPR Art. 9–10); no conformity is claimed. It captures product category, name, condition, manufacturer, model, manufacture year, functional status, and lifecycle stage. A ProductDNA entry MAY reference zero or more MaterialDNA identifiers via a composition link (`material_ids`), enabling full traceability from product to constituent materials. ProductDNA is the product layer in LOOP's two-tier identity hierarchy; MaterialDNA is the composition layer. The same lifecycle flow (Offer, Match, Transfer) applies to both MaterialDNA and ProductDNA entities.
 
 **LoopCoin (LC).**
 LoopCoin is a node-issued local digital currency used to settle material and product transfers between nodes in the federation. Each node defines its own LoopCoin configuration, including a currency code, backing currency, exchange rate, local-use bonus, expiry period, decay rate, maximum issuance, and reserve ratio. LoopCoin's built-in expiry and decay rules incentivise local circulation and prevent indefinite hoarding. When transfers cross node boundaries, LoopCoin settlement occurs through inter-node clearing, converting between each node's local currency at the declared exchange rate. LoopCoin is the unit of account for all LoopCost calculations.
@@ -219,7 +219,7 @@ Payloads using `schema_version: "0.1.1"` remain valid against v0.2.0 schemas (ba
 
 #### Data minimization
 
-To remain GDPR-aligned for lab demos, payloads **MUST NOT** include personal data. Node identifiers, city names, and organization identifiers are permitted; emails, phone numbers, and names are not permitted in these entities.
+To support data minimization in lab demos, payloads **MUST NOT** include personal data. Node identifiers, city names, and organization identifiers are permitted; emails, phone numbers, and names are not permitted in these entities.
 
 #### Additive compatibility extensions
 
@@ -396,7 +396,7 @@ MaterialDNA (composition layer)     ProductDNA (product layer, DPP-facing)
   ├── category: plastic-hdpe          ├── product_category: electronics-laptop
   ├── quantity: 2kg                   ├── material_ids: [MAT-DE-MUC-2025-PLASTIC-..., ...]
   ├── origin_city: Munich             ├── condition: good
-  └── passport (DPP fields)          ├── passport (DPP fields, ESPR-aligned)
+  └── passport (DPP fields)          ├── passport (DPP fields, ESPR-informed)
                                       └── lifecycle_stage: in-use
 ```
 
@@ -1404,10 +1404,10 @@ v0.2.0 delivered the following (see Appendix B for full changelog):
 
 - ProductDNA schema — product-level DPP entity referencing MaterialDNA composition
 - Offer/Match/Transfer schemas accept `product_id` as alternative to `material_id`
-- Comprehensive DPP extension fields (ESPR, UNTP, Battery Passport, PPWR, NKWS aligned)
+- Comprehensive DPP extension fields (informed by ESPR, UNTP, Battery Passport, PPWR and NKWS drafts)
 - Schema version consolidation (all schemas unified under v0.2.0)
 - Complete JSON-LD context with all type and term mappings
-- Conformity claims model (UNTP-aligned)
+- Conformity claims model (UNTP-informed)
 - EPCIS event references and W3C VC pointers in traceability blocks
 - Schema versioning policy (RFC-0003)
 

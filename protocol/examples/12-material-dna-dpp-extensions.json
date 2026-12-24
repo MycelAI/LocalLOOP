@@ -33,9 +33,8 @@
   "classification": {
     "ewc_code": "15 01 02",
     "hs_code": "391590",
-    "cn_code": "39159080",
-    "prodcom_code": "22221300",
-    "nace_code": "C22.2"
+    "cn_code": "39159020",
+    "nace_code": "E38.21"
   },
   "traceability": {
     "batch_id": "BATCH-2026-W11-PET-001",
@@ -56,9 +55,8 @@
   },
   "conformity_claims": [
     {
-      "claim_id": "CLM-ESPR-RC-001",
-      "description": "Recycled content meets ESPR minimum threshold",
-      "reference_regulation": "Regulation (EU) 2024/1781",
+      "claim_id": "CLM-DEMO-RC-001",
+      "description": "Recycled content declared by the operator (illustrative; no ESPR threshold exists for this material)",
       "conformity_topic": "environment",
       "declared_value": {
         "metric": "recycled_content",
@@ -68,7 +66,7 @@
       },
       "conformance": true,
       "assessment_date": "2026-03-01T10:00:00Z",
-      "conformity_evidence_url": "https://example.com/conformity/espr-rc-001"
+      "conformity_evidence_url": "https://example.com/conformity/demo-rc-001"
     }
   ],
   "metadata": {

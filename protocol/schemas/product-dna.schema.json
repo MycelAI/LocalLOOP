@@ -2,7 +2,7 @@
   "$schema": "http://json-schema.org/draft-07/schema#",
   "$id": "https://loop.urbnia.com/projects/loop-protocol/schemas/v0.2.0/product-dna.schema.json",
   "title": "ProductDNA",
-  "description": "Product identity and metadata schema — LOOP v0.2.0 (DPP-aligned, ESPR Art. 9-10 compatible). Products reference constituent materials via material_ids.",
+  "description": "Product identity and metadata schema — LOOP v0.2.0, with optional draft passport-style fields. No conformity with ESPR is claimed. Products reference constituent materials via material_ids.",
   "type": "object",
   "required": [
     "@context",
@@ -198,7 +198,7 @@
       ]
     },
     "lifecycle_stage": {
-      "description": "Current stage in product lifecycle (ESPR/UNTP aligned)",
+      "description": "Current stage in product lifecycle",
       "type": "string",
       "enum": [
         "production",
@@ -300,7 +300,7 @@
       "not": {}
     },
     "passport": {
-      "description": "Optional regulatory interoperability metadata for DPP-style integrations (ESPR Art. 9-10, UNTP ProductPassport aligned).",
+      "description": "Optional regulatory interoperability metadata for DPP-style integrations (informed by ESPR Art. 9-10 and the UNTP ProductPassport; no conformity claimed).",
       "type": "object",
       "properties": {
         "passport_id": {
@@ -533,7 +533,7 @@
       "additionalProperties": true
     },
     "conformity_claims": {
-      "description": "UNTP-aligned conformity claims for regulatory and standards compliance.",
+      "description": "Declared conformity claims, loosely modelled on UNTP. A claim records what the emitting node states; it is not evidence of compliance.",
       "type": "array",
       "items": {
         "type": "object",
