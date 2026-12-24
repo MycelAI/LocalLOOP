@@ -17,6 +17,7 @@ defaults:
 jobs:
   verify:
     runs-on: ubuntu-latest
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v7
       - name: Domain consistency check
@@ -35,6 +36,7 @@ jobs:
       - name: Run smoke tests
         run: bun run test
       - name: Install Playwright browsers
+        timeout-minutes: 5
         run: bunx playwright install --with-deps chromium
       - name: Run Playwright checks
         run: bun run test:e2e:ci

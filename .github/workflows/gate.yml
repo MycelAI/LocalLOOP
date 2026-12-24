@@ -24,6 +24,7 @@ jobs:
   gate:
     name: gate
     runs-on: ubuntu-latest
+    timeout-minutes: 20
     services:
       postgres:
         # Same image as docker-compose.yml's postgres service — migrations
