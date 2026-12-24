@@ -5,7 +5,7 @@ amended by [RFC-0006](../../../rfcs/0006-solo-operator-override-scope.md).
 **Status:** In effect. **Owner:** `alpha912`.
 **Applies while:** the project has fewer than two active, eligible,
 non-recused maintainers under [GOVERNANCE.md](../GOVERNANCE.md) §1.
-**Last reviewed:** 2026-12-24.
+**Last reviewed:** 2026-08-14. **Last amended:** 2026-12-24.
 
 ## What this overrides, precisely
 

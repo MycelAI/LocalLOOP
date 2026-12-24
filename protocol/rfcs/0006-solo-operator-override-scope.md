@@ -1,9 +1,14 @@
 # RFC-0006: Clarify the Scope of the Solo-Operator Override
 
-- **Status**: Review, opened 2026-12-24; open for comment until at least
-2026-12-29. If no objection is open then, the steward enacts it and the status
-becomes "Self-enacted under documented necessity, not Accepted", as for
-[RFC-0005](0005-solo-operator-governance-override.md).
+- **Status**: Self-enacted under documented necessity, **not** `Accepted`, as for
+[RFC-0005](0005-solo-operator-governance-override.md). Enacted on 2026-12-24, the
+day it was opened, on the steward's instruction.
+**Review period not observed.** GOVERNANCE.md §2 asks for at least 5 calendar
+days, and rule 6 below repeats it. The steward, who is the project's only
+developer, ended the period on the first day. No comment from anyone else had
+been received. The public review period that "Security & Privacy" names as a
+safeguard was therefore missing for RFC-0006, RFC-0007 and RFC-0008. The rule
+itself is unchanged and applies to later RFCs.
 **Owner:** `alpha912` (project steward, sole active maintainer).
 **Date:** 2026-12-24.
 
