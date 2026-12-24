@@ -13,9 +13,9 @@ This monorepo holds the LOOP specification and schemas, the public documentation
 
 [![Status: lab demo only](https://img.shields.io/badge/status-lab%20demo%20only-c2410c)](#limitations-and-status)
 [![Spec v0.2.0](https://img.shields.io/badge/spec-v0.2.0-0d9488)](protocol/SPECIFICATION.md)
-[![protocol 0.6.1](https://img.shields.io/badge/protocol-0.6.1-475569)](protocol/CHANGELOG.md)
-[![backend 0.13.0](https://img.shields.io/badge/backend-0.13.0-475569)](apps/backend/CHANGELOG.md)
-[![site 0.16.0](https://img.shields.io/badge/site-0.16.0-475569)](apps/site/CHANGELOG.md)
+[![protocol 0.6.2](https://img.shields.io/badge/protocol-0.6.2-475569)](protocol/CHANGELOG.md)
+[![backend 0.14.0](https://img.shields.io/badge/backend-0.14.0-475569)](apps/backend/CHANGELOG.md)
+[![site 0.17.0](https://img.shields.io/badge/site-0.17.0-475569)](apps/site/CHANGELOG.md)
 [![Licences: MIT, CC BY-SA 4.0](https://img.shields.io/badge/licences-MIT%20%C2%B7%20CC%20BY--SA%204.0-1d4ed8)](#licensing)
 
 [**Live site**](https://loop.urbnia.com) ·
