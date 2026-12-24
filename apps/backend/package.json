@@ -1,6 +1,6 @@
 {
   "name": "@local-loop/localloop-backend",
-  "version": "0.15.0",
+  "version": "0.15.1",
   "private": true,
   "description": "Backend API for localLOOP expression-of-interest submissions",
   "author": "Mycel UG (haftungsbeschränkt) <dev@mycel-ai.de>",
@@ -43,24 +43,24 @@
   },
   "dependencies": {
     "@fastify/ajv-compiler": "4.0.7",
-    "@fastify/cors": "^11.3.1",
-    "@fastify/helmet": "^13.2.0",
-    "@fastify/rate-limit": "^11.2.1",
-    "@fastify/swagger": "^9.9.2",
+    "@fastify/cors": "^11.4.3",
+    "@fastify/helmet": "^13.2.1",
+    "@fastify/rate-limit": "^11.3.1",
+    "@fastify/swagger": "^9.10.0",
     "better-auth": "^1.7.16",
-    "bullmq": "^6.5.3",
-    "fastify": "^5.12.7",
-    "ioredis": "^6.0.0",
+    "bullmq": "^6.9.0",
+    "fastify": "^5.12.10",
+    "ioredis": "^6.2.0",
     "pg": "^8.23.1",
     "zod": "^4.6.7"
   },
   "devDependencies": {
-    "@biomejs/biome": "2.6.6",
-    "@types/node": "^26.6.6",
+    "@biomejs/biome": "2.6.11",
+    "@types/node": "^26.6.12",
     "@types/pg": "^8.23.1",
     "ajv": "8.20.0",
-    "bun-types": "^1.4.3",
-    "typescript": "^7.0.2"
+    "bun-types": "^1.5.0",
+    "typescript": "^7.1.2"
   },
   "overrides": {
     "ajv": "8.20.0",
