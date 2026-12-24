@@ -74,8 +74,12 @@ bun run lab:demo`}</code></pre>
           convenience and do not represent production federation.
         </p>
         <div className="code-block">
-          <pre><code>{`bun run lab:federation`}</code></pre>
+          <pre><code>{`API_KEY=<at least 16 characters> bun run lab:federation`}</code></pre>
         </div>
+        <p>
+          The relay, <code>/api/v1/federate/*</code> and the handshake always require <code>API_KEY</code>, whatever{' '}
+          <code>API_KEY_ENABLED</code> says, so this demo stops at once without one.
+        </p>
         <p>
           These commands TRUNCATE all <code>loop_*</code> entity and event tables of the database{' '}
           <code>DATABASE_URL</code> points at. They refuse to run on a non-empty database unless{' '}

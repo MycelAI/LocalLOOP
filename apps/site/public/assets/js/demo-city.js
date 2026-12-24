@@ -28,6 +28,9 @@
       const listeners = [];
       let refreshTimer = null;
       let stream = null;
+      let retryTimer = null;
+      let retryDelay = 5000;
+      let openedBefore = false;
       let disposed = false;
       let currentFilter = 'all';
       const heartbeatEl = root.querySelector('[data-demo-heartbeat]');
@@ -144,8 +147,21 @@
           const label = dot.querySelector('[data-demo-stream-status-text]');
           if (label) label.textContent = online ? 'Live' : 'Offline';
         };
-        stream.onerror = () => setStreamStatus(false);
-        stream.onopen = () => setStreamStatus(true);
+        stream.onerror = () => {
+          setStreamStatus(false);
+          // After a non-200 answer EventSource gives up (readyState 2, CLOSED).
+          if (stream.readyState === 2 && !disposed && !retryTimer) {
+            retryTimer = setTimeout(() => { retryTimer = null; connectStream(); }, retryDelay);
+            retryDelay = Math.min(retryDelay * 2, 60000);
+          }
+        };
+        stream.onopen = () => {
+          setStreamStatus(true);
+          retryDelay = 5000;
+          // Events sent while disconnected are not replayed, so load again.
+          if (openedBefore) { loadStats(); loadMaterials(); loadOffers(); loadMatches(); loadTransfers(); }
+          openedBefore = true;
+        };
       };
       const activateTab = (target, focus) => {
         const index = tabBtns.findIndex((button) => button.dataset.demoTab === target); if (index < 0) return;
@@ -159,7 +175,7 @@
       loadHeartbeat(); loadStats(); loadMaterials(); loadOffers(); loadMatches(); loadTransfers(); connectStream(); if (tabBtns[0]) activateTab(tabBtns[0].dataset.demoTab);
       refreshTimer = setInterval(() => { loadHeartbeat(); loadStats(); loadMaterials(); }, REFRESH_INTERVAL_MS);
       root.dataset.demoReady = 'true';
-      activeCleanup = () => { disposed = true; root.removeAttribute('data-demo-ready'); controller.abort(); if (refreshTimer) clearInterval(refreshTimer); stream?.close(); for (const remove of listeners.splice(0)) remove(); activeCleanup = () => {}; };
+      activeCleanup = () => { disposed = true; root.removeAttribute('data-demo-ready'); controller.abort(); if (refreshTimer) clearInterval(refreshTimer); if (retryTimer) clearTimeout(retryTimer); stream?.close(); for (const remove of listeners.splice(0)) remove(); activeCleanup = () => {}; };
     },
     cleanup() { activeCleanup(); },
   };

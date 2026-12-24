@@ -15,6 +15,7 @@ test('demo feature cleans up and initializes once across header-driven client na
       static active() { return TestEventSource.instances.filter((stream) => !stream.isClosed); }
       static latest() { return TestEventSource.instances.at(-1); }
       isClosed = false;
+      readyState = 1;
       listeners = new Map<string, ((event: MessageEvent) => void)[]>();
       onmessage: ((event: MessageEvent) => void) | null = null;
       onerror: (() => void) | null = null;
