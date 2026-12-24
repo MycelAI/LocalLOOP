@@ -26,6 +26,7 @@ export default function LabDemoPage() {
 
       <div className="content-panel">
         <h2>Run the demo locally</h2>
+        <p>For a development machine only, never for a server that already runs localLOOP.</p>
         <ol className="table-list">
           <li>
             <span>Start infrastructure</span>
@@ -47,7 +48,8 @@ cp .env.example .env
 cp .env.docker.example .env.docker
 docker network create --subnet 10.250.250.0/29 localloop-edge
 docker compose up -d postgres redis
-bun run lab:demo`}</code></pre>
+bun run lab:demo
+bun run dev   # API on port 8088`}</code></pre>
         </div>
         <p>
           These commands TRUNCATE all <code>loop_*</code> entity and event tables of the database{' '}

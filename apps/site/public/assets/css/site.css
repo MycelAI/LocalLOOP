@@ -2503,7 +2503,7 @@ a.card h3:not(.card-title) {
 
   .nav-group[data-mobile-open="true"] .nav-group-toggle,
   .nav-group-toggle.is-open {
-    background: rgba(var(--accent-2-rgb), 0.14);
+    background: rgba(var(--accent-2-rgb), 0.1);
     color: var(--accent-2);
   }
 
@@ -3210,7 +3210,7 @@ a.card h3:not(.card-title) {
 }
 
 .kc-panel-cta:hover {
-  background: rgba(var(--accent-2-rgb), 0.14);
+  background: rgba(var(--accent-2-rgb), 0.1);
   border-color: rgba(var(--accent-2-rgb), 0.36);
   color: var(--accent-2);
   transform: translateY(calc(-1 * var(--motion-shift)));
@@ -3850,7 +3850,7 @@ a.card h3:not(.card-title) {
 .hero-badge:hover {
   transform: scale(1.03);
   letter-spacing: 0.12em;
-  background: rgba(var(--accent-2-rgb), 0.18);
+  background: rgba(var(--accent-2-rgb), 0.1);
 }
 
 .hero-badge i {
@@ -5588,13 +5588,13 @@ a.card h3:not(.card-title) {
 
 .wil-layer[data-owner='protocol'] { border-color: rgba(var(--accent-2-rgb), 0.4); }
 .wil-layer[data-owner='protocol']::before {
-  background: rgba(var(--accent-2-rgb), 0.14);
+  background: rgba(var(--accent-2-rgb), 0.1);
   color: var(--accent-2);
 }
 .wil-layer[data-owner='city'] { border-color: rgba(var(--accent-warm-rgb), 0.4); }
 .wil-layer[data-owner='city']::before {
-  background: rgba(var(--accent-warm-rgb), 0.14);
-  color: var(--accent-warm);
+  background: rgba(var(--accent-warm-rgb), 0.08);
+  color: var(--accent);
 }
 
 .wil-layer-owner {

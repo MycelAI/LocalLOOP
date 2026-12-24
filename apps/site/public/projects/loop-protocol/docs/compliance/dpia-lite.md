@@ -59,6 +59,7 @@ separately whether to publish it).
 deletion on request is an operator action with a documented command
 (`bun run interest:delete -- <id>`, backend README); copies in dumps expire
 within a further 16 days.
+**Notice to data subjects:** <https://loop.urbnia.com/privacy/>.
 **Real risk:** the free-text message can contain personal data the form does
 not ask for. The form warns against sensitive information.
 

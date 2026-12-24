@@ -166,6 +166,7 @@ export function SiteHeader({ subtitle = '' }) {
 
   const handleNavGroupLeave = (event) => {
     const groupEl = event?.currentTarget;
+    if (closeTimeoutRef.current) clearTimeout(closeTimeoutRef.current);
     closeTimeoutRef.current = setTimeout(() => {
       clear_mega_position(groupEl?.querySelector('.nav-menu--mega'));
       groupEl?.removeAttribute('data-dropdown-open');

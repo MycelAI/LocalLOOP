@@ -31,6 +31,13 @@ export const DOCS_CSP = [
   "frame-ancestors 'self'",
 ].join('; ');
 
+// Redoc keeps display settings in a cookie and in web storage. The privacy notice
+// says that nothing is stored on the device, so these writes are turned off.
+// Its own file, because the CSP allows no inline scripts.
+export const NO_STORAGE_SCRIPT = `Object.defineProperty(document, 'cookie', { get: () => '', set: () => {} });
+Storage.prototype.setItem = () => {};
+`;
+
 // spec-url and the bundle path are relative so the page works at both /docs and
 // /api/docs (the public path, routed here by Traefik).
 const docsHtml = `<!doctype html>
@@ -40,6 +47,7 @@ const docsHtml = `<!doctype html>
     <meta name="viewport" content="width=device-width, initial-scale=1"/>
     <title>localLOOP Lab API Docs</title>
     <style>body { margin: 0; }</style>
+    <script src="docs/assets/no-storage.js"></script>
   </head>
   <body>
     <redoc spec-url="openapi.json" disable-telemetry="true"></redoc>
@@ -63,6 +71,13 @@ export async function registerDocsRoutes(app: FastifyInstance) {
       setPublicShortCache(reply, 30);
       reply.header('Content-Security-Policy', DOCS_CSP);
       reply.type('text/html; charset=utf-8').send(docsHtml);
+    });
+  }
+
+  for (const url of ['/docs/assets/no-storage.js', '/api/docs/assets/no-storage.js']) {
+    app.get(url, { schema: { hide: true } }, async (_request, reply) => {
+      setPublicShortCache(reply, 30);
+      reply.type('text/javascript; charset=utf-8').send(NO_STORAGE_SCRIPT);
     });
   }
 

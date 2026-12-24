@@ -7,6 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+- An expired offer can no longer be matched. Two offers could together promise more than the material holds.
+- The API documentation page no longer stores a cookie or web storage entries on the device.
+- Old backups are deleted before the optional copy to another host, so a failing copy no longer keeps them longer than 14 days. The restore drill reads `BACKUP_ROOT` from `.env` like the backup.
+
 ### Removed
 - The SeaweedFS service and the `STORAGE_*` and `MINIO_*` settings. No route used them. Leftover settings in `.env` files are ignored, and files under `data/seaweedfs` stay on disk.
 

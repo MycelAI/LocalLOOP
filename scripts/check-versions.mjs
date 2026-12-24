@@ -1,7 +1,8 @@
 // SPDX-FileCopyrightText: 2025-2026 Alphin Tom / Mycel UG (haftungsbeschränkt)
 // SPDX-License-Identifier: MIT
 
-// The README badges must show the versions in the package.json files.
+// The README badges, the protocol version table and the compliance page must
+// show the versions in the package.json files.
 // node scripts/check-versions.mjs [--write]
 
 import { readFileSync, writeFileSync } from 'node:fs';
@@ -35,5 +36,15 @@ for (const [file, name, want] of badges) {
     failed = true;
   }
 }
-if (!failed) console.log('README badges match the package versions');
+const current = [
+  ['protocol/CHANGELOG.md', /^\| ([0-9.]+) \|[^|]*\| \*\*Current\*\* \|/m, 'Version table'],
+  ['apps/backend/docs/SPEC-COMPLIANCE.md', /loop-protocol \*\*v([0-9.]+)\*\*/, 'Checked version'],
+];
+for (const [file, pattern, name] of current) {
+  const shown = readFileSync(join(root, file), 'utf8').match(pattern)?.[1];
+  if (shown === version('protocol')) continue;
+  console.error(`${file}: ${name} says ${shown ?? 'nothing'}, protocol/package.json says ${version('protocol')}`);
+  failed = true;
+}
+if (!failed) console.log('README badges, version table and compliance page match the package versions');
 process.exit(failed ? 1 : 0);

@@ -74,13 +74,6 @@ printf '%s\n' \
 
 ln -sfn "$RUN_DIR" "$BACKUP_ROOT/latest"
 
-# Optional copy to another host, e.g. an encrypted restic or rclone call that
-# reads $RUN_DIR. A failing copy fails the run.
-if [[ -n "${BACKUP_REMOTE_CMD:-}" ]]; then
-  echo "Copying the backup off this host"
-  RUN_DIR="$RUN_DIR" bash -c "$BACKUP_REMOTE_CMD"
-fi
-
 # Retention: never delete the run `latest` points at, even if it is older than
 # RETENTION_DAYS (e.g. after a long gap in runs), so the symlink cannot dangle.
 latest_target="$(readlink -f "$BACKUP_ROOT/latest" 2>/dev/null || true)"
@@ -91,5 +84,13 @@ find "$BACKUP_ROOT" -mindepth 1 -maxdepth 1 -type d ! -name "$STAMP" -mtime +"$R
     fi
     rm -rf "$dir"
   done
+
+# Optional copy to another host, e.g. an encrypted restic or rclone call that
+# reads $RUN_DIR. A failing copy fails the run, but
+# only after old dumps are gone, so they never outlive the retention period.
+if [[ -n "${BACKUP_REMOTE_CMD:-}" ]]; then
+  echo "Copying the backup off this host"
+  RUN_DIR="$RUN_DIR" bash -c "$BACKUP_REMOTE_CMD"
+fi
 
 echo "Backup complete: $RUN_DIR"

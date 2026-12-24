@@ -7,6 +7,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+- §3.6.1: an Offer past its `available_until` cannot be matched. Until now it stopped counting against the available quantity but could still be matched.
+
 ### Changed
 - FAQ, implementation guide and backup runbook no longer mention an object store.
 
@@ -514,7 +517,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 | Version | Date | Status | Key Changes |
 |---------|------|---------|------------|
-| 0.6.1 | 2026-12-24 | **Current** | Corrected cost sums, law references, waste codes and API contract; no schema change |
+| 0.6.3 | 2026-12-24 | **Current** | Expired offers cannot be matched; no object store in the guides; no schema change |
+| 0.6.2 | 2026-12-24 | Superseded | Runbooks, RFC-0009, wording and review-date checks; no schema change |
+| 0.6.1 | 2026-12-24 | Superseded | Corrected cost sums, law references, waste codes and API contract; two more transaction status values |
 | 0.6.0 | 2026-10-14 | Superseded | All identifiers moved to loop.urbnia.com (breaking for old context URLs) |
 | 0.5.2 | 2026-09-05 | Superseded | `transaction` evidence subject type; pilot claim re-review |
 | 0.5.1 | 2026-09-04 | Superseded | Offer/Match/Transfer endpoints in §8.1 and openapi.json; spec example and docs corrections |

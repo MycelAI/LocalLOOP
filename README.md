@@ -313,7 +313,7 @@ against [`offer.schema.json`](protocol/schemas/offer.schema.json):
 ```
 
 JSON-LD contexts and schema `$id`s are published under
-`https://loop.urbnia.com/projects/loop-protocol/` (since protocol 0.6.1).
+`https://loop.urbnia.com/projects/loop-protocol/` (since protocol 0.6.0).
 More payloads: [`protocol/examples/`](protocol/examples/README.md). The full
 endpoint list is in [`apps/backend/README.md`](apps/backend/README.md#api).
 
