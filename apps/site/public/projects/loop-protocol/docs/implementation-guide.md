@@ -10,7 +10,7 @@ This section is for city procurement, IT, and sustainability leads assessing LOO
 
 **Staffing**: Running a lab node requires one to two technically capable staff (Linux / container administration). Integration with an existing ERP or waste-management system requires additional developer time; scope depends on the system.
 
-**Infrastructure**: A minimal node runs on a single small VPS (2–4 vCPU, 4–8 GB RAM) with PostgreSQL, Redis, and an S3-compatible object store. Cloud or on-premises hosting are both viable.
+**Infrastructure**: A minimal node runs on a single small VPS (2–4 vCPU, 4–8 GB RAM) with PostgreSQL and a Redis-compatible cache. Cloud or on-premises hosting are both viable.
 
 **Cost**: Infrastructure is equivalent to a small web server. LOOP is open-source and royalty-free. Integration and customisation cost depends on existing systems.
 

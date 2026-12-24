@@ -29,7 +29,7 @@ export default function LabDemoPage() {
         <ol className="table-list">
           <li>
             <span>Start infrastructure</span>
-            <div>Bring up PostgreSQL, Valkey (Redis-compatible) and SeaweedFS with docker compose.</div>
+            <div>Bring up PostgreSQL and Valkey (Redis-compatible) with docker compose.</div>
           </li>
           <li>
             <span>Execute the demo</span>
@@ -46,7 +46,7 @@ bun install
 cp .env.example .env
 cp .env.docker.example .env.docker
 docker network create --subnet 10.250.250.0/29 localloop-edge
-docker compose up -d postgres redis seaweedfs
+docker compose up -d postgres redis
 bun run lab:demo`}</code></pre>
         </div>
         <p>

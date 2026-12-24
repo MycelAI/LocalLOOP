@@ -25,7 +25,7 @@ Schemas are in `schemas/` and validated examples are in `examples/`.
 
 ### What does it cost for a city to run a LOOP node?
 
-Running a LOOP lab node requires a modest server (a small VPS or bare-metal host), a PostgreSQL-compatible database, a Redis-compatible cache, and an S3-compatible object store. In the lab configuration, these run as Docker containers on a single VPS. Infrastructure costs scale with material-flow volume and data retention requirements. The LOOP protocol is open-source and royalty-free. Integration cost with an existing ERP or waste-management system depends on your current IT setup; the implementation guide provides a minimum-viable checklist.
+Running a LOOP lab node requires a modest server (a small VPS or bare-metal host), a PostgreSQL-compatible database and a Redis-compatible cache. In the lab configuration, these run as Docker containers on a single VPS. Infrastructure costs scale with material-flow volume and data retention requirements. The LOOP protocol is open-source and royalty-free. Integration cost with an existing ERP or waste-management system depends on your current IT setup; the implementation guide provides a minimum-viable checklist.
 
 ### How does LOOP handle GDPR and data residency?
 

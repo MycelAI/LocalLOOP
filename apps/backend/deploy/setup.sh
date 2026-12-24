@@ -34,7 +34,7 @@ fi
 # Create installation directory
 echo "Setting up installation directory..."
 mkdir -p "$INSTALL_DIR"
-# data/ (Postgres/Valkey/SeaweedFS state, owned by the containers' users) and
+# data/ (Postgres/Valkey state, owned by the containers' users) and
 # backups/ (written by the root backup unit) get an owner only when created
 # here; re-running setup on a live checkout must not re-own their contents.
 for dir in data backups; do
@@ -58,14 +58,14 @@ elif [[ -f "src/index.ts" ]]; then
         cp .env.example "$INSTALL_DIR/.env"
         echo ""
         echo "IMPORTANT: Edit $INSTALL_DIR/.env with your production configuration!"
-        echo "Required: DATABASE_URL, STORAGE_SECRET_KEY, BETTER_AUTH_SECRET (if auth enabled)"
+        echo "Required: DATABASE_URL, BETTER_AUTH_SECRET (if auth enabled)"
     fi
 
     if [[ ! -f "$INSTALL_DIR/.env.docker" ]]; then
         cp .env.docker.example "$INSTALL_DIR/.env.docker"
         echo ""
         echo "IMPORTANT: Edit $INSTALL_DIR/.env.docker before enabling Docker-based operations!"
-        echo "Required: POSTGRES_PASSWORD, STORAGE_SECRET_KEY, DATABASE_URL"
+        echo "Required: POSTGRES_PASSWORD, REDIS_PASSWORD, DATABASE_URL"
     fi
 fi
 

@@ -43,8 +43,8 @@ Tree-specific notes live in each tree's `CONTRIBUTING.md`:
 - **npm** for `protocol/`, which uses `package-lock.json`. If `npm` in your shell
   is an alias for Bun, call the real npm binary directly (for example the one
   installed by Volta).
-- **Docker Compose**, only if you want to run the backend's PostgreSQL, Valkey
-  and SeaweedFS services locally.
+- **Docker Compose**, only if you want to run the backend's PostgreSQL and
+  Valkey services locally.
 
 ## Running the checks
 
