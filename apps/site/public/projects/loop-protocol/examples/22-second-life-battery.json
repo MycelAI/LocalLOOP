@@ -1,0 +1,46 @@
+{
+  "@context": "https://loop.urbnia.com/projects/loop-protocol/contexts/loop-v0.3.0.jsonld",
+  "@type": "ProductDNA",
+  "available_from": "2027-06-01T08:00:00Z",
+  "battery": {
+    "category": "industrial",
+    "chemistry": "lithium-based",
+    "full_equivalent_cycles": 900,
+    "harmful_events": [],
+    "put_into_service_on": "2023-05-02",
+    "rated_capacity_kwh": 8,
+    "remaining_capacity_kwh": 6.4,
+    "state_of_health_percent": 80,
+    "status": "original"
+  },
+  "condition": "good",
+  "current_city": "DEMO Munich",
+  "dimensions": {
+    "weight_kg": 96
+  },
+  "functional_status": "fully-functional",
+  "id": "PRD-DE-MUC-2027-BATTERY-B024F0AF",
+  "lifecycle_stage": "end-of-first-use",
+  "metadata": {
+    "battery_values": "illustrative, not measured",
+    "label": "modelled scenario, lab demo only",
+    "note": "Voluntary record. It is not a battery passport under Regulation (EU) 2023/1542. Whether the second-life operator has to create a passport for a battery that never had one is an open legal question."
+  },
+  "name": "Home battery storage unit, 8 kWh, offered for second life",
+  "origin_city": "DEMO Munich",
+  "passport": {
+    "access_scope": "role-based",
+    "hazardous": true,
+    "passport_status": "not_applicable",
+    "verified_ratio": 0,
+    "visible_to": "operator"
+  },
+  "product_category": "building-electrical",
+  "quantity": {
+    "unit": "piece",
+    "value": 1
+  },
+  "reuse_potential": "Illustrative record. Assumed to be a used product, not waste, because it was tested as fully functional before shipping and is passed on by contract for direct re-use. No test took place; the values are invented.",
+  "schema_version": "0.3.0",
+  "waste_status": "non-waste"
+}

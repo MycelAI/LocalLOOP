@@ -81,7 +81,7 @@ test('versioned protocol schema aliases exist', () => {
     'projects',
     'loop-protocol',
     'schemas',
-    'v0.2.0',
+    'v0.3.0',
     'product-dna.schema.json',
   );
   assert.ok(fs.existsSync(productSchemaPath));
@@ -123,11 +123,13 @@ test('spec and regulatory pages render their canonical drafts inline via Markdow
   }
 });
 
-test('protocol mirror includes required v0.2.0 contract assets', () => {
+test('protocol mirror includes the current and the frozen contract assets', () => {
   const requiredFiles = [
     ['public', 'projects', 'loop-protocol', 'openapi.json'],
     ['public', 'projects', 'loop-protocol', 'DOMAIN-POLICY.md'],
     ['public', 'projects', 'loop-protocol', 'contexts', 'loop-v0.2.0.jsonld'],
+    ['public', 'projects', 'loop-protocol', 'contexts', 'loop-v0.3.0.jsonld'],
+    ['public', 'projects', 'loop-protocol', 'schemas', 'v0.3.0', 'product-dna.schema.json'],
     ['public', 'projects', 'loop-protocol', 'schemas', 'product-dna.schema.json'],
     ['public', 'projects', 'loop-protocol', 'schemas', 'v0.2.0', 'product-dna.schema.json'],
     ['public', 'projects', 'loop-protocol', 'examples', '14-product-reuse-registration.json'],

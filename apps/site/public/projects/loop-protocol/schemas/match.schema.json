@@ -1,8 +1,8 @@
 {
   "$schema": "http://json-schema.org/draft-07/schema#",
-  "$id": "https://loop.urbnia.com/projects/loop-protocol/schemas/v0.2.0/match.schema.json",
+  "$id": "https://loop.urbnia.com/projects/loop-protocol/schemas/v0.3.0/match.schema.json",
   "title": "Match",
-  "description": "Match schema — LOOP v0.2.0",
+  "description": "Match schema — LOOP v0.3.0",
   "type": "object",
   "additionalProperties": true,
   "required": [
@@ -20,13 +20,36 @@
     { "required": ["material_id"] },
     { "required": ["product_id"] }
   ],
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "schema_version": {
+            "type": "string",
+            "pattern": "^0\\.([3-9]|[1-9]\\d+)\\."
+          }
+        },
+        "required": [
+          "schema_version"
+        ]
+      },
+      "then": {
+        "properties": {
+          "product_id": {
+            "type": "string", "pattern": "^PRD-[A-Z]{2}-[A-Z]{3}-\\d{4}-[A-Z]+-[A-Z0-9]{6,}$"
+          }
+        }
+      }
+    }
+  ],
   "properties": {
     "@context": {
       "description": "JSON-LD context",
       "type": "string",
       "enum": [
         "https://loop.urbnia.com/projects/loop-protocol/contexts/loop-v0.1.1.jsonld",
-        "https://loop.urbnia.com/projects/loop-protocol/contexts/loop-v0.2.0.jsonld"
+        "https://loop.urbnia.com/projects/loop-protocol/contexts/loop-v0.2.0.jsonld",
+        "https://loop.urbnia.com/projects/loop-protocol/contexts/loop-v0.3.0.jsonld"
       ]
     },
     "@type": {
@@ -35,12 +58,12 @@
       "const": "Match"
     },
     "schema_version": {
-      "description": "Schema version for the interop flow. Emitters SHOULD use 0.2.0; receivers SHOULD accept additive minor/patch releases.",
+      "description": "Schema version for the interop flow. Emitters SHOULD use 0.3.0; receivers SHOULD accept additive minor/patch releases.",
       "type": "string",
       "pattern": "^0\\.[1-9]\\d*\\.\\d+$",
       "examples": [
         "0.1.1",
-        "0.2.0"
+        "0.2.0", "0.3.0"
       ]
     },
     "id": {

@@ -103,8 +103,8 @@ describe('federation routes', () => {
 
     expect(response.statusCode).toBe(202);
     const payload = response.json();
-    expect(payload['@context']).toBe('https://loop.urbnia.com/projects/loop-protocol/contexts/loop-v0.2.0.jsonld');
-    expect(payload.schema_version).toBe('0.2.0');
+    expect(payload['@context']).toBe('https://loop.urbnia.com/projects/loop-protocol/contexts/loop-v0.3.0.jsonld');
+    expect(payload.schema_version).toBe('0.3.0');
     expect(payload.status).toBe('accepted');
     expect(payload.peer_id).toBe('lab-hub.loop');
     expect(calls.node).toBe('munich.loop');

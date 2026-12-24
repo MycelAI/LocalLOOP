@@ -3,9 +3,9 @@
   "profile_status": "extension-guidance-with-scoped-conformance-vectors",
   "base_specification": {
     "path": "SPECIFICATION.md",
-    "version": "0.2.0"
+    "version": "0.3.0"
   },
-  "scope_note": "These requirement IDs capture claims documented in profiles/waste-shipment/README.md's field-mapping table — not RFC2119 normative clauses from SPECIFICATION.md the way profiles/core-dp/requirements/core-dp-requirements.json does. A pass in this harness means 'this profile's documented field usage validates against the core v0.2.0 schemas and is internally consistent,' not full LOOP conformance (see profiles/core-dp/ for that) and not DIWASS/Waste Shipment Regulation compliance (see docs/governance/CLAIMS-AND-MATURITY.md). This profile models no DIWASS/TRACES NT API integration; waste_shipment_doc_ref is a reference a human or downstream system resolves outside LOOP.",
+  "scope_note": "These requirement IDs capture claims documented in profiles/waste-shipment/README.md's field-mapping table — not RFC2119 normative clauses from SPECIFICATION.md the way profiles/core-dp/requirements/core-dp-requirements.json does. A pass in this harness means 'this profile's documented field usage validates against the core v0.3.0 schemas and is internally consistent,' not full LOOP conformance (see profiles/core-dp/ for that) and not DIWASS/Waste Shipment Regulation compliance (see docs/governance/CLAIMS-AND-MATURITY.md). This profile models no DIWASS/TRACES NT API integration; waste_shipment_doc_ref is a reference a human or downstream system resolves outside LOOP.",
   "requirements": [
     {
       "id": "WASTE-SHIPMENT-REQ-DOC-REF",
@@ -74,6 +74,16 @@
       "testability_statement": "Vector-testable: supported_regimes only accepts its five enum values.",
       "positive_test_location": "profiles/waste-shipment/conformance/vectors/waste-shipment-vectors.json",
       "evidence_output": "schemas/material-dna.schema.json passport.supported_regimes enum"
+    },
+    {
+      "id": "WASTE-SHIPMENT-REQ-SHIPMENT-FACTS",
+      "contract_location": "profiles/waste-shipment/README.md#field-mapping (Parties, quantities, codes and dates of a shipment row)",
+      "summary": "Transfer.shipment names parties and sites by organisation id, countries, quantities, recovery and Basel codes, and the four dates the legal periods depend on (schema 0.3.0).",
+      "rationale": "Completeness and dates can be checked from these fields. Whether a shipment is legal cannot. Names, contact details and signatures stay out.",
+      "testability_statement": "Vector-testable: code patterns, country codes, quantities and calendar-day formats of the shipment block.",
+      "positive_test_location": "profiles/waste-shipment/conformance/vectors/waste-shipment-vectors.json",
+      "negative_test_location": "profiles/waste-shipment/conformance/vectors/waste-shipment-vectors.json",
+      "evidence_output": "schemas/transfer.schema.json shipment block"
     }
   ]
 }

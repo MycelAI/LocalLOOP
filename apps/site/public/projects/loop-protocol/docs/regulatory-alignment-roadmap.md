@@ -8,11 +8,11 @@ This roadmap is a compatibility plan, not a certification claim and not legal ad
 ## Why this roadmap exists
 
 LOOP needs to stay additive and interoperable as EU product, packaging, battery, and waste-traceability rules become more digital.
-The immediate goal is to make v0.2.0 payloads easier to extend without breaking existing lab integrations.
+The immediate goal is to make payloads easier to extend without breaking existing lab integrations.
 
 ## Current baseline
 
-- `v0.2.0` is the current baseline, with optional passport extension fields informed by ESPR, UNTP, PPWR, Battery Passport and NKWS drafts. No alignment or conformity is claimed. `v0.1.1` payloads validate when they use the current context URL and `MAT-` prefixed ids (RFC-0003, Exceptions).
+- `v0.3.0` is the current baseline. It adds optional fields for waste status, waste shipments and used batteries to the optional passport fields of v0.2.0, which are informed by ESPR, UNTP, PPWR, Battery Passport and NKWS drafts. No alignment or conformity is claimed. `v0.1.1` payloads validate when they use the current context URL and `MAT-` prefixed ids (RFC-0003, Exceptions).
 - Receivers should accept additive minor and patch releases when they can preserve or safely ignore unknown fields.
 - Minimal interop payloads must stay free of personal contact data.
 - Passport, classification, and traceability blocks are optional extension points, not required fields.

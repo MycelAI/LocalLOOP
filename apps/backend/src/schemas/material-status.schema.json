@@ -1,8 +1,8 @@
 {
   "$schema": "http://json-schema.org/draft-07/schema#",
-  "$id": "https://loop.urbnia.com/projects/loop-protocol/schemas/v0.2.0/material-status.schema.json",
+  "$id": "https://loop.urbnia.com/projects/loop-protocol/schemas/v0.3.0/material-status.schema.json",
   "title": "MaterialStatusUpdate",
-  "description": "Material status update schema — LOOP v0.2.0",
+  "description": "Material status update schema — LOOP v0.3.0",
   "type": "object",
   "additionalProperties": true,
   "required": [
@@ -20,7 +20,8 @@
       "type": "string",
       "enum": [
         "https://loop.urbnia.com/projects/loop-protocol/contexts/loop-v0.1.1.jsonld",
-        "https://loop.urbnia.com/projects/loop-protocol/contexts/loop-v0.2.0.jsonld"
+        "https://loop.urbnia.com/projects/loop-protocol/contexts/loop-v0.2.0.jsonld",
+        "https://loop.urbnia.com/projects/loop-protocol/contexts/loop-v0.3.0.jsonld"
       ]
     },
     "@type": {
@@ -29,12 +30,12 @@
       "const": "MaterialStatusUpdate"
     },
     "schema_version": {
-      "description": "Schema version for the interop flow. Emitters SHOULD use 0.2.0; receivers SHOULD accept additive minor/patch releases.",
+      "description": "Schema version for the interop flow. Emitters SHOULD use 0.3.0; receivers SHOULD accept additive minor/patch releases.",
       "type": "string",
       "pattern": "^0\\.[1-9]\\d*\\.\\d+$",
       "examples": [
         "0.1.1",
-        "0.2.0"
+        "0.2.0", "0.3.0"
       ]
     },
     "id": {

@@ -7,6 +7,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+- The API validates against schema 0.3.0 and sends 0.3.0 in its own messages. Payloads that declare 0.1.1 or 0.2.0 are still accepted.
+
 ## [0.16.0] - 2026-12-24
 
 ### Changed

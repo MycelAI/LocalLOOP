@@ -23,6 +23,9 @@ This directory contains JSON examples that validate against the schemas in `sche
 - `18-packaging-transfer.json`: Transfer of reusable transport packaging, worked example for [profiles/packaging](../profiles/packaging/README.md) (v0.2.0).
 - `19-waste-shipment-transfer.json`: Transfer with a DIWASS waste-shipment document reference, worked example for [profiles/waste-shipment](../profiles/waste-shipment/README.md) (v0.2.0).
 - `20-inter-node-settlement.json`: InterNodeSettlement clearing record from SPECIFICATION.md §5.3 (draft, not implemented in the lab).
+- `21-concrete-lot.json`: MaterialDNA for a lot of crushed concrete with a mineral category and a waste status, from the construction scenario (v0.3.0).
+- `22-second-life-battery.json`: ProductDNA with the `battery` block, from the home-battery scenario (v0.3.0). Not a battery passport.
+- `23-annex-vii-transfer.json`: Transfer with the `shipment` block, from the waste-paper scenario (v0.3.0). Not an Annex VII document.
 
 ## Validation
 Run `npm run test` from the repository root to validate all examples.

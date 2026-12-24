@@ -1,8 +1,8 @@
 {
   "$schema": "http://json-schema.org/draft-07/schema#",
-  "$id": "https://loop.urbnia.com/projects/loop-protocol/schemas/v0.2.0/transfer.schema.json",
+  "$id": "https://loop.urbnia.com/projects/loop-protocol/schemas/v0.3.0/transfer.schema.json",
   "title": "Transfer",
-  "description": "Transfer schema — LOOP v0.2.0",
+  "description": "Transfer schema — LOOP v0.3.0",
   "type": "object",
   "additionalProperties": true,
   "required": [
@@ -18,13 +18,36 @@
     { "required": ["material_id"] },
     { "required": ["product_id"] }
   ],
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "schema_version": {
+            "type": "string",
+            "pattern": "^0\\.([3-9]|[1-9]\\d+)\\."
+          }
+        },
+        "required": [
+          "schema_version"
+        ]
+      },
+      "then": {
+        "properties": {
+          "product_id": {
+            "type": "string", "pattern": "^PRD-[A-Z]{2}-[A-Z]{3}-\\d{4}-[A-Z]+-[A-Z0-9]{6,}$"
+          }
+        }
+      }
+    }
+  ],
   "properties": {
     "@context": {
       "description": "JSON-LD context",
       "type": "string",
       "enum": [
         "https://loop.urbnia.com/projects/loop-protocol/contexts/loop-v0.1.1.jsonld",
-        "https://loop.urbnia.com/projects/loop-protocol/contexts/loop-v0.2.0.jsonld"
+        "https://loop.urbnia.com/projects/loop-protocol/contexts/loop-v0.2.0.jsonld",
+        "https://loop.urbnia.com/projects/loop-protocol/contexts/loop-v0.3.0.jsonld"
       ]
     },
     "@type": {
@@ -33,12 +56,12 @@
       "const": "Transfer"
     },
     "schema_version": {
-      "description": "Schema version for the interop flow. Emitters SHOULD use 0.2.0; receivers SHOULD accept additive minor/patch releases.",
+      "description": "Schema version for the interop flow. Emitters SHOULD use 0.3.0; receivers SHOULD accept additive minor/patch releases.",
       "type": "string",
       "pattern": "^0\\.[1-9]\\d*\\.\\d+$",
       "examples": [
         "0.1.1",
-        "0.2.0"
+        "0.2.0", "0.3.0"
       ]
     },
     "id": {
@@ -158,6 +181,38 @@
             }
           }
         },
+        "official_refs": {
+          "description": "References to records in official systems. Unverified statements of the sender; LOOP has no connection to these systems and does not replace them.",
+          "type": "array",
+          "maxItems": 20,
+          "items": {
+            "type": "object",
+            "required": [
+              "system",
+              "number"
+            ],
+            "properties": {
+              "system": {
+                "type": "string",
+                "enum": [
+                  "eanv",
+                  "diwass",
+                  "zsvr",
+                  "other"
+                ]
+              },
+              "type": {
+                "description": "Kind of record, for example annex-vii",
+                "type": "string",
+                "maxLength": 80
+              },
+              "number": {
+                "type": "string",
+                "maxLength": 120
+              }
+            }
+          }
+        },
         "chain_of_custody_url": { "type": "string", "format": "uri" },
         "w3c_vc_credential_id": { "type": "string", "format": "uri" },
         "w3c_vc_issuer": { "type": "string", "format": "uri" }
@@ -183,6 +238,180 @@
       "description": "Waste Shipment Regulation evidence URL",
       "type": "string",
       "format": "uri"
+    },
+    "shipment": {
+      "description": "Facts of a waste shipment. Not an Annex VII document of Regulation (EU) 2024/1157. LOOP can check completeness and dates, not legality. Names, contact details and signatures are not permitted.",
+      "type": "object",
+      "properties": {
+        "consignee_id": {
+          "description": "Importer or consignee (organisation or site, never a person)",
+          "type": "string",
+          "maxLength": 120
+        },
+        "carrier_ids": {
+          "description": "Carriers in order of use",
+          "type": "array",
+          "maxItems": 10,
+          "items": {
+            "description": "Carrier (organisation or site, never a person)",
+            "type": "string",
+            "maxLength": 120
+          }
+        },
+        "producer_id": {
+          "description": "Waste producer (organisation or site, never a person)",
+          "type": "string",
+          "maxLength": 120
+        },
+        "dispatch_site_id": {
+          "description": "Place where the shipment starts (organisation or site, never a person)",
+          "type": "string",
+          "maxLength": 120
+        },
+        "dispatch_country": {
+          "description": "Country of dispatch (ISO 3166-1 alpha-2)",
+          "type": "string",
+          "pattern": "^[A-Z]{2}$"
+        },
+        "destination_country": {
+          "description": "Country of destination (ISO 3166-1 alpha-2)",
+          "type": "string",
+          "pattern": "^[A-Z]{2}$"
+        },
+        "transit_countries": {
+          "type": "array",
+          "maxItems": 10,
+          "items": {
+            "description": "Country of transit (ISO 3166-1 alpha-2)",
+            "type": "string",
+            "pattern": "^[A-Z]{2}$"
+          }
+        },
+        "container_id": {
+          "description": "Container identification number",
+          "type": "string",
+          "maxLength": 40
+        },
+        "actual_quantity": {
+          "description": "Quantity shipped",
+          "type": "object",
+          "required": [
+            "value",
+            "unit"
+          ],
+          "properties": {
+            "value": {
+              "type": "number",
+              "minimum": 0
+            },
+            "unit": {
+              "type": "string",
+              "enum": [
+                "kg",
+                "g",
+                "t",
+                "l",
+                "ml",
+                "m3",
+                "piece",
+                "bundle"
+              ]
+            }
+          }
+        },
+        "quantity_received": {
+          "description": "Quantity received at the facility",
+          "type": "object",
+          "required": [
+            "value",
+            "unit"
+          ],
+          "properties": {
+            "value": {
+              "type": "number",
+              "minimum": 0
+            },
+            "unit": {
+              "type": "string",
+              "enum": [
+                "kg",
+                "g",
+                "t",
+                "l",
+                "ml",
+                "m3",
+                "piece",
+                "bundle"
+              ]
+            }
+          }
+        },
+        "quantity_recovered": {
+          "description": "Quantity recovered",
+          "type": "object",
+          "required": [
+            "value",
+            "unit"
+          ],
+          "properties": {
+            "value": {
+              "type": "number",
+              "minimum": 0
+            },
+            "unit": {
+              "type": "string",
+              "enum": [
+                "kg",
+                "g",
+                "t",
+                "l",
+                "ml",
+                "m3",
+                "piece",
+                "bundle"
+              ]
+            }
+          }
+        },
+        "recovery_code": {
+          "description": "Recovery operation, Directive 2008/98/EC Annex II",
+          "type": "string",
+          "pattern": "^R([1-9]|1[0-3])$"
+        },
+        "basel_code": {
+          "description": "Waste code of the Basel Convention, for example B3020",
+          "type": "string",
+          "maxLength": 20
+        },
+        "recovery_type": {
+          "type": "string",
+          "enum": [
+            "prepared-for-reuse-or-recycled",
+            "other-recovery"
+          ]
+        },
+        "completed_on": {
+          "description": "Day the shipment document was completed (calendar day, YYYY-MM-DD)",
+          "type": "string",
+          "format": "date"
+        },
+        "receipt_confirmed_on": {
+          "description": "Day the facility confirmed receipt (calendar day, YYYY-MM-DD)",
+          "type": "string",
+          "format": "date"
+        },
+        "recovery_completed_on": {
+          "description": "Day the recovery was completed (calendar day, YYYY-MM-DD)",
+          "type": "string",
+          "format": "date"
+        },
+        "certificate_on": {
+          "description": "Day of the recovery certificate (calendar day, YYYY-MM-DD)",
+          "type": "string",
+          "format": "date"
+        }
+      },
+      "additionalProperties": true
     },
     "environmental_conditions": {
       "description": "Environmental conditions during transfer",

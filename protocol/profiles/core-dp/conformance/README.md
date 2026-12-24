@@ -5,7 +5,7 @@ This directory contains implementation-neutral conformance vectors for the lab-o
 The repository validator currently checks:
 
 - vector JSON shape and unique IDs;
-- requirement links against the v0.2.0 normative manifest and Core-DP requirement index;
+- requirement links against the normative manifest and Core-DP requirement index;
 - expected valid/invalid outcomes;
 - payload validation against the referenced JSON Schema;
 - external receiver trust store (`trust/accepted-peer-keys.json`) schema conformance against `trust-store.schema.json`;

@@ -16,7 +16,7 @@ export async function generateMetadata({ params }) {
   if (!schema) return {}
   return createMetadata({
     title: schema.title,
-    description: `${schema.title}: JSON Schema for LOOP protocol v0.2.0 payloads, rendered from the canonical file. Lab demo only.`,
+    description: `${schema.title}: JSON Schema for LOOP protocol v0.3.0 payloads, rendered from the canonical file. Lab demo only.`,
     path: `/library/schemas/${schema.slug}`,
   })
 }

@@ -172,24 +172,33 @@ function Line({ chart, label, labelled }) {
   );
 }
 
-function OneStackedBar({ chart, label }) {
+function StackedBars({ chart, label }) {
   const fills = [[ACCENT, '#fff'], [GREY, '#fff'], [PALE, INK]];
-  const total = chart.rows.reduce((n, r) => n + r.value, 0);
   const gap = 2;
-  let x = 0;
+  const slot = 58;
   return (
     <>
-      <Legend items={chart.rows.map((row, i) => ({ label: row.label, color: fills[i][0] }))} />
-      <Frame height={30} label={label}>
-        {chart.rows.map((row, i) => {
-          const w = (row.value / total) * (W - gap * (chart.rows.length - 1));
-          const at = x;
-          x += w + gap;
+      <Legend items={chart.series.map((name, i) => ({ label: name, color: fills[i][0] }))} />
+      <Frame height={chart.rows.length * slot} label={label}>
+        {chart.rows.map((row, n) => {
+          const parts = row.values.map((value, i) => ({ value, i })).filter((p) => p.value > 0);
+          const total = row.values.reduce((a, b) => a + b, 0);
+          let x = 0;
           return (
             <g key={row.label}>
-              <title>{`${row.label}: ${row.value} of ${total}`}</title>
-              <rect x={at} y={1} width={w} height={28} rx="4" fill={fills[i][0]} />
-              <Text x={at + 10} y={20} fill={fills[i][1]} weight={600}>{row.value}</Text>
+              <Text x={0} y={n * slot + 14} fill={INK}>{row.label}</Text>
+              {parts.map(({ value, i }) => {
+                const w = (value / total) * (W - gap * (parts.length - 1));
+                const at = x;
+                x += w + gap;
+                return (
+                  <g key={chart.series[i]}>
+                    <title>{`${row.label}, ${chart.series[i]}: ${value} of ${total}`}</title>
+                    <rect x={at} y={n * slot + 22} width={w} height={28} rx="4" fill={fills[i][0]} />
+                    <Text x={at + 10} y={n * slot + 41} fill={fills[i][1]} weight={600}>{value}</Text>
+                  </g>
+                );
+              })}
             </g>
           );
         })}
@@ -201,6 +210,7 @@ function OneStackedBar({ chart, label }) {
 /** Head and rows of the table that repeats the numbers of a chart. */
 export function chartTable({ kind, rows, unit, xUnit, series, reference }) {
   if (kind === 'stacked-years') return { head: ['Year', ...series], rows: rows.map((r) => [r.year, ...r.values.map(formatNumber)]) };
+  if (kind === 'stacked-bars') return { head: ['', ...series], rows: rows.map((r) => [r.label, ...r.values.map(formatNumber)]) };
   if (kind === 'line-band') return { head: [xUnit, unit, '5 to 95 % of runs'], rows: rows.map((r) => [r.x, formatNumber(r.value), `${formatNumber(r.low)} to ${formatNumber(r.high)}`]), note: reference };
   if (kind === 'line') return { head: [xUnit, unit], rows: rows.map((r) => [r.x, formatNumber(r.value)]) };
   return { head: ['', unit], rows: rows.map((r) => [r.label, formatNumber(r.value)]), note: reference };
@@ -212,6 +222,6 @@ export function ScenarioChart({ chart }) {
   if (chart.kind === 'stacked-years') return <StackedYears chart={chart} label={label} />;
   if (chart.kind === 'line') return <Line chart={chart} label={label} labelled={[21, 91, 365]} />;
   if (chart.kind === 'line-band') return <Line chart={chart} label={label} labelled={[25]} />;
-  if (chart.kind === 'one-stacked-bar') return <OneStackedBar chart={chart} label={label} />;
+  if (chart.kind === 'stacked-bars') return <StackedBars chart={chart} label={label} />;
   throw new Error(`unknown chart kind ${chart.kind}`);
 }

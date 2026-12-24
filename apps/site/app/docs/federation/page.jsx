@@ -37,9 +37,9 @@ export default function FederationPage() {
         <h2>Sample handshake</h2>
         <div className="code-block">
           <pre><code>{`{
-  "@context": "https://loop.urbnia.com/projects/loop-protocol/contexts/loop-v0.2.0.jsonld",
+  "@context": "https://loop.urbnia.com/projects/loop-protocol/contexts/loop-v0.3.0.jsonld",
   "@type": "NodeHandshake",
-  "schema_version": "0.2.0",
+  "schema_version": "0.3.0",
   "node_id": "munich.loop",
   "name": "DEMO Munich Node",
   "endpoint": "https://demo-munich.loop/api",

@@ -31,7 +31,7 @@ Home: **https://loop.urbnia.com** (site) with the API same-origin under **https:
   /tests - smoke + e2e
 /protocol
   /schemas - JSON schemas (canonical; mirrored into backend src/schemas and site public/projects)
-  /contexts - JSON-LD contexts (v0.1.1, v0.2.0)
+  /contexts - JSON-LD contexts (v0.1.1, v0.2.0, v0.3.0)
   /docs - governance/security/compliance guidance, pilot-readiness docs
   /examples - protocol payload examples
   /rfcs - RFC-0001..0005
@@ -139,7 +139,8 @@ Authoritative list: `apps/backend/README.md` and `apps/backend/docs/SPEC-COMPLIA
 - `loop.urbnia.com` and `loop.urbnia.com/api/` are the only canonical hosts — everywhere, including protocol identifiers (since protocol 0.6.0, 2026-10-14).
 - Former hostnames `localloop.urbnia.com` and `loop-api.urbnia.com` only 308-redirect. Never use them in new content; the domain checks reject them everywhere except changelog history, `DOMAIN-POLICY.md` files, the Traefik redirect labels in `apps/site/docker-compose.yml`, and descriptions of those redirects.
 - JSON-LD `@vocab`/term namespace: `https://loop.urbnia.com/projects/loop-protocol/terms/`
-- JSON-LD context (v0.2.0): `https://loop.urbnia.com/projects/loop-protocol/contexts/loop-v0.2.0.jsonld`
+- JSON-LD context (v0.3.0): `https://loop.urbnia.com/projects/loop-protocol/contexts/loop-v0.3.0.jsonld`
+- JSON-LD context (v0.2.0, still valid): `https://loop.urbnia.com/projects/loop-protocol/contexts/loop-v0.2.0.jsonld`
 - JSON-LD context (v0.1.1, still valid): `https://loop.urbnia.com/projects/loop-protocol/contexts/loop-v0.1.1.jsonld`
 - Historical lab records in production (payloads registered before 2026-10-14) keep the old context IRIs: they are covered by append-only evidence hashes and must not be rewritten.
 - `local-loop-io.github.io` and `api.local-loop.io` do **not** exist (do not reference).

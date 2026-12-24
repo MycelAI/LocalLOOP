@@ -11,6 +11,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 - Scenarios page: five models on public statistics, with their assumptions, sources and limits. The figures are model results, not results of using LOOP.
+- The scenario pages show, where a model exposed a gap, what schema 0.3.0 changed: before, after and out of how many.
+
+### Changed
+- The protocol pages describe version 0.3.0.
 
 ## [0.17.3] - 2026-12-24
 

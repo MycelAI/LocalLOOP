@@ -59,7 +59,7 @@
           "entity_type": { "const": "material" },
           "record_id": { "$ref": "#/$defs/materialId" },
           "record": {
-            "$ref": "https://loop.urbnia.com/projects/loop-protocol/schemas/v0.2.0/material-dna.schema.json"
+            "$ref": "https://loop.urbnia.com/projects/loop-protocol/schemas/v0.3.0/material-dna.schema.json"
           }
         }
       }
@@ -72,7 +72,7 @@
           "entity_type": { "const": "material" },
           "record_id": { "$ref": "#/$defs/materialId" },
           "record": {
-            "$ref": "https://loop.urbnia.com/projects/loop-protocol/schemas/v0.2.0/material-dna.schema.json"
+            "$ref": "https://loop.urbnia.com/projects/loop-protocol/schemas/v0.3.0/material-dna.schema.json"
           }
         }
       }
@@ -85,7 +85,7 @@
           "entity_type": { "const": "product" },
           "record_id": { "$ref": "#/$defs/productId" },
           "record": {
-            "$ref": "https://loop.urbnia.com/projects/loop-protocol/schemas/v0.2.0/product-dna.schema.json"
+            "$ref": "https://loop.urbnia.com/projects/loop-protocol/schemas/v0.3.0/product-dna.schema.json"
           }
         }
       }
@@ -98,7 +98,7 @@
           "entity_type": { "const": "product" },
           "record_id": { "$ref": "#/$defs/productId" },
           "record": {
-            "$ref": "https://loop.urbnia.com/projects/loop-protocol/schemas/v0.2.0/product-dna.schema.json"
+            "$ref": "https://loop.urbnia.com/projects/loop-protocol/schemas/v0.3.0/product-dna.schema.json"
           }
         }
       }
@@ -155,7 +155,7 @@
         "operation": { "const": "register_request" },
         "entity_type": { "const": "material" },
         "record": {
-          "$ref": "https://loop.urbnia.com/projects/loop-protocol/schemas/v0.2.0/material-dna.schema.json"
+          "$ref": "https://loop.urbnia.com/projects/loop-protocol/schemas/v0.3.0/material-dna.schema.json"
         }
       }
     },
@@ -167,7 +167,7 @@
         "operation": { "const": "register_request" },
         "entity_type": { "const": "product" },
         "record": {
-          "$ref": "https://loop.urbnia.com/projects/loop-protocol/schemas/v0.2.0/product-dna.schema.json"
+          "$ref": "https://loop.urbnia.com/projects/loop-protocol/schemas/v0.3.0/product-dna.schema.json"
         }
       }
     },

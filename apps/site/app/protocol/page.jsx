@@ -35,7 +35,7 @@ export default function ProtocolPage() {
             <span className="card-icon" aria-hidden="true">
               <i className="ph-bold ph-scroll"></i>
             </span>
-            <h3>Specification v0.2.0</h3>
+            <h3>Specification v0.3.0</h3>
             <p>Normative requirements, API endpoints, and federation flows.</p>
           </a>
           <a className="card has-icon" href="/protocol/changelog/">

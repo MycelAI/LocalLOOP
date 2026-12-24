@@ -2,7 +2,7 @@
 
 **Status:** Extension guidance with scoped conformance vectors — not a full conformance
 profile like `core-dp/`. This directory defines no schemas of its own; it documents how to
-use fields that already exist in the pinned `SPECIFICATION.md` v0.2.0 schemas for
+use fields that already exist in the pinned `SPECIFICATION.md` v0.3.0 schemas for
 battery-related material and product flows. [`conformance/`](conformance/README.md)
 (`npm run conformance:battery`) checks that this documented field usage validates against
 the core schemas and is internally consistent — it does not check full LOOP conformance
@@ -16,12 +16,12 @@ transport (LMT) batteries, industrial batteries above 2 kWh, and electric-vehicl
 batteries. The Regulation's Annex XIII sets the passport's content. The implementing act on
 who has a legitimate interest and what those persons may access was due by August 18,
 2026; it was not found on December 23, 2026, and the Commission now indicates Q1 2027.
-Everything below maps existing v0.2.0 fields to the Regulation's known shape; nothing here
+Everything below maps existing LOOP fields to the Regulation's known shape; nothing here
 depends on the pending act.
 
 ## Field mapping
 
-| Battery Passport need | v0.2.0 field | Notes |
+| Battery Passport need | LOOP field | Notes |
 |:------------------------|:---------------|:------|
 | Battery category (Art. 3: portable / LMT / SLI / industrial / EV) | `classification.battery_category` (`material-dna.schema.json`) | Already an enum of exactly these five values. |
 | Passport identifier and resolvable location | `passport.passport_id`, `passport.passport_url`, `passport.backup_copy_url` | `backup_copy_url` exists because the Regulation requires passport data to survive the economic operator's own discontinuation. |
@@ -34,13 +34,14 @@ depends on the pending act.
 | Hazard and safety information | `passport.hazardous`, `passport.material_safety_info_url` | Batteries are near-universally hazardous under transport/waste rules; set `hazardous: true` as the default expectation rather than an exception. |
 | Verification / audit trail | `passport.verified_ratio`, `passport.verification_evidence_url` | |
 | Marking this regime explicitly | `passport.supported_regimes: ["battery-passport"]` | |
+| Facts for a second-life decision (type, status, age, capacity, state of health, use, harmful events, original battery) | `battery` (`product-dna.schema.json`, since 0.3.0) | Statements of the sender. LOOP does not test a battery. |
 | Audience tiering (public / legitimate-interest actors / notified bodies & authorities) | `passport.visible_to` (`public` / `operator` / `regulator`) | See [Access-Scope Model](../../docs/access-scope-model.md) — this is LOOP's own generalized three-tier vocabulary, chosen because it lines up directionally with Annex XIII's three-way split. It is not a literal implementation of Annex XIII, whose groups are not cumulative and whose access rules await the pending act. |
 | End-of-life material recovery | `MaterialDNA.category: ewaste-batteries` | The same physical battery moves from `ProductDNA` (in use, passport-bearing) to `MaterialDNA` (`ewaste-batteries`) at end of life — see [category-classification-mapping.md](../../docs/category-classification-mapping.md). |
 
 ## What this does not model
 
 - A binding passport data model. The field mapping above is deliberately kept
-  at the level of "which existing v0.2.0 field carries this concept," not "here is the
+  at the level of "which existing LOOP field carries this concept," not "here is the
   exact schema the Regulation requires." Industry references worth tracking: the Battery Pass consortium's Data Attribute Longlist (v1.3, ~100
   fields, aligned to DIN DKE SPEC 99100:2025-02) and the IDTA/Catena-X Digital Battery
   Passport guideline (built on the Asset Administration Shell) — neither is an official EU
@@ -48,15 +49,15 @@ depends on the pending act.
 - Per-substance recycled/recovered content minimums (see table above).
 - The "legitimate interest" qualification mechanics for Annex XIII's middle access tier —
   the implementing act is not adopted, see above.
-- Battery state-of-health / performance telemetry as a standardized time series. LOOP has
-  no schema for this; a node could carry point-in-time values under `metadata` today, but
-  this profile does not formalize one.
+- Battery state-of-health / performance telemetry as a standardized time series. The
+  `battery` block holds point-in-time values only.
 
 ## Worked example
 
 `examples/17-battery-passport-material.json` shows a `MaterialDNA` record for an
 industrial battery pack at end of first use, with `classification.battery_category`,
 `passport.supported_regimes`, and `traceability.due_diligence_ref` populated.
+`examples/22-second-life-battery.json` shows the `battery` block.
 
 ## Sources
 
