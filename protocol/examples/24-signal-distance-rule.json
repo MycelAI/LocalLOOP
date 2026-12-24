@@ -1,0 +1,18 @@
+{
+  "@context": "https://loop.urbnia.com/projects/loop-protocol/contexts/loop-v0.3.0.jsonld",
+  "@type": "LoopSignalConfig",
+  "schema_version": "0.3.0",
+  "node": "demo-city.loop",
+  "signals": {
+    "mineral-concrete": 0.1,
+    "paper-mixed": 0.05,
+    "default": 0.05
+  },
+  "distance_cost": {
+    "model": "per_tonne_km",
+    "rate": 0.05,
+    "currency": "EUR"
+  },
+  "valid_from": "2027-01-01T00:00:00Z",
+  "valid_until": "2027-06-30T23:59:59Z"
+}
