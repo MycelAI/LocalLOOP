@@ -7,6 +7,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+- The backup runbook says which image restores a backup made before PostGIS 3.7.
+
 ## [0.6.3] - 2026-12-24
 
 ### Fixed

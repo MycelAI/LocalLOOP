@@ -52,7 +52,7 @@ SPDX-License-Identifier: MIT
     <rect x="940" y="74" width="220" height="76" rx="12" fill="#ffffff" stroke="#a16207" stroke-width="1.5"/>
     <rect x="940" y="86" width="4" height="52" rx="2" fill="#a16207"/>
     <text x="958" y="101" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" font-weight="700" fill="#0f172a">PostgreSQL + PostGIS</text>
-    <text xml:space="preserve" x="958" y="123" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" fill="#475569">postgis/postgis:18-3.6</text>
+    <text xml:space="preserve" x="958" y="123" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" fill="#475569">postgis/postgis:18-3.7</text>
   </g>
   <g>
     <rect x="940" y="168" width="220" height="76" rx="12" fill="#ffffff" stroke="#a16207" stroke-width="1.5"/>

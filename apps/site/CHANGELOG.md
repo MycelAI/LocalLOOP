@@ -7,6 +7,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.17.3] - 2026-12-24
+
+### Changed
+- Dependencies: mermaid 13, which makes the specification page load about a third
+  less script, Biome 2.6.12, a newer nginx 1.30 image and minor updates.
+- Volta pins Node.js 26.15.1, the current LTS line. Node.js 24.19 still works.
+
 ## [0.17.2] - 2026-12-24
 
 ### Changed
@@ -929,7 +936,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
-[Unreleased]: https://github.com/MycelAI/LocalLOOP/compare/site/v0.17.2...HEAD
+[Unreleased]: https://github.com/MycelAI/LocalLOOP/compare/site/v0.17.3...HEAD
+[0.17.3]: https://github.com/MycelAI/LocalLOOP/compare/site/v0.17.2...site/v0.17.3
 [0.17.2]: https://github.com/MycelAI/LocalLOOP/compare/site/v0.17.1...site/v0.17.2
 [0.17.1]: https://github.com/MycelAI/LocalLOOP/compare/site/v0.17.0...site/v0.17.1
 [0.17.0]: https://github.com/MycelAI/LocalLOOP/compare/site/v0.16.0...site/v0.17.0
