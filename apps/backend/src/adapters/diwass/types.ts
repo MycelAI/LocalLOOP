@@ -39,6 +39,17 @@ export interface DiwassAttachment {
 }
 
 /**
+ * First day on which DIWASS is mandatory for green-listed waste (Annex VII documents). The
+ * Commission moved it on 25 November 2026; until then its use is voluntary.
+ */
+export const DIWASS_GREEN_LIST_MANDATORY_FROM = '2027-09-01';
+
+/** Whether an Annex VII shipment starting on this calendar date (YYYY-MM-DD) may still use paper. */
+export function isGreenListPaperEligible(shipmentDate: string): boolean {
+  return shipmentDate.slice(0, 10) < DIWASS_GREEN_LIST_MANDATORY_FROM;
+}
+
+/**
  * documentNumber is optional here because DIWASS assigns it on real submission, which this
  * adapter cannot perform (see README.md — no live transport). These shapes represent what a
  * LOOP record maps to *before* a human submits it through the real DIWASS GUI or API.
@@ -52,7 +63,7 @@ export interface DiwassShipmentNotification {
     wasteFrameworkCode?: string;
   };
   attachments: DiwassAttachment[];
-  /** Annex VII (Green List) paper-parallel transition runs through December 31, 2026. */
+  /** See isGreenListPaperEligible. Always false for a notification: only Annex VII shipments may use paper. */
   greenListParallelPaperEligible: boolean;
 }
 

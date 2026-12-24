@@ -29,6 +29,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   or a registered semantic check. They exited 0, so a mistyped name silently
   switched a rule's tests off. (The Core-DP runner fails on skips only; its
   lab-only requirement has no vectors by design.)
+- The pilot-readiness claim and its scope lock are marked as expired on
+  2026-12-04 and withdrawn; the data-protection assessment and the threat model
+  carry a notice that their review has been overdue since 2026-11-12.
+- DIWASS: use for green-listed waste (Annex VII) stays voluntary until
+  1 September 2027, as the Commission announced on 25 November 2026; the docs
+  said 31 December 2026. Retention is Art. 20 and electronic exchange Art. 27 of
+  Regulation (EU) 2024/1157 (they said Art. 33 and Art. 26).
+- Battery waste codes follow Commission Delegated Decision (EU) 2025/934, in
+  use since 9 December 2026: example 17 and the battery vectors use 16 06 07
+  (lithium-based) instead of the deleted 16 06 05.
+- RFC-0004 no longer says that nodes have asked for smart-contract settlement.
 
 ### Changed
 - The protocol is developed in the public monorepo

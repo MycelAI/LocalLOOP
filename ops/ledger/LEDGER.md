@@ -56,7 +56,8 @@ Statuses after skeptic remediation: DONE only when a **fresh** per-cycle re-veri
 ### Open items (carried)
 - **Periodic backup restore drill** — the nightly backup timer now runs, but a scheduled *restore* test is still open (from `evidence/pilot-readiness-2026-08-14/backup-restore-drill.md`).
 - **Remote/offsite backups** — deferred by the user ("no remote backup server yet").
-- **Pilot-readiness claim** expires **2026-12-04**; re-review before then.
+- **Pilot-readiness claim** expired 2026-12-04; not renewed (renewal is an
+  owner decision).
 - `security.txt` `Expires` 2027-09-04 — CI fails 60 days ahead as a reminder.
 - CSP `style-src` still needs `'unsafe-inline'` (React style props, Mermaid SVG).
 

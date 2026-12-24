@@ -1,6 +1,7 @@
 # Locked Pilot Use Case: Municipal Reuse-Depot Interop
 
-**Status:** Proposed (scope lock for outreach purposes). **Owner:** `alpha912`.
+**Status:** Expired 2026-12-04 with the pilot-readiness claim (scope lock not in
+force). **Owner:** `alpha912`.
 **Last reviewed:** 2026-08-14.
 
 This document locks the single narrow use case localLOOP will describe in any
@@ -81,8 +82,8 @@ Two distinct data flows exist and must not be conflated:
    name, email, or individual-identifying field is populated anywhere in this
    flow.
 2. **Public interest intake** (`POST /api/interest`, separate from the pilot
-   flow above): optional name/email/organization — the only PII-bearing
-   surface in the product, already scoped in `dpia-lite.md`. A real
+   flow above): name (required), optional email, organization and
+   other contact fields — the only PII-bearing surface in the product, already scoped in `dpia-lite.md`. A real
    municipality's first contact with the project (before any pilot flow
    exists) goes through this surface, so the DPIA reassessment must cover
    both flows, not just the reuse-depot one.
@@ -104,8 +105,9 @@ readiness beyond this document's own claim:
   question for whoever scopes an actual pilot agreement.
 - **Auth is not yet proven end-to-end.** See
   [item 2 tracking](../../../../apps/backend/docs/SPEC-COMPLIANCE.md) —
-  `AUTH_ENABLED` (better-auth) is wired but had no runtime test coverage as
-  of this document's last review; `API_KEY_ENABLED` is comprehensively
+  `AUTH_ENABLED` (better-auth) is wired and has runtime tests
+  (`tests/auth.enabled.test.ts`), but no business route checks a session;
+  `API_KEY_ENABLED` is comprehensively
   tested. A pilot partner should be told which auth mode actually protects
   their data path.
 

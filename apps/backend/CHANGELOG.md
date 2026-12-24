@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+- The DIWASS adapter holds the end of the paper transition for green-listed
+  waste in one dated constant (1 September 2027), with
+  `isGreenListPaperEligible()` to check a shipment date; a comment said
+  31 December 2026.
+
 ## [0.12.0] - 2026-12-24
 
 ### Security

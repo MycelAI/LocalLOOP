@@ -26,7 +26,7 @@ export default function ThreatModelPage() {
         <div className="table-list">
           <div><span>Environment</span><div>Lab-only infrastructure — not a production deployment assessment</div></div>
           <div><span>Method</span><div>STRIDE-lite: Spoofing, Tampering, Repudiation, Information Disclosure, DoS, Elevation of Privilege</div></div>
-          <div><span>Status</span><div>Living document — reviewed alongside spec changes</div></div>
+          <div><span>Status</span><div>Reviewed periodically; the last completed review date and any overdue notice are at the top of the document below.</div></div>
         </div>
       </div>
       <div className="content-panel">

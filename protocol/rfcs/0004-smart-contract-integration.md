@@ -6,7 +6,7 @@
 Define optional smart-contract interfaces for automated settlement and auditability.
 
 ## Motivation
-Nodes have requested programmable settlement guarantees for cross-node exchanges.
+Cross-node exchanges may benefit from programmable settlement guarantees. This draft explores that option; no node operator has requested it, and nothing in the lab demo depends on it.
 
 ## Goals
 - Standardize contract interfaces for LoopCoin settlement.

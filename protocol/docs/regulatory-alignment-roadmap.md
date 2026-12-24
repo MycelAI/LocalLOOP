@@ -91,11 +91,11 @@ The immediate goal is to make v0.1.1 payloads easier to extend without breaking 
 - Status update (August 2026): DIWASS went live on schedule (registration opened April 21,
   2026; the system itself May 21, 2026), running on the Commission's existing TRACES NT
   platform plus an API layer (Commission Implementing Regulation (EU) 2025/1290). A
-  transition period allows Annex VII (Green List) shipment documents to still use paper
-  through December 31, 2026. DIWASS exposes no public lookup — access is restricted to
+  transition period, extended by the Commission in November 2026, keeps DIWASS voluntary
+  for Annex VII (Green List) shipment documents until September 1, 2027. DIWASS exposes no public lookup — access is restricted to
   authenticated, registered operators and competent authorities. Confirmed retention
-  figure: a minimum 5 years from the date the recovery/disposal completion certificate is
-  issued. See [profiles/waste-shipment](../profiles/waste-shipment/README.md) and
+  figure (Art. 20): a minimum 5 years from the date the recovery/disposal completion
+  certificate is issued. See [profiles/waste-shipment](../profiles/waste-shipment/README.md) and
   [Retention and Evidence Guidance](retention-and-evidence-guidance.md).
 
 ### Germany National Circular Economy Strategy
@@ -124,7 +124,7 @@ The table below maps key regulation milestones to concrete planning checkpoints 
 
 | Regulation | What applies | Operative date | City planning action |
 |:-----------|:-------------|:---------------|:---------------------|
-| DIWASS (WSR 2024/1157 Art. 26) | Electronic processing of cross-border waste shipment documents | **May 21, 2026 (now active)** | Confirm waste operators can submit and retrieve electronic shipment documents (Annex VII/Green List shipments may still use paper through December 31, 2026); verify document-reference fields are available in material-transfer records |
+| DIWASS (WSR 2024/1157 Art. 27) | Electronic processing of cross-border waste shipment documents | **May 21, 2026 (now active)** | Confirm waste operators can submit and retrieve electronic shipment documents (Annex VII/Green List shipments may still use paper until September 1, 2027); verify document-reference fields are available in material-transfer records |
 | PPWR (EU) 2025/40 | Reusable transport and grouped packaging identification | **August 12, 2026 (now active)** | Identify packaging categories in city procurement scope; ensure packaging identifiers can attach to material-transfer records. The Art. 12 harmonized data-carrier format is still pending (implementing act overdue) — do not commit to a specific label/data-carrier format yet |
 | Green claims (Dir. EU 2024/825) | Sustainability claims presented to consumers | **September 27, 2026** | Review city-published material-flow or circularity statistics against tightened substantiation rules |
 | ESPR DPP — iron & steel, textiles, aluminium, furniture | Digital Product Passports (first delegated acts) | **2027–2028, none adopted yet** | Assess procurement volumes for these categories; ProductDNA schema is DPP-aligned and ready for extension. Iron & steel is furthest along (consultation opened May 2026); the cross-sectoral DPP Registry is already live (July 20, 2026) for identifiers/metadata, ahead of any product-specific act |
@@ -222,6 +222,7 @@ and the DIWASS adapter validate and map existing v0.2.0 optional fields; they do
 - PPWR Guidance Notice C/2026/3084: https://eur-lex.europa.eu/eli/C/2026/3084/oj/eng
 - Waste Shipment Regulation (EU) 2024/1157: https://eur-lex.europa.eu/eli/reg/2024/1157/oj/eng
 - DIWASS go-live notice: https://environment.ec.europa.eu/news/new-waste-shipment-regulation-and-diwass-platform-go-live-2026-05-21_en
+- DIWASS transition for green-listed waste, extended to September 1, 2027: https://environment.ec.europa.eu/news/eu-extends-digital-transition-waste-shipment-documents-2026-11-25_en
 - DIWASS overview: https://green-forum.ec.europa.eu/green-business/digital-waste-shipment-system-diwass_en
 - Germany National Circular Economy Strategy: https://www.bundesumweltministerium.de/en/topics/circular-economy/circular-economy-strategy
 - GDPR Regulation (EU) 2016/679: https://eur-lex.europa.eu/eli/reg/2016/679/oj/eng

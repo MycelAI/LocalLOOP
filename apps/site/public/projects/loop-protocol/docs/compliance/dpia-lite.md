@@ -1,5 +1,10 @@
 # DPIA Lite (Reassessed Against the Locked Pilot Scope)
 
+> **Review overdue since 2026-11-12.** Last completed review: 2026-08-14. Treat
+> the status column as historical until the next review is recorded. The passages
+> on the interest form, API keys and request limits were corrected in December
+> 2026 to match the code; that is not a new review.
+
 **Status:** Lab baseline, reassessed. **Last reviewed:** 2026-08-14, against
 [PILOT-USE-CASE.md](../governance/pilot-readiness/PILOT-USE-CASE.md) (the
 municipal reuse-depot flow). This is not a certification, not legal advice,

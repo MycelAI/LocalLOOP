@@ -1,5 +1,10 @@
 # Pilot-Readiness Claim: Municipal Reuse-Depot Interop
 
+> **Status: Expired 2026-12-04, withdrawn, not current.** Kept as a historical
+> record. Do not cite it in outreach or treat any row below as current. Renewal
+> requires a new review by the claim owner under the
+> [Solo-Operator Addendum](SOLO-OPERATOR-ADDENDUM.md).
+
 **Claim owner:** `alpha912`. **Review date:** 2026-08-14. **Reviewer:**
 self (`alpha912`), under the [Solo-Operator Addendum](SOLO-OPERATOR-ADDENDUM.md).
 **Expiry:** 2026-12-04 (CLAIMS-AND-MATURITY.md's 90-day default).
@@ -37,10 +42,10 @@ Original review 2026-08-14; original expiry 2026-09-13.
 
 ## What this claim says
 
-**localLOOP is ready to have a concrete, evidenced outreach conversation
-with a real municipality about a narrow pilot of the reuse-depot flow
-locked in [PILOT-USE-CASE.md](PILOT-USE-CASE.md).** That is the entire
-claim. It does not say a pilot has happened, that any real municipality's
+**Until its expiry on 2026-12-04 this document claimed that localLOOP was
+ready to have a concrete, evidenced outreach conversation with a real
+municipality about a narrow pilot of the reuse-depot flow locked in
+[PILOT-USE-CASE.md](PILOT-USE-CASE.md).** That was the entire claim. It does not say a pilot has happened, that any real municipality's
 data has entered the system, or that the platform is production-ready.
 
 ## Evidence-backed status per item (CLAIMS-AND-MATURITY.md vocabulary)
@@ -61,7 +66,8 @@ data has entered the system, or that the platform is production-ready.
 | Locked pilot use case | **Implemented** | `loop-protocol` PR #42: `PILOT-USE-CASE.md` |
 | Draft pilot terms | **Proposed**, explicitly not reviewed by counsel | `PILOT-TERMS.md` — not ready for signature (see its own header) |
 
-**Open-PR caveat (why expiry is 30 days, not 90):** every backend and
+Historical (applied to the original 2026-08-14 review only): **Open-PR caveat
+(why expiry is 30 days, not 90):** every backend and
 protocol change above is a pushed, reviewable pull request as of the review
 date (`localloop-backend` #99, #100; `loop-protocol` #42, #43, #44;
 `localloop-site` #104) — real, inspectable, immutable-revision evidence per
@@ -125,9 +131,7 @@ row is invalid until re-reviewed.
 ## What happens next (not part of the claim itself)
 
 1. `alpha912` reviews and merges (or requests changes to) the linked PRs.
-2. Outreach to an actual municipality can reference this claim,
-   `PILOT-USE-CASE.md`, and the draft `PILOT-TERMS.md` (clearly marked
-   draft) as the starting basis for a real conversation.
+2. Outreach must not reference this claim until it is renewed.
 3. Before any real data enters the system: agree on a pilot-hosting
    environment and its own backup arrangement, get `PILOT-TERMS.md`
    reviewed by counsel, and decide whether `AUTH_ENABLED` needs to be wired
