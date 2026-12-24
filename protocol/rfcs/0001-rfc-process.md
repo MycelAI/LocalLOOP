@@ -1,6 +1,6 @@
 # RFC-0001: RFC Process (v0.1)
 
-- **Status**: Active
+- **Status**: Accepted
 
 ## Summary
 Establish a lightweight RFC workflow for the LOOP protocol during lab-only
@@ -14,6 +14,7 @@ reviewers (including EC stakeholders) while keeping iteration lightweight.
 ## Proposal
 Adopt the process defined in `docs/governance/rfc-process.md` with the states:
 Draft → Discussion → Accepted/Rejected → Implemented → Superseded.
+These states are historical. The valid states are in `docs/governance/GOVERNANCE.md` §2.
 
 ## Security & Privacy
 Each RFC must include security and privacy impact notes. No PII should be added

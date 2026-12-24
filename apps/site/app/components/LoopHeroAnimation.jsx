@@ -7,7 +7,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 const CHAPTERS = [
   { name: 'MaterialDNA', line: 'A batch of material is registered and given a unique, readable identity.' },
   { name: 'ProductDNA', line: 'A product is described, referencing the material records it is made from.' },
-  { name: 'LoopSignal', line: 'Each city publishes how strongly it wants to keep or attract a category.' },
+  { name: 'LoopSignal', line: 'Each city publishes how strongly it wants a category to circulate locally.' },
   { name: 'LoopCost', line: 'Those signals and the distance price the route between two cities.' },
   { name: 'LoopCoin', line: 'Settlement closes the loop in a local unit of account.' },
 ];

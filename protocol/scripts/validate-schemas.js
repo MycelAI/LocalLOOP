@@ -433,7 +433,7 @@ function extractNormativeEntries(specPath) {
 // Schemas without a JSON-LD @type wrapper can't be dispatched by the @type
 // map below. Today that's only federate-accepted.schema.json: it models a
 // plain REST 202 response body (`{status, id}` — see the real backend send
-// site in localloop-backend/src/routes/federate.ts), not a LOOP domain
+// site in apps/backend/src/routes/federate.ts), not a LOOP domain
 // object, so it intentionally has no @context/@type properties. Its example
 // is dispatched by filename instead.
 const FILENAME_SCHEMA_MAP = {
@@ -454,18 +454,18 @@ function inferSchemaName(payload, examplePath) {
     MaterialStatusUpdate: 'material-status.schema.json',
     NodeHandshake: 'handshake.schema.json',
     NodeHandshakeResponse: 'handshake.schema.json',
-    FederateAcceptedResponse: 'federate-accepted.schema.json',
     LoopCoinTransfer: 'loopcoin.schema.json',
     LoopCoinConfig: 'loopcoin.schema.json',
+    InterNodeSettlement: 'loopcoin.schema.json',
     LoopSignalConfig: 'loopsignal.schema.json',
     LoopVote: 'loopsignal.schema.json',
-    LoopSignalHistory: 'loopsignal.schema.json',
+    SignalProposal: 'loopsignal.schema.json',
     MaterialTransaction: 'transaction.schema.json',
     Settlement: 'transaction.schema.json',
     TransactionStatus: 'transaction.schema.json',
     NodeInfo: 'node-info.schema.json',
     NodeRegistry: 'node-info.schema.json',
-    CapabilityAdvertisement: 'node-info.schema.json',
+    NodeStatus: 'node-info.schema.json',
   };
 
   const type = payload['@type'];
@@ -1650,6 +1650,7 @@ function assertProtocolContractMatchesDocs(specPath, openApiPath) {
     'GET /api/v1/node/info',
     'GET /api/v1/signals',
     'POST /api/v1/transaction',
+    'GET /api/v1/transaction/{id}',
     'POST /api/v1/federate/announce',
     'POST /api/v1/federate/offer',
   ];
@@ -1699,6 +1700,109 @@ function assertProtocolContractMatchesDocs(specPath, openApiPath) {
     }
   }
 
+  return failures;
+}
+
+// §7.1 and §7.4: the LoopCost parts add up to the total, and the settlement
+// hands out exactly what the buyer pays.
+function assertExampleArithmetic(examplePaths) {
+  const failures = [];
+  const differs = (a, b) => !(Math.abs(a - b) < 0.01);
+
+  for (const examplePath of examplePaths) {
+    const entries = [loadJson(examplePath)].flat();
+    const costs = new Map();
+
+    for (const entry of entries.filter((item) => item['@type'] === 'MaterialTransaction' && item.offer?.breakdown)) {
+      const { base_price: base, loop_cost: total, breakdown } = entry.offer;
+      const sum = base + breakdown.export_penalty + breakdown.import_penalty + breakdown.distance_cost;
+      if (differs(sum, total)) {
+        failures.push(`${examplePath}: ${entry.id} cost parts add up to ${sum}, not loop_cost ${total}`);
+      }
+      costs.set(entry.id, breakdown.distance_cost);
+    }
+
+    for (const entry of entries.filter((item) => item['@type'] === 'Settlement' && item.distribution)) {
+      const sum = Object.values(entry.distribution).reduce((a, b) => a + b, 0);
+      if (differs(sum, entry.final_cost)) {
+        failures.push(`${examplePath}: settlement of ${entry.transaction_id} distributes ${sum}, not final_cost ${entry.final_cost}`);
+      }
+      const distance = costs.get(entry.transaction_id);
+      if (distance !== undefined && differs(entry.distribution.transport_cost, distance)) {
+        failures.push(`${examplePath}: settlement of ${entry.transaction_id} has transport_cost ${entry.distribution.transport_cost}, not distance_cost ${distance}`);
+      }
+    }
+  }
+
+  return failures;
+}
+
+// Complete JSON objects printed in the specification have to validate too.
+// Objects abbreviated with ... outside a string are skipped.
+function assertSpecJsonBlocks(specPath, validators) {
+  const failures = [];
+  let inFence = false;
+  let start = 0;
+  let block = null;
+  let checked = 0;
+
+  fs.readFileSync(specPath, 'utf8').split('\n').forEach((line, index) => {
+    if (line.startsWith('```')) {
+      inFence = !inFence && /^```(json|http)\s*$/.test(line);
+      block = null;
+      return;
+    }
+    if (!inFence) return;
+    if (line === '{') {
+      block = [];
+      start = index + 1;
+    }
+    if (!block) return;
+    block.push(line);
+    if (line !== '}') return;
+
+    const text = block.join('\n');
+    block = null;
+    if (text.replace(/"(?:[^"\\]|\\.)*"/g, '""').includes('...')) return;
+    const label = `${specPath}:${start}`;
+    let payload;
+    try {
+      payload = JSON.parse(text);
+    } catch (error) {
+      failures.push(`${label} is not valid JSON: ${error.message}`);
+      return;
+    }
+    if (!inferSchemaName(payload)) return;
+    checked += 1;
+    validatePayload(payload, validators, label, failures);
+  });
+
+  if (checked === 0) {
+    failures.push(`${specPath}: no JSON example was checked`);
+  }
+  return failures;
+}
+
+// The signal keys and the material categories are the same closed list.
+function assertSignalCategories(examplePaths) {
+  const failures = [];
+  const categories = new Set(loadJson('schemas/material-dna.schema.json').properties.category.enum);
+  const signals = loadJson('schemas/loopsignal.schema.json').definitions.LoopSignalConfig.properties.signals.properties;
+  const keys = new Set(Object.keys(signals));
+
+  for (const key of [...categories, 'default']) {
+    if (!keys.has(key)) failures.push(`LoopSignalConfig.signals is missing the category ${key}`);
+  }
+  for (const key of keys) {
+    if (key !== 'default' && !categories.has(key)) failures.push(`LoopSignalConfig.signals has the unknown category ${key}`);
+  }
+  for (const examplePath of examplePaths) {
+    for (const entry of [loadJson(examplePath)].flat()) {
+      for (const { category } of [...(entry.proposals || []), ...(entry.changes || [])]) {
+        if (!keys.has(category)) failures.push(`${examplePath}: unknown signal category ${category}`);
+      }
+    }
+  }
   return failures;
 }
 
@@ -1755,6 +1859,9 @@ function main() {
 
   failures.push(...assertOpenApiRefsResolve('openapi.json', schemaIds, schemaById));
   failures.push(...assertProtocolContractMatchesDocs('SPECIFICATION.md', 'openapi.json'));
+  failures.push(...assertSpecJsonBlocks('SPECIFICATION.md', validators));
+  failures.push(...assertExampleArithmetic(examplePaths));
+  failures.push(...assertSignalCategories(examplePaths));
   failures.push(...assertExampleReadmeMatchesFiles('examples/README.md', examplePaths));
   failures.push(...assertCoreDpProfile(validators));
 

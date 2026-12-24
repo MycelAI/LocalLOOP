@@ -37,7 +37,7 @@ Home: **https://loop.urbnia.com** (site) with the API same-origin under **https:
   /rfcs - RFC-0001..0005
   /profiles - Core-DP lab profile + battery/packaging/waste-shipment extension guidance
   /scripts - validate-schemas.js, check-domains.sh, marker/readme checks
-  openapi.json - reference API contract (14 paths); SPECIFICATION.md - the spec
+  openapi.json - reference API contract (15 paths); SPECIFICATION.md - the spec
 /ops/ledger - agent LEDGER.md, REPO_MANIFEST.md, evidence/, plans/, baselines/
 /ops/org-profile - source of the local-loop-io GitHub org profile (historical)
 /scripts/ci-local.sh - fast checks across all trees

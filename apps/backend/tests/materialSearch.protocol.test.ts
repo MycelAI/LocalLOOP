@@ -105,6 +105,29 @@ describe('POST /api/v1/material/search (protocol contract)', () => {
     expect(response.statusCode).toBe(400);
   });
 
+  it('pages with ?page and links the next page only while there is one', async () => {
+    const offsets: number[] = [];
+    const app = Fastify({ logger: false });
+    registerLoopProtocolParsers(app);
+    registerLoopSchemas(app);
+    await registerLoopRoutes(app, {
+      ...fullDeps(),
+      searchLoopMaterialsProtocol: async (_filters: object, _location: object, limit = 0, offset = 0) => {
+        expect(limit).toBe(50);
+        offsets.push(offset);
+        return { results: [], total: 120 };
+      },
+    });
+    const page = (query: string) =>
+      app.inject({ method: 'POST', url: `/api/v1/material/search${query}`, payload: { category: 'plastic-*' } });
+
+    expect((await page('')).json().next).toBe('/api/v1/material/search?page=2');
+    expect((await page('?page=2')).json().next).toBe('/api/v1/material/search?page=3');
+    expect((await page('?page=3')).json().next).toBeUndefined();
+    expect(offsets).toEqual([0, 50, 100]);
+    expect((await page('?page=0')).statusCode).toBe(400);
+  });
+
   it('still routes Core-DP requests (limit) to the Core-DP handler', async () => {
     const app = Fastify({ logger: false });
     registerLoopProtocolParsers(app);
@@ -186,6 +209,22 @@ describe('searchLoopMaterialsProtocol (DB)', () => {
     const result = await searchLoopMaterialsProtocol({ category: cat, min_quantity: 500 }, NODE_LOCATION);
     expect(result.total).toBe(1);
     expect((result.results[0].quantity as { value: number }).value).toBe(600);
+  });
+
+  it.skipIf(!dbReady)('returns every record once across pages', async () => {
+    const cat = `proto-page-${suffix()}`;
+    const ids: string[] = [];
+    for (let i = 0; i < 3; i += 1) {
+      const material = buildMaterial({ category: cat });
+      ids.push(material.id);
+      await createLoopMaterial(material);
+    }
+
+    const first = await searchLoopMaterialsProtocol({ category: cat }, NODE_LOCATION, 2, 0);
+    const second = await searchLoopMaterialsProtocol({ category: cat }, NODE_LOCATION, 2, 2);
+    expect(first.total).toBe(3);
+    expect(second.total).toBe(3);
+    expect([...first.results, ...second.results].map((r) => r.id as string).sort()).toEqual(ids.sort());
   });
 
   it.skipIf(!dbReady)('filters by radius_km around the node location and excludes location-less records', async () => {

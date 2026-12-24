@@ -12,7 +12,7 @@ The immediate goal is to make v0.2.0 payloads easier to extend without breaking 
 
 ## Current baseline
 
-- `v0.2.0` is the current baseline, with optional passport extension fields informed by ESPR, UNTP, PPWR, Battery Passport and NKWS drafts. No alignment or conformity is claimed. `v0.1.1` payloads remain valid.
+- `v0.2.0` is the current baseline, with optional passport extension fields informed by ESPR, UNTP, PPWR, Battery Passport and NKWS drafts. No alignment or conformity is claimed. `v0.1.1` payloads validate when they use the current context URL and `MAT-` prefixed ids (RFC-0003, Exceptions).
 - Receivers should accept additive minor and patch releases when they can preserve or safely ignore unknown fields.
 - Minimal interop payloads must stay free of personal contact data.
 - Passport, classification, and traceability blocks are optional extension points, not required fields.

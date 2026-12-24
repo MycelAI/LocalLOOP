@@ -51,6 +51,9 @@ import { sendSpecError, specErrorResponseSchema } from '../specErrors';
 import { withIdempotency } from '../idempotency';
 import { withTransaction } from '../db/pool';
 
+// The material and product creates answer with the registered document.
+const registeredDocumentSchema = { type: 'object', additionalProperties: true };
+
 const createResponseSchema = {
   type: 'object',
   properties: {
@@ -251,7 +254,7 @@ export async function registerLoopRoutes(app: FastifyInstance, deps: LoopDeps = 
       consumes: ['application/json', loopContentType],
       security: apiKeySecurity,
       body: { $ref: `${loopSchemaIds.material}#` },
-      response: { 201: createResponseSchema, 400: specErrorResponseSchema, 409: mixedWriteErrorResponseSchema },
+      response: { 201: registeredDocumentSchema, 400: specErrorResponseSchema, 409: mixedWriteErrorResponseSchema },
     },
   }, async (request, reply) => {
     if (!requireApiKey(request, reply)) {
@@ -260,7 +263,7 @@ export async function registerLoopRoutes(app: FastifyInstance, deps: LoopDeps = 
 
     const payload = request.body as LoopMaterialPayload;
     const idempotencyKey = request.headers['idempotency-key'] as string | undefined;
-    let outcome: { status: 201; body: { id: string; created_at: string } };
+    let outcome: { status: 201; body: Record<string, unknown> };
     try {
       outcome = await withIdempotency('material.create', idempotencyKey, payload, async (client) => {
         const created = await deps.createLoopMaterial(payload, client);
@@ -268,8 +271,8 @@ export async function registerLoopRoutes(app: FastifyInstance, deps: LoopDeps = 
         incrementMetric('loop_material_created');
         incrementMetric('loop_event_emitted');
         request.log.info({ materialId: created.id }, 'Loop material created');
-        return { status: 201, body: { id: created.id, created_at: created.created_at } };
-      }) as { status: 201; body: { id: string; created_at: string } };
+        return { status: 201, body: { ...payload, status: 'registered', created_at: created.created_at } };
+      }) as { status: 201; body: Record<string, unknown> };
     } catch (error) {
       if (error instanceof CoreDpError) {
         sendCoreDpError(reply, error);
@@ -284,7 +287,7 @@ export async function registerLoopRoutes(app: FastifyInstance, deps: LoopDeps = 
       throw error;
     }
 
-    reply.code(outcome.status).send(outcome.body);
+    reply.type(loopContentType).code(outcome.status).send(outcome.body);
   });
 
   app.post('/api/v1/product', {
@@ -293,7 +296,7 @@ export async function registerLoopRoutes(app: FastifyInstance, deps: LoopDeps = 
       consumes: ['application/json', loopContentType],
       security: apiKeySecurity,
       body: { $ref: `${loopSchemaIds.product}#` },
-      response: { 201: createResponseSchema, 400: specErrorResponseSchema, 409: mixedWriteErrorResponseSchema },
+      response: { 201: registeredDocumentSchema, 400: specErrorResponseSchema, 409: mixedWriteErrorResponseSchema },
     },
   }, async (request, reply) => {
     if (!requireApiKey(request, reply)) {
@@ -302,7 +305,7 @@ export async function registerLoopRoutes(app: FastifyInstance, deps: LoopDeps = 
 
     const payload = request.body as LoopProductPayload;
     const idempotencyKey = request.headers['idempotency-key'] as string | undefined;
-    let outcome: { status: 201; body: { id: string; created_at: string } };
+    let outcome: { status: 201; body: Record<string, unknown> };
     try {
       outcome = await withIdempotency('product.create', idempotencyKey, payload, async (client) => {
         const created = await deps.createLoopProduct(payload, client);
@@ -310,8 +313,8 @@ export async function registerLoopRoutes(app: FastifyInstance, deps: LoopDeps = 
         incrementMetric('loop_product_created');
         incrementMetric('loop_event_emitted');
         request.log.info({ productId: created.id }, 'Loop product created');
-        return { status: 201, body: { id: created.id, created_at: created.created_at } };
-      }) as { status: 201; body: { id: string; created_at: string } };
+        return { status: 201, body: { ...payload, status: 'registered', created_at: created.created_at } };
+      }) as { status: 201; body: Record<string, unknown> };
     } catch (error) {
       if (error instanceof CoreDpError) {
         sendCoreDpError(reply, error);
@@ -326,7 +329,7 @@ export async function registerLoopRoutes(app: FastifyInstance, deps: LoopDeps = 
       throw error;
     }
 
-    reply.code(outcome.status).send(outcome.body);
+    reply.type(loopContentType).code(outcome.status).send(outcome.body);
   });
 
   app.post('/api/v1/offer', {
@@ -821,7 +824,7 @@ export async function registerLoopRoutes(app: FastifyInstance, deps: LoopDeps = 
       },
       strict_filtering: { type: 'boolean' },
       limit: { type: 'integer', minimum: 1, maximum: 100 },
-      cursor: { type: 'string', pattern: '^cur_[A-Za-z0-9_-]{16,200}$' },
+      cursor: { type: 'string', pattern: '^cur_[A-Za-z0-9_-]{16,1024}$' },
       consistency: { type: 'string', enum: ['snapshot', 'eventual'] },
     },
   };
@@ -829,7 +832,7 @@ export async function registerLoopRoutes(app: FastifyInstance, deps: LoopDeps = 
   const searchResponseSchema = { type: 'object', additionalProperties: true };
 
   // SPEC §8.1 protocol contract for POST /api/v1/material/search, as published
-  // in loop-protocol/openapi.json (MaterialSearchRequest -> {results, total,
+  // in protocol/openapi.json (MaterialSearchRequest -> {results, total,
   // next?}). The same route also serves the additive Core-DP contract below.
   // The two contracts are disjoint on `limit` (required by Core-DP, absent
   // from the protocol contract).
@@ -861,8 +864,11 @@ export async function registerLoopRoutes(app: FastifyInstance, deps: LoopDeps = 
     max_loop_cost?: number;
   };
 
+  const PROTOCOL_SEARCH_PAGE_SIZE = 50;
+
   async function handleProtocolMaterialSearch(
     body: ProtocolMaterialSearchRequestBody,
+    page: number,
     request: FastifyRequest,
     reply: FastifyReply,
   ) {
@@ -887,14 +893,23 @@ export async function registerLoopRoutes(app: FastifyInstance, deps: LoopDeps = 
 
     let result: Awaited<ReturnType<typeof deps.searchLoopMaterialsProtocol>>;
     try {
-      result = await deps.searchLoopMaterialsProtocol(filters, config.node.location);
+      result = await deps.searchLoopMaterialsProtocol(
+        filters,
+        config.node.location,
+        PROTOCOL_SEARCH_PAGE_SIZE,
+        (page - 1) * PROTOCOL_SEARCH_PAGE_SIZE,
+      );
     } catch (error) {
       request.log.error({ err: error }, 'Protocol material search failed');
       sendSpecError(reply, 'INTERNAL_ERROR', 'Material search failed');
       return;
     }
 
-    reply.send({ results: result.results, total: result.total });
+    reply.send({
+      results: result.results,
+      total: result.total,
+      ...(page * PROTOCOL_SEARCH_PAGE_SIZE < result.total ? { next: `/api/v1/material/search?page=${page + 1}` } : {}),
+    });
   }
 
   type LoopSearchRequestBody = {
@@ -979,6 +994,11 @@ export async function registerLoopRoutes(app: FastifyInstance, deps: LoopDeps = 
   app.post('/api/v1/material/search', {
     schema: {
       consumes: ['application/json', loopContentType],
+      // Core-DP bodies ignore `page` and continue with their cursor.
+      querystring: {
+        type: 'object',
+        properties: { page: { type: 'integer', minimum: 1, maximum: 10000, default: 1 } },
+      },
       body: materialSearchBodySchema,
       response: { 200: searchResponseSchema },
     },
@@ -1000,7 +1020,8 @@ export async function registerLoopRoutes(app: FastifyInstance, deps: LoopDeps = 
       sendSpecError(reply, 'INVALID_REQUEST', 'The Core-DP search contract requires a limit');
       return;
     }
-    await handleProtocolMaterialSearch(body, request, reply);
+    const { page = 1 } = request.query as { page?: number };
+    await handleProtocolMaterialSearch(body, page, request, reply);
   });
 
   app.post('/api/v1/product/search', {

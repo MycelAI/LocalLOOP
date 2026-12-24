@@ -104,7 +104,7 @@ const concepts = [
     role: 'Community preference',
     icon: 'ph-broadcast',
     href: '/platform/loopsignal/',
-    body: 'A number between zero and one per material category, expressing how strongly a community wants to keep or attract that material.',
+    body: 'A number between zero and one per material category, expressing how strongly a community wants that material to circulate locally.',
     tag: 'Read-only demo data',
     tone: 'soon',
   },
@@ -584,7 +584,7 @@ export default function WhatIsLoopPage() {
         <h3>How the economic concepts fit together, on paper</h3>
         <p>
           LoopSignal is the input and LoopCost is the output. A city expresses, as a number between
-          zero and one, how strongly it wants to keep or attract a material category. That number
+          zero and one, how strongly it wants a material category to circulate locally. That number
           becomes a penalty on the calculated cost of moving the material across the boundary, in
           both directions equally.
         </p>

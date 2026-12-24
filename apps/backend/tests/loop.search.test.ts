@@ -3,6 +3,7 @@
 
 import { afterAll, describe, expect, it } from 'bun:test';
 import { probeDatabase } from './dbReady';
+import searchContract from '../src/schemas/core-dp/search-contract.schema.json';
 import { pool } from '../src/db/pool';
 import {
   createLoopMaterial,
@@ -18,6 +19,8 @@ import {
 const dbReady = await probeDatabase('loop.search');
 const createdMaterials: string[] = [];
 const createdProducts: string[] = [];
+
+const cursorPattern = searchContract.$defs.searchRequest.properties.cursor.pattern;
 
 const hex = '0123456789ABCDEF';
 const suffix = () => Array.from({ length: 8 }, () => hex[Math.floor(Math.random() * 16)]).join('');
@@ -83,6 +86,38 @@ describe('Core-DP local search', () => {
       expect(typeof row.source_node).toBe('string');
       expect(typeof row.updated_at).toBe('string');
     }
+  });
+
+  it.skipIf(!dbReady)('pages through records with long ids, with cursors the contract accepts', async () => {
+    const cat = `cat-${suffix()}`;
+    for (let i = 0; i < 3; i += 1) {
+      const id = `MAT-DE-MUC-2025-SEARCH-${suffix()}${'A'.repeat(400)}`;
+      createdMaterials.push(id);
+      await createLoopMaterial(buildMaterial({ category: cat, id }));
+    }
+
+    const seen: string[] = [];
+    let cursor: string | undefined;
+    do {
+      const page = await searchLoopMaterials({ filters: { category_prefix: cat }, limit: 1, cursor });
+      seen.push(...page.results.map((r) => r.id));
+      cursor = page.next_cursor;
+      if (cursor) expect(cursor).toMatch(new RegExp(cursorPattern));
+    } while (cursor && seen.length < 10);
+    expect(new Set(seen).size).toBe(3);
+    expect(seen.length).toBe(3);
+  });
+
+  it.skipIf(!dbReady)('rejects a cursor that was issued for another search', async () => {
+    const cat = `cat-${suffix()}`;
+    await createLoopMaterial(buildMaterial({ category: cat }));
+    await createLoopMaterial(buildMaterial({ category: cat }));
+    const { next_cursor: cursor } = await searchLoopMaterials({ filters: { category_prefix: cat }, limit: 1 });
+    expect(cursor).toBeDefined();
+
+    const foreign = 'Cursor does not belong to this search';
+    await expect(searchLoopMaterials({ filters: { category_prefix: 'cat-' }, limit: 1, cursor })).rejects.toThrow(foreign);
+    await expect(searchLoopProducts({ filters: { category_prefix: cat }, limit: 1, cursor })).rejects.toThrow(foreign);
   });
 
   it.skipIf(!dbReady)('paginates with an opaque cursor in updated_at_asc,id_asc order with no gaps or dupes', async () => {

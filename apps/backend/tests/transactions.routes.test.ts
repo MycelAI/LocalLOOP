@@ -36,9 +36,9 @@ const settlementPayload = {
   buyer: 'berlin.loop',
   final_cost: 156,
   distribution: {
-    seller_receives: 96,
+    seller_receives: 120,
     seller_community_fund: 24,
-    buyer_community_fund: 24,
+    buyer_community_fund: 0,
     transport_cost: 12,
   },
   settled_at: '2026-07-19T18:00:00Z',

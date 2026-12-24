@@ -54,7 +54,9 @@ to authenticated, pre-registered economic operators and competent authorities.
 
 `examples/19-waste-shipment-transfer.json` shows a `Transfer` payload for a cross-border
 shipment of e-waste, with `waste_shipment_doc_ref`, `traceability.retention_until` set to
-a 5-year window, and `classification.ewc_code` populated on the referenced `MaterialDNA`.
+a 5-year window. The referenced `MaterialDNA` (`MAT-DE-MUC-2026-EWASTE-9C3F02`), with
+`classification.ewc_code` populated, is in
+`profiles/waste-shipment/conformance/vectors/waste-shipment-vectors.json`.
 
 ## Sources
 

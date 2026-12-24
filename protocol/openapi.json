@@ -33,6 +33,13 @@
   ],
   "components": {
     "parameters": {
+      "IdempotencyKey": {
+        "name": "Idempotency-Key",
+        "in": "header",
+        "required": false,
+        "description": "A retried write with the same key and body returns the original response (SPECIFICATION.md §8.1).",
+        "schema": { "type": "string", "minLength": 1 }
+      },
       "XNodeId": {
         "name": "X-Node-ID",
         "in": "header",
@@ -212,6 +219,12 @@
       "CoreDpEvidenceEntry": {
         "$ref": "https://loop.urbnia.com/projects/loop-protocol/profiles/core-dp/0.1.0-lab/schemas/evidence-entry.schema.json"
       },
+      "ErrorOrCoreDpError": {
+        "oneOf": [
+          { "$ref": "#/components/schemas/ErrorResponse" },
+          { "$ref": "#/components/schemas/CoreDpError" }
+        ]
+      },
       "CoreDpError": {
         "$ref": "https://loop.urbnia.com/projects/loop-protocol/profiles/core-dp/0.1.0-lab/schemas/error.schema.json"
       }
@@ -225,6 +238,9 @@
       "post": {
         "tags": ["Material"],
         "summary": "Register MaterialDNA",
+        "parameters": [
+          { "$ref": "#/components/parameters/IdempotencyKey" }
+        ],
         "requestBody": {
           "required": true,
           "content": {
@@ -242,7 +258,9 @@
               }
             }
           },
-          "400": { "description": "Invalid request", "content": { "application/json": { "schema": { "$ref": "#/components/schemas/ErrorResponse" } } } }
+          "400": { "description": "Invalid request", "content": { "application/json": { "schema": { "$ref": "#/components/schemas/ErrorResponse" } } } },
+          "401": { "description": "Missing or invalid credentials", "content": { "application/json": { "schema": { "$ref": "#/components/schemas/ErrorResponse" } } } },
+          "409": { "description": "Material id already exists, or the Idempotency-Key was already used with a different body", "content": { "application/json": { "schema": { "$ref": "#/components/schemas/ErrorOrCoreDpError" } } } }
         }
       }
     },
@@ -253,6 +271,7 @@
         "parameters": [
           { "name": "id", "in": "path", "required": true, "schema": { "type": "string" } }
         ],
+        "security": [],
         "responses": {
           "200": {
             "description": "OK",
@@ -270,6 +289,13 @@
       "post": {
         "tags": ["Material"],
         "summary": "Search materials",
+        "security": [
+          {},
+          { "BearerAuth": [] }
+        ],
+        "parameters": [
+          { "name": "page", "in": "query", "required": false, "description": "Result page; re-post the same body to the URL in `next`", "schema": { "type": "integer", "minimum": 1, "default": 1 } }
+        ],
         "requestBody": {
           "required": true,
           "content": {
@@ -286,7 +312,8 @@
                 "schema": { "$ref": "#/components/schemas/MaterialSearchResponse" }
               }
             }
-          }
+          },
+          "400": { "description": "Invalid request, or a filter this node does not support (for example max_loop_cost)", "content": { "application/json": { "schema": { "$ref": "#/components/schemas/ErrorOrCoreDpError" } } } }
         }
       }
     },
@@ -294,6 +321,9 @@
       "post": {
         "tags": ["Product"],
         "summary": "Register ProductDNA",
+        "parameters": [
+          { "$ref": "#/components/parameters/IdempotencyKey" }
+        ],
         "requestBody": {
           "required": true,
           "content": {
@@ -311,7 +341,9 @@
               }
             }
           },
-          "400": { "description": "Invalid request", "content": { "application/json": { "schema": { "$ref": "#/components/schemas/ErrorResponse" } } } }
+          "400": { "description": "Invalid request", "content": { "application/json": { "schema": { "$ref": "#/components/schemas/ErrorResponse" } } } },
+          "401": { "description": "Missing or invalid credentials", "content": { "application/json": { "schema": { "$ref": "#/components/schemas/ErrorResponse" } } } },
+          "409": { "description": "Product id already exists, or the Idempotency-Key was already used with a different body", "content": { "application/json": { "schema": { "$ref": "#/components/schemas/ErrorOrCoreDpError" } } } }
         }
       }
     },
@@ -322,6 +354,7 @@
         "parameters": [
           { "name": "id", "in": "path", "required": true, "schema": { "type": "string" } }
         ],
+        "security": [],
         "responses": {
           "200": {
             "description": "OK",
@@ -362,7 +395,7 @@
               }
             }
           },
-          "400": { "description": "Invalid request", "content": { "application/json": { "schema": { "$ref": "#/components/schemas/ErrorResponse" } } } }
+          "400": { "description": "Invalid request", "content": { "application/json": { "schema": { "$ref": "#/components/schemas/ErrorOrCoreDpError" } } } }
         }
       }
     },
@@ -371,6 +404,9 @@
         "tags": ["Offer"],
         "summary": "Publish an Offer for a registered MaterialDNA or ProductDNA",
         "description": "Step 2 of the SPECIFICATION.md §3.5 minimal interop flow. The offer quantity MUST NOT exceed the referenced material quantity.",
+        "parameters": [
+          { "$ref": "#/components/parameters/IdempotencyKey" }
+        ],
         "requestBody": {
           "required": true,
           "content": {
@@ -389,7 +425,8 @@
             }
           },
           "400": { "description": "Invalid request, unknown referenced material/product, or invalid state transition", "content": { "application/json": { "schema": { "$ref": "#/components/schemas/ErrorResponse" } } } },
-          "409": { "description": "Offer id already exists", "content": { "application/json": { "schema": { "$ref": "#/components/schemas/ErrorResponse" } } } }
+          "401": { "description": "Missing or invalid credentials", "content": { "application/json": { "schema": { "$ref": "#/components/schemas/ErrorResponse" } } } },
+          "409": { "description": "Offer id already exists, or the Idempotency-Key was already used with a different body", "content": { "application/json": { "schema": { "$ref": "#/components/schemas/ErrorOrCoreDpError" } } } }
         }
       }
     },
@@ -398,6 +435,9 @@
         "tags": ["Match"],
         "summary": "Accept a Match against an open Offer",
         "description": "Step 3 of the SPECIFICATION.md §3.5 minimal interop flow. The referenced offer MUST be open; accepting a match reserves it.",
+        "parameters": [
+          { "$ref": "#/components/parameters/IdempotencyKey" }
+        ],
         "requestBody": {
           "required": true,
           "content": {
@@ -416,8 +456,9 @@
             }
           },
           "400": { "description": "Invalid request, unknown referenced material/product, or invalid state transition", "content": { "application/json": { "schema": { "$ref": "#/components/schemas/ErrorResponse" } } } },
+          "401": { "description": "Missing or invalid credentials", "content": { "application/json": { "schema": { "$ref": "#/components/schemas/ErrorResponse" } } } },
           "404": { "description": "Referenced offer does not exist", "content": { "application/json": { "schema": { "$ref": "#/components/schemas/ErrorResponse" } } } },
-          "409": { "description": "Match id already exists, or the offer is already reserved by another match", "content": { "application/json": { "schema": { "$ref": "#/components/schemas/ErrorResponse" } } } }
+          "409": { "description": "Match id already exists, or the offer is already reserved by another match, or the Idempotency-Key was already used with a different body", "content": { "application/json": { "schema": { "$ref": "#/components/schemas/ErrorOrCoreDpError" } } } }
         }
       }
     },
@@ -426,6 +467,9 @@
         "tags": ["Transfer"],
         "summary": "Record a Transfer for an accepted Match",
         "description": "Step 4 of the SPECIFICATION.md §3.5 minimal interop flow. The referenced match MUST be accepted and MUST NOT already have an active transfer.",
+        "parameters": [
+          { "$ref": "#/components/parameters/IdempotencyKey" }
+        ],
         "requestBody": {
           "required": true,
           "content": {
@@ -444,8 +488,9 @@
             }
           },
           "400": { "description": "Invalid request, unknown referenced material/product, or invalid state transition", "content": { "application/json": { "schema": { "$ref": "#/components/schemas/ErrorResponse" } } } },
+          "401": { "description": "Missing or invalid credentials", "content": { "application/json": { "schema": { "$ref": "#/components/schemas/ErrorResponse" } } } },
           "404": { "description": "Referenced match does not exist", "content": { "application/json": { "schema": { "$ref": "#/components/schemas/ErrorResponse" } } } },
-          "409": { "description": "Transfer id already exists, or the match already has an active transfer", "content": { "application/json": { "schema": { "$ref": "#/components/schemas/ErrorResponse" } } } }
+          "409": { "description": "Transfer id already exists, or the match already has an active transfer, or the Idempotency-Key was already used with a different body", "content": { "application/json": { "schema": { "$ref": "#/components/schemas/ErrorOrCoreDpError" } } } }
         }
       }
     },
@@ -453,6 +498,7 @@
       "get": {
         "tags": ["Node"],
         "summary": "Get node information",
+        "security": [],
         "responses": {
           "200": {
             "description": "OK",
@@ -469,6 +515,7 @@
       "get": {
         "tags": ["Signals"],
         "summary": "Get LoopSignal configuration",
+        "security": [],
         "responses": {
           "200": {
             "description": "OK",
@@ -486,6 +533,9 @@
         "tags": ["Transactions"],
         "summary": "Create a transaction, or record a Settlement / TransactionStatus for an existing one",
         "description": "A MaterialTransaction creates the transaction. A Settlement (marks it completed) or a TransactionStatus updates the existing transaction named by transaction_id, subject to SPECIFICATION.md §3.6: a transaction in a terminal state (completed, cancelled, disputed) cannot return to a non-terminal one, and a terminal transaction cannot be settled again.",
+        "parameters": [
+          { "$ref": "#/components/parameters/IdempotencyKey" }
+        ],
         "requestBody": {
           "required": true,
           "content": {
@@ -511,6 +561,7 @@
               }
             }
           },
+          "401": { "description": "Missing or invalid credentials", "content": { "application/json": { "schema": { "$ref": "#/components/schemas/ErrorResponse" } } } },
           "404": {
             "description": "Settlement or TransactionStatus for a transaction that does not exist",
             "content": {
@@ -520,13 +571,34 @@
             }
           },
           "409": {
-            "description": "Transaction id already exists, or the update would leave a terminal state (SPECIFICATION.md §3.6)",
+            "description": "Transaction id already exists, or the update would leave a terminal state (SPECIFICATION.md §3.6), or the Idempotency-Key was already used with a different body",
             "content": {
               "application/json": {
-                "schema": { "$ref": "#/components/schemas/ErrorResponse" }
+                "schema": { "$ref": "#/components/schemas/ErrorOrCoreDpError" }
               }
             }
           }
+        }
+      }
+    },
+    "/api/v1/transaction/{id}": {
+      "get": {
+        "tags": ["Transactions"],
+        "summary": "Read the status of a transaction",
+        "parameters": [
+          { "name": "id", "in": "path", "required": true, "schema": { "type": "string" } }
+        ],
+        "security": [],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/ld+json": {
+                "schema": { "$ref": "#/components/schemas/TransactionStatus" }
+              }
+            }
+          },
+          "404": { "description": "Not found", "content": { "application/json": { "schema": { "$ref": "#/components/schemas/ErrorResponse" } } } }
         }
       }
     },
@@ -602,7 +674,7 @@
             }
           },
           "400": {
-            "description": "Invalid request body, or a missing or malformed X-Timestamp",
+            "description": "Invalid request body, or a missing or malformed X-Timestamp, or an offer whose valid_until has passed",
             "content": {
               "application/json": {
                 "schema": { "$ref": "#/components/schemas/ErrorResponse" }
@@ -616,7 +688,8 @@
                 "schema": { "$ref": "#/components/schemas/ErrorResponse" }
               }
             }
-          }
+          },
+          "404": { "description": "The material is not hosted on this node", "content": { "application/json": { "schema": { "$ref": "#/components/schemas/ErrorResponse" } } } }
         }
       }
     }

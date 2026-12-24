@@ -4,7 +4,7 @@
 One-paragraph summary of the proposal, including scope and intended impact.
 
 ## Status
-Draft | Review | Accepted | Rejected | Implemented
+Draft | Review | Accepted | Rejected | Superseded | Withdrawn
 
 ## Motivation
 Describe the problem this RFC solves and why it matters now.

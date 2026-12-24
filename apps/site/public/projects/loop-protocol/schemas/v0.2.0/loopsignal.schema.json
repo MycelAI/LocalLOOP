@@ -156,7 +156,7 @@
             "type": "object",
             "required": ["category", "current_value", "proposed_value"],
             "properties": {
-              "category": { "type": "string" },
+              "category": { "description": "A category key of LoopSignalConfig.signals (the §4.4 material categories or `default`)", "type": "string" },
               "current_value": { "$ref": "#/definitions/signalValue" },
               "proposed_value": { "$ref": "#/definitions/signalValue" },
               "rationale": { "type": "string", "maxLength": 500 }
@@ -224,7 +224,7 @@
             "type": "object",
             "required": ["category", "current", "proposed"],
             "properties": {
-              "category": { "type": "string" },
+              "category": { "description": "A category key of LoopSignalConfig.signals (the §4.4 material categories or `default`)", "type": "string" },
               "current": { "$ref": "#/definitions/signalValue" },
               "proposed": { "$ref": "#/definitions/signalValue" },
               "reason": { "type": "string", "maxLength": 500 }

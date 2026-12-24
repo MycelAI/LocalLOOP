@@ -313,6 +313,51 @@
           "recycled_content_percent": 150
         }
       }
+    },
+    {
+      "id": "battery-invalid-backup-copy-url-001",
+      "title": "Reject passport.backup_copy_url that is not a URI",
+      "requirement_ids": [
+        "BATTERY-REQ-PASSPORT-IDENTIFIER"
+      ],
+      "expected": "invalid",
+      "expected_failure_contains": "backup_copy_url",
+      "coverage_tags": [
+        "negative:passport-backup-copy-url-format"
+      ],
+      "payload_schema": "schemas/product-dna.schema.json",
+      "payload": {
+        "@context": "https://loop.urbnia.com/projects/loop-protocol/contexts/loop-v0.2.0.jsonld",
+        "@type": "ProductDNA",
+        "schema_version": "0.2.0",
+        "id": "PRD-DE-MUC-2026-BATTPACK-9C4E21",
+        "product_category": "equipment-industrial",
+        "name": "Industrial Battery Pack — In Service",
+        "condition": "good",
+        "lifecycle_stage": "in-use",
+        "quantity": {
+          "value": 1,
+          "unit": "piece"
+        },
+        "origin_city": "Munich",
+        "current_city": "Munich",
+        "available_from": "2026-08-10T08:00:00Z",
+        "passport": {
+          "passport_id": "BATT-DPP-DE-MUC-2026-0100",
+          "passport_url": "https://example.com/dpp/battery/DE-MUC-2026-0100",
+          "passport_status": "available",
+          "access_scope": "role-based",
+          "visible_to": "operator",
+          "supported_regimes": [
+            "battery-passport"
+          ],
+          "hazardous": true,
+          "material_safety_info_url": "https://example.com/msds/battery-pack-2026-0100.pdf",
+          "carbon_footprint_kg_co2e": 58.2,
+          "carbon_footprint_unit": "per_unit",
+          "backup_copy_url": "not a uri"
+        }
+      }
     }
   ]
 }

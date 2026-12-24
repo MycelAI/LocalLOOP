@@ -22,6 +22,7 @@ This directory contains JSON examples that validate against the schemas in `sche
 - `17-battery-passport-material.json`: MaterialDNA for an industrial battery pack, worked example for [profiles/battery](../profiles/battery/README.md) (v0.2.0).
 - `18-packaging-transfer.json`: Transfer of reusable transport packaging, worked example for [profiles/packaging](../profiles/packaging/README.md) (v0.2.0).
 - `19-waste-shipment-transfer.json`: Transfer with a DIWASS waste-shipment document reference, worked example for [profiles/waste-shipment](../profiles/waste-shipment/README.md) (v0.2.0).
+- `20-inter-node-settlement.json`: InterNodeSettlement clearing record from SPECIFICATION.md §5.3 (draft, not implemented in the lab).
 
 ## Validation
 Run `npm run test` from the repository root to validate all examples.
@@ -39,6 +40,6 @@ Alphin C. Tom. "LOOP Examples." localLOOP (Mycel), 2025-2026. https://loop.urbni
   year = {2026},
   howpublished = {localLOOP documentation hub},
   url = {https://loop.urbnia.com/library/examples/},
-  note = {Source: protocol/examples in https://github.com/MycelAI/LocalLOOP; version 0.5.x. Releases up to 0.5.2 are also in the archived repository https://github.com/local-loop-io/loop-protocol}
+  note = {Source: protocol/examples in https://github.com/MycelAI/LocalLOOP; version 0.6.x. Releases up to 0.5.2 are also in the archived repository https://github.com/local-loop-io/loop-protocol}
 }
 ```

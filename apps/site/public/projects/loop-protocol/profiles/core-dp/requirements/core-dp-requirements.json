@@ -27,7 +27,7 @@
       "testability_statement": "Send a capabilities.announce envelope and assert the peer responds with capabilities.response carrying an accepted_profile_version and last_accepted_message_id.",
       "positive_test_location": "profiles/core-dp/conformance/vectors/core-dp-vectors.json (capabilities vectors)",
       "implementation_status": "schema_contract",
-      "evidence_output": "envelope.schema.json + choreography-message.schema.json capabilities.* message types; localloop-backend does not yet implement the capabilities handshake endpoint (tracked as follow-up alongside the signed envelope module)."
+      "evidence_output": "envelope.schema.json + choreography-message.schema.json capabilities.* message types; apps/backend does not yet implement the capabilities handshake endpoint (tracked as follow-up)."
     },
     {
       "id": "CORE-DP-REQ-DNA-SEARCH",
@@ -37,10 +37,10 @@
       "rationale": "Discovery is a Core-DP entry point; without a deterministic, paginated, provenance-carrying search contract, two nodes cannot reliably reconcile catalog state.",
       "owner": "Backend/security engineer",
       "testability_statement": "POST /api/v1/material/search and /api/v1/product/search with filter combinations, cursor continuation, and strict_filtering; assert deterministic updated_at_asc,id_asc ordering with no gaps or duplicates across pages.",
-      "positive_test_location": "localloop-backend/tests/loop.search.test.ts",
-      "negative_test_location": "localloop-backend/tests/loop.search.test.ts (condition filter rejected on materials under strict_filtering; cross-node scope rejected at the route layer)",
+      "positive_test_location": "apps/backend/tests/loop.search.test.ts",
+      "negative_test_location": "apps/backend/tests/loop.search.test.ts (condition filter rejected on materials under strict_filtering; cross-node scope rejected at the route layer)",
       "implementation_status": "code_complete",
-      "evidence_output": "localloop-backend/src/db/loop.ts (searchLoopMaterials/searchLoopProducts), src/routes/loop.ts (POST .../search routes). Local scope only; cross-node scope is explicitly rejected pending the federation/signed-envelope layer."
+      "evidence_output": "apps/backend/src/db/loop.ts (searchLoopMaterials/searchLoopProducts), src/routes/loop.ts (POST .../search routes). Local scope only; cross-node scope is explicitly rejected pending the federation/signed-envelope layer."
     },
     {
       "id": "CORE-DP-REQ-CHOREOGRAPHY",
@@ -52,7 +52,7 @@
       "testability_statement": "Replay a conversation_id's message sequence out of order, with duplicates and after a timeout window; assert the receiver converges on the same terminal state as a clean run.",
       "positive_test_location": "profiles/core-dp/conformance/vectors/core-dp-vectors.json (choreography vectors)",
       "implementation_status": "schema_contract",
-      "evidence_output": "choreography-message.schema.json. localloop-backend's REST offer/match/transfer endpoints implement local single-node lifecycle hardening (idempotency keys via localloop-backend/src/idempotency.ts, tests/idempotency.test.ts) but not yet the full two-node choreography state machine (authoritative role tracking, timeout/partition handling) — tracked as follow-up, out of scope for this session."
+      "evidence_output": "choreography-message.schema.json. apps/backend's REST offer/match/transfer endpoints implement local single-node lifecycle hardening (idempotency keys via apps/backend/src/idempotency.ts, tests/idempotency.test.ts) but not yet the full two-node choreography state machine (authoritative role tracking, timeout/partition handling) — tracked as follow-up, out of scope for this session."
     },
     {
       "id": "CORE-DP-REQ-SIGNED-ENVELOPE",
@@ -64,7 +64,7 @@
       "testability_statement": "Sign an envelope with a trusted key, verify acceptance; tamper with the body or use a revoked/untrusted key and verify rejection with signature_invalid.",
       "positive_test_location": "profiles/core-dp/conformance/vectors/core-dp-vectors.json (envelope vectors)",
       "implementation_status": "schema_contract",
-      "evidence_output": "envelope.schema.json, peer-key-trust.schema.json, trust-store.schema.json. Backend Ed25519 signing/verification module not yet implemented — tracked as the next follow-up after this session."
+      "evidence_output": "envelope.schema.json, peer-key-trust.schema.json, trust-store.schema.json. Backend signing and verification: apps/backend/src/envelope.ts, tested by apps/backend/tests/envelope.test.ts; no HTTP route uses it yet and it is not wired to the §9.2 headers."
     },
     {
       "id": "CORE-DP-REQ-EVIDENCE",
@@ -74,10 +74,10 @@
       "rationale": "A lifecycle claim (\"this offer was published\", \"this transfer was received\") is only trustworthy if the record of it cannot be silently altered after the fact.",
       "owner": "Backend/security engineer",
       "testability_statement": "Create a material/offer/match/transfer and assert a matching evidence entry is recorded; attempt UPDATE/DELETE against the evidence table directly and assert the database rejects both.",
-      "positive_test_location": "localloop-backend/tests/evidence.test.ts",
-      "negative_test_location": "localloop-backend/tests/evidence.test.ts (append-only trigger blocks UPDATE and DELETE)",
+      "positive_test_location": "apps/backend/tests/evidence.test.ts",
+      "negative_test_location": "apps/backend/tests/evidence.test.ts (append-only trigger blocks UPDATE and DELETE)",
       "implementation_status": "code_complete",
-      "evidence_output": "localloop-backend/src/db/migrations/013_loop_evidence.sql (append-only trigger), src/db/evidence.ts, GET /api/v1/evidence/:event_id, GET /api/v1/evidence, POST /api/v1/evidence/search. Evidence entries are created automatically as a side effect of material/product/offer/match/transfer creation."
+      "evidence_output": "apps/backend/src/db/migrations/013_loop_evidence.sql (append-only trigger), src/db/evidence.ts, GET /api/v1/evidence/:event_id, GET /api/v1/evidence, POST /api/v1/evidence/search. Evidence entries are created automatically as a side effect of material/product/offer/match/transfer creation."
     },
     {
       "id": "CORE-DP-REQ-ERRORS-VERSION",
@@ -87,9 +87,9 @@
       "rationale": "A consistent, typed error shape lets a Core-DP client distinguish retryable failures from permanent ones and correlate errors across a conversation without parsing free-text messages.",
       "owner": "Backend/security engineer",
       "testability_statement": "Trigger each Core-DP error path (invalid filter, unknown search cursor, idempotency-key conflict, unknown evidence event_id) and assert the response matches error.schema.json exactly.",
-      "positive_test_location": "localloop-backend/tests/idempotency.test.ts (conflict), tests/loop.search.test.ts (invalid_request)",
+      "positive_test_location": "apps/backend/tests/idempotency.test.ts (conflict), tests/loop.search.test.ts (invalid_request)",
       "implementation_status": "code_complete",
-      "evidence_output": "localloop-backend/src/errors.ts (CoreDpError), applied to the search and evidence endpoints and to idempotency-key conflicts. Not retrofitted onto the pre-existing basic material/product/offer/match/transfer create routes' legacy {error} shape, to avoid an unrelated breaking change to already-deployed consumers; profile_version negotiation itself is defined in envelope.schema.json but not yet exercised by a running endpoint (depends on the signed envelope module)."
+      "evidence_output": "apps/backend/src/errors.ts (CoreDpError), applied to the search and evidence endpoints and to idempotency-key conflicts. The basic create routes answer with the SPECIFICATION §8.3 envelope; Idempotency-Key conflicts keep the Core-DP body; profile_version negotiation itself is defined in envelope.schema.json but not yet exercised by a running endpoint (the signed envelope module exists but no route uses it)."
     },
     {
       "id": "CORE-DP-REQ-EPCIS-CBV-SUBSET",

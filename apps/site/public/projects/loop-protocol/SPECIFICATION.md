@@ -127,13 +127,13 @@ MaterialDNA is a globally unique digital identity assigned to a physical materia
 ProductDNA is a globally unique digital identity for a finished or semi-finished product (or product batch) within the LOOP protocol. Its fields are informed by the EU Digital Product Passport framework (ESPR Art. 9–10); no conformity is claimed. It captures product category, name, condition, manufacturer, model, manufacture year, functional status, and lifecycle stage. A ProductDNA entry MAY reference zero or more MaterialDNA identifiers via a composition link (`material_ids`), enabling full traceability from product to constituent materials. ProductDNA is the product layer in LOOP's two-tier identity hierarchy; MaterialDNA is the composition layer. The same lifecycle flow (Offer, Match, Transfer) applies to both MaterialDNA and ProductDNA entities.
 
 **LoopCoin (LC).**
-LoopCoin is a node-issued local digital currency used to settle material and product transfers between nodes in the federation. Each node defines its own LoopCoin configuration, including a currency code, backing currency, exchange rate, local-use bonus, expiry period, decay rate, maximum issuance, and reserve ratio. LoopCoin's built-in expiry and decay rules incentivise local circulation and prevent indefinite hoarding. When transfers cross node boundaries, LoopCoin settlement occurs through inter-node clearing, converting between each node's local currency at the declared exchange rate. LoopCoin is the unit of account for all LoopCost calculations.
+LoopCoin is a node-issued local digital currency used to settle material transfers between nodes in the federation. Each node defines its own LoopCoin configuration, including a currency code, backing currency, exchange rate, local-use bonus, expiry period, decay rate, maximum issuance, and reserve ratio. LoopCoin's built-in expiry and decay rules incentivise local circulation and prevent indefinite hoarding. When transfers cross node boundaries, LoopCoin settlement occurs through inter-node clearing, converting between each node's local currency at the declared exchange rate. LoopCoin is the unit of account for all LoopCost calculations.
 
 **LoopSignal.**
-A LoopSignal is a community-expressed preference signal for material categories, published by a node. Each signal is a percentage (between 0.0 and 1.0) that represents the community's desire to retain or attract materials in a given category — higher values indicate stronger preference. LoopSignals are set through democratic voting (LoopVote) and are subject to constraints: changes MUST NOT exceed 0.10 per voting period, and signals MUST apply equally to imports and exports. LoopSignals serve as inputs to the LoopCost calculation (§7), where they determine the export and import penalty components. A LoopSignal is the preference input; LoopCost is the computed outcome.
+A LoopSignal is a community-expressed preference signal for material categories, published by a node. Each signal is a percentage (between 0.0 and 1.0) that represents how strongly the community wants materials in a given category to circulate locally — higher values raise the cost of moving them across the node boundary in either direction. LoopSignals are set through democratic voting (LoopVote) and are subject to constraints: changes MUST NOT exceed 0.10 per voting period, and signals MUST apply equally to imports and exports. LoopSignals serve as inputs to the LoopCost calculation (§7), where they determine the export and import penalty components. A LoopSignal is the preference input; LoopCost is the computed outcome.
 
 **LoopCost.**
-LoopCost is the total routing cost for any material or product transfer between nodes, computed according to the formula: `LoopCost = BasePrice + ExportPenalty + ImportPenalty + DistanceCost`. The BasePrice is the offered price in LoopCoins. The ExportPenalty equals `BasePrice × OriginLoopSignal` (applied when a material or product leaves its origin node). The ImportPenalty equals `BasePrice × DestinationLoopSignal` (applied when a material or product enters the destination node). The DistanceCost equals `Distance_km × 0.02 LC/km`. For local transactions (same node), only the BasePrice applies, making intra-node exchanges structurally cheaper than cross-boundary ones. This cost asymmetry keeps circular value circulating close to its source while still permitting inter-node trade when economically justified. The full calculation methodology and settlement distribution are specified in §7.
+LoopCost is the total routing cost for a material transfer between nodes, computed according to the formula: `LoopCost = BasePrice + ExportPenalty + ImportPenalty + DistanceCost`. The BasePrice is the offered price in LoopCoins. The ExportPenalty equals `BasePrice × OriginLoopSignal` (applied when a material leaves its origin node). The ImportPenalty equals `BasePrice × DestinationLoopSignal` (applied when a material enters the destination node). The DistanceCost equals `Distance_km × 0.02 LC/km`. For local transactions (same node), only the BasePrice applies, making intra-node exchanges structurally cheaper than cross-boundary ones. This cost asymmetry keeps circular value circulating close to its source while still permitting inter-node trade when economically justified. The full calculation methodology and settlement distribution are specified in §7. Pricing, settlement and federation messages for products are not defined in v0.2.0.
 
 ---
 
@@ -173,7 +173,7 @@ Standard material exchange flow:
 3. **Discovery**: Interested nodes discover available materials
 4. **Calculation**: Each node calculates their LoopCost
 5. **Offer**: Nodes submit offers to material owner
-6. **Selection**: Optimal match determined by lowest/highest LoopCost
+6. **Selection**: Optimal match determined by lowest LoopCost
 7. **Settlement**: Transaction executed and confirmed
 8. **Confirmation**: Final state broadcast to network
 
@@ -202,7 +202,7 @@ This subsection defines the smallest interoperable flow required for lab-only de
 All payloads MUST include `@context`, `@type`, and `schema_version`.
 Emitters targeting the v0.2.0 baseline SHOULD set `schema_version` to `0.2.0`.
 Receivers SHOULD accept additive minor/patch versions when unknown fields can be preserved or ignored without data loss.
-Payloads using `schema_version: "0.1.1"` remain valid against v0.2.0 schemas (backward compatible).
+Payloads using `schema_version: "0.1.1"` validate against v0.2.0 schemas when they use the current v0.1.1 context URL and `MAT-` prefixed ids (see RFC-0003, Exceptions).
 
 - **MaterialDNA**
   Schema: `https://loop.urbnia.com/projects/loop-protocol/schemas/v0.2.0/material-dna.schema.json`
@@ -237,11 +237,11 @@ The table below defines the valid status values and allowed transitions for each
 
 | Entity | Status values | Terminal states |
 |--------|---------------|-----------------|
-| **Offer** | `open` → `reserved` / `withdrawn` | `withdrawn` |
-| **Match** | `proposed` → `accepted` / `rejected`; `accepted` → `expired` | `rejected`, `expired` |
-| **Transfer** | `scheduled` → `in_transit` → `completed` / `cancelled` | `completed`, `cancelled` |
+| **Offer** | `open` → `reserved` / `withdrawn`; `reserved` → `open` (Match rejected or expired) | `withdrawn` |
+| **Match** | `proposed` → `accepted` / `rejected` / `expired`; `accepted` → `expired` | `rejected`, `expired` |
+| **Transfer** | `scheduled` → `in_transit` / `cancelled`; `in_transit` → `completed` / `cancelled` | `completed`, `cancelled` |
 | **MaterialStatusUpdate** | `available` → `reserved` → `withdrawn` | `withdrawn` |
-| **Transaction** | `pending` → `confirmed` → `in_transit` → `delivered` → `completed` / `cancelled` / `disputed` | `completed`, `cancelled`, `disputed` |
+| **Transaction** | `pending` → `confirmed` → `in_transit` → `delivered` → `completed`; any non-terminal status → `cancelled` / `disputed` | `completed`, `cancelled`, `disputed` |
 
 > An entity MUST NOT transition to a non-terminal status once it has reached a terminal state. Nodes that receive a status update contradicting this rule SHOULD reject it with a `409 Conflict` response.
 
@@ -249,7 +249,7 @@ The table below defines the valid status values and allowed transitions for each
 
 The per-entity transitions above are not independent. Creating a downstream entity is gated on, and may transition, its upstream entity. Nodes MUST enforce the following invariants:
 
-- **Match requires an open Offer.** A Match MAY be created only against an Offer whose status is `open`. Creating an active Match (`proposed` or `accepted`) MUST transition that Offer to `reserved`. Matching a `reserved` or `withdrawn` Offer MUST be rejected with `400`.
+- **Match requires an open Offer.** A Match MAY be created only against an Offer whose status is `open`. Creating an active Match (`proposed` or `accepted`) MUST transition that Offer to `reserved`. Matching a `reserved` Offer MUST be rejected with `409 Conflict`, and matching a `withdrawn` Offer with `400`.
 - **One active Match per Offer.** At most one Match in an active state (`proposed` or `accepted`) may exist for a given Offer at any time. A concurrent or duplicate attempt MUST be rejected with `409 Conflict`. A Match reaching a terminal state (`rejected`, `expired`) releases the Offer.
 - **Transfer requires an accepted Match.** A Transfer MAY be created only against a Match whose status is `accepted`. Otherwise it MUST be rejected with `400`.
 - **One live Transfer per Match.** At most one non-`cancelled` Transfer may exist for a given Match. A duplicate attempt MUST be rejected with `409 Conflict`.
@@ -287,9 +287,9 @@ MAT-DE-MUC-2025-PLASTIC-B847F3
 
 ```json
 {
-  "@context": "https://loop.urbnia.com/projects/loop-protocol/contexts/loop-v0.1.1.jsonld",
+  "@context": "https://loop.urbnia.com/projects/loop-protocol/contexts/loop-v0.2.0.jsonld",
   "@type": "MaterialDNA",
-  "schema_version": "0.1.1",
+  "schema_version": "0.2.0",
   "id": "MAT-DE-MUC-2025-PLASTIC-B847F3",
   "category": "plastic-pet",
   "quantity": {
@@ -318,7 +318,7 @@ MAT-DE-MUC-2025-PLASTIC-B847F3
 
 ### 4.3 Required Fields
 
-- `schema_version`: Schema version (v0.1.1)
+- `schema_version`: Schema version (0.2.0)
 - `id`: Unique MaterialDNA identifier
 - `category`: Standardized category code
 - `quantity`: Amount and unit
@@ -393,7 +393,7 @@ This separation aligns with:
 
 ```
 MaterialDNA (composition layer)     ProductDNA (product layer, DPP-facing)
-  ├── category: plastic-hdpe          ├── product_category: electronics-laptop
+  ├── category: plastic-hdpe          ├── product_category: electronics-computing
   ├── quantity: 2kg                   ├── material_ids: [MAT-DE-MUC-2025-PLASTIC-..., ...]
   ├── origin_city: Munich             ├── condition: good
   └── passport (DPP fields)          ├── passport (DPP fields, ESPR-informed)
@@ -515,6 +515,8 @@ The Offer, Match, and Transfer schemas accept either `material_id` or `product_i
 
 ## 5. LoopCoin Specification
 
+> **Note**: LoopCoin is a draft accounting unit. It is not issued for money, not redeemable and not transferable to third parties. Any other design could need a licence and is outside this specification.
+
 ### 5.1 Currency Properties
 
 Each node's LoopCoin configuration:
@@ -543,7 +545,7 @@ Each node's LoopCoin configuration:
   "@context": "https://loop.urbnia.com/projects/loop-protocol/contexts/loop-v0.1.1.jsonld",
   "@type": "LoopCoinTransfer",
   "id": "550e8400-e29b-41d4-a716-446655440000",
-  "from": "user:maria@munich.loop",
+  "from": "user:u-7f3a9c@munich.loop",
   "to": "business:brewery@munich.loop",
   "amount": 50,
   "currency": "LC-MUC",
@@ -671,7 +673,7 @@ Where:
 - `BasePrice`: Offered price in LoopCoins
 - `ExportPenalty`: BasePrice × OriginSignal (if leaving origin)
 - `ImportPenalty`: BasePrice × DestinationSignal (if entering destination)
-- `DistanceCost`: Distance_km × 0.02 LC/km
+- `DistanceCost`: Distance_km × 0.02 LC/km, charged once per transfer. This is a lab simplification: it does not depend on quantity, mass or transport mode.
 
 ### 7.2 Calculation Rules
 
@@ -706,7 +708,7 @@ function calculateLoopCost(offer) {
   }
   
   // Distance cost (simplified)
-  if (distance > 0) {
+  if (origin.node !== destination.node && distance > 0) {
     distanceCost = distance * 0.02;
     loopCost += distanceCost;
   }
@@ -729,7 +731,7 @@ For cross-node transactions:
 
 ```
 Total Payment = LoopCost
-├── Seller receives: BasePrice - ExportPenalty
+├── Seller receives: BasePrice
 ├── Origin community fund: ExportPenalty
 ├── Destination community fund: ImportPenalty
 └── Transport/Network: DistanceCost
@@ -824,7 +826,7 @@ Authorization: Bearer {token}
   "@context": "https://loop.urbnia.com/projects/loop-protocol/contexts/loop-v0.2.0.jsonld",
   "@type": "ProductDNA",
   "schema_version": "0.2.0",
-  "id": "PRD-DE-MUC-2026-CHAIR-001",
+  "id": "PRD-DE-MUC-2026-CHAIR-00A1B2",
   "product_category": "furniture-office",
   "condition": "good",
   ...
@@ -835,7 +837,7 @@ Response: 201 Created
   "@context": "https://loop.urbnia.com/projects/loop-protocol/contexts/loop-v0.2.0.jsonld",
   "@type": "ProductDNA",
   "schema_version": "0.2.0",
-  "id": "PRD-DE-MUC-2026-CHAIR-001",
+  "id": "PRD-DE-MUC-2026-CHAIR-00A1B2",
   "status": "registered",
   ...
 }
@@ -844,14 +846,14 @@ Response: 201 Created
 **GET /api/v1/product/{id}**
 
 ```http
-GET /api/v1/product/PRD-DE-MUC-2026-CHAIR-001
+GET /api/v1/product/PRD-DE-MUC-2026-CHAIR-00A1B2
 
 Response: 200 OK
 {
   "@context": "https://loop.urbnia.com/projects/loop-protocol/contexts/loop-v0.2.0.jsonld",
   "@type": "ProductDNA",
   "schema_version": "0.2.0",
-  "id": "PRD-DE-MUC-2026-CHAIR-001",
+  "id": "PRD-DE-MUC-2026-CHAIR-00A1B2",
   ...
 }
 ```
@@ -859,7 +861,7 @@ Response: 200 OK
 #### Minimal Interop Flow (Offer, Match, Transfer)
 
 These endpoints complete the §3.5 baseline flow after MaterialDNA/ProductDNA registration.
-Each accepts the corresponding v0.2.0 schema as the request body and returns the created record's `id` and `created_at`.
+Each accepts the corresponding v0.2.0 schema as the request body and returns the created record's `id` and `created_at`. v0.2.0 defines no operation that changes the status of an existing Offer, Match or Transfer: lab nodes record a Match or Transfer in the status it has already reached. Status updates are left to a future RFC.
 Errors use the §8.3 envelope: `INVALID_REQUEST` (400) for schema failures, unknown referenced material/product, or an invalid state transition;
 `NOT_FOUND` (404) when a referenced offer or match does not exist; `CONFLICT` (409) when the id already exists, an offer is already reserved, or a match already has an active transfer.
 Nodes SHOULD honour an `Idempotency-Key` request header so a retried write returns the original response.
@@ -1061,6 +1063,24 @@ Response: 201 Created
 }
 ```
 
+A Settlement or TransactionStatus sent to the same endpoint updates the transaction named by `transaction_id`.
+
+**GET /api/v1/transaction/{id}**
+
+```http
+GET /api/v1/transaction/TXN-2025-05-27-001
+
+Response: 200 OK
+{
+  "@context": "https://loop.urbnia.com/projects/loop-protocol/contexts/loop-v0.1.1.jsonld",
+  "@type": "TransactionStatus",
+  "transaction_id": "TXN-2025-05-27-001",
+  "status": "pending",
+  "updated_at": "2025-05-27T16:00:00Z",
+  "settlement_url": "/api/v1/transaction/TXN-2025-05-27-001"
+}
+```
+
 ### 8.2 Federation Endpoints
 
 For node-to-node communication:
@@ -1069,6 +1089,7 @@ For node-to-node communication:
 
 ```http
 POST /api/v1/federate/announce
+Authorization: Bearer {token}
 X-Node-ID: {requesting-node-id}
 X-Node-Signature: {signature}
 X-Timestamp: {ISO 8601 request time}
@@ -1086,6 +1107,7 @@ X-Timestamp: {ISO 8601 request time}
 
 ```http
 POST /api/v1/federate/offer
+Authorization: Bearer {token}
 X-Node-ID: {requesting-node-id}
 X-Node-Signature: {signature}
 X-Timestamp: {ISO 8601 request time}
@@ -1164,7 +1186,7 @@ Node-to-node requests MUST include:
 
 ### 9.3 Message Propagation
 
-Material announcements follow controlled flooding:
+Multi-hop forwarding is a design goal, not part of v0.2.0: announcements go to direct peers only, because the message carries no hop count or message id yet. The intended behaviour is controlled flooding:
 
 1. Node announces to direct peers
 2. Peers forward to their peers (TTL=3)
@@ -1290,7 +1312,7 @@ Response:
   "@context": "https://loop.urbnia.com/projects/loop-protocol/contexts/loop-v0.1.1.jsonld",
   "@type": "MaterialDNA",
   "id": "MAT-DE-MUC-2025-FOOD-B847F3",
-  "status": "registered"
+  "status": "registered", ...
 }
 ```
 
@@ -1472,15 +1494,16 @@ This appendix is intentionally brief to avoid drift between the specification te
 Key properties of the v0.2.0 context:
 
 - It is a superset of the v0.1.1 context (all v0.1.1 mappings are preserved)
-- It adds type mappings for all 16+ entity types across all 10 schemas
+- It adds type mappings for the entity types defined in the v0.2.0 schemas
 - It adds term mappings for all DPP extension fields (passport, classification, traceability, conformity claims)
-- It adds term mappings for v1-origin schema fields (settlement, voting, signals, transactions)
+- It adds term mappings for the main v1-origin schema fields; terms without an explicit mapping expand through `@vocab`
 - It sets `@vocab` to the LOOP terms namespace so additive fields expand predictably
-- It keeps date-time fields typed for interoperable processing
+- It types the date-time fields of the MaterialDNA → Transfer flow; settlement, voting and peer dates (`settled_at`, `voting_opens`, `voting_closes`, `voting_period`, `last_seen`, `last_contact`, `estimated_arrival`, `established`) are untyped until the next context version
 
 All LOOP identifiers -- context URLs, the `@vocab` terms namespace
 (`https://loop.urbnia.com/projects/loop-protocol/terms/`) and schema `$id`s --
-live under `https://loop.urbnia.com/projects/loop-protocol/`.
+live under `https://loop.urbnia.com/projects/loop-protocol/`. Term IRIs redirect to the glossary; there is no machine-readable vocabulary document yet.
+Record identifiers are not IRIs. JSON-LD processors have to supply a base IRI when expanding (for example the `base` option set to the publishing node's `https://<host>/api/v1/`), because a remote context cannot set one; `*_id` references expand as plain strings in v0.2.0.
 
 ---
 
