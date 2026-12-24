@@ -40,9 +40,15 @@ test('pages render without Content-Security-Policy violations', async ({ page })
       console.error(`CSP violation: ${event.violatedDirective} blocked ${event.blockedURI}`);
     });
   });
+  // The hero starts a worker once the home page is idle; the policy must allow it.
+  const worker = page.waitForEvent('worker', { timeout: 20_000 });
   for (const route of routes) {
     await page.goto(route);
     await page.waitForLoadState('networkidle');
+    if (route === '/') {
+      await worker;
+      await page.waitForTimeout(1500);
+    }
   }
   expect(violations).toEqual([]);
 });

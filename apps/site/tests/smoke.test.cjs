@@ -655,7 +655,7 @@ test('no page loads fonts or icons from third-party origins', () => {
 });
 
 test('licence terms and third-party notices are published with the site', () => {
-  // Fonts, icons and the OSM basemap are served publicly, so their licence
+  // Fonts and icons are served publicly, so their licence
   // texts and attributions ship in public/licenses (copied from the repository
   // root by scripts/sync-legal.sh; `scripts/sync-legal.sh --check` guards drift).
   const legalDir = path.join(process.cwd(), 'public', 'licenses');
@@ -666,15 +666,14 @@ test('licence terms and third-party notices are published with the site', () => 
     path.join('LICENSES', 'MIT.txt'),
     path.join('LICENSES', 'CC-BY-SA-4.0.txt'),
     path.join('LICENSES', 'OFL-1.1.txt'),
-    path.join('LICENSES', 'ODbL-1.0.txt'),
     path.join('LICENSES', 'LicenseRef-Mycel-Brand.txt'),
   ]) {
     assert.ok(fs.existsSync(path.join(legalDir, file)), `public/licenses/${file} is missing`);
   }
   const notice = read(['public', 'licenses', 'NOTICE.txt']);
-  assert.ok(notice.includes('OpenStreetMap contributors'), 'NOTICE must carry the OSM attribution');
+  assert.ok(notice.includes('Phosphor Icons'), 'NOTICE must carry the icon attribution');
   const thirdParty = read(['public', 'licenses', 'THIRD_PARTY_NOTICES.md']);
-  for (const component of ['Fraunces', 'Space Grotesk', 'IBM Plex Mono', 'Phosphor', 'highlight.js', 'mermaid', 'three']) {
+  for (const component of ['Fraunces', 'Space Grotesk', 'IBM Plex Mono', 'Phosphor', 'highlight.js', 'mermaid', 'Natural Earth']) {
     assert.ok(thirdParty.includes(component), `third-party notices must list ${component}`);
   }
   const footer = read(['app', 'components', 'SiteFooter.jsx']);
@@ -683,6 +682,19 @@ test('licence terms and third-party notices are published with the site', () => 
   const licencePage = read(['app', 'docs', 'licenses', 'page.jsx']);
   assert.ok(licencePage.includes('/licenses/THIRD_PARTY_NOTICES.md'));
   assert.ok(licencePage.includes('/licenses/LICENSES/OFL-1.1.txt'));
+});
+
+test('the hero stays light and needs no 3D library', () => {
+  const dir = path.join(process.cwd(), 'public', 'assets', 'hero');
+  const component = read(['app', 'components', 'hero', 'HeroStage.jsx']);
+  for (const [width, limit] of [[480, 40_000], [800, 80_000], [1400, 170_000]]) {
+    for (const type of ['avif', 'webp']) {
+      const { size } = fs.statSync(path.join(dir, `still-1-${width}.${type}`));
+      assert.ok(size < limit, `still-1-${width}.${type} is ${size} bytes`);
+    }
+  }
+  assert.ok(component.includes('/assets/hero/still-1-'), 'the page uses the current still image');
+  assert.ok(!('three' in JSON.parse(read(['package.json'])).dependencies));
 });
 
 test('security.txt carries the mandatory Expires field and is not about to lapse', () => {

@@ -31,7 +31,7 @@ changes those terms. The project's own terms are in `LICENSE` (`LICENSE.txt` in 
 | IBM Plex Mono (web font, latin + latin-ext subsets, weights 400/600) | Google Fonts download of 2026-09-04 (font version 2.3) | OFL-1.1 | Copyright © 2017 IBM Corp. with Reserved Font Name "Plex" | https://github.com/IBM/plex, https://fonts.google.com/specimen/IBM+Plex+Mono | `apps/site/public/assets/fonts/ibm-plex-mono-*.woff2` | site image |
 | Phosphor Icons web font (bold weight; the site serves a subset of the icons it uses, built by `apps/site/scripts/subset-phosphor.sh` from the full copy in `apps/site/assets-src/phosphor/`) | 2.1.2 (@phosphor-icons/web) | MIT | Copyright (c) 2020-2021 Phosphor Icons | https://github.com/phosphor-icons/web | `apps/site/public/assets/icons/phosphor/**` | site image |
 | Redoc standalone bundle (API reference renderer for `/api/docs`; bundles React, DOMPurify and other MIT-licensed runtime code) | 3.4.2 (npm `redoc`) | MIT | Copyright (c) 2015-present, Rebilly, Inc. | https://github.com/Redocly/redoc | `apps/backend/vendor/redoc/` | backend image |
-| OpenStreetMap basemap (stitched, cropped and tinted from OpenStreetMap raster tiles, zoom 5, Web Mercator window centred on Munich) | baked 2026-09 | Map data: ODbL-1.0 | © OpenStreetMap contributors | https://www.openstreetmap.org/copyright | `apps/site/public/assets/loop-basemap.webp` | site image |
+| Natural Earth 1:50m country polygons (which country each tile of the hero map belongs to; made with `apps/site/scripts/bake-hero-terrain.mjs`) | 5.1.2 | Public domain | none claimed; made with Natural Earth | https://www.naturalearthdata.com/about/terms-of-use/ | `apps/site/app/components/hero/terrain.js` | site image |
 | Contributor Covenant (Code of Conduct, adapted) | 3.0 | CC-BY-SA-4.0 | Organization for Ethical Source (steward) | https://www.contributor-covenant.org/version/3/0/ | `**/CODE_OF_CONDUCT.md` | site image (protocol copy under `/projects/loop-protocol/`) |
 
 Notes:
@@ -53,10 +53,6 @@ Notes:
   licence is in `apps/backend/vendor/redoc/LICENSE`. The docs page sets
   `disable-telemetry` and a CSP limited to the same origin, so the bundle's
   optional telemetry and the Redocly badge image are never requested.
-- The basemap is a Produced Work from the OpenStreetMap database. The site
-  credits "© OpenStreetMap contributors" with a link to
-  https://www.openstreetmap.org/copyright in the corner of the map, which
-  states that the data is available under the Open Database License.
 - The site's code-highlighting theme is highlight.js
   `styles/atom-one-dark.css` ("Atom One Dark by Daniel Gamage", based on
   https://github.com/atom/one-dark-syntax), distributed as part of
@@ -215,7 +211,6 @@ split into chunks that load only on pages that need them.
 | space-separated-tokens | 2.0.2 | MIT | Copyright (c) 2016 Titus Wormer &lt;tituswormer@gmail.com> | https://github.com/wooorm/space-separated-tokens |
 | stringify-entities | 4.0.5 | MIT | Copyright (c) Titus Wormer &lt;mailto:tituswormer@gmail.com> | https://github.com/wooorm/stringify-entities |
 | style-to-object | 2.0.3 | MIT | Copyright (c) 2017 Menglin "Mark" Xu &lt;mark@remarkablemark.org> | https://github.com/remarkablemark/style-to-object |
-| three | 0.188.0 | MIT | Copyright © 2010-2026 three.js authors | https://github.com/mrdoob/three.js |
 | trim-lines | 3.0.1 | MIT | Copyright (c) 2015 Titus Wormer &lt;mailto:tituswormer@gmail.com> | https://github.com/wooorm/trim-lines |
 | trough | 2.2.0 | MIT | Copyright (c) 2016 Titus Wormer &lt;tituswormer@gmail.com> | https://github.com/wooorm/trough |
 | unified | 11.0.5 | MIT | Copyright (c) 2015 Titus Wormer &lt;tituswormer@gmail.com> | https://github.com/unifiedjs/unified |

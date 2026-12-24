@@ -68,12 +68,11 @@ export default function LicensesPage() {
           <div>
             <span>Hero map</span>
             <div>
-              Map data ©{' '}
-              <a href="https://www.openstreetmap.org/copyright" rel="noreferrer noopener">
-                OpenStreetMap contributors
+              Country borders from{' '}
+              <a href="https://www.naturalearthdata.com/" rel="noreferrer noopener">
+                Natural Earth
               </a>
-              , available under the Open Database License{' '}
-              (<a href="/licenses/LICENSES/ODbL-1.0.txt">licence text</a>)
+              , public domain. The relief is stylised.
             </div>
           </div>
         </div>

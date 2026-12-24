@@ -64,9 +64,6 @@ third-party components are listed in THIRD_PARTY_NOTICES.md.
      Copyright (c) 2020-2021 Phosphor Icons
    - apps/backend/vendor/redoc/**: Redoc 3.4.2 standalone bundle, MIT,
      Copyright (c) 2015-present, Rebilly, Inc.
-   - apps/site/public/assets/loop-basemap.webp: map image derived from
-     OpenStreetMap; map data (c) OpenStreetMap contributors, available under
-     the Open Database License (ODbL-1.0)
    - npm dependencies are not committed; they are installed at build time
      and keep their own licences (listed in THIRD_PARTY_NOTICES.md)
 

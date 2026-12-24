@@ -7,6 +7,19 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+- The home hero tells the worked example of the specification (§12.1) step by step: a batch of spent grain, the signals, three bids with the full LoopCost sum, the local match and the settlement.
+- A still image of the scene is part of the page. It shows from the first paint, for visitors with reduced motion or data saving, and where WebGL is missing.
+- `scripts/bake-hero-terrain.mjs` and `scripts/render-hero-still.mjs` rebuild the map and the still image.
+
+### Changed
+- The hero scene is new: a hex map of central Europe with real borders and landmarks, drawn by a small renderer of our own instead of three.js. It starts by itself, runs in a worker so that it does not block the page, and lowers its resolution on slow devices.
+- On wide screens the headline and the scene stand side by side; on phones the scene follows the headline.
+- The steps of the story are labelled buttons of at least 24 by 24 pixels.
+
+### Removed
+- `three` and the OpenStreetMap basemap image. The new map uses Natural Earth borders (public domain).
+
 ## [0.19.1] - 2026-12-24
 
 ### Fixed
