@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+- From 1536 px up the home hero was squeezed into the left half of the page. The headline and the scene now use the full width and grow with the screen.
+- The hero island is no longer cut off at the side during the last two steps.
+
 ## [0.20.0] - 2026-12-24
 
 ### Added

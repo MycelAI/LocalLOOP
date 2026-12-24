@@ -73,8 +73,8 @@ const SHOTS = [
   { x: -0.1, y: 0.3, z: 0.75, yaw: -0.14, pitch: 0.72, dist: 30 },
   { x: 0.05, y: 0.0, z: 0.45, yaw: 0.04, pitch: 0.84, dist: 31.5 },
   { x: 0.05, y: 0.45, z: 0.35, yaw: 0.15, pitch: 0.68, dist: 31.5 },
-  { x: -1.1, y: 0.75, z: 1.5, yaw: -0.16, pitch: 0.64, dist: 25 },
-  { x: -1.1, y: 0.8, z: 1.4, yaw: 0.05, pitch: 0.65, dist: 25 },
+  { x: -0.15, y: 0.5, z: 0.8, yaw: -0.16, pitch: 0.66, dist: 30 },
+  { x: -0.05, y: 0.5, z: 0.8, yaw: 0.05, pitch: 0.67, dist: 30 },
 ];
 
 export function cameraAt(time, tilt = [0, 0]) {
