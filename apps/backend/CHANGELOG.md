@@ -7,6 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.15.1] - 2026-12-24
+
+### Changed
+- Runtime and tooling updates (Fastify 5.12.10, BullMQ 6.9.0, ioredis 6.2.0 and others). The image runs on Bun 1.5.0.
+
 ## [0.15.0] - 2026-12-24
 
 ### Fixed
@@ -897,7 +902,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Lab demo scripts (seed + simulate + one-command runner).
 - Privacy notice endpoint and in-memory metrics snapshot.
 
-[Unreleased]: https://github.com/MycelAI/LocalLOOP/compare/backend/v0.15.0...HEAD
+[Unreleased]: https://github.com/MycelAI/LocalLOOP/compare/backend/v0.15.1...HEAD
+[0.15.1]: https://github.com/MycelAI/LocalLOOP/compare/backend/v0.15.0...backend/v0.15.1
 [0.15.0]: https://github.com/MycelAI/LocalLOOP/compare/backend/v0.14.0...backend/v0.15.0
 [0.14.0]: https://github.com/MycelAI/LocalLOOP/compare/backend/v0.13.0...backend/v0.14.0
 [0.13.0]: https://github.com/MycelAI/LocalLOOP/compare/backend/v0.12.0...backend/v0.13.0

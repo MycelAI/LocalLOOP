@@ -7,6 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.17.2] - 2026-12-24
+
+### Changed
+- Runtime and tooling updates (Next.js 16.5.3, three 0.188.0, highlight.js 11.13.0 and others). The site is built with Bun 1.5.0.
+
 ## [0.17.1] - 2026-12-24
 
 ### Fixed
@@ -924,7 +929,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
-[Unreleased]: https://github.com/MycelAI/LocalLOOP/compare/site/v0.17.1...HEAD
+[Unreleased]: https://github.com/MycelAI/LocalLOOP/compare/site/v0.17.2...HEAD
+[0.17.2]: https://github.com/MycelAI/LocalLOOP/compare/site/v0.17.1...site/v0.17.2
 [0.17.1]: https://github.com/MycelAI/LocalLOOP/compare/site/v0.17.0...site/v0.17.1
 [0.17.0]: https://github.com/MycelAI/LocalLOOP/compare/site/v0.16.0...site/v0.17.0
 [0.16.0]: https://github.com/MycelAI/LocalLOOP/compare/site/v0.15.0...site/v0.16.0
