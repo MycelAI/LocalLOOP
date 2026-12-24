@@ -19,7 +19,7 @@ const buildApp = () => {
   return { app, deps };
 };
 
-describe('interest auth guard', () => {
+describe('interest form and the API key', () => {
   const original = {
     enabled: config.auth.apiKeyEnabled,
     key: config.auth.apiKey,
@@ -30,7 +30,7 @@ describe('interest auth guard', () => {
     config.auth.apiKey = original.key;
   });
 
-  it('rejects writes without API key when enabled', async () => {
+  it('accepts the public form without a key when API_KEY_ENABLED is on', async () => {
     config.auth.apiKeyEnabled = true;
     config.auth.apiKey = 'secret';
 
@@ -40,23 +40,6 @@ describe('interest auth guard', () => {
     const response = await app.inject({
       method: 'POST',
       url: '/api/interest',
-      payload: { name: 'Jane Doe', consentPublic: true },
-    });
-
-    expect(response.statusCode).toBe(401);
-  });
-
-  it('accepts writes with API key when enabled', async () => {
-    config.auth.apiKeyEnabled = true;
-    config.auth.apiKey = 'secret';
-
-    const { app, deps } = buildApp();
-    await registerInterestRoutes(app, deps);
-
-    const response = await app.inject({
-      method: 'POST',
-      url: '/api/interest',
-      headers: { 'x-api-key': 'secret' },
       payload: { name: 'Jane Doe', consentPublic: true },
     });
 

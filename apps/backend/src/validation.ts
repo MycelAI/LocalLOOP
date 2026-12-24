@@ -17,11 +17,12 @@ export const interestSchema = z.object({
   role: optionalTrimmed(z.string().max(80)),
   country: optionalTrimmed(z.string().max(80)),
   city: optionalTrimmed(z.string().max(80)),
-  website: optionalTrimmed(z.url().max(200)),
+  website: optionalTrimmed(z.url({ protocol: /^https?$/ }).max(200)),
   email: optionalTrimmed(z.email().max(120)),
   message: optionalTrimmed(z.string().max(500)),
   shareEmail: z.boolean().optional().default(false),
-  consentPublic: z.literal(true),
+  // Private unless the submitter asks for a public listing.
+  consentPublic: z.boolean().optional().default(false),
   honey: optionalTrimmed(z.string().max(100)),
 });
 

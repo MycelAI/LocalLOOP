@@ -36,6 +36,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   pull requests there (it no longer says contributions are by invitation),
   the schema and example citations name the repository, and `package.json`
   records `repository`, `homepage` and `bugs`.
+- The data-protection assessment, threat model and restore runbook describe
+  private-by-default interest entries, the 24-month deletion, deletion on
+  request, and when the API key guards the write surface.
 
 ### Security
 - Development dependency `fast-uri` is held at ≥ 4.2.3 (open advisories).

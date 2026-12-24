@@ -4,7 +4,7 @@
 import { describe, expect, it } from 'bun:test';
 import { Queue, Worker } from 'bullmq';
 import IORedis from 'ioredis';
-import { createInterestJobHandler, getConnection } from '../src/queue';
+import { createInterestJobHandler, enqueueInterest, getConnection } from '../src/queue';
 import { getMetricsSnapshot, incrementMetric } from '../src/metrics';
 import { config } from '../src/config';
 import { probeRedis } from './dbReady';
@@ -12,6 +12,16 @@ import { probeRedis } from './dbReady';
 const redisReady = await probeRedis('queue');
 
 describe('queue handlers', () => {
+  it('queues nothing when no worker is enabled', async () => {
+    const original = config.workerEnabled;
+    config.workerEnabled = false;
+    try {
+      expect(await enqueueInterest({ id: 1, created_at: '2025-01-01T00:00:00Z' })).toBeNull();
+    } finally {
+      config.workerEnabled = original;
+    }
+  });
+
   it('ignores unrelated jobs', async () => {
     const handler = createInterestJobHandler({
       insertInterestEvent: async () => ({ id: 1, created_at: new Date().toISOString() }),

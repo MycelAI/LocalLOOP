@@ -15,11 +15,16 @@ type CachedResponse = { status: number; body: unknown };
  * data or permanently conflicting). This bounds how long a key can be
  * "squatted" — this profile's single-shared-API-key auth model has no caller
  * identity to scope keys to, so an expiry window is the lightweight mitigation
- * available without inventing new auth infrastructure. It also keeps the
- * table from growing unboundedly; see scripts/cleanup-idempotency-keys.ts for
- * purging rows past this window entirely.
+ * available without inventing new auth infrastructure. The daily
+ * cleanup (src/cleanup.ts) deletes rows past this window.
  */
 export const IDEMPOTENCY_RETENTION_MS = 1000 * 60 * 60 * 24; // 24 hours
+
+export async function purgeExpiredIdempotencyKeys() {
+  const cutoff = new Date(Date.now() - IDEMPOTENCY_RETENTION_MS);
+  const { rowCount } = await pool.query('DELETE FROM loop_idempotency_keys WHERE created_at < $1', [cutoff]);
+  return rowCount ?? 0;
+}
 
 /**
  * REST-level idempotency keyed on the client-supplied `Idempotency-Key` header.

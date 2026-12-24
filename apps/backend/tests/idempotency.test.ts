@@ -4,7 +4,7 @@
 import { afterAll, describe, expect, it } from 'bun:test';
 import { probeDatabase } from './dbReady';
 import { pool } from '../src/db/pool';
-import { withIdempotency, IDEMPOTENCY_RETENTION_MS } from '../src/idempotency';
+import { purgeExpiredIdempotencyKeys, withIdempotency, IDEMPOTENCY_RETENTION_MS } from '../src/idempotency';
 import { CoreDpError } from '../src/errors';
 
 const dbReady = await probeDatabase('idempotency');
@@ -140,5 +140,20 @@ describe('REST idempotency (Idempotency-Key)', () => {
     await withIdempotency('test.route', undefined, { a: 1 }, handler);
     await withIdempotency('test.route', undefined, { a: 1 }, handler);
     expect(calls).toBe(2);
+  });
+
+  it.skipIf(!dbReady)('purges rows past the retention window and keeps recent ones', async () => {
+    const [oldKey, newKey] = [`idem-old-${suffix()}`, `idem-new-${suffix()}`];
+    createdKeys.push(oldKey, newKey);
+    for (const [key, hours] of [[oldKey, 25], [newKey, 0]] as const) {
+      await pool.query(
+        `INSERT INTO loop_idempotency_keys (key, route, request_hash_sha256, response_status, response_body, created_at)
+         VALUES ($1, 'test.route', $2, 201, '{}', NOW() - make_interval(hours => $3))`,
+        [key, 'a'.repeat(64), hours],
+      );
+    }
+    expect(await purgeExpiredIdempotencyKeys()).toBeGreaterThanOrEqual(1);
+    const { rows } = await pool.query('SELECT key FROM loop_idempotency_keys WHERE key = ANY($1)', [[oldKey, newKey]]);
+    expect(rows.map((row) => row.key)).toEqual([newKey]);
   });
 });

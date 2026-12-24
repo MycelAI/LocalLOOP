@@ -35,26 +35,23 @@ runtime coverage.
 **Who:** anyone who fills out the public interest form — in a real pilot,
 plausibly the first municipal contact (a procurement officer, sustainability
 lead, or depot manager) expressing interest before any pilot flow exists.
-**Data:** name, email, organization — all optional
-(`src/routes/interest.ts`, `interestBodySchema`). **Storage:** `interests`
-table. **Exposure control — verified, corrected from the prior version of
-this document:** email is not redacted (partially masked); it is
-*conditionally included* based on a per-submission `share_email` boolean set
-by the submitter — `src/db/interest.ts`:
-`CASE WHEN i.share_email THEN i.email ELSE NULL END AS email`. If
-`share_email` is false, the email is never returned by `GET /api/interest`
-or the SSE stream, at the SQL level, not filtered client-side. Name and
-organization have no equivalent suppression — both are always returned if
-provided (verify current behavior before treating this as unchanged; not
-re-verified beyond `email` in this pass).
-**Legal basis:** consent (the submitter chose to submit contact data).
-**Retention:** no automated deletion; "delete on request" is a manual,
-operator-performed action — no self-service deletion endpoint exists for
-interest rows.
-**Real risk:** a municipal contact who submits without setting
-`share_email` still has name/organization publicly listed — worth an
-explicit prompt or default change before any real outreach campaign
-directs municipal contacts to this form.
+**Data:** name (required); organization, role, country, city, website, email
+and message (all optional) (`src/routes/interest.ts`, `interestBodySchema`).
+**Storage:** the `interests` table and the nightly database dumps (14-day
+rotation). With `WORKER_ENABLED` a queue job holds the entry's id and timestamp,
+nothing else. **Exposure control:** an entry is private unless the submitter
+ticks the public-listing box (`consentPublic`); `GET /api/interest`, its search
+and the SSE stream cover listed entries only. The email of a listed entry is
+returned only if the submitter also chose that (`share_email`), at the SQL
+level: `CASE WHEN share_email THEN email ELSE NULL END AS email`.
+**Legal basis:** consent (the submitter chose to submit contact data, and
+separately whether to publish it).
+**Retention:** entries are deleted automatically after 24 months. Earlier
+deletion on request is an operator action with a documented command
+(`bun run interest:delete -- <id>`, backend README); copies in dumps expire
+within a further 16 days.
+**Real risk:** the free-text message can contain personal data the form does
+not ask for. The form warns against sensitive information.
 
 ### Flow 2 — Municipal reuse-depot pilot flow (`ProductDNA`→`Offer`→`Match`→`Transfer`)
 
@@ -134,8 +131,8 @@ no personal data to log.
   re-enumerated for every route in this pass.
 - `AUTH_ENABLED` sessions: `HttpOnly`, `SameSite=Lax` cookies, confirmed live
   (`tests/auth.enabled.test.ts` / manual probe during this review).
-- `API_KEY_ENABLED` guards the write surface used by Flow 2 — comprehensively
-  tested per item 2 of this program (`tests/apiKey.routes.test.ts`).
+- With `API_KEY_ENABLED=true` a shared key guards the write surface used by
+  Flow 2 (the public node's setting is shown by `GET /api/auth/status`) — tested per item 2 of this program (`tests/apiKey.routes.test.ts`).
 - Audit logging: the append-only evidence log (Flow 4) covers Flow 2/3's
   write paths that already call `insertLoopEvidence`; it is not a general
   request log.
@@ -144,7 +141,7 @@ no personal data to log.
 
 | Risk | Flow | Mitigation | Status |
 | --- | --- | --- | --- |
-| Municipal contact's name/organization published without an explicit prompt | 1 | `share_email` opt-in exists for email; no equivalent for name/organization | **Gap** — recommend before outreach campaign |
+| Contact's name/organization published without an explicit choice | 1 | Entries are private unless the submitter ticks the public-listing box; email has its own opt-in | Mitigated, tested |
 | Operator PII (name, email, IP, session history) has no deletion path | 3 | None automated today | **Gap** — recommend before any real pilot operator account is created |
 | Over-collection in the pilot flow itself | 2 | Schema carries no personal-data fields by design | Mitigated, verified |
 | Evidence log accumulating PII indirectly | 4 | Flow 2 (the only flow it logs for the locked pilot) carries no PII | Mitigated, verified for current scope; revisit if evidence coverage extends to Flow 1 or 3 |

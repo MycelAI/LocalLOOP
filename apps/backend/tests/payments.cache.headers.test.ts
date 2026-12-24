@@ -4,6 +4,9 @@
 import { describe, expect, it } from 'bun:test';
 import Fastify from 'fastify';
 import { registerPaymentRoutes } from '../src/routes/payments';
+import { apiKeyHeader, useTestApiKey } from './testApiKey';
+
+useTestApiKey();
 
 const buildApp = async () => {
   const app = Fastify({ logger: false });
@@ -40,7 +43,7 @@ describe('payment routes Cache-Control', () => {
     ],
   ] as const)('returns no-store on %s %s', async (method, url, payload, expectedStatus) => {
     const app = await buildApp();
-    const response = await app.inject({ method, url, payload });
+    const response = await app.inject({ method, url, payload, headers: apiKeyHeader });
     expect(response.statusCode).toBe(expectedStatus);
     expect(response.headers['cache-control']).toBe('no-store');
   });

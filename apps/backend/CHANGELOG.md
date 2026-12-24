@@ -7,10 +7,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
-
 ### Security
 - Dependencies with open advisories are updated: `better-auth` 1.7.12 → 1.7.32,
   and `fast-uri` (≥ 4.2.3) and `semver` (≥ 7.8.6) through `overrides`.
+- The interest queue holds only an entry's id and timestamp, and nothing is
+  queued unless `WORKER_ENABLED` is set. `bun run purge:interest-queue` empties
+  a queue filled by an earlier version.
+- `/api/payments/*` always requires `API_KEY`, like the relay and federation
+  routes (payments are off by default).
+- `BODY_LIMIT` defaults to 64 KiB (was 1 MiB).
+- The `website` of an interest entry must be an `http` or `https` URL.
 
 ### Fixed
 - `lab:demo`, `lab:federation` and `seed:lab` refuse to empty a database that
@@ -21,6 +27,24 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 - `bullmq` 6.5.3 and `@biomejs/biome` 2.6.6.
+- Interest entries are private unless `consentPublic` is `true`; the field is
+  now optional. Private entries never appear in the list, search or stream.
+- `POST /api/interest` never needs an API key, so `API_KEY_ENABLED` can protect
+  the lab write routes and evidence reads without closing the public form.
+  `.env.docker.example` now sets it.
+- Interest search reads a generated column instead of a materialized view, so
+  it is always current (migration 021). **Rolling back** to an older image needs
+  the view recreated first (`src/db/migrations/004b_interest_demo.sql`).
+
+### Added
+- `bun run interest:delete -- <id>` deletes an interest entry with its events
+  and queued jobs, and prints when the last backup containing it expires.
+- A daily cleanup deletes interest entries older than 24 months and expired
+  idempotency keys.
+
+### Removed
+- `SEARCH_REFRESH_ON_WRITE` (no view left to refresh) and the one-off
+  `import:sqlite` script, which left the id sequence behind.
 
 ## [0.11.2] - 2026-10-23
 

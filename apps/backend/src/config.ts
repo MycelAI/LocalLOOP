@@ -73,9 +73,10 @@ const envSchema = z.object({
   // Reverse proxies whose X-Forwarded-For is trusted for request.ip (and so for
   // the per-IP rate limits). Only Traefik sits on the dedicated edge network.
   TRUSTED_PROXY_CIDRS: z.string().default('10.250.250.0/29'),
-  BODY_LIMIT: z.coerce.number().default(1048576),
+  // Well above the largest protocol example (about 3 KB). Payloads are stored
+  // and returned in full by the list routes.
+  BODY_LIMIT: z.coerce.number().default(65536),
   RUN_MIGRATIONS: z.string().optional(),
-  SEARCH_REFRESH_ON_WRITE: z.string().optional(),
   REDIS_URL: z.string().default('redis://localhost:6381'),
   STORAGE_ENDPOINT: z.string().default('localhost'),
   STORAGE_PORT: z.coerce.number().default(9200),
@@ -223,7 +224,6 @@ export const config = {
   trustedProxyCidrs: parsed.TRUSTED_PROXY_CIDRS.split(',').map((value) => value.trim()).filter(Boolean),
   bodyLimit: parsed.BODY_LIMIT,
   runMigrations: booleanFromEnv(parsed.RUN_MIGRATIONS, true),
-  refreshSearchOnWrite: booleanFromEnv(parsed.SEARCH_REFRESH_ON_WRITE, true),
   redisUrl: parsed.REDIS_URL,
   /** SeaweedFS S3 gateway (compose service `seaweedfs`). No route uses it yet. */
   storage: {

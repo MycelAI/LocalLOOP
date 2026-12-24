@@ -30,9 +30,11 @@ dependencies are in scope.
   their own address for the per-IP limits.
 - Rate limits: Traefik per client IP (20/s, burst 60), then 600 reads and 20
   writes per route per 15 minutes per IP, 5 streams per IP per SSE endpoint.
-- `POST /api/v1/relay`, `POST /api/v1/federate/*` and `POST /api/v1/federation/handshake` always require `API_KEY`
-  (header `X-API-Key` or `Authorization: Bearer`); the other lab writes need it
-  only with `API_KEY_ENABLED=true`.
+- `POST /api/v1/relay`, `POST /api/v1/federate/*`, `POST /api/v1/federation/handshake`
+  and `/api/payments/*` always require `API_KEY` (header `X-API-Key` or
+  `Authorization: Bearer`). The other lab writes and `/api/v1/evidence*` need it
+  with `API_KEY_ENABLED=true`, which `.env.docker.example` sets. The interest form
+  (`POST /api/interest`) is always public.
 - Containers: the API runs as uid 10001 with no capabilities, a read-only root
   filesystem and CPU/memory/process limits; the site runs unprivileged nginx
   with the same restrictions; images are pinned by digest. Backups are written

@@ -270,7 +270,7 @@ No FIXME markers found.
 | RATE_LIMIT_WINDOW / RATE_LIMIT_WRITE_WINDOW | Rate limit windows |
 | SSE_KEEPALIVE_MS / SSE_MAX_CLIENTS | SSE configuration |
 | BODY_LIMIT | Request body size limit |
-| RUN_MIGRATIONS / SEARCH_REFRESH_ON_WRITE | DB behavior |
+| RUN_MIGRATIONS | DB behavior |
 | AUTH_ENABLED / AUTH_TRUSTED_ORIGINS / BETTER_AUTH_SECRET | Better Auth config |
 | API_KEY_ENABLED / API_KEY | Optional API key protection |
 | WORKER_ENABLED | Queue worker toggle |

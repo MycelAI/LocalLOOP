@@ -72,6 +72,10 @@ docker compose exec -T postgres \
   < ./backups/postgres/localloop-YYYY-MM-DD.dump
 ```
 
+A dump brings back interest entries deleted after it was taken. Delete them
+again with `bun run interest:delete -- <id>` (backend README, "Deleting an
+interest entry").
+
 ### 4.2 Redis Restore
 ```bash
 cd /home/alphin/code/MycelAI/localLOOP/apps/backend

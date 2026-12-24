@@ -18,9 +18,8 @@ export const getConnection = () => {
     });
     // Without a listener, an unhandled 'error' event on this EventEmitter
     // crashes the whole process (mirrors src/db/pool.ts's pool.on('error', ...)).
-    // This connection backs enqueueInterest, which runs on every POST
-    // /api/interest regardless of WORKER_ENABLED, so a transient Redis blip
-    // must not be able to take down the API.
+    // With WORKER_ENABLED this connection backs enqueueInterest on every POST
+    // /api/interest, so a transient Redis blip must not take down the API.
     connection.on('error', (err: Error) => {
       console.error('Redis connection error', err);
     });
@@ -35,10 +34,18 @@ const getQueue = () => {
   return queue;
 };
 
-export function enqueueInterest(payload: unknown): Promise<unknown> {
+/**
+ * Queues the id and timestamp of a new entry, never its content: the entry
+ * itself is personal data and lives only in the `interests` table. Without a
+ * worker nothing would ever consume the job, so nothing is queued.
+ */
+export function enqueueInterest(payload: { id: number; created_at: string }): Promise<unknown> {
+  if (!config.workerEnabled) return Promise.resolve(null);
   return getQueue().add('interest:created', payload, {
     attempts: 3,
     backoff: { type: 'exponential', delay: 2000 },
+    removeOnComplete: true,
+    removeOnFail: { age: 7 * 24 * 3600, count: 1000 },
   });
 }
 

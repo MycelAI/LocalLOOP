@@ -2,6 +2,7 @@
 // SPDX-License-Identifier: MIT
 
 import type { FastifyInstance } from 'fastify';
+import { INTEREST_RETENTION_MONTHS } from '../db/interest';
 import { setNoStore } from '../httpCache';
 
 const privacyPayload = {
@@ -9,9 +10,9 @@ const privacyPayload = {
   dataMinimization: [
     'Protocol payloads must avoid personal data (names, emails, phone numbers).',
     'Only organization identifiers and city names are permitted in demo payloads.',
-    'Interest submissions are optional and explicitly consent-based.',
+    'Interest submissions are optional, and private unless the submitter asks for a public listing.',
   ],
-  retention: 'Lab demo data is retained only for validation and removed on request.',
+  retention: `Interest submissions are deleted after ${INTEREST_RETENTION_MONTHS} months, or earlier on request; copies in backups expire within a further 16 days. Other lab demo records are kept only for validation. The evidence log is append-only and holds record identifiers, event types, timestamps and hashes, not payloads.`,
   contact: 'dev@mycel-ai.de',
 };
 

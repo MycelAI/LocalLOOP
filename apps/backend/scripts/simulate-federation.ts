@@ -21,7 +21,11 @@ const buildMaterialId = (year: number) => {
 const postJson = async (url: string, payload: unknown) => {
   const response = await fetch(url, {
     method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
+    headers: {
+      'Content-Type': 'application/json',
+      // The relay calls always need a key.
+      ...(config.auth.apiKey ? { 'X-API-Key': config.auth.apiKey } : {}),
+    },
     body: JSON.stringify(payload),
   });
   if (!response.ok) {

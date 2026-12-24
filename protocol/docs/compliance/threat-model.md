@@ -15,8 +15,9 @@ system rather than tracing its actual, distinct protection mechanisms.
 - **LOOP v1 write surface** (`/api/v1/material`, `/product`, `/offer`,
   `/match`, `/transfer`, `/material-status`, `/relay`, plus federation and
   evidence-adjacent writes) — the pilot flow's actual data path. Guarded by
-  `requireApiKey` (`API_KEY_ENABLED`) — a single shared secret per
-  deployment, not a per-operator identity.
+  `requireApiKey` when `API_KEY_ENABLED=true` (the code default is off; the
+  Docker example turns it on; `GET /api/auth/status` shows a node's setting) —
+  a single shared secret per deployment, not a per-operator identity.
 - **Operator authentication** (`/api/auth/*`, better-auth,
   `AUTH_ENABLED`) — session-based login. **Verified in this review: no
   business route anywhere in `src/routes/` checks a logged-in session as an
@@ -51,9 +52,9 @@ system rather than tracing its actual, distinct protection mechanisms.
 | **Tampering** — evidence log | Attempt to alter a recorded event after the fact | `trg_loop_evidence_no_update`/`_no_truncate` DB triggers (migration 013) | **Mitigated, verified** |
 | **Repudiation** — pilot writes | A depot operator later disputes having submitted a record | Evidence log records *that* an event happened and *when*, but — because `API_KEY_ENABLED` is shared and `AUTH_ENABLED` isn't wired to these routes (see System boundaries) — **does not record *which authenticated person* submitted it** | **Open — real gap.** A pilot needing per-operator accountability needs this wired before the claim can honestly say writes are attributable to a person, not just to "someone with the key" |
 | **Repudiation** — operator sign-in | Operator disputes a session | `session` table records IP/user agent/timestamps per session | **Mitigated for session-level attribution**, not for Flow 2 write attribution (see above) |
-| **Information disclosure** — interest data | Name/organization published without an equivalent to the `share_email` opt-in | Only email has a suppression control (`dpia-lite.md` Flow 1) | **Open — matches DPIA finding**, recommend before outreach |
+| **Information disclosure** — interest data | Name/organization published without the submitter's choice | Entries are private unless the public-listing box is ticked; email has its own opt-in (`dpia-lite.md` Flow 1) | **Mitigated, tested** |
 | **Information disclosure** — operator PII | Session table's IP address is personal data with no retention/deletion path | None automated (`dpia-lite.md` Flow 3) | **Open — matches DPIA finding**, recommend before a real operator account is created |
-| **Denial of service** — write routes | Flood of write requests | `writeRateLimit` confirmed configured on all 7 LOOP v1 write routes (`src/routes/loop.ts`) and on `POST /api/interest` | **Mitigated, verified** (rate-limit *thresholds* not load-tested in this pass) |
+| **Denial of service** — write routes | Flood of write requests | `writeRateLimit` confirmed configured on all 7 LOOP v1 write routes (`src/routes/loop.ts`) and on `POST /api/interest`; request bodies are limited to 64 KiB (`BODY_LIMIT`) | **Mitigated, verified** (rate-limit *thresholds* not load-tested in this pass) |
 | **Elevation of privilege** — operator roles | A signed-up user attempts an admin-only action | Not applicable today: better-auth is configured with no role/permission model (`emailAndPassword: { enabled: true }` only) and, per above, no route checks the session at all | **Not a live risk today** (no route depends on role), but also means auth currently grants no privilege distinction if a route is later wired to it without adding roles — flag for whoever wires it |
 
 ## Residual risk (reassessed, not generic)
