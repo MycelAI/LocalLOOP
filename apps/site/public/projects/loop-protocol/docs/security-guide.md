@@ -33,7 +33,7 @@ This guide summarizes operational security expectations for LOOP nodes.
 | Denial of service | Flood endpoints | Rate limiting, circuit breakers |
 | Elevation of privilege | Bypass roles | Least privilege, access audits |
 
-## GDPR-aligned data minimization
+## Data minimization
 - Keep personal data out of protocol payloads.
 - Use pseudonymous node IDs rather than human names.
 - Collect consent explicitly for any optional contact data.

@@ -10,7 +10,7 @@ import { KeyConceptsShowcase } from './components/KeyConceptsShowcase';
 import { createMetadata } from './config/metadata';
 
 export const metadata = createMetadata({
-  title: 'Circular Economy Infrastructure for Cities',
+  title: 'A draft protocol for circular material exchange between cities',
   description: 'Explore localLOOP lab documentation, draft schemas, and evidence-qualified demonstrations.',
   path: '/',
   brandFirst: true,
@@ -32,12 +32,12 @@ export default function HomePage() {
             Local Optimization with Overflow Protocol
           </div>
           <h1 className="hero-title">
-            Circular Economy<br />
-            <span className="hero-title-accent">Infrastructure for Cities</span>
+            A draft protocol for<br />
+            <span className="hero-title-accent">circular material exchange between cities</span>
           </h1>
           <p className="hero-description">
-            An open protocol for cities to discover, exchange, and trace material and product
-            flows across city boundaries.
+            An open draft protocol that explores how cities could discover, exchange, and trace
+            material and product flows across city boundaries.
           </p>
           <div className="hero-actions">
             <a className="button primary" href="/protocol/what-is-loop/">
@@ -145,9 +145,8 @@ export default function HomePage() {
             </div>
             <h3>Operators & Logistics</h3>
             <p>
-              Run lab nodes, integrate LOOP flows into existing material management systems,
-              and participate in federated exchanges between municipalities and circular
-              economy platforms.
+              Run lab nodes, test LOOP flows against existing material management systems, and try
+              the two-node federation demo.
             </p>
             <a href="/docs/implementation/">Implementation guide →</a>
           </div>

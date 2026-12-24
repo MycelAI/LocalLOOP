@@ -41,7 +41,7 @@ export default function LoopSignalPage() {
         <h2>How it works</h2>
         <div className="table-list">
           <div><span>Signal values</span><div>Lab examples use a 0.0–1.0 value to represent an illustrative scenario input, not measured demand or surplus.</div></div>
-          <div><span>Material categories</span><div>Signals cover 30+ standardised categories: plastics (PET, HDPE, PVC, mixed), metals (steel, aluminium, copper), organics, glass, paper, cardboard, textiles, and e-waste.</div></div>
+          <div><span>Material categories</span><div>Signals can use the 30 LOOP material categories: plastics (PET, HDPE, PVC, mixed), metals (steel, aluminium, copper), organics, glass, paper, cardboard, textiles, and e-waste.</div></div>
           <div><span>Governance</span><div>Draft SignalProposal, LoopVote, and LoopSignalConfig payloads include fields that could support a future governance process; no approval or publication process is running here.</div></div>
           <div><span>Routing effect</span><div>Examples may use values as inputs to a draft penalty calculation; they do not predict offers, routing, or locality.</div></div>
           <div><span>Validity window</span><div>Draft payloads include valid_from and valid_until fields; they do not ensure that a routing system uses current or approved values.</div></div>

@@ -4,14 +4,14 @@ JSON Schema definitions for LOOP payloads.
 
 ## Files
 - `material-dna.schema.json` — Material identity and metadata (v0.2.0)
-- `product-dna.schema.json` — Product identity and metadata, DPP-aligned (v0.2.0)
+- `product-dna.schema.json` — Product identity and metadata, with optional passport-style fields (v0.2.0)
 - `offer.schema.json` — Offer payload definition (v0.2.0, supports material_id or product_id)
 - `match.schema.json` — Match payload definition (v0.2.0, supports material_id or product_id)
 - `transfer.schema.json` — Transfer payload definition (v0.2.0, supports material_id or product_id)
 - `material-status.schema.json` — Material status updates (v0.2.0)
 - `handshake.schema.json` — Federation handshake protocol (v0.2.0)
 - `federate-accepted.schema.json` — 202 Accepted response for federate announce/offer (v0.2.0)
-- `loopcoin.schema.json` — forward-looking/reserved schema; LoopCoin settlement has no corresponding route, schema, or data model in the lab backend (`apps/backend` in the monorepo) yet (see `apps/backend/docs/SPEC-COMPLIANCE.md`'s LoopCoin settlement lab-boundary section for the current implementation-status boundary)
+- `loopcoin.schema.json` — forward-looking schema; the lab backend stores transaction and settlement records but has no LoopCoin wallet, transfer route or currency engine (see `apps/backend/docs/SPEC-COMPLIANCE.md`'s LoopCoin settlement lab-boundary section for the current implementation-status boundary)
 - `loopsignal.schema.json`
 - `transaction.schema.json`
 - `node-info.schema.json`

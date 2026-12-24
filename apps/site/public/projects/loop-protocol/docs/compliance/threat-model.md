@@ -17,12 +17,14 @@ system rather than tracing its actual, distinct protection mechanisms.
 
 - **Public interest intake** (`POST /api/interest`, `GET /api/interest`,
   `GET /api/interest/stream`) — unauthenticated write, rate-limited.
-- **LOOP v1 write surface** (`/api/v1/material`, `/product`, `/offer`,
-  `/match`, `/transfer`, `/material-status`, `/relay`, plus federation and
-  evidence-adjacent writes) — the pilot flow's actual data path. Guarded by
-  `requireApiKey` when `API_KEY_ENABLED=true` (the code default is off; the
-  Docker example turns it on; `GET /api/auth/status` shows a node's setting) —
-  a single shared secret per deployment, not a per-operator identity.
+- **LOOP v1 write surface** — the pilot flow's actual data path, in two groups.
+  `/api/v1/material`, `/product`, `/offer`, `/match`, `/transfer`,
+  `/material-status` and `/transaction` require `API_KEY` when
+  `API_KEY_ENABLED=true` (the code default is off; the Docker example and the
+  public lab node turn it on; `GET /api/auth/status` shows a node's setting).
+  `/relay`, `/federate/announce`, `/federate/offer` and `/federation/handshake`
+  always require `API_KEY` and answer 503 if none is configured. The key is a
+  single shared secret per deployment, not a per-operator identity.
 - **Operator authentication** (`/api/auth/*`, better-auth,
   `AUTH_ENABLED`) — session-based login. **Verified in this review: no
   business route anywhere in `src/routes/` checks a logged-in session as an
@@ -39,7 +41,8 @@ system rather than tracing its actual, distinct protection mechanisms.
 
 ## Assets (by flow, cross-referencing dpia-lite.md)
 
-- Interest-intake contact data (Flow 1) — name, optional email/organization.
+- Interest-intake contact data (Flow 1) — name (required), optional organization, role,
+  country, city, website, email and message.
 - Pilot flow payloads (Flow 2) — no personal data; asset value is
   integrity/availability of the reuse-depot record trail, not confidentiality.
 - Operator credentials and session data (Flow 3) — name, email, IP address,
@@ -53,13 +56,15 @@ system rather than tracing its actual, distinct protection mechanisms.
 | **Spoofing** — interest intake | Anyone can submit as `mayor@anytown.gov` with no email ownership proof | None — email is never verified | **Open, low severity** (no privileged action follows from an interest submission) |
 | **Spoofing** — pilot write surface | Any holder of the shared `API_KEY` can submit records claiming to be any city (`origin_city`/`current_city` are free text) | `API_KEY_ENABLED` proves *a* valid deployment credential, not *which* city/operator | **Open — real gap for a multi-city future**, acceptable for a single-municipality first pilot (see `PILOT-USE-CASE.md`'s "no per-tenant isolation" note) |
 | **Spoofing** — operator identity | Sign-up accepts any email with no verification (`emailVerified: false` persists; nothing blocks use) | None configured | **Open** — do not rely on the email in a `user` row as a verified identity claim |
+| **Spoofing** — federated peer | Any key holder can claim any `X-Node-ID` | Header presence and a ±5 minute timestamp only; the signature value is not verified | **Open**, documented lab boundary (`SPEC-COMPLIANCE.md` §9.2) |
 | **Tampering** — pilot flow payloads | Malformed/hostile `ProductDNA`/`Offer` payloads | JSON Schema validation + DB-level state-machine invariants (`SPEC-COMPLIANCE.md` §3.6) | **Mitigated, verified** |
 | **Tampering** — evidence log | Attempt to alter a recorded event after the fact | `trg_loop_evidence_no_update`/`_no_truncate` DB triggers (migration 013) | **Mitigated, verified** |
 | **Repudiation** — pilot writes | A depot operator later disputes having submitted a record | Evidence log records *that* an event happened and *when*, but — because `API_KEY_ENABLED` is shared and `AUTH_ENABLED` isn't wired to these routes (see System boundaries) — **does not record *which authenticated person* submitted it** | **Open — real gap.** A pilot needing per-operator accountability needs this wired before the claim can honestly say writes are attributable to a person, not just to "someone with the key" |
 | **Repudiation** — operator sign-in | Operator disputes a session | `session` table records IP/user agent/timestamps per session | **Mitigated for session-level attribution**, not for Flow 2 write attribution (see above) |
 | **Information disclosure** — interest data | Name/organization published without the submitter's choice | Entries are private unless the public-listing box is ticked; email has its own opt-in (`dpia-lite.md` Flow 1) | **Mitigated, tested** |
 | **Information disclosure** — operator PII | Session table's IP address is personal data with no retention/deletion path | None automated (`dpia-lite.md` Flow 3) | **Open — matches DPIA finding**, recommend before a real operator account is created |
-| **Denial of service** — write routes | Flood of write requests | `writeRateLimit` confirmed configured on all 7 LOOP v1 write routes (`src/routes/loop.ts`) and on `POST /api/interest`; request bodies are limited to 64 KiB (`BODY_LIMIT`) | **Mitigated, verified** (rate-limit *thresholds* not load-tested in this pass) |
+| **Denial of service** — write routes | Flood of write requests | `writeRateLimit` confirmed configured on all 7 LOOP v1 write routes (`src/routes/loop.ts`), on `/transaction`, `/federate/*` and `/federation/handshake`, and on `POST /api/interest`; request bodies are limited to 64 KiB (`BODY_LIMIT`) | **Mitigated, verified** (rate-limit *thresholds* not load-tested in this pass) |
+| **Denial of service** — SSE streams | Connection exhaustion | `SSE_MAX_CLIENTS` per endpoint and `SSE_MAX_CLIENTS_PER_IP` per client | **Mitigated, tested** |
 | **Elevation of privilege** — operator roles | A signed-up user attempts an admin-only action | Not applicable today: better-auth is configured with no role/permission model (`emailAndPassword: { enabled: true }` only) and, per above, no route checks the session at all | **Not a live risk today** (no route depends on role), but also means auth currently grants no privilege distinction if a route is later wired to it without adding roles — flag for whoever wires it |
 
 ## Residual risk (reassessed, not generic)

@@ -225,7 +225,7 @@
       "not": {}
     },
     "passport": {
-      "description": "Optional regulatory interoperability metadata for DPP-style integrations (ESPR, UNTP, Battery Passport, PPWR, NKWS aligned).",
+      "description": "Optional regulatory interoperability metadata for DPP-style integrations (informed by ESPR, UNTP, Battery Passport, PPWR and NKWS drafts; no conformity claimed).",
       "type": "object",
       "properties": {
         "passport_id": {
@@ -567,7 +567,7 @@
       "additionalProperties": true
     },
     "conformity_claims": {
-      "description": "UNTP-aligned conformity claims for regulatory and standards compliance.",
+      "description": "Declared conformity claims, loosely modelled on UNTP. A claim records what the emitting node states; it is not evidence of compliance.",
       "type": "array",
       "items": {
         "type": "object",

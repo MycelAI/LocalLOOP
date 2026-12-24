@@ -40,11 +40,15 @@ runtime coverage.
 **Who:** anyone who fills out the public interest form — in a real pilot,
 plausibly the first municipal contact (a procurement officer, sustainability
 lead, or depot manager) expressing interest before any pilot flow exists.
-**Data:** name (required); organization, role, country, city, website, email
-and message (all optional) (`src/routes/interest.ts`, `interestBodySchema`).
+**Controller:** Mycel UG (haftungsbeschränkt), dev@mycel-ai.de.
+**Data:** name (required, 2 to 80 characters); optional organization, role,
+country, city, website, email and message; two optional choices, `consentPublic`
+(list the entry publicly) and `shareEmail` (also show the email), both off by
+default (`src/routes/interest.ts`, `interestBodySchema`).
 **Storage:** the `interests` table and the nightly database dumps (14-day
 rotation). With `WORKER_ENABLED` a queue job holds the entry's id and timestamp,
-nothing else. **Exposure control:** an entry is private unless the submitter
+nothing else. The API and site container logs (rotated at 5 files of 10 MB per
+container) can contain IP addresses. **Exposure control:** an entry is private unless the submitter
 ticks the public-listing box (`consentPublic`); `GET /api/interest`, its search
 and the SSE stream cover listed entries only. The email of a listed entry is
 returned only if the submitter also chose that (`share_email`), at the SQL

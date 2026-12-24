@@ -18,7 +18,7 @@ constraints in Commission Implementing Regulation (EU) 2025/1290 Articles 10, 13
 
 - **Not a live integration.** There is no HTTP/SOAP client, no network call, anywhere in this
   directory. DIWASS's API is SOAP/XML (Annex II to Implementing Regulation (EU) 2025/1290),
-  documented only via the restricted CIRCABC platform. Access requires an operator already
+  documented on CIRCABC (linked from the Commission's DIWASS page; not reviewed here). Access requires an operator already
   registered in DIWASS through a competent authority, whose GUI-authorized representative
   then contacts the Commission Helpdesk (SANTE-TRACES@ec.europa.eu) for API credentials —
   there is no public sandbox, no published OpenAPI/WSDL, and no self-serve test operator ID.
@@ -35,12 +35,9 @@ constraints in Commission Implementing Regulation (EU) 2025/1290 Articles 10, 13
   reported to DIWASS, that a document number is valid, or that this mapping would be
   accepted by the real system.
 - **Not Battery Passport or ESPR DPP.** Those adapters remain deliberately un-built: Battery
-  Passport stays gated behind Article 77's still-unadopted implementing/delegated acts
-  (expected ~Q4 2026, adopted piecemeal rather than as a single act — see
-  loop-protocol's `profiles/battery/README.md`); ESPR DPP stays gated behind the first
-  product-group delegated act (iron & steel furthest along, indicative Q4 2026 adoption —
-  see loop-protocol's `docs/regulatory-alignment-roadmap.md`). Revisit either once its
-  gating act lands.
+  Passport waits for the pending act on access rights (see `protocol/profiles/battery/README.md`);
+  ESPR DPP waits for the first product-group delegated act (see
+  `protocol/docs/regulatory-alignment-roadmap.md`, which carries the current dates).
 
 ## Usage
 

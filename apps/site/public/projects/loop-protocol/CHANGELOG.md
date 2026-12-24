@@ -40,6 +40,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   use since 9 December 2026: example 17 and the battery vectors use 16 06 07
   (lithium-based) instead of the deleted 16 06 05.
 - RFC-0004 no longer says that nodes have asked for smart-contract settlement.
+- Classification codes: PET waste is CN 3915 90 20 in examples 01 and 12 and
+  the Core-DP vectors (example 01 declared polyethylene waste), and the
+  category mapping names current battery, electronics and NACE Rev. 2.1 codes.
+- Examples 12 and 13 no longer state conformity with ESPR thresholds that do
+  not exist.
+- The validation example in SECURITY.md accepts valid MaterialDNA ids; its
+  pattern lacked the `MAT-` prefix.
+- The threat model lists which write routes always need the API key, the
+  unverified node signature and the per-client SSE limit.
 
 ### Changed
 - The protocol is developed in the public monorepo
@@ -50,6 +59,19 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - The data-protection assessment, threat model and restore runbook describe
   private-by-default interest entries, the 24-month deletion, deletion on
   request, and when the API key guards the write surface.
+- `docs/regulatory-alignment-roadmap.md` is rewritten from a check of the
+  official sources on 23 December 2026. It groups each EU and German act by
+  legal status (applies, adopted, passed but not promulgated, proposal, policy)
+  and states for each what LOOP does and does not do.
+- Schema descriptions, SPECIFICATION.md and the guides no longer call LOOP
+  fields "aligned" with ESPR, UNTP, PPWR, NKWS or GDPR; they are informed by
+  those texts, and no conformity is claimed. Descriptions only, no validation
+  change. The Core-DP normative manifest is re-pinned for the two reworded
+  clauses.
+- The FAQ, glossary and implementation guide describe what federation shares,
+  and say that LoopCoin and signal voting are not implemented.
+- The secure-coding guide asks implementers to preserve unknown fields, as
+  SPECIFICATION.md does; it asked them to reject them.
 
 ### Security
 - Development dependency `fast-uri` is held at ≥ 4.2.3 (open advisories).

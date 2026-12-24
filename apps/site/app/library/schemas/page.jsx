@@ -27,7 +27,7 @@ export default function SchemasPage() {
       </div>
 
       <div className="content-panel">
-        <h2>What is stable today</h2>
+        <h2>What the lab uses today</h2>
         <div className="table-list">
           <div><span>Minimal interop</span><div>Material and product registration, offer, match, transfer, and status updates</div></div>
           <div><span>Federation</span><div>Lab-only handshake payloads and node metadata</div></div>

@@ -28,7 +28,7 @@ export default function RegulatoryAlignmentPage() {
         <h2>What changed</h2>
         <div className="table-list">
           <div><span>Data minimization</span><div>Minimal interop payloads now explicitly reject personal contact fields.</div></div>
-          <div><span>Forward compatibility</span><div>Receivers can accept additive <code>0.1.x</code> payloads and preserve unknown fields.</div></div>
+          <div><span>Forward compatibility</span><div>Receivers can accept additive minor and patch versions and preserve unknown fields.</div></div>
           <div><span>Passport research fields</span><div><code>passport</code>, <code>classification</code>, and <code>traceability</code> blocks are draft discussion fields, not readiness or an upgrade guarantee.</div></div>
           <div><span>ProductDNA</span><div>Draft product-identity fields can reference MaterialDNA composition; no ESPR alignment is claimed.</div></div>
         </div>

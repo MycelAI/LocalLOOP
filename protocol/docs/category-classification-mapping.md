@@ -34,7 +34,7 @@ hazard status in `passport.hazardous`.
 
 | LOOP `category` | Candidate EWC chapters | Candidate HS chapter/heading | Notes |
 |:-----------------|:------------------------|:-------------------------------|:------|
-| `plastic-*` (pet/hdpe/pvc/ldpe/pp/ps/mixed) | 15 (packaging) or 19 12 04 (mechanical-treatment plastic/rubber fraction) or 20 01 39 (separately collected plastics) | 39 (plastics); waste/parings/scrap typically HS 3915 | Resin-specific subcodes (PET/HDPE/etc.) are not distinguished at HS chapter level; that granularity lives only in LOOP's own `category` enum. |
+| `plastic-*` (pet/hdpe/pvc/ldpe/pp/ps/mixed) | 15 (packaging) or 19 12 04 (mechanical-treatment plastic/rubber fraction) or 20 01 39 (separately collected plastics) | 39 (plastics); waste/parings/scrap typically HS 3915 (PET waste: CN 3915 90 20) | Resin-specific subcodes (PET/HDPE/etc.) are not distinguished at HS chapter level; that granularity lives only in LOOP's own `category` enum. |
 | `metal-steel`, `metal-mixed` (ferrous) | 17 04 05 (C&D iron/steel) or 19 12 02 (ferrous from mechanical treatment) or 20 01 40 | 72 (iron and steel); waste/scrap typically HS 7204 | |
 | `metal-aluminum` | 17 04 02 or 19 12 03 (non-ferrous) or 20 01 40 | 76 (aluminium); waste/scrap typically HS 7602 | |
 | `metal-copper` | 17 04 01 or 19 12 03 or 20 01 40 | 74 (copper); waste/scrap typically HS 7404 | |
@@ -44,11 +44,11 @@ hazard status in `passport.hazardous`.
 | `glass-*` (clear/brown/green/mixed) | 15 01 07 (glass packaging) or 17 02 02 (C&D glass) or 19 12 05 or 20 01 02 | 70 (glass and glassware); waste/cullet typically HS 7001 | Color sorting (clear/brown/green) is a LOOP/operational distinction, not an EWC or HS one. |
 | `paper-clean`, `paper-newsprint`, `cardboard`, `paper-mixed` | 15 01 01 (paper/cardboard packaging) or 20 01 01 | 48 (paper and paperboard); recovered paper/paperboard typically HS 4707 | |
 | `textile-cotton`, `textile-wool`, `textile-synthetic`, `textile-mixed` | 20 01 11 (separately collected textiles) or 04 02 (textile industry process waste) | Chapters 50–63 (raw/manufactured textiles by fiber); worn clothing/textile waste typically HS 6309/6310 | |
-| `ewaste-computers`, `ewaste-phones`, `ewaste-mixed` | 16 02 (waste electrical/electronic equipment) or 20 01 21/35/36 | 84/85 (machinery, electrical equipment); electronic waste and scrap specifically HS 8549 (introduced in the HS2022 nomenclature) | Falls under the WEEE Directive (2012/19/EU) chain, tracked separately from this roadmap's current regulatory-signal scope. |
-| `ewaste-batteries` | 16 06 (since December 9, 2026: chemistry-specific entries, e.g. 16 06 07* lithium-based) or, for separately collected municipal batteries, the new 20 01 entries, e.g. 20 01 43* lithium (the former entries 20 01 33* and 20 01 34 were deleted) | 8548/8549 region; see also `classification.battery_category` | See [battery extension guidance](../profiles/battery/README.md) — `ewaste-batteries` at end-of-life is the same physical object the Battery Passport tracks from placing-on-market. |
+| `ewaste-computers`, `ewaste-phones`, `ewaste-mixed` | 16 02 (waste electrical/electronic equipment) or 20 01 35*/20 01 36; 20 01 21* only for lamps in a mixed stream | 84/85 (machinery, electrical equipment); electronic waste and scrap specifically HS 8549 (introduced in the HS2022 nomenclature) | Falls under the WEEE Directive (2012/19/EU) chain, tracked separately from this roadmap's current regulatory-signal scope. |
+| `ewaste-batteries` | 16 06 (since December 9, 2026: chemistry-specific entries, e.g. 16 06 07* lithium-based) or, for separately collected municipal batteries, the new 20 01 entries, e.g. 20 01 43* lithium (the former entries 20 01 33* and 20 01 34 were deleted) | Waste batteries: 8549; batteries placed on the market as goods: 8506/8507; see also `classification.battery_category` | See [battery extension guidance](../profiles/battery/README.md) — `ewaste-batteries` at end-of-life is the same physical object the Battery Passport tracks from placing-on-market. |
 
-`nace_code` classifies the *reporting operator's economic activity* (e.g., NACE 38.32
-"recovery of sorted materials"), not the material itself — there is no sound 1:1
+`nace_code` classifies the *reporting operator's economic activity* (e.g., materials recovery:
+class 38.21 in NACE Rev. 2.1, formerly 38.32 in Rev. 2), not the material itself — there is no sound 1:1
 material-category-to-NACE mapping, and this document does not attempt one. `scip_id`
 (ECHA SCIP database) applies when an article contains a Candidate List substance of
 concern above 0.1% w/w, independent of `category`; check `passport.substances_of_concern`

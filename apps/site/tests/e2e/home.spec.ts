@@ -7,7 +7,7 @@ test('home page loads primary navigation', async ({ page }) => {
   await page.goto('/');
 
   await expect(
-    page.getByRole('heading', { name: /Circular Economy Infrastructure for Cities/i })
+    page.getByRole('heading', { name: /A draft protocol for\s*circular material exchange between cities/i })
   ).toBeVisible();
 
   await expect(page.locator('.nav-group')).toHaveCount(6);

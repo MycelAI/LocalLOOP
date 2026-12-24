@@ -31,7 +31,7 @@ export default function LoopCostPage() {
         <h2>The formula</h2>
         <p>
           LoopCost is a computed value, not a standalone schema. It is calculated at routing
-          time from three components:
+          time from four components:
         </p>
         <div className="table-list">
           <div><span>Base price</span><div>An illustrative transfer-price input in a draft LoopCoin field, supplied by a lab scenario.</div></div>
@@ -75,7 +75,7 @@ export default function LoopCostPage() {
               <i className="ph-bold ph-scroll"></i>
             </span>
             <h3>Spec reference</h3>
-            <p>The formal LoopCost formula and penalty derivation rules are defined in SPECIFICATION.md §4.</p>
+            <p>The formal LoopCost formula and penalty derivation rules are defined in SPECIFICATION.md §7.</p>
             <a href="/protocol/spec/">Protocol spec →</a>
           </div>
         </div>
@@ -89,7 +89,7 @@ export default function LoopCostPage() {
               <i className="ph-bold ph-scroll"></i>
             </span>
             <h3>Specification</h3>
-            <p>LoopCost formula and penalty rules are defined in the protocol spec (§4).</p>
+            <p>LoopCost formula and penalty rules are defined in the protocol spec (§7).</p>
             <a href="/protocol/spec/">Read the spec</a>
           </div>
           <div className="card has-icon">
@@ -97,7 +97,7 @@ export default function LoopCostPage() {
               <i className="ph-bold ph-map-pin"></i>
             </span>
             <h3>Status</h3>
-            <p>Computed in lab demo flows. No public pilots or deployments yet.</p>
+            <p>Not computed by the lab backend. The calculator on the <a href="/protocol/what-is-loop/#concepts">What is LOOP?</a> page illustrates the draft formula. No public pilots or deployments yet.</p>
             <a href="/interest/">Register interest</a>
           </div>
           <div className="card has-icon">

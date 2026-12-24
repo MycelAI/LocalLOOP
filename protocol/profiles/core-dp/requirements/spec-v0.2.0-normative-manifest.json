@@ -168,13 +168,13 @@
       "test_status": "covered"
     },
     {
-      "id": "REQ-21_KEY_CONCEPTS-MAY-C44597011261",
+      "id": "REQ-21_KEY_CONCEPTS-MAY-A774CDEED36A",
       "keyword": "MAY",
       "source_path": "SPECIFICATION.md",
       "source_line": 127,
       "source_anchor": "21-key-concepts",
-      "statement_hash": "c445970112610cf2526d0e8c848b795372a8d1ef137ca5d7165f8f80a7e6253b",
-      "statement": "ProductDNA is a globally unique digital identity for a finished or semi-finished product (or product batch) within the LOOP protocol. It is aligned with the EU Digital Product Passport framework (ESPR Art. 9–10) and captures product category, name, condition, manufacturer, model, manufacture year, functional status, and lifecycle stage. A ProductDNA entry MAY reference zero or more MaterialDNA identifiers via a composition link (`material_ids`), enabling full traceability from product to constituent materials. ProductDNA is the product layer in LOOP's two-tier identity hierarchy; MaterialDNA is the composition layer. The same lifecycle flow (Offer, Match, Transfer) applies to both MaterialDNA and ProductDNA entities.",
+      "statement_hash": "a774cdeed36a175d7cedea10fe1534fb5275883a1b858e094f932b07980fb15f",
+      "statement": "ProductDNA is a globally unique digital identity for a finished or semi-finished product (or product batch) within the LOOP protocol. Its fields are informed by the EU Digital Product Passport framework (ESPR Art. 9–10); no conformity is claimed. It captures product category, name, condition, manufacturer, model, manufacture year, functional status, and lifecycle stage. A ProductDNA entry MAY reference zero or more MaterialDNA identifiers via a composition link (`material_ids`), enabling full traceability from product to constituent materials. ProductDNA is the product layer in LOOP's two-tier identity hierarchy; MaterialDNA is the composition layer. The same lifecycle flow (Offer, Match, Transfer) applies to both MaterialDNA and ProductDNA entities.",
       "classification": "IN",
       "rationale": "Included for MaterialDNA/ProductDNA handling.",
       "contract_location": "profiles/core-dp/README.md#scope-classification",
@@ -280,13 +280,13 @@
       "test_status": "scaffolded"
     },
     {
-      "id": "REQ-DATA_MINIMIZATION-MUST_NOT-3D6D2D1779EE",
+      "id": "REQ-DATA_MINIMIZATION-MUST_NOT-6E80651248C7",
       "keyword": "MUST NOT",
       "source_path": "SPECIFICATION.md",
       "source_line": 222,
       "source_anchor": "data-minimization",
-      "statement_hash": "3d6d2d1779ee650999fa72b9e6f161bce8297a3973fec537a079614357df80d8",
-      "statement": "To remain GDPR-aligned for lab demos, payloads MUST NOT include personal data. Node identifiers, city names, and organization identifiers are permitted; emails, phone numbers, and names are not permitted in these entities.",
+      "statement_hash": "6e80651248c708da026ab9a84665a8acfafedf737a1ebb794a9949a997278cc5",
+      "statement": "To support data minimization in lab demos, payloads MUST NOT include personal data. Node identifiers, city names, and organization identifiers are permitted; emails, phone numbers, and names are not permitted in these entities.",
       "classification": "IN",
       "rationale": "Included for MaterialDNA/ProductDNA handling.",
       "contract_location": "profiles/core-dp/README.md#scope-classification",

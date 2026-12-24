@@ -15,11 +15,12 @@ regulations LOOP tracks draw a similar three-way line without naming it identica
 - The EU Batteries Regulation (EU) 2023/1542, Annex XIII, distinguishes data visible to
   the **general public**, to **actors with a legitimate interest** (e.g. remanufacturers,
   recyclers, market surveillance economic operators), and to **notified bodies and
-  authorities**. As of this writing, the Article 77 implementing/delegated acts that would
-  fix the exact mechanics of that tiering have not been adopted — the Regulation's own
-  August 18, 2026 deadline for them has passed without adoption, with Commission
-  publication now expected around Q4 2026. The three-tier shape in Annex XIII is stable;
-  the access mechanics are not.
+  authorities**. The implementing act on who has a
+  legitimate interest and what those persons may access was due by August 18, 2026. It was
+  not found on December 23, 2026, and the Commission now indicates Q1 2027. The
+  Regulation's groups are not cumulative: some individual-battery data is only for persons
+  with a legitimate interest, and test reports are only for authorities and notified
+  bodies. The cumulative scale below is LOOP's own simplification.
 - DIWASS (the Digital Waste Shipment System under Regulation (EU) 2024/1157) exposes no
   public lookup at all — access is restricted to authenticated, pre-registered economic
   operators and competent authorities.
