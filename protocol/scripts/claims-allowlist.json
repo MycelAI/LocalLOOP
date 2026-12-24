@@ -1,0 +1,10 @@
+[
+  [
+    "protocol/SPECIFICATION.md",
+    "- Added comprehensive DPP extension fields (ESPR, UNTP, Battery Passport, PPWR, NKWS aligned)"
+  ],
+  [
+    "apps/site/app/(platform)/platform/productdna/page.jsx",
+    "Product Passport discussions. This is an early-stage lab concept, not a DPP-ready system."
+  ]
+]

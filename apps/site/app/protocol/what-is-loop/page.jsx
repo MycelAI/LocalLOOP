@@ -311,7 +311,7 @@ const faqs = [
   },
   {
     q: 'How would we influence the protocol?',
-    a: 'Changes go through a public Request for Comments process: anyone can open a discussion and submit a proposal, and substantial changes need community review before adoption. Cities that want to shape the vocabulary before it hardens are exactly the input the process is short of.',
+    a: 'Changes go through a public Request for Comments process: anyone can open a discussion and submit a proposal, and substantial changes are proposed as RFCs and open to comment; the project currently has one maintainer, who decides. Cities that want to shape the vocabulary before it hardens are exactly the input the process is short of.',
   },
 ];
 
@@ -988,9 +988,9 @@ export default function WhatIsLoopPage() {
         <h2 id="governance">Governance, and how to take part</h2>
         <p>
           Protocol changes go through a public Request for Comments process. Anyone can open a
-          discussion and submit a proposal against a published template; substantial changes need
-          community review before adoption, and each proposal moves through documented states so the
-          reasoning stays on the record.
+          discussion and submit a proposal against a published template; substantial changes are
+          proposed as RFCs and open to comment. The project currently has one maintainer, who decides, and each
+          proposal moves through documented states so the reasoning stays on the record.
         </p>
         <div className="wil-split">
           <div className="wil-panel">

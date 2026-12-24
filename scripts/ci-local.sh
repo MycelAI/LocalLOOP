@@ -22,6 +22,7 @@ for t in "${targets[@]}"; do
       ./scripts/check-domains.sh
       install_deps "$PWD"
       "$NPM" run test
+      node scripts/check-claims.js
       # The profile vectors otherwise run only in the path-filtered protocol.yml,
       # which is not a required check: a schema change that breaks a vector
       # could merge through the required gate.
@@ -97,6 +98,8 @@ for t in "${targets[@]}"; do
       ;;
     links)
       cd "$ROOT"
+      step "links: README badges show the released versions"
+      node scripts/check-versions.mjs
       step "links: relative links and anchors in Markdown"
       node scripts/check-links.mjs
       ;;

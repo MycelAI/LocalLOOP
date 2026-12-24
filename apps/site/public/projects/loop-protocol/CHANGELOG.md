@@ -7,12 +7,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+- RFC-0009 records the 0.6.0 identifier move, which had no RFC and did not keep the guarantees of RFC-0003.
+- A check that rejects wording such as "ESPR aligned" or "DIWASS ready", and a weekly check for expired claims and overdue reviews.
+
 ### Changed
 - The backup and restore runbook is rewritten: its commands used unset variables
   and an unauthenticated Valkey client, restarted a service that does not exist,
   and would have broken the installed backup unit.
 - The incident-response playbook names the service, a contact and the steps for a
   personal data breach (GDPR Articles 33 and 34).
+- FAQ and RFC guide say who decides on RFCs: substantial changes are open to comment, and the project currently has one maintainer. SECURITY.md names GitHub private vulnerability reporting next to the email address.
 
 ## [0.6.1] - 2026-12-24
 

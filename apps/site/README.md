@@ -129,7 +129,7 @@ bash apps/site/scripts/aggregate-docs.sh
 git status --short    # look for unexpected deletions (D) before committing
 ```
 
-The mirror keeps its public URL path, so JSON-LD contexts stay resolvable at `https://loop.urbnia.com/projects/loop-protocol/contexts/…` (via the redirect to `loop.urbnia.com`). In `apps/backend`, `bun run check:conformance` fails if the mirror drifts from `protocol/`.
+The mirror keeps its public URL path, so JSON-LD contexts stay resolvable at `https://loop.urbnia.com/projects/loop-protocol/contexts/…`. In `apps/backend`, `bun run check:conformance` fails if the mirror drifts from `protocol/`.
 
 `bun run check:domains` (`scripts/check-domains.cjs`) enforces the canonical domain policy (`loop.urbnia.com`, API under `/api/`); see [`DOMAIN-POLICY.md`](DOMAIN-POLICY.md).
 
@@ -140,7 +140,7 @@ The mirror keeps its public URL path, so JSON-LD contexts stay resolvable at `ht
 1. `bun install && bun run dev`
 2. Follow the route + sidebar pattern in `app/config/`
 3. Add a Playwright spec in `tests/e2e/` for any new interactive or critical page
-4. Before opening a PR, run `bun run lint && bun run typecheck && bun run build && bun run test` (and `bun run test:e2e` for UI changes). GitHub Actions is currently disabled for the monorepo, so `scripts/ci-local.sh site` at the repository root is the gate.
+4. Before opening a PR, run `bun run lint && bun run typecheck && bun run build && bun run test` (and `bun run test:e2e` for UI changes). The required `gate` check runs `scripts/ci-local.sh` on every pull request, and `site.yml` adds the build, smoke tests and Playwright.
 
 See [`CONTRIBUTING.md`](CONTRIBUTING.md) for the full workflow and [`DOMAIN-POLICY.md`](DOMAIN-POLICY.md) for the canonical-domain policy.
 

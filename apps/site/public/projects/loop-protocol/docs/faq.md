@@ -33,7 +33,7 @@ LOOP protocol payloads are designed to carry no personal data in their core fiel
 
 ### What is the governance model for protocol changes?
 
-Protocol changes follow a public RFC process. Any participant can open a discussion and submit a Request for Comments using the template in `rfcs/0000-template.md`. Major changes require community review before adoption. Current governance documents are at `/governance`.
+Protocol changes follow a public RFC process. Any participant can open a discussion and submit a Request for Comments using the template in `rfcs/0000-template.md`. Substantial changes are proposed as RFCs and open to comment; the project currently has one maintainer, who decides. Current governance documents are at `/governance`.
 
 ### When do EU mandates start, and how should cities prepare?
 

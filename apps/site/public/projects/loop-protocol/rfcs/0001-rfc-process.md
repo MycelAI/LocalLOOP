@@ -1,6 +1,6 @@
 # RFC-0001: RFC Process (v0.1)
 
-- **Status**: Accepted
+- **Status**: Accepted. States and timing are superseded by `docs/governance/GOVERNANCE.md` §2.
 
 ## Summary
 Establish a lightweight RFC workflow for the LOOP protocol during lab-only

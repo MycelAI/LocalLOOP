@@ -17,4 +17,4 @@ COPY security-headers.conf /etc/nginx/security-headers.conf
 # `map` must live in the http context: conf.d/*.conf is included there, and
 # 00- sorts before default.conf.
 COPY --from=builder /app/csp-script-hashes.conf /etc/nginx/conf.d/00-csp-script-hashes.conf
-EXPOSE 80
+EXPOSE 8080

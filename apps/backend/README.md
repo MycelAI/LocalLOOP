@@ -15,12 +15,19 @@ Backend service for the localLOOP lab demo — interest registry, city data, and
 ## Quickstart (local)
 ```bash
 bun install
-cp .env.example .env          # host-side values (localhost:55432 / :6381 / :9200); adjust as needed
-docker compose up -d          # start Postgres, Valkey, SeaweedFS (and the api container)
-bun run dev                   # API on :8088 (stop the compose `api` service first if it holds the port)
-bun run test                  # run all tests (--isolate; see CONTRIBUTING.md)
+cp .env.example .env                  # development machines only
+cp .env.docker.example .env.docker    # compose needs the file to exist
+docker network create --subnet 10.250.250.0/29 localloop-edge   # once per machine
+docker compose up -d postgres redis seaweedfs
+bun run lab:demo                      # migrate, seed and simulate the lab flow
+bun run dev                           # API on :8088
+bun run test                          # all tests (--isolate; see CONTRIBUTING.md)
 bun run typecheck && bun run lint
 ```
+
+To run the `api` container as well, set the passwords in `.env.docker` to the
+values in `.env`. Never run
+these steps on the production host.
 
 > **Caution:** DB-backed tests apply migrations to whatever `DATABASE_URL`
 > points at. On a host whose `.env` targets a real database, point
@@ -143,8 +150,8 @@ compliance matrix.
   schema copies, mirrored artifacts, and the implemented route surface must
   not drift. Runs in tests (`tests/conformance.test.ts`), in
   `scripts/ci-local.sh conformance` at the repository root, and in the root
-  `.github/workflows/conformance.yml` workflow (GitHub Actions is currently
-  disabled for the monorepo, so the local script is the gate).
+  `.github/workflows/conformance.yml` workflow. The required `gate` check runs
+  `scripts/ci-local.sh` on every pull request.
 - `tests/specResponses.test.ts` validates live route responses against the
   canonical JSON schemas.
 

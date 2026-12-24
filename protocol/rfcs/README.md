@@ -8,6 +8,9 @@ This directory contains LOOP Request for Comments (RFCs).
 - RFC-0003: Schema versioning policy (Accepted)
 - RFC-0004: Smart contract integration (Draft)
 - RFC-0005: Solo-operator governance override for releases and high-risk claims (Self-enacted under documented necessity — see RFC for why this is not marked Accepted)
+- RFC-0009: The identifier move in protocol 0.6.0 (historical record, written afterwards)
+
+Numbers 0006 to 0008 are taken by proposals in open pull requests.
 
 ## How to submit
 Copy `rfcs/0000-template.md` to `rfcs/NNNN-short-title.md` (next free number), fill in every section including `Status`, and open a PR.

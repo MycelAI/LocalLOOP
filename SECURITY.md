@@ -42,10 +42,12 @@ Older versions do not receive fixes.
 
 | Tree | Supported | Not supported |
 | --- | --- | --- |
-| Backend (`apps/backend`) | 0.10.0 (latest) | < 0.10.0 |
-| Site (`apps/site`) | 0.12.0 (latest) | < 0.12.0 |
-| Protocol (`protocol`) | 0.6.0 (latest) | < 0.6.0 |
+| Backend (`apps/backend`) | latest `backend/v*` tag | all earlier versions |
+| Site (`apps/site`) | latest `site/v*` tag | all earlier versions |
+| Protocol (`protocol`) | latest `protocol/v*` tag | all earlier versions |
 | Archived `github.com/local-loop-io/*` repositories | none (read-only) | all |
+
+The [tags page](https://github.com/MycelAI/LocalLOOP/tags) lists the releases.
 
 If you find an issue in an archived repository, check whether it also affects
 the current code. If it does, report it as described above.
