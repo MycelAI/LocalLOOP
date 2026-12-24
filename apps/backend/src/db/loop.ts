@@ -369,10 +369,10 @@ export async function createLoopMatch(payload: LoopMatchPayload, db?: PoolClient
   return withTransaction(async (client) => {
     // Lock the offer row so concurrent matches serialize; re-read the committed status.
     const { rows } = await client.query(
-      'SELECT status FROM loop_offers WHERE id = $1 FOR UPDATE',
+      'SELECT status, available_until <= NOW() AS expired FROM loop_offers WHERE id = $1 FOR UPDATE',
       [payload.offer_id],
     );
-    const offer = rows[0] as { status: string } | undefined;
+    const offer = rows[0] as { status: string; expired: boolean } | undefined;
     if (!offer) {
       throw new LoopStateError('not_found', 'Unknown offer_id');
     }
@@ -382,6 +382,10 @@ export async function createLoopMatch(payload: LoopMatchPayload, db?: PoolClient
     }
     if (offer.status !== 'open') {
       throw new LoopStateError('invalid_state', `Offer is not open (status=${offer.status})`);
+    }
+    // An expired offer no longer counts against the available quantity, so it must not be matched either.
+    if (offer.expired) {
+      throw new LoopStateError('invalid_state', 'Offer has passed its available_until');
     }
 
     const created = await insertLoopMatch(payload, client);

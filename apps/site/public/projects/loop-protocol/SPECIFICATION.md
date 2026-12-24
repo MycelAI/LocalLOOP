@@ -249,7 +249,7 @@ The table below defines the valid status values and allowed transitions for each
 
 The per-entity transitions above are not independent. Creating a downstream entity is gated on, and may transition, its upstream entity. Nodes MUST enforce the following invariants:
 
-- **Match requires an open Offer.** A Match MAY be created only against an Offer whose status is `open`. Creating an active Match (`proposed` or `accepted`) MUST transition that Offer to `reserved`. Matching a `reserved` Offer MUST be rejected with `409 Conflict`, and matching a `withdrawn` Offer with `400`.
+- **Match requires an open Offer.** A Match MAY be created only against an Offer whose status is `open`. Creating an active Match (`proposed` or `accepted`) MUST transition that Offer to `reserved`. Matching a `reserved` Offer MUST be rejected with `409 Conflict`, and matching a `withdrawn` Offer, or an Offer past its `available_until`, with `400`.
 - **One active Match per Offer.** At most one Match in an active state (`proposed` or `accepted`) may exist for a given Offer at any time. A concurrent or duplicate attempt MUST be rejected with `409 Conflict`. A Match reaching a terminal state (`rejected`, `expired`) releases the Offer.
 - **Transfer requires an accepted Match.** A Transfer MAY be created only against a Match whose status is `accepted`. Otherwise it MUST be rejected with `400`.
 - **One live Transfer per Match.** At most one non-`cancelled` Transfer may exist for a given Match. A duplicate attempt MUST be rejected with `409 Conflict`.

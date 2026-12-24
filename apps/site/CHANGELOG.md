@@ -7,6 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+- Text contrast on tinted buttons, badges and layer numbers is at least 4.5:1.
+- After a timeout the interest form no longer sends people to the public list, where private entries never appear.
+- The protocol mirror page names the open licences instead of "All rights reserved". The Lab Demo page says that its commands are for development machines.
+
 ### Changed
 - Pages no longer list an object store as part of a node: the lab does not use one.
 

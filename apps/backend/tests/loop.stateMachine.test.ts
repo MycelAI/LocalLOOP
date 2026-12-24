@@ -269,6 +269,17 @@ describe('loop state machine (db-backed)', () => {
     expect(await kindOf(createLoopOffer(buildOffer(material.id, 100)))).toBe('created');
   });
 
+  it.skipIf(!dbReady)('does not let an expired offer be matched, so a material cannot be promised twice', async () => {
+    const material = buildMaterial(100);
+    await createLoopMaterial(material);
+    const expired = { ...buildOffer(material.id, 80), available_until: '2025-06-05T10:00:00Z' };
+    const current = buildOffer(material.id, 80);
+    await createLoopOffer(expired);
+    await createLoopOffer(current);
+    expect(await kindOf(createLoopMatch(buildMatch(material.id, current.id)))).toBe('created');
+    expect(await kindOf(createLoopMatch(buildMatch(material.id, expired.id)))).toBe('invalid_state');
+  });
+
   it.skipIf(!dbReady)('lets exactly one of two concurrent offers for the same quantity win', async () => {
     const material = buildMaterial(100);
     await createLoopMaterial(material);

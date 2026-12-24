@@ -677,7 +677,8 @@ and the DIWASS adapter validate and map existing v0.2.0 optional fields; they do
 
 ## Design guardrails
 
-- Preserve backward compatibility by keeping the v0.1.1 baseline payloads valid.
+- Preserve backward compatibility by keeping v0.1.1 baseline payloads valid, within the exceptions that
+  [RFC-0003](../rfcs/0003-schema-versioning-policy.md) lists (context address and record IDs).
 - Preserve forward compatibility by allowing additive patch-line versions and unknown extension fields.
 - Keep regulated or sensitive attributes optional until a delegated act or standard makes them precise enough to model safely.
 - Avoid embedding personal data in shared protocol payloads.

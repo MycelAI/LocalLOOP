@@ -11,6 +11,8 @@ OnFailure=localloop-backend-alert@%n.service
 Type=oneshot
 # /opt/localloop-backend is a placeholder, rewritten on installation (deploy/setup.sh).
 WorkingDirectory=/opt/localloop-backend
+# BACKUP_ROOT and DRILL_TOLERANCE, if set.
+EnvironmentFile=-/opt/localloop-backend/.env
 ExecStart=/opt/localloop-backend/deploy/restore-drill.sh
 User=root
 Group=root

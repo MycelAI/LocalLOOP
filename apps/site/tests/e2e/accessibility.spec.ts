@@ -255,3 +255,20 @@ test('legacy aliases redirect to canonical, noindex routes', async ({ page }) =>
     await expect(page).toHaveURL(/\/contribute\/?$/);
   }
 });
+
+test('keyboard focus is visible on buttons and form fields', async ({ page }) => {
+  const outline = (selector: string) =>
+    page.locator(selector).first().evaluate((el) => {
+      const style = getComputedStyle(el);
+      return `${style.outlineStyle} ${style.outlineWidth}`;
+    });
+  for (const [path, selector] of [['/', '.button.primary'], ['/interest/', '#name']]) {
+    await page.goto(path);
+    for (let i = 0; i < 60; i += 1) {
+      await page.keyboard.press('Tab');
+      if (await page.locator(selector).first().evaluate((el) => el === document.activeElement)) break;
+    }
+    await expect(page.locator(selector).first()).toBeFocused();
+    expect(await outline(selector)).toBe('solid 3px');
+  }
+});

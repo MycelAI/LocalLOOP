@@ -109,7 +109,7 @@
         } catch (error) {
           // A timeout does not mean the POST failed: it may still have been
           // stored, so don't invite a duplicate resubmission.
-          if (error.name === 'TimeoutError') setStatus('The server did not answer in time. Your submission may still have been received; please check the list before submitting again.', true);
+          if (error.name === 'TimeoutError') setStatus('The server did not answer in time. Your submission may still have been received. A private entry never appears in the list, so please email dev@mycel-ai.de before you submit it again.', true);
           else if (error.name !== 'AbortError') setStatus('We could not submit your interest. Please try again later.', true);
         } finally {
           if (!disposed && button) {

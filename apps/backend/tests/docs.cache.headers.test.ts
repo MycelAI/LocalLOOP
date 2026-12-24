@@ -52,6 +52,12 @@ describe('docs routes Cache-Control', () => {
       expect(page.body).toContain('disable-telemetry="true"');
       expect(page.body).not.toMatch(/https?:\/\//);
 
+      // Runs before Redoc and turns off its cookie and web storage.
+      expect(page.body.indexOf('docs/assets/no-storage.js')).toBeLessThan(page.body.indexOf(REDOC_BUNDLE));
+      const guard = await app.inject({ method: 'GET', url: '/api/docs/assets/no-storage.js' });
+      expect(guard.statusCode).toBe(200);
+      expect(guard.body).toContain("defineProperty(document, 'cookie'");
+
       // The relative bundle path resolves under both /docs and /api/docs.
       for (const url of [`/docs/assets/${REDOC_BUNDLE}`, `/api/docs/assets/${REDOC_BUNDLE}`]) {
         const bundle = await app.inject({ method: 'GET', url });
