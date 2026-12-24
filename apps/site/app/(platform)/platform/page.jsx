@@ -13,7 +13,7 @@ export const metadata = createMetadata({
 });
 
 const TOGETHER = [
-  { name: 'DEMO City', view: 'demo-city', href: '/platform/demo-city/', body: 'A read-only sample portal with the records of the lab node: materials, offers, matches and transfers.' },
+  { name: 'DEMO City', view: 'demo-city', href: '/platform/demo-city/', body: 'A read-only sample portal with the records of the lab node, live from its API.' },
   { name: 'Scenarios', view: 'scenarios', href: '/platform/scenarios/', body: 'Five modelled scenarios on public statistics, with their assumptions and limits.' },
   { name: 'City portals', view: 'city-portals', href: '/platform/city-portals/', body: 'A concept sketch: how a city could present local initiatives and example metrics.' },
 ];

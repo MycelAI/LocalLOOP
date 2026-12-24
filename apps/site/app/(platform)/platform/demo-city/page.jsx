@@ -7,7 +7,7 @@ import { createMetadata } from '@/app/config/metadata';
 
 export const metadata = createMetadata({
   title: 'DEMO City',
-  description: 'Read-only view of a localLOOP lab node: example materials, offers, matches and transfers from the lab API.',
+  description: 'Read-only view of a localLOOP lab node: example materials and offers, and any matches and transfers, from the lab API.',
   path: '/platform/demo-city',
 });
 
@@ -33,8 +33,8 @@ export default function DemoCityPage() {
         title="DEMO City"
       >
         <p>
-          Look at the records two cities would exchange: materials, offers, matches and transfers.
-          They come live from the lab API. You can read, not write. It is not a logistics or
+          Look at the records two cities would exchange: materials and offers, and matches and
+          transfers once a lab run has made some. They come live from the lab API. You can read, not write. It is not a logistics or
           payment service.
         </p>
       </PageOpening>
@@ -53,7 +53,7 @@ export default function DemoCityPage() {
       {/* Material Registry */}
       <div className="content-panel">
         <h2 id="records">Materials</h2>
-        <p>MaterialDNA records of the lab node. Filter them by city.</p>
+        <p>The 10 newest MaterialDNA records of the lab node. Filter them by city.</p>
         {/* biome-ignore lint/a11y/useSemanticElements: a fieldset would change the filter-row layout; role="group" conveys the same semantics */}
         <div className="demo-filter-row" role="group" aria-label="Filter material registry by city">
           <button type="button" className="demo-filter-btn active" data-demo-filter="all" aria-pressed="true">All cities</button>

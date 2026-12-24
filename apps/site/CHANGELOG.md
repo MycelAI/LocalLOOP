@@ -20,8 +20,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - The platform, engage and section start pages are shorter and use the full page width with larger text. Each limitation is said once, in a list "What it does not do".
 - The pages of the platform and engage sections are listed in a row above the content instead of a sidebar.
 - "What is LOOP?" starts with a table of contents and leaves the glossary to its own page.
-- The form fields of the interest page stand in pairs on wide screens.
+- On phones and tablets every section lists its pages in that row, so the title of the page comes first.
+- The scenarios page shows the chart, the finding and the first limits of each model beside each other. Further limits, all assumptions and the rules fold out. The charts fit a phone without scrolling sideways.
+- The contribution guide and the code of conduct fold out on the Contribute page.
+- DEMO City shows the ten newest rows of each table with readable dates.
+- The form fields of the interest page stand in pairs on wide screens, and the list shows readable dates.
 - The dashed reference line in the bar chart no longer runs through the labels.
+
+### Fixed
+- The footer no longer has large gaps on phones.
+- The amounts of the LoopCost calculator stand at the right on phones.
 
 ### Removed
 - The "Key Concepts" tabs on the home page and their images.

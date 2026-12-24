@@ -86,3 +86,13 @@ export function LinkRows({ links }) {
     </ul>
   );
 }
+
+/** Detail for those who want it, one click away. */
+export function More({ title, children }) {
+  return (
+    <details className="mk-more">
+      <summary>{title}</summary>
+      <div>{children}</div>
+    </details>
+  );
+}

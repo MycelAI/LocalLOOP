@@ -43,7 +43,7 @@ const STEPS = [
   {
     title: 'Match offer and buyer',
     text: 'The lowest LoopCost wins. Here it is a farm next door, with 50. The grain goes there, and both sides keep a record of the transfer.',
-    tag: 'Match and transfer run in the lab demo', tone: 'live', href: '/platform/demo-city/', link: 'See matches in the lab demo',
+    tag: 'Match and transfer run in the lab demo', tone: 'live', href: '/docs/lab-demo/', link: 'Run it on your machine',
   },
   {
     title: 'Settle locally',
@@ -60,7 +60,7 @@ const PATHS = [
   },
   {
     title: 'I handle material',
-    text: 'You collect, sort, repair or recycle. See what an offer, a match and a transfer look like.',
+    text: 'You collect, sort, repair or recycle. See which materials and products a city could offer, and how it would look.',
     href: '/platform/demo-city/', link: 'Open the sample city', view: 'scenarios',
   },
   {
@@ -188,8 +188,8 @@ export default function HomePage() {
                 already runs. Names, emails and phone numbers have no place in it.
               </p>
               <p>
-                This one is a published example. The lab demo holds more of them, with the offers,
-                matches and transfers that belong to them.
+                This one is a published example. Our lab node holds more of them, together with
+                example offers.
               </p>
               <div className="cta-row">
                 <a className="button primary" href="/platform/demo-city/">Browse the lab records</a>
