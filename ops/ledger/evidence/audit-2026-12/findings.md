@@ -1,6 +1,6 @@
 # Audit of December 2026: outcome of every finding
 
-158 findings were confirmed, worked through in the releases of 2026-12-24 and then each checked again against the code in a separate automated review. That review does not replace the review by the owner that GOVERNANCE.md asks for.
+158 findings were confirmed, worked through in the releases of 2026-12-24 and then each checked again against the code in a separate automated review. That review left some findings partly open; they were fixed afterwards, and those outcomes were set by the same automated agent that made the fix. That review does not replace the review by the owner that GOVERNANCE.md asks for.
 
 | Outcome | Count |
 | --- | --- |
@@ -14,7 +14,7 @@
 | --- | --- | --- | --- | --- |
 | `backend-correctness-01` | high | Every interest submission is copied in full (including unshared email) into a Valkey queue that nothing consumes by default | done | Jobs carry only an id and a timestamp. The old jobs were deleted from the live queue on 2026-12-24. Nightly dumps made before that expire by about 2027-01-07. |
 | `backend-correctness-02` | high | lab:demo, lab:federation and seed:lab TRUNCATE all loop tables with no guard, on a host whose default .env is production | done |  |
-| `ci-ops-06` | high | Published backup/restore runbook does not work: wrong credentials, dead rollback commands, and install steps that would break the live backup unit | done | Runbook rewritten. The in-place restore was tested on 2026-12-24 on a scratch database: a table was emptied and came back, 22 tables identical. |
+| `ci-ops-06` | high | Published backup/restore runbook does not work: wrong credentials, dead rollback commands, and install steps that would break the live backup unit | done | Runbook rewritten. The in-place restore was tested on 2026-12-24 with a real backup in an isolated container, on a new server and over a damaged database: 58 tables identical ([evidence](restore-2026-12-24.md)). |
 | `claims-governance-01` | high | Pilot-readiness claim expired 2026-12-04 but is still published in the present tense | done |  |
 | `claims-governance-03` | high | DPIA misstates what the interest form collects and omits the queue copy, logs, backups, controller and data-subject rights | done | The DPIA now links to the privacy notice (0.6.3). Its own review stays with the owner. |
 | `security-privacy-02` | high | Anonymous 1 MiB payloads are stored twice and replayed 100-200 at a time by the list routes of a 512 MB API container | done |  |
@@ -97,7 +97,7 @@
 | `ci-ops-18` | low | Obsolete cycle-ship scripts point at deleted checkouts and merge with --admin | done |  |
 | `ci-ops-19` | low | Org-profile policy check rejects the working public health URL and enforces one that returns 404 | done |  |
 | `ci-ops-20` | low | Site image metadata and nginx comment describe a port and a proxy that no longer exist | done |  |
-| `claims-governance-07` | low | Governance documents never say what an autonomous agent may do; quoted rules give a clear split that should be written down | waiting | The remaining sentence is part of RFC-0006 (PR #47). |
+| `claims-governance-07` | low | Governance documents never say what an autonomous agent may do; quoted rules give a clear split that should be written down | waiting | The remaining sentence is part of RFC-0006 (PR #47). The release notes of 2026-12-24 do not carry the solo-operator disclosure, because the self-review it describes has not taken place yet. |
 | `claims-governance-13` | low | Wrong or outdated customs, waste and activity codes in the classification mapping and PET examples | deviates | The PET examples use customs code 3915 90 20 instead of the first proposed 3915 90 80. |
 | `claims-governance-14` | low | Examples assert conformity with ESPR thresholds that do not exist | done |  |
 | `claims-governance-21` | low | Waste-shipment retention rule cites an unverified article ('Art. 33'); official sources point to Article 20 | done |  |
