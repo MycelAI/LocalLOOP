@@ -7,12 +7,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
-
 ### Changed
 - The lab-demo guide says that the `lab:*` commands empty the lab tables and
   need `LAB_RESET=1` on a database that already holds records.
 - `next` 16.4.5, `three` 0.187.0 and `@biomejs/biome` 2.6.6, and patched
   versions of the transitive packages dompurify, es-toolkit and semver.
+- The interest form: entries are private unless the submitter ticks a box, and
+  the confirmation says whether the entry is listed publicly.
 
 ## [0.13.1] - 2026-10-23
 

@@ -71,13 +71,24 @@ test('interest page loads list and form', async ({ page }) => {
 test('interest form submits with required fields', async ({ page }) => {
   await page.goto('/interest/');
 
-  await page.getByLabel('Name *').fill('Ada Example');
-  await page.getByLabel('I agree my submission is listed publicly').check();
-  await page.getByRole('button', { name: /Submit interest/i }).click();
+  const status = page.locator('[data-interest-status]');
+  const submit = page.getByRole('button', { name: /Submit interest/i });
+  const publicBox = page.getByLabel(/^List my name, organization, role, location, website and message publicly/);
 
-  await expect(page.locator('[data-interest-status]')).toHaveText(
-    'Submission received. Public-list visibility depends on consent and service processing.',
-  );
+  // Private unless the box is ticked.
+  await expect(publicBox).not.toBeChecked();
+  await page.getByLabel('Name *').fill('Ada Example');
+  let request = page.waitForRequest((r) => r.method() === 'POST' && r.url().endsWith('/api/interest'));
+  await submit.click();
+  expect((await request).postDataJSON()).toEqual({ name: 'Ada Example', shareEmail: false, consentPublic: false });
+  await expect(status).toHaveText('Submission received. It is not listed publicly.');
+
+  await page.getByLabel('Name *').fill('Ada Example');
+  await publicBox.check();
+  request = page.waitForRequest((r) => r.method() === 'POST' && r.url().endsWith('/api/interest'));
+  await submit.click();
+  expect((await request).postDataJSON().consentPublic).toBe(true);
+  await expect(status).toHaveText('Submission received and listed publicly. To have it removed, email dev@mycel-ai.de.');
 });
 
 test('interest form explains validation and rate-limit rejections instead of "try again later"', async ({ page }) => {
@@ -91,7 +102,6 @@ test('interest form explains validation and rate-limit rejections instead of "tr
   await page.goto('/interest/');
 
   await page.getByLabel('Name *').fill('Ada Example');
-  await page.getByLabel('I agree my submission is listed publicly').check();
   const submit = page.getByRole('button', { name: /Submit interest/i });
   const statusEl = page.locator('[data-interest-status]');
 

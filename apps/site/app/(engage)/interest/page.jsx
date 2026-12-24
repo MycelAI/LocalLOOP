@@ -12,8 +12,8 @@ export default function InterestPage() {
       <div className="content-panel">
         <h1 className="hub-heading">Expression of Interest</h1>
         <p>
-          Interest is a public, consent-based registry for future lab or research updates, not an
-          application for a pilot or deployment. Email is optional and shown only if you opt in.
+          Tell us you are interested in future lab or research updates. This is not an application
+          for a pilot or deployment. Your entry is private unless you tick the box below.
         </p>
         <MaturityStatus>
           Do not submit sensitive information. You can request access or deletion through the
@@ -37,7 +37,7 @@ export default function InterestPage() {
         <div className="table-list">
           <div>
             <span>Public listing</span>
-            <div>Only fields covered by your consent may appear in the public interest list.</div>
+            <div>Optional. Your email needs its own opt-in.</div>
           </div>
           <div>
             <span>Momentum</span>
@@ -56,15 +56,16 @@ export default function InterestPage() {
           <div>
             <span>After submission</span>
             <div>
-              Your status message confirms the result. Public-list visibility depends on the
-              service response and consent.
+              The status message says whether your entry was received and whether it is listed
+              publicly.
             </div>
           </div>
           <div>
             <span>Privacy & retention</span>
             <div>
               Do not submit sensitive information. Submissions are stored by Mycel UG
-              (haftungsbeschränkt) for the lab registry only and removed on request — see the{' '}
+              (haftungsbeschränkt) for the lab registry only and deleted after 24 months, or
+              earlier on request — see the{' '}
               <a href="/docs/dpia-lite/">data-protection assessment</a> for what is collected, why,
               and for how long. Request access or deletion via{' '}
               <a href="mailto:dev@mycel-ai.de">dev@mycel-ai.de</a>.
@@ -73,8 +74,8 @@ export default function InterestPage() {
           <div>
             <span>Public consent</span>
             <div>
-              Consent is required before sending a public interest entry. Email remains private
-              unless you opt in.
+              You choose whether your entry is listed. If it is, your email still stays private
+              unless you opt in to that too.
             </div>
           </div>
         </div>
@@ -90,8 +91,8 @@ export default function InterestPage() {
           <div className="interest-pane">
             <h3>Submission form</h3>
             <p>
-              Submissions are public so collaborators can see who is exploring the protocol.
-              Email is optional and shown only if you opt in.
+              Your entry is private unless you tick the box below. A public listing lets
+              collaborators see who is exploring the protocol.
             </p>
             <form className="interest-form" data-interest-form>
               <div className="field">
@@ -127,14 +128,15 @@ export default function InterestPage() {
                 <textarea id="message" name="message" maxLength={500}></textarea>
               </div>
               <div className="field inline">
-                <input id="shareEmail" name="shareEmail" type="checkbox" />
-                <label htmlFor="shareEmail">Show my email in the public list</label>
+                <input id="consentPublic" name="consentPublic" type="checkbox" />
+                <label htmlFor="consentPublic">
+                  List my name, organization, role, location, website and message publicly
+                  (optional) (see <a href="/docs/dpia-lite/">privacy &amp; retention</a>)
+                </label>
               </div>
               <div className="field inline">
-                <input id="consentPublic" name="consentPublic" type="checkbox" required />
-                <label htmlFor="consentPublic">
-                  I agree my submission is listed publicly (see <a href="/docs/dpia-lite/">privacy &amp; retention</a>)
-                </label>
+                <input id="shareEmail" name="shareEmail" type="checkbox" />
+                <label htmlFor="shareEmail">Also show my email in the public list</label>
               </div>
               <input
                 className="visually-hidden"

@@ -102,7 +102,9 @@
             throw new Error('submit');
           }
           form.reset();
-          setStatus('Submission received. Public-list visibility depends on consent and service processing.', false);
+          setStatus(payload.consentPublic
+            ? 'Submission received and listed publicly. To have it removed, email dev@mycel-ai.de.'
+            : 'Submission received. It is not listed publicly.', false);
           loadList();
         } catch (error) {
           // A timeout does not mean the POST failed: it may still have been

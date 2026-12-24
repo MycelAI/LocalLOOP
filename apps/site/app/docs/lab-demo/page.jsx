@@ -57,9 +57,9 @@ bun run lab:demo`}</code></pre>
       <div className="content-panel">
         <h2>Optional API key protection</h2>
         <p>
-          If you enable API key protection, write endpoints require an <code>x-api-key</code>
-          header (or <code>Authorization: Bearer &lt;key&gt;</code>). This is optional and
-          disabled by default.
+          With <code>API_KEY_ENABLED=true</code> the lab write routes and the evidence reads require an{' '}
+          <code>x-api-key</code> header (or <code>Authorization: Bearer &lt;key&gt;</code>). The code
+          default is off; the Docker example file turns it on. The interest form never needs a key.
         </p>
         <div className="code-block">
           <pre><code>{`API_KEY_ENABLED=true\nAPI_KEY=change-me`}</code></pre>
