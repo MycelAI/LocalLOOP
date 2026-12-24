@@ -1845,6 +1845,11 @@ header[data-site-header] .nav-controls {
               filter var(--duration-normal) var(--ease-morph);
 }
 
+.card h3:not(.card-title) {
+  margin: 0 0 8px;
+  font-size: 1.1rem;
+}
+
 .card h4 {
   margin: 0 0 8px;
   font-size: 1.1rem;

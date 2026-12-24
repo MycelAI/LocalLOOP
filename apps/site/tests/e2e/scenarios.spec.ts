@@ -40,3 +40,14 @@ test('charts and tables stay inside a phone screen', async ({ page }) => {
   const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
   expect(overflow).toBeLessThanOrEqual(0);
 });
+
+test('values without a source stand directly under the chart on a phone', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/platform/scenarios/');
+  for (const scenario of await page.locator('.scenario-top').all()) {
+    const order = await scenario.evaluate((el) => [...el.children].map((child) => child.className));
+    expect(order.slice(1)).toEqual(['scenario-assumed', 'scenario-says']);
+    const [assumed, says] = await Promise.all(['.scenario-assumed', '.scenario-says'].map((s) => scenario.locator(s).boundingBox()));
+    expect(assumed?.y).toBeLessThan(says?.y ?? 0);
+  }
+});

@@ -8,10 +8,11 @@ const pages = [
   '/platform/', '/platform/materialdna/', '/platform/productdna/', '/platform/loopcoin/',
   '/platform/loopsignal/', '/platform/loopcost/', '/platform/city-portals/',
   '/platform/demo-city/', '/platform/scenarios/', '/interest/', '/projects/', '/contribute/',
+  '/docs/api/', '/library/schemas/', '/privacy/',
 ];
 
 for (const width of [320, 390, 800, 1280]) {
-  test(`no introducing page scrolls sideways at ${width} px`, async ({ page }) => {
+  test(`no page scrolls sideways at ${width} px`, async ({ page }) => {
     await page.route('**/api/**', (route) => route.fulfill({ status: 200, contentType: 'application/json', body: '[]' }));
     await page.setViewportSize({ width, height: 800 });
     for (const path of pages) {
