@@ -6,8 +6,8 @@
 # assets-src/phosphor/ (Phosphor Icons 2.1.2, bold weight, MIT):
 #   public/assets/icons/phosphor/bold/Phosphor-Bold.woff2  only the used glyphs
 #   public/assets/icons/phosphor/bold/style.css            only the used classes
-# "Used" = every ph-* class name found in app/, public/assets/js/ and the
-# static HTML under public/ (header partial, protocol mirror index). Re-run
+# "Used" = every ph-* class name found in app/, public/assets/js/, the menu data
+# (public/assets/navigation.json) and the static HTML under public/. Re-run
 # after adding an icon; tests/smoke.test.cjs fails if one is missing.
 # Needs uvx (fonttools + brotli are fetched on demand).
 set -euo pipefail
@@ -21,7 +21,9 @@ mkdir -p "$OUT"
 names=$( {
   grep -rhoE "\bph-[a-z0-9-]+" "$SITE/app" "$SITE/public/assets/js" --include=*.jsx --include=*.js
   grep -rhoE "\bph-[a-z0-9-]+" "$SITE/public" --include=*.html
-  grep -rhoE 'icon="[a-z0-9-]+"' "$SITE/app" --include=*.jsx | sed -E 's/icon="([a-z0-9-]+)"/ph-\1/'
+  grep -hoE "\bph-[a-z0-9-]+" "$SITE/public/assets/navigation.json"
+  # There may be none of these, which is no reason to stop.
+  { grep -rhoE 'icon="[a-z0-9-]+"' "$SITE/app" --include=*.jsx || true; } | sed -E 's/icon="([a-z0-9-]+)"/ph-\1/'
 } | grep -vE "^ph-(bold|fill|light|thin|duotone|regular)$" | sort -u)
 
 css="$OUT/style.css"

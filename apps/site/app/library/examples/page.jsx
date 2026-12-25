@@ -46,7 +46,7 @@ export default function ExamplesPage() {
             <span className="card-icon" aria-hidden="true">
               <i className="ph-bold ph-fingerprint"></i>
             </span>
-            <h3>Material Registration</h3>
+            <h3>Material registration</h3>
             <p>MaterialDNA example with additive passport and traceability fields.</p>
             <a href="/library/examples/material-registration/">View example</a>
           </div>
@@ -78,7 +78,7 @@ export default function ExamplesPage() {
             <span className="card-icon" aria-hidden="true">
               <i className="ph-bold ph-list-checks"></i>
             </span>
-            <h3>Material Status</h3>
+            <h3>Material status</h3>
             <p>Status-update payload for reservation and withdrawal events.</p>
             <a href="/library/examples/material-status/">View example</a>
           </div>
@@ -86,7 +86,7 @@ export default function ExamplesPage() {
             <span className="card-icon" aria-hidden="true">
               <i className="ph-bold ph-plugs-connected"></i>
             </span>
-            <h3>Handshake Request</h3>
+            <h3>Handshake request</h3>
             <p>Lab-only node handshake request payload.</p>
             <a href="/library/examples/handshake-request/">View example</a>
           </div>
@@ -94,7 +94,7 @@ export default function ExamplesPage() {
             <span className="card-icon" aria-hidden="true">
               <i className="ph-bold ph-check-circle"></i>
             </span>
-            <h3>Handshake Response</h3>
+            <h3>Handshake response</h3>
             <p>Lab-only handshake acceptance payload.</p>
             <a href="/library/examples/handshake-response/">View example</a>
           </div>
@@ -102,7 +102,7 @@ export default function ExamplesPage() {
             <span className="card-icon" aria-hidden="true">
               <i className="ph-bold ph-compass-rose"></i>
             </span>
-            <h3>Complete Flow</h3>
+            <h3>Complete flow</h3>
             <p>Multi-step reference bundle across older and current artifacts.</p>
             <a href="/library/examples/complete-flow/">View example</a>
           </div>
@@ -110,7 +110,7 @@ export default function ExamplesPage() {
             <span className="card-icon" aria-hidden="true">
               <i className="ph-bold ph-cube"></i>
             </span>
-            <h3>Product Registration</h3>
+            <h3>Product registration</h3>
             <p>ProductDNA registration for office furniture reuse with DPP passport.</p>
             <a href="/library/examples/product-registration/">View example</a>
           </div>
@@ -118,7 +118,7 @@ export default function ExamplesPage() {
             <span className="card-icon" aria-hidden="true">
               <i className="ph-bold ph-arrows-left-right"></i>
             </span>
-            <h3>Product Offer Flow</h3>
+            <h3>Product offer flow</h3>
             <p>Complete Offer → Match → Transfer flow using product_id.</p>
             <a href="/library/examples/product-offer-flow/">View example</a>
           </div>

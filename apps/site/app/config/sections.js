@@ -1,10 +1,7 @@
 // SPDX-FileCopyrightText: 2025-2026 Alphin Tom / Mycel UG (haftungsbeschränkt)
 // SPDX-License-Identifier: MIT
 
-/**
- * Unified sidebar configuration for all sections
- * This replaces 6 separate sidebar components with a single config-driven approach
- */
+/** The pages of every section, listed in a row above each page (SectionTabs). */
 
 export const sectionConfigs = {
   docs: {
@@ -15,13 +12,13 @@ export const sectionConfigs = {
         label: 'Guides',
         links: [
           { href: '/docs/implementation/', label: 'Implementation' },
-          { href: '/docs/regulatory-alignment/', label: 'Regulatory Alignment' },
-          { href: '/docs/lab-demo/', label: 'Lab Demo' },
-          { href: '/docs/federation/', label: 'Federation Handshake', crossSection: true },
-          { href: '/docs/security/', label: 'Security Guide' },
-          { href: '/docs/secure-coding/', label: 'Secure Coding' },
-          { href: '/docs/incident-response/', label: 'Incident Response' },
-          { href: '/docs/api/', label: 'API Docs' },
+          { href: '/docs/regulatory-alignment/', label: 'Regulatory alignment' },
+          { href: '/docs/lab-demo/', label: 'Lab demo' },
+          { href: '/docs/federation/', label: 'Federation handshake' },
+          { href: '/docs/security/', label: 'Security guide' },
+          { href: '/docs/secure-coding/', label: 'Secure coding' },
+          { href: '/docs/incident-response/', label: 'Incident response' },
+          { href: '/docs/api/', label: 'API docs' },
           { href: '/docs/metrics/', label: 'Metrics' }
         ]
       },
@@ -30,16 +27,12 @@ export const sectionConfigs = {
         links: [
           { href: '/docs/faq/', label: 'FAQ' },
           { href: '/docs/glossary/', label: 'Glossary' },
-          { href: '/docs/threat-model/', label: 'Threat Model' },
-          { href: '/docs/dpia-lite/', label: 'DPIA Lite' },
+          { href: '/docs/threat-model/', label: 'Threat model' },
+          { href: '/docs/dpia-lite/', label: 'DPIA lite' },
           { href: '/docs/licenses/', label: 'Licences' }
         ]
       }
-    ],
-    note: {
-      text: 'Need the protocol spec?',
-      link: { href: '/protocol/spec/', label: 'Open specification' }
-    }
+    ]
   },
 
   protocol: {
@@ -52,15 +45,10 @@ export const sectionConfigs = {
           { href: '/protocol/what-is-loop/', label: 'What is LOOP?' },
           { href: '/protocol/spec/', label: 'Specification' },
           { href: '/protocol/changelog/', label: 'Changelog' },
-          { href: '/protocol/security/', label: 'Security Policy' },
-          { href: '/docs/regulatory-alignment/', label: 'Compatibility Roadmap', crossSection: true }
+          { href: '/protocol/security/', label: 'Security policy' }
         ]
       }
-    ],
-    note: {
-      text: 'Looking for operator guidance?',
-      link: { href: '/docs/security/', label: 'Open security guide' }
-    }
+    ]
   },
 
   governance: {
@@ -70,24 +58,20 @@ export const sectionConfigs = {
       {
         label: 'RFCs',
         links: [
-          { href: '/governance/rfcs/', label: 'RFC Guide' },
-          { href: '/governance/template/', label: 'RFC Template' },
-          { href: '/governance/smart-contracts/', label: 'Smart Contract RFC' },
-          { href: '/governance/solo-operator/', label: 'Solo Operator RFC' }
+          { href: '/governance/rfcs/', label: 'RFC guide' },
+          { href: '/governance/template/', label: 'RFC template' },
+          { href: '/governance/smart-contracts/', label: 'Smart contract RFC' },
+          { href: '/governance/solo-operator/', label: 'Solo operator RFC' }
         ]
       },
       {
         label: 'Policies',
         links: [
           { href: '/governance/charter/', label: 'Charter' },
-          { href: '/governance/claims-policy/', label: 'Claims Policy' }
+          { href: '/governance/claims-policy/', label: 'Claims policy' }
         ]
       }
-    ],
-    note: {
-      text: 'Need protocol context?',
-      link: { href: '/protocol/', label: 'Open protocol hub' }
-    }
+    ]
   },
 
   library: {
@@ -101,11 +85,7 @@ export const sectionConfigs = {
           { href: '/library/examples/', label: 'Examples' }
         ]
       }
-    ],
-    note: {
-      text: 'Need the protocol rules?',
-      link: { href: '/protocol/spec/', label: 'Open specification' }
-    }
+    ]
   },
 
   platform: {
@@ -113,14 +93,14 @@ export const sectionConfigs = {
     href: '/platform/',
     groups: [
       {
-        label: 'Identity Layers',
+        label: 'Identity layers',
         links: [
           { href: '/platform/materialdna/', label: 'MaterialDNA' },
           { href: '/platform/productdna/', label: 'ProductDNA' }
         ]
       },
       {
-        label: 'Exchange Mechanics',
+        label: 'Exchange mechanics',
         links: [
           { href: '/platform/loopcoin/', label: 'LoopCoin' },
           { href: '/platform/loopsignal/', label: 'LoopSignal' },
@@ -128,18 +108,14 @@ export const sectionConfigs = {
         ]
       },
       {
-        label: 'City Portals',
+        label: 'City portals',
         links: [
-          { href: '/platform/city-portals/', label: 'City Portals' },
+          { href: '/platform/city-portals/', label: 'City portals' },
           { href: '/platform/demo-city/', label: 'DEMO City' },
           { href: '/platform/scenarios/', label: 'Scenarios' }
         ]
       }
-    ],
-    note: {
-      text: 'Need protocol details?',
-      link: { href: '/protocol/', label: 'Open protocol overview' }
-    }
+    ]
   },
 
   engage: {
@@ -149,15 +125,11 @@ export const sectionConfigs = {
       {
         label: 'Engage',
         links: [
-          { href: '/interest/', label: 'Expression of Interest' },
-          { href: '/projects/', label: 'Project Hub' },
+          { href: '/interest/', label: 'Expression of interest' },
+          { href: '/projects/', label: 'Project hub' },
           { href: '/contribute/', label: 'Contribute' }
         ]
       }
-    ],
-    note: {
-      text: 'Need protocol context?',
-      link: { href: '/protocol/', label: 'Open protocol overview' }
-    }
+    ]
   }
 };

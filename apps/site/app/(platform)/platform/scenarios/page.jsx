@@ -24,13 +24,16 @@ const range = (r) => {
   return r[0] === r[1] ? 'not varied' : `${plain(r[0])} to ${plain(r[1])}`;
 };
 
+// Units such as "km per tonne" keep their small letter.
+const heading = (text) => text.replace(/^[a-z](?=[a-z]{2})/, (letter) => letter.toUpperCase());
+
 function Table({ head, rows, caption }) {
   return (
     // biome-ignore lint/a11y/noNoninteractiveTabindex: a table that scrolls sideways must be reachable by keyboard
     <section className="demo-table-wrap" tabIndex={0} aria-label={caption}>
       <table className="demo-table">
         <caption className="visually-hidden">{caption}</caption>
-        <thead><tr>{head.map((h) => <th key={h} scope="col">{h || <span className="visually-hidden">Item</span>}</th>)}</tr></thead>
+        <thead><tr>{head.map((h) => <th key={h} scope="col">{h ? heading(h) : <span className="visually-hidden">Item</span>}</th>)}</tr></thead>
         <tbody>{rows.map((row) => <tr key={row[0]}>{row.map((cell, i) => <td key={head[i]}>{cell}</td>)}</tr>)}</tbody>
       </table>
     </section>

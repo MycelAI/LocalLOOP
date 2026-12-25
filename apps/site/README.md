@@ -107,8 +107,8 @@ app/
   protocol/           # Spec, changelog, security
   config/
     siteRoutes.js     # Single source of truth for nav + sitemap
-    sections.js       # Sidebar config for all sections
-  components/         # SiteHeader, SiteFooter, Sidebar, Cards, …
+    sections.js       # Pages of every section
+  components/         # SiteHeader, SiteFooter, SectionTabs, Cards, …
 
 public/
   projects/loop-protocol/   # Mirrored protocol artifacts (schemas, docs, contexts)
@@ -139,7 +139,7 @@ The mirror keeps its public URL path, so JSON-LD contexts stay resolvable at `ht
 ## Contributing
 
 1. `bun install && bun run dev`
-2. Follow the route + sidebar pattern in `app/config/`
+2. Follow the route pattern and list the page in `app/config/`
 3. Add a Playwright spec in `tests/e2e/` for any new interactive or critical page
 4. Before opening a PR, run `bun run lint && bun run typecheck && bun run build && bun run test` (and `bun run test:e2e` for UI changes). The required `gate` check runs `scripts/ci-local.sh` on every pull request, and `site.yml` adds the build, smoke tests and Playwright.
 

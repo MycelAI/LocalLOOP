@@ -24,7 +24,7 @@ export default function InterestPage() {
           </StatusLine>
         }
         tagline="Tell us what your city would need"
-        title="Expression of Interest"
+        title="Expression of interest"
       >
         <p>
           Tell us you are interested in future lab or research updates. This is not an application

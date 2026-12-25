@@ -609,7 +609,7 @@ export default function WhatIsLoopPage() {
           <span>
             Federation shares the material, offer, match and transfer records a node chooses to send. Nothing is pooled
             centrally because there is no centre. A baseline data-protection assessment for the lab
-            demonstration is published at <a href="/docs/dpia-lite/">the DPIA Lite page</a>; any
+            demonstration is published at <a href="/docs/dpia-lite/">the DPIA lite page</a>; any
             real deployment would need its own.
           </span>
         </p>

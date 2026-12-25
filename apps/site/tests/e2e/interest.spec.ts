@@ -57,7 +57,7 @@ test.beforeEach(async ({ page }) => {
 test('interest page loads list and form', async ({ page }) => {
   await page.goto('/interest/');
 
-  await expect(page.getByRole('heading', { name: /Expression of Interest/i })).toBeVisible();
+  await expect(page.getByRole('heading', { name: /Expression of interest/i })).toBeVisible();
   await expect(page.locator('.interest-card')).toHaveCount(2);
   await expect(page.locator('.chip')).toHaveText('DEMO');
   await expect(page.getByText('Test Cooperative')).toBeVisible();

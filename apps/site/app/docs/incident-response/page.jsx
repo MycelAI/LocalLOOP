@@ -14,7 +14,7 @@ export default function IncidentResponsePage() {
   return (
     <div className="content-stack">
       <div className="content-panel">
-        <h1 className="hub-heading">Incident Response</h1>
+        <h1 className="hub-heading">Incident response</h1>
         <p>
           Response workflows for localLOOP operators and infrastructure teams.
         </p>

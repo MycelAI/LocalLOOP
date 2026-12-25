@@ -13,7 +13,7 @@ export default function ApiDocsPage() {
   return (
     <div className="content-stack">
       <div className="content-panel">
-        <h1 className="hub-heading">API Docs</h1>
+        <h1 className="hub-heading">API docs</h1>
         <p>
           The live backend serves its own Redoc reference at /api/docs; this page links to it
           directly. The normative protocol contract lives in the
@@ -50,8 +50,8 @@ export default function ApiDocsPage() {
       <div className="content-panel">
         <h2>Local development</h2>
         <p>
-          When the backend is running locally, open <code>http://localhost:8088/docs</code> or
-          <code>http://localhost:8088/openapi.json</code> directly in your browser.
+          When the backend is running locally, open <code>http://localhost:8088/docs</code> or{' '}
+              <code>http://localhost:8088/openapi.json</code> directly in your browser.
         </p>
         <div className="table-list">
           <div><span>Protocol reference</span><div><code>https://loop.urbnia.com/projects/loop-protocol/openapi.json</code></div></div>

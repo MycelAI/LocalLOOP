@@ -28,7 +28,7 @@ const GROUPS = [
     ['Security guide', 'Operational security, step by step.', '/docs/security/', 'ph-shield-check'],
     ['Incident response', 'Containment, recovery and the review afterwards.', '/docs/incident-response/', 'ph-siren'],
     ['Threat model', 'What could go wrong in a lab environment (STRIDE-lite).', '/docs/threat-model/', 'ph-warning-circle'],
-    ['DPIA Lite', 'Baseline data protection assessment for lab demos.', '/docs/dpia-lite/', 'ph-clipboard-text'],
+    ['DPIA lite', 'Baseline data protection assessment for lab demos.', '/docs/dpia-lite/', 'ph-clipboard-text'],
     ['Licences', 'Terms for code, specification and brand assets.', '/docs/licenses/', 'ph-scroll'],
   ]],
 ];

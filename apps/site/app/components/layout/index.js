@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: MIT
 
 // Layout Components barrel export
-export { Sidebar } from './Sidebar';
+export { SectionTabs } from './SectionTabs';
 export {
   ContentLayout,
   DocsLayout,

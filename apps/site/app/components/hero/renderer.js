@@ -160,7 +160,7 @@ void main() {
 }`],
 };
 
-export function createRenderer(canvas) {
+export function createRenderer(canvas, build = buildScene) {
   const gl = canvas.getContext('webgl2', { alpha: true, antialias: true, premultipliedAlpha: true, powerPreference: 'low-power' });
   if (!gl) throw new Error('WebGL 2 is not available');
 
@@ -178,7 +178,7 @@ export function createRenderer(canvas) {
     return [name, program];
   });
 
-  const scene = buildScene();
+  const scene = build();
   const programs = {};
   for (const [name, program] of pending) {
     if (!gl.getProgramParameter(program, gl.LINK_STATUS) && !gl.isContextLost()) {

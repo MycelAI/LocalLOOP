@@ -14,7 +14,7 @@ export default function RfcTemplatePage() {
   return (
     <div className="content-stack">
       <div className="content-panel">
-        <h1 className="hub-heading">RFC Template</h1>
+        <h1 className="hub-heading">RFC template</h1>
         <p>
           Use the template to structure proposals consistently across the protocol.
         </p>

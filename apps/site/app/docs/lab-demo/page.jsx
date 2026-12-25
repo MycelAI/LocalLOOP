@@ -13,7 +13,7 @@ export default function LabDemoPage() {
   return (
     <div className="content-stack">
       <div className="content-panel">
-        <h1 className="hub-heading">Lab Demo</h1>
+        <h1 className="hub-heading">Lab demo</h1>
         <p>
           This lab demo runs a full MaterialDNA/ProductDNA → Offer → Match → Transfer
           flow using the sandbox API. It is not a pilot or production deployment.

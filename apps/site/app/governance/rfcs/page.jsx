@@ -14,7 +14,7 @@ export default function RfcGuidePage() {
   return (
     <div className="content-stack">
       <div className="content-panel">
-        <h1 className="hub-heading">RFC Guide</h1>
+        <h1 className="hub-heading">RFC guide</h1>
         <p>
           RFCs document protocol proposals and decisions. Use the guide below to
           understand how changes are reviewed.

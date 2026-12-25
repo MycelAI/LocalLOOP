@@ -14,7 +14,7 @@ export default function ProtocolSecurityPage() {
   return (
     <div className="content-stack">
       <div className="content-panel">
-        <h1 className="hub-heading">Security Policy</h1>
+        <h1 className="hub-heading">Security policy</h1>
         <p>
           Follow the security policy for responsible disclosure and operator guidance.
           Implementation guidance will evolve as the protocol matures.

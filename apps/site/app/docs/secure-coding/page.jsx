@@ -14,7 +14,7 @@ export default function SecureCodingPage() {
   return (
     <div className="content-stack">
       <div className="content-panel">
-        <h1 className="hub-heading">Secure Coding</h1>
+        <h1 className="hub-heading">Secure coding</h1>
         <p>
           Guardrails for building secure integrations and services in the localLOOP
           ecosystem.

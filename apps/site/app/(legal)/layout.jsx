@@ -4,5 +4,5 @@
 import { ContentLayout } from '../components/layout';
 
 export default function Layout({ children }) {
-  return <ContentLayout subtitle="Legal" nav="none">{children}</ContentLayout>;
+  return <ContentLayout subtitle="Legal">{children}</ContentLayout>;
 }

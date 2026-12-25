@@ -14,7 +14,7 @@ export default function SmartContractsPage() {
   return (
     <div className="content-stack">
       <div className="content-panel">
-        <h1 className="hub-heading">Smart Contract RFC</h1>
+        <h1 className="hub-heading">Smart contract RFC</h1>
         <p>
           Draft RFC describing how smart contracts could automate settlement flows.
         </p>

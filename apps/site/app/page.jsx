@@ -8,7 +8,7 @@ import { HeroStage } from './components/hero/HeroStage';
 import { StepStill } from './components/hero/StepStill';
 import { ExistsLists } from './components/marketing/ExistsLists';
 import { RecordExample } from './components/marketing/RecordExample';
-import { ScenePicture } from './components/marketing/ScenePicture';
+import { CardPicture } from './components/marketing/ScenePicture';
 import { createMetadata } from './config/metadata';
 import scenarioData from './data/scenarios.json';
 
@@ -56,17 +56,17 @@ const PATHS = [
   {
     title: 'I work for a city',
     text: 'What LOOP is, what it would ask of you, and which EU rules on material data are coming.',
-    href: '/protocol/what-is-loop/', link: 'Read the plain-language guide', view: 'city-portals',
+    href: '/protocol/what-is-loop/', link: 'Read the plain-language guide', picture: 'for-cities',
   },
   {
     title: 'I handle material',
     text: 'You collect, sort, repair or recycle. See which materials and products a city could offer, and how it would look.',
-    href: '/platform/demo-city/', link: 'Open the sample city', view: 'scenarios',
+    href: '/platform/demo-city/', link: 'Open the sample city', picture: 'for-material',
   },
   {
     title: 'I write software',
     text: 'Schemas, examples and an open lab API. Run the whole flow on your own machine.',
-    href: '/docs/lab-demo/', link: 'Start with the lab demo', view: 'library',
+    href: '/docs/lab-demo/', link: 'Start with the lab demo', picture: 'for-software',
   },
 ];
 
@@ -203,9 +203,9 @@ export default function HomePage() {
         <section aria-labelledby="paths" className="band band--plain">
           <h2 className="big" id="paths">Where to go from here</h2>
           <div className="path-cards">
-            {PATHS.map(({ title, text, href, link, view }) => (
+            {PATHS.map(({ title, text, href, link, picture }) => (
               <a className="path-card" href={href} key={title}>
-                <ScenePicture name={`view-${view}`} sizes="(min-width: 900px) 31vw, 100vw" />
+                <CardPicture name={picture} />
                 <span className="path-card-text">
                   <h3>{title}</h3>
                   <span>{text}</span>
