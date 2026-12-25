@@ -1,0 +1,9 @@
+/* SPDX-FileCopyrightText: 2025-2026 Alphin Tom / Mycel UG (haftungsbeschränkt)
+   SPDX-License-Identifier: MIT */
+
+/* The state of a proposal stands below its line and may wrap on phones. */
+.rfc-list .wil-tag { display: block; width: fit-content; margin-top: var(--space-2); white-space: normal; }
+
+.rfc-steps { display: grid; gap: var(--space-3); max-width: 68ch; margin: 0; padding-left: 1.4em; font-size: var(--text-lg); }
+.rfc-steps li::marker { color: var(--accent-2); font-weight: 700; }
+.rfc-steps + p { margin: var(--space-6) 0 0; }

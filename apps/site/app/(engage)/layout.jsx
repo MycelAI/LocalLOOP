@@ -5,7 +5,7 @@ import { ContentLayout } from '../components/layout';
 
 export default function Layout({ children }) {
   return (
-    <ContentLayout section="engage" subtitle="Engage & contribute">
+    <ContentLayout section="engage">
       {children}
     </ContentLayout>
   );

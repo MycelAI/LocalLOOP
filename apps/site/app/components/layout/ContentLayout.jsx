@@ -9,16 +9,15 @@ import { SectionTabs } from './SectionTabs';
  * The frame of every page except the home page.
  *
  * @param {string} [section] - Key in config/sections.js; its pages are listed in a row above the page
- * @param {string} subtitle - Header subtitle text (the section name). Each page renders its
- *   own title as the document's single <h1 className="hub-heading">.
- * @param {React.ReactNode} children - Page content
+ * @param {React.ReactNode} children - Page content, with the page's single <h1 className="hub-heading">
  */
-export function ContentLayout({ section, subtitle, children }) {
+export function ContentLayout({ section, children }) {
   return (
     <>
-      <SiteHeader subtitle={subtitle} />
+      <SiteHeader />
+      {/* Outside <main>, so that the skip link leads past the tabs. */}
+      {section && <div className="section-tabs-frame"><SectionTabs section={section} /></div>}
       <main id="main-content" className="content-main" tabIndex={-1}>
-        {section && <SectionTabs section={section} />}
         <div className="content-body content-body--full">
           {children}
         </div>
@@ -33,7 +32,7 @@ export function ContentLayout({ section, subtitle, children }) {
  */
 export function DocsLayout({ children }) {
   return (
-    <ContentLayout section="docs" subtitle="Docs">
+    <ContentLayout section="docs">
       {children}
     </ContentLayout>
   );
@@ -41,7 +40,7 @@ export function DocsLayout({ children }) {
 
 export function ProtocolLayout({ children }) {
   return (
-    <ContentLayout section="protocol" subtitle="Protocol">
+    <ContentLayout section="protocol">
       {children}
     </ContentLayout>
   );
@@ -49,7 +48,7 @@ export function ProtocolLayout({ children }) {
 
 export function GovernanceLayout({ children }) {
   return (
-    <ContentLayout section="governance" subtitle="Governance">
+    <ContentLayout section="governance">
       {children}
     </ContentLayout>
   );
@@ -57,7 +56,7 @@ export function GovernanceLayout({ children }) {
 
 export function PlatformLayout({ children }) {
   return (
-    <ContentLayout section="platform" subtitle="Platform">
+    <ContentLayout section="platform">
       {children}
     </ContentLayout>
   );

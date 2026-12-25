@@ -1,10 +1,12 @@
 // SPDX-FileCopyrightText: 2025-2026 Alphin Tom / Mycel UG (haftungsbeschränkt)
 // SPDX-License-Identifier: MIT
 
+import { DocOpening, ReadOn } from '@/app/components/docs/DocPage';
+import { Section } from '@/app/components/marketing/PageKit';
 import { createMetadata } from '@/app/config/metadata';
 
 export const metadata = createMetadata({
-  title: 'Licences and notices',
+  title: 'Licences',
   description:
     'Which licence applies to the localLOOP site, the LOOP specification, brand assets and third-party fonts, icons and map data.',
   path: '/docs/licenses',
@@ -12,20 +14,16 @@ export const metadata = createMetadata({
 
 export default function LicensesPage() {
   return (
-    <div className="content-stack">
-      <div className="content-panel">
-        <h1 className="hub-heading">Licences and notices</h1>
+    <div className="mk">
+      <DocOpening title="Licences">
         <p>
           © 2025–2026 Alphin Tom / Mycel UG (haftungsbeschränkt). localLOOP is an
           early-stage lab demo; these terms describe the material published here
           and do not imply any pilot or production deployment.
         </p>
-        <div className="cta-row">
-          <a className="button secondary" href="/docs/">Back to docs</a>
-        </div>
-      </div>
-      <div className="content-panel">
-        <h2>Terms by material</h2>
+      </DocOpening>
+
+      <Section title="Terms by material">
         <div className="table-list">
           <div>
             <span>Site code and content</span>
@@ -76,9 +74,9 @@ export default function LicensesPage() {
             </div>
           </div>
         </div>
-      </div>
-      <div className="content-panel">
-        <h2>Full terms</h2>
+      </Section>
+
+      <Section title="Full terms">
         <div className="table-list">
           <div>
             <span>
@@ -99,7 +97,14 @@ export default function LicensesPage() {
             <div>Every bundled component with its version, licence and copyright</div>
           </div>
         </div>
-      </div>
+      </Section>
+
+      <ReadOn
+        links={[
+          ['Source code', 'The open repository and what is in it.', '/projects/', 'ph-squares-four'],
+          ['Contribute', 'Report, suggest or send a fix.', '/contribute/', 'ph-git-pull-request'],
+        ]}
+      />
     </div>
   );
 }

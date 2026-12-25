@@ -1,53 +1,54 @@
 // SPDX-FileCopyrightText: 2025-2026 Alphin Tom / Mycel UG (haftungsbeschränkt)
 // SPDX-License-Identifier: MIT
 
-import MarkdownDoc from '@/app/components/docs/MarkdownDoc'
+import { DocBody, DocOpening, ReadOn } from '@/app/components/docs/DocPage';
+import MarkdownDoc, { documentHeadings } from '@/app/components/docs/MarkdownDoc';
 import { createMetadata } from '@/app/config/metadata';
 
 export const metadata = createMetadata({
-  title: 'Regulatory research',
+  title: 'Regulatory alignment',
   description: 'EU and German circular-economy law, act by act: legal status, dates, sources, and what LOOP does and does not do.',
   path: '/docs/regulatory-alignment',
 });
 
+const TIMELINE = 'city-action-timeline';
+
 export default function RegulatoryAlignmentPage() {
+  const headings = documentHeadings('projects/loop-protocol/docs/regulatory-alignment-roadmap.md');
   return (
-    <div className="content-stack">
-      <div className="content-panel">
-        <h1 className="hub-heading">Regulatory alignment</h1>
+    <div className="mk">
+      <DocOpening
+        actions={[['See the dates for cities', `#${TIMELINE}`], ['DPIA lite', '/docs/dpia-lite/']]}
+        status={(
+          <p className="status-notice">
+            This roadmap does not claim legal compliance, certification, or product-group
+            coverage for delegated acts that are still emerging. There are no public pilots or deployments.
+          </p>
+        )}
+        title="Regulatory alignment"
+      >
+        <p>EU rules on passports, batteries and waste: what applies when.</p>
         <p>
           localLOOP is still lab-demo infrastructure, but the protocol now documents how
           it can be evaluated against DPP, battery, packaging, waste-traceability, and German
           circular-economy data expectations. The v0.3.0 draft includes product-passport-style fields
-          for research discussion; it does not claim DPP or ESPR alignment.
+          for research discussion; it does not claim DPP or ESPR alignment. These fields are drafts, not
+          readiness or an upgrade guarantee. Last verified: 23 December 2026.
         </p>
-        <div className="cta-row">
-          <a className="button secondary" href="/protocol/spec/">
-            Review the spec
-          </a>
-        </div>
-      </div>
+      </DocOpening>
 
-      <div className="content-panel">
-        <h2>What changed</h2>
-        <div className="table-list">
-          <div><span>Data minimization</span><div>Minimal interop payloads now explicitly reject personal contact fields.</div></div>
-          <div><span>Forward compatibility</span><div>Receivers can accept additive minor and patch versions and preserve unknown fields.</div></div>
-          <div><span>Passport research fields</span><div><code>passport</code>, <code>classification</code>, and <code>traceability</code> blocks are draft discussion fields, not readiness or an upgrade guarantee.</div></div>
-          <div><span>ProductDNA</span><div>Draft product-identity fields can reference MaterialDNA composition; no ESPR alignment is claimed.</div></div>
-        </div>
-      </div>
+      <DocBody contents={[...headings.filter(({ id }) => id === TIMELINE), ...headings.filter(({ id }) => id !== TIMELINE)]}>
+        <MarkdownDoc filePath="projects/loop-protocol/docs/regulatory-alignment-roadmap.md" only={[TIMELINE]} />
+        <MarkdownDoc filePath="projects/loop-protocol/docs/regulatory-alignment-roadmap.md" skip={[TIMELINE]} />
+      </DocBody>
 
-      <div className="content-panel">
-        <h2>What this is not</h2>
-        <p>
-          This roadmap does not claim legal compliance, certification, or product-group
-          coverage for delegated acts that are still emerging.
-        </p>
-      </div>
-      <div className="content-panel">
-        <MarkdownDoc filePath="projects/loop-protocol/docs/regulatory-alignment-roadmap.md" />
-      </div>
+      <ReadOn
+        links={[
+          ['What is LOOP?', 'The guide for cities, from the part on EU rules.', '/protocol/what-is-loop/#regulation', 'ph-lightbulb'],
+          ['DPIA lite', 'A first look at data protection in the lab demo.', '/docs/dpia-lite/', 'ph-identification-card'],
+          ['FAQ', 'Cost, GDPR, governance and EU rules.', '/docs/faq/', 'ph-chat-circle-dots'],
+        ]}
+      />
     </div>
   );
 }

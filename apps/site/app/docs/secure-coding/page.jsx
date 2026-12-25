@@ -1,7 +1,8 @@
 // SPDX-FileCopyrightText: 2025-2026 Alphin Tom / Mycel UG (haftungsbeschränkt)
 // SPDX-License-Identifier: MIT
 
-import MarkdownDoc from '@/app/components/docs/MarkdownDoc'
+import { DocBody, DocOpening, ReadOn } from '@/app/components/docs/DocPage';
+import MarkdownDoc, { documentHeadings } from '@/app/components/docs/MarkdownDoc';
 import { createMetadata } from '@/app/config/metadata';
 
 export const metadata = createMetadata({
@@ -10,29 +11,25 @@ export const metadata = createMetadata({
   path: '/docs/secure-coding',
 });
 
+const FILE = 'projects/loop-protocol/docs/secure-coding.md';
+
 export default function SecureCodingPage() {
   return (
-    <div className="content-stack">
-      <div className="content-panel">
-        <h1 className="hub-heading">Secure coding</h1>
-        <p>
-          Guardrails for building secure integrations and services in the localLOOP
-          ecosystem.
-        </p>
-        <div className="cta-row">
-          <a className="button secondary" href="/docs/">Back to docs</a>
-        </div>
-      </div>
-      <div className="content-panel">
-        <h2>Focus areas</h2>
-        <div className="table-list">
-          <div><span>Data handling</span><div>Validation and sanitization</div></div>
-          <div><span>Infrastructure</span><div>Credential and secret hygiene</div></div>
-        </div>
-      </div>
-      <div className="content-panel">
-        <MarkdownDoc filePath="projects/loop-protocol/docs/secure-coding.md" />
-      </div>
+    <div className="mk">
+      <DocOpening title="Secure coding">
+        <p>Guardrails for building secure integrations and services in the localLOOP ecosystem.</p>
+      </DocOpening>
+
+      <DocBody contents={documentHeadings(FILE)}>
+        <MarkdownDoc filePath={FILE} />
+      </DocBody>
+
+      <ReadOn
+        links={[
+          ['Security guide', 'Keep a lab node safe.', '/docs/security/', 'ph-lock-key'],
+          ['API docs', 'The endpoints of the protocol and of the lab API.', '/docs/api/', 'ph-plugs-connected'],
+        ]}
+      />
     </div>
   );
 }

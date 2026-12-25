@@ -1,6 +1,7 @@
 // SPDX-FileCopyrightText: 2025-2026 Alphin Tom / Mycel UG (haftungsbeschränkt)
 // SPDX-License-Identifier: MIT
 
+import '../platform.css';
 import { LoopCostCalculator } from '@/app/components/LoopCostCalculator';
 import { Facts, Limits, LinkRows, PageOpening, Section, StatusLine } from '@/app/components/marketing/PageKit';
 import { createMetadata } from '@/app/config/metadata';
@@ -15,9 +16,9 @@ export default function LoopCostPage() {
   return (
     <div className="mk">
       <PageOpening
-        actions={[['Try the calculator', '#calculator'], ['Read the rule', '/protocol/spec/']]}
-        alt="Model landscape with three arcs, bids from Vienna, Berlin and a farm, meeting above a crate in Munich."
-        picture="loopcost"
+        actions={[['Try the calculator', '#calculator'], ['Read the rule', '/protocol/spec/#7-loopcost-calculation']]}
+        alt="Model of a road with a lorry, and two columns with a coin on top: the taller one carries an orange, a green and a grey block above its base."
+        card="loopcost"
         status={<StatusLine tag="Design only">The formula is on paper and in the calculator below. The lab backend does not compute it.</StatusLine>}
         tagline="What a transfer really costs"
         title="LoopCost"
@@ -29,11 +30,11 @@ export default function LoopCostPage() {
         </p>
       </PageOpening>
 
-      <Section id="calculator" intro="Move the sliders. It runs in your browser only; nothing is sent." title="Try it">
+      <Section id="calculator" intro="This is the worked example of the specification. Move the sliders. It runs in your browser only; nothing is sent." title="Try it">
         <LoopCostCalculator />
       </Section>
 
-      <Section intro="Section 7 of the specification has the formal rule." title="The four parts">
+      <Section intro={<><a href="/protocol/spec/#7-loopcost-calculation">Section 7 of the specification</a> has the formal rule.</>} title="The four parts">
         <Facts
           rows={[
             ['Base price', 'What the buyer offers, in draft LoopCoin units.'],

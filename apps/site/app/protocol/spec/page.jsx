@@ -2,40 +2,45 @@
 // SPDX-License-Identifier: MIT
 
 import { JsonLd } from '@/app/components/JsonLd'
-import MarkdownDoc from '@/app/components/docs/MarkdownDoc'
+import { DocBody, DocOpening, ReadOn } from '@/app/components/docs/DocPage'
+import MarkdownDoc, { documentHeadings } from '@/app/components/docs/MarkdownDoc'
+import { StatusLine } from '@/app/components/marketing/PageKit'
 import { createMetadata, specificationJsonLd } from '@/app/config/metadata'
 
 export const metadata = createMetadata({
-  title: 'Protocol specification',
+  title: 'Specification',
   description: 'Read the localLOOP draft protocol specification, data contracts, and implementation requirements.',
   path: '/protocol/spec',
 });
 
 export default function ProtocolSpecPage() {
   return (
-    <div className="content-stack">
+    <div className="mk">
       <JsonLd data={specificationJsonLd()} />
-      <div className="content-panel">
-        <h1 className="hub-heading">Specification v0.3.0</h1>
+      <DocOpening
+        actions={[['Start with the plain-language guide', '/protocol/what-is-loop/'], ['Schemas', '/library/schemas/']]}
+        status={<StatusLine tag="Draft v0.3.0">No public pilots or deployments yet.</StatusLine>}
+        title="Specification"
+      >
         <p>
-          The normative requirements and API contracts that define interoperable
-          localLOOP implementations. No public pilots or deployments yet.
+          The normative requirements and API contracts that define interoperable localLOOP
+          implementations.
         </p>
-        <div className="cta-row">
-          <a className="button secondary" href="/docs/regulatory-alignment/">Compatibility roadmap</a>
-        </div>
-      </div>
-      <div className="content-panel">
-        <h2>Included in this spec</h2>
-        <div className="table-list">
-          <div><span>Endpoints</span><div>Core federation and data flows</div></div>
-          <div><span>Compliance</span><div>Minimum operational requirements</div></div>
-          <div><span>Security</span><div>Operator and developer guardrails</div></div>
-        </div>
-      </div>
-      <div className="content-panel">
+      </DocOpening>
+
+      <DocBody contents={documentHeadings('projects/loop-protocol/SPECIFICATION.md', 3)}>
         <MarkdownDoc filePath="projects/loop-protocol/SPECIFICATION.md" />
-      </div>
+      </DocBody>
+
+      <ReadOn
+        links={[
+          ['Schemas', 'Which fields a record must have.', '/library/schemas/', 'ph-tree-structure'],
+          ['Examples', 'Records that are filled in.', '/library/examples/', 'ph-code-block'],
+          ['API docs', 'The endpoints of the lab API.', '/docs/api/', 'ph-plugs-connected'],
+          ['Changelog', 'What changed in each version.', '/protocol/changelog/', 'ph-clock-countdown'],
+          ['Regulatory alignment', 'EU rules on passports, batteries and waste: what applies when.', '/docs/regulatory-alignment/', 'ph-scales'],
+        ]}
+      />
     </div>
   )
 }

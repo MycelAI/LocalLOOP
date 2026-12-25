@@ -7,6 +7,27 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+- Long documents have a contents list beside the text, folded above it on phones, and every page ends with a next step.
+- Each schema and example has a page that says what it is for, lists its fields and lets you copy or download the file. All 24 examples and all nine proposals (RFCs) are listed; before, 14 examples and six proposals could not be found.
+- API docs lists the endpoints of the protocol.
+- The footer is a small site map and serves as the menu on phones without JavaScript.
+
+### Changed
+- Reference pages use the same open layout as the introducing pages. Their repeated titles, key-word boxes and "Back to" buttons are gone.
+- Menu, tabs and page titles use one list of names. "Engage" is now "Take part", "Expression of interest" is "Express interest", "Project hub" is "Source code" and "Solo operator RFC" is "Rules for one maintainer".
+- Home page: the steps say what runs in the lab demo and what is only an idea, text and scene show the same figures, and the 1.7 % figure leads into the five models.
+- "What is LOOP?" is shorter and follows the questions of a city. FAQ and regulatory alignment show the part for cities first.
+- DEMO City shows its records in one place, marks offers whose end date has passed and says when a request failed. The LoopCost calculator starts with the worked example of the specification.
+- Interest form: it stands at the top of the page, asks what the city would need, shows errors at the field and ends with a clear confirmation. The invented demo entries are no longer listed.
+- Text and background of code, notices, tables, fold-outs and label lists have one look each; code is readable again on every page.
+
+### Fixed
+- The open phone menu could not be scrolled to its end, and the keyboard stepped through its closed groups. On the static protocol page it could not be opened at all.
+- The skip link and links to headings stopped behind the header.
+- The flow picture of the lab demo guide did not load; both pictures are now text.
+- An email typed into the website field of the interest form is refused, so it cannot end up in the public list by mistake.
+
 ## [0.22.1] - 2026-12-25
 
 ### Fixed

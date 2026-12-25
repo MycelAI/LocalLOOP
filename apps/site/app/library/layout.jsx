@@ -5,7 +5,7 @@ import { ContentLayout } from '../components/layout';
 
 export default function Layout({ children }) {
   return (
-    <ContentLayout section="library" subtitle="Schema library">
+    <ContentLayout section="library">
       {children}
     </ContentLayout>
   );

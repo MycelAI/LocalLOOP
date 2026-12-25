@@ -6,7 +6,6 @@
 
   if (!host) return;
 
-  const subtitle = host.dataset.siteSubtitle || '';
   const forcedSection = host.dataset.activeSection;
   // Active-section matching uses each section's `matchPrefixes` from
   // navigation.json (the same data app/config/siteRoutes.js gives the React
@@ -105,15 +104,6 @@
         navLinksMount.innerHTML = renderNavGroups(navigationSections);
       }
 
-      const subtitleEl = host.querySelector('[data-nav-subtitle]');
-      if (subtitleEl) {
-        if (subtitle) {
-          subtitleEl.textContent = subtitle;
-        } else {
-          subtitleEl.remove();
-        }
-      }
-
       host.querySelectorAll('.nav-menu a[href]').forEach((link) => {
         const href = link.getAttribute('href');
         if (!href?.startsWith('/')) return;
@@ -141,6 +131,7 @@
       const navToggle = host.querySelector('.nav-toggle');
       const navToggleIcon = navToggle?.querySelector('i');
       const navToggleLabel = navToggle?.querySelector('.visually-hidden');
+      const navBar = host.querySelector('.nav-bar');
       const navLinks = host.querySelector('.nav-links');
       const navGroups = [...host.querySelectorAll('.nav-group')];
       const groupToggles = [...host.querySelectorAll('.nav-group-toggle')];
@@ -165,8 +156,9 @@
       };
 
       const setMobileOpen = (expanded) => {
-        if (!navToggle || !navLinks) return;
+        if (!navToggle || !navBar || !navLinks) return;
 
+        navBar.dataset.open = String(expanded);
         navLinks.dataset.open = String(expanded);
         navToggle.setAttribute('aria-expanded', String(expanded));
 
@@ -233,6 +225,10 @@
         if (host.contains(event.target)) return;
         setMobileOpen(false);
       });
+
+      const syncScrolled = () => { host.dataset.scrolled = String(window.scrollY > 40); };
+      window.addEventListener('scroll', syncScrolled, { passive: true });
+      syncScrolled();
 
       const mediaQuery = window.matchMedia('(min-width: 1120px)');
       const handleViewportChange = (event) => {

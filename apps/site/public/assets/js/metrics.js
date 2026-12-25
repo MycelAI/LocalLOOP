@@ -26,14 +26,51 @@
       const escapeHtml = (value) => String(value ?? '')
         .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
         .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
-      const labels = { loop_material_created: 'Materials created', loop_offer_created: 'Offers created', loop_match_created: 'Matches created', loop_transfer_created: 'Transfers created', loop_event_emitted: 'Events emitted', loop_event_relayed: 'Events relayed', federation_handshake: 'Federation handshakes', interest_submitted: 'Interest submissions' };
+      const groups = [
+        ['Records', {
+          loop_material_created: 'Materials registered',
+          loop_product_created: 'Products registered',
+          loop_material_status_updated: 'Status changes',
+          loop_offer_created: 'Offers',
+          loop_match_created: 'Matches',
+          loop_transfer_created: 'Transfers',
+          loop_transaction_created: 'Transactions created',
+          loop_transaction_updated: 'Transactions updated',
+        }],
+        ['Events', { loop_event_emitted: 'Lab events sent', loop_event_relayed: 'Lab events relayed' }],
+        ['Other nodes', {
+          federation_handshake: 'Handshakes',
+          federation_announcement_received: 'Announcements received',
+          federation_offer_received: 'Offers received from other nodes',
+        }],
+        ['Queue', { queue_job_failed: 'Failed queue jobs' }],
+      ];
+      const known = new Set(groups.flatMap(([, labels]) => Object.keys(labels)));
+      const duration = (seconds) => {
+        const minutes = Math.floor(seconds / 60);
+        const hours = Math.floor(minutes / 60);
+        if (hours >= 48) return `${Math.floor(hours / 24)} days ${hours % 24} h`;
+        if (hours) return `${hours} h ${minutes % 60} min`;
+        return minutes ? `${minutes} min` : 'less than a minute';
+      };
+      const group = (title, counters) => {
+        if (counters.length === 0) return '';
+        const cards = counters.map(([label, value]) => `<div class="metric-card"><div class="metric-label">${escapeHtml(label)}</div><div class="metric-value">${escapeHtml(value)}</div></div>`).join('');
+        return `<div class="metrics-group"><h3>${title}</h3><div class="metrics-grid">${cards}</div></div>`;
+      };
       const render = (payload, notice) => {
         if (disposed) return;
         if (!payload) { panel.innerHTML = `<div class="notice">${escapeHtml(notice || 'Metrics unavailable.')}</div>`; return; }
-        const cards = Object.entries(payload.metrics || {}).map(([key, value]) => `<div class="metric-card"><div class="metric-label">${escapeHtml(labels[key] || key.replace(/_/g, ' '))}</div><div class="metric-value">${escapeHtml(value)}</div></div>`).join('');
-        const started = escapeHtml(new Date(payload.startedAt).toLocaleString());
-        const uptime = Number.isFinite(Number(payload.uptimeSeconds)) ? Math.round(Number(payload.uptimeSeconds)) : 0;
-        panel.innerHTML = `${notice ? `<div class="notice">${escapeHtml(notice)}</div>` : ''}<div class="metrics-meta"><span>Started: ${started}</span><span>Uptime: ${uptime}s</span></div><div class="metrics-grid">${cards || '<div class="notice">No metrics yet.</div>'}</div>`;
+        const metrics = payload.metrics || {};
+        const values = Object.values(metrics);
+        const counters = groups.map(([title, labels]) => group(title, Object.entries(labels).filter(([key]) => key in metrics).map(([key, label]) => [label, metrics[key]])));
+        counters.push(group('Other', Object.entries(metrics).filter(([key]) => !known.has(key)).map(([key, value]) => [key.replace(/_/g, ' '), value])));
+        const started = escapeHtml(new Date(payload.startedAt).toLocaleString('en-GB', { dateStyle: 'medium', timeStyle: 'short' }));
+        const uptime = duration(Number(payload.uptimeSeconds) || 0);
+        const remark = notice
+          || (values.length === 0 && 'No metrics yet.')
+          || (values.every((value) => Number(value) === 0) && 'No activity since the lab node started. Counters begin at zero after every restart.');
+        panel.innerHTML = `${remark ? `<div class="notice">${escapeHtml(remark)}</div>` : ''}<div class="metrics-meta"><span>Started: ${started}</span><span>Uptime: ${uptime}</span></div>${counters.join('')}`;
       };
       fetch(`${apiBase}/api/metrics`, { signal: AbortSignal.any([controller.signal, AbortSignal.timeout(REQUEST_TIMEOUT_MS)]) })
         .then((response) => response.ok ? response.json() : Promise.reject(new Error('metrics')))

@@ -51,8 +51,10 @@ test('demo city page frames the sample portal', async ({ page }) => {
 test('demo flow tabs support roving keyboard focus without API writes', async ({ page }) => {
   await page.goto('/platform/demo-city/');
   await expect(page.locator('[data-demo-city]')).toHaveAttribute('data-demo-ready', 'true');
-  const offers = page.getByRole('tab', { name: 'Offers' });
-  await offers.press('End');
+  const materials = page.getByRole('tab', { name: 'Materials' });
+  await expect(materials).toHaveAttribute('aria-selected', 'true');
+  await expect(page.getByRole('tabpanel', { name: 'Materials' })).toBeVisible();
+  await materials.press('End');
   await expect(page.getByRole('tab', { name: 'Transfers' })).toBeFocused();
   await expect(page.getByRole('tabpanel', { name: 'Transfers' })).toBeVisible();
 });
@@ -161,8 +163,8 @@ test('SSE messages refresh their matching panel and the stream indicator recover
   await page.goto('/platform/demo-city/');
   await expect(page.locator('[data-demo-city]')).toHaveAttribute('data-demo-ready', 'true');
 
-  // One request per list feeds both its table and its stat card.
-  await expect(page.locator('[data-demo-stats] .demo-stat-card')).toHaveCount(4);
+  // One request per list feeds its table and its numbers.
+  await expect(page.locator('[data-demo-stats] .demo-stat-value')).toHaveText(['0', '0', '0', '0']);
   for (const path of ['/api/v1/material', '/api/v1/offer', '/api/v1/match', '/api/v1/transfer']) {
     expect(requestCounts[path], path).toBe(1);
   }
@@ -172,6 +174,7 @@ test('SSE messages refresh their matching panel and the stream indicator recover
   await expect(dot).toHaveText('Connecting');
   await page.evaluate(() => (window as any).testEventSource.instances.at(-1).onopen?.());
   await expect(dot).toHaveClass(/demo-stream-dot-live/);
+  await expect(dot).toHaveText('Connected. Waiting for the next lab event.');
 
   const offerBefore = requestCounts['/api/v1/offer'] || 0;
   const matchBefore = requestCounts['/api/v1/match'] || 0;
@@ -191,6 +194,7 @@ test('SSE messages refresh their matching panel and the stream indicator recover
 
   await page.evaluate(() => (window as any).testEventSource.instances.at(-1).onerror?.());
   await expect(dot).toHaveClass(/demo-stream-dot-offline/);
+  await expect(dot).toHaveText('Not connected. Trying again.');
 
   await page.evaluate(() => (window as any).testEventSource.instances.at(-1).onopen?.());
   await expect(dot).toHaveClass(/demo-stream-dot-live/);
@@ -228,4 +232,45 @@ test('offers show their product and mark a past end date', async ({ page }) => {
   await expect(row('OFR-PAST')).toContainText('(past)');
   await expect(row('OFR-OPEN')).toContainText('MAT-DE-MUC-2025-PLASTIC-000001');
   await expect(row('OFR-OPEN')).not.toContainText('(past)');
+  await expect(page.getByText('These sample offers have passed their end date.')).toHaveCount(0);
+});
+
+test('a list that fails leaves the others alone and can be loaded again', async ({ page }) => {
+  let failing = true;
+  await page.route((url) => url.pathname === '/api/v1/material', (route) => route.fulfill({
+    status: failing ? 500 : 200,
+    contentType: 'application/json',
+    body: '[]',
+  }));
+  await page.goto('/platform/demo-city/');
+  const values = page.locator('[data-demo-stats] .demo-stat-value');
+  await expect(values).toHaveText(['—', '0', '0', '0']);
+  failing = false;
+  await page.getByRole('button', { name: 'Try again' }).click();
+  await expect(values).toHaveText(['0', '0', '0', '0']);
+});
+
+test('the city filter works on the loaded records without a request', async ({ page }) => {
+  let requests = 0;
+  await page.route((url) => url.pathname === '/api/v1/material', (route) => {
+    requests += 1;
+    const material = { quantity_value: '392.6', quantity_unit: 'piece', origin_city: 'DEMO Munich', quality: '0.5', available_from: '2026-05-27T09:37:33Z' };
+    return route.fulfill({
+      status: 200,
+      contentType: 'application/json',
+      body: JSON.stringify([
+        { ...material, id: 'MAT-DE-MUC-2025-PAPER-000001', category: 'paper-clean' },
+        { ...material, id: 'MAT-DE-MUC-2025-GLASS-000002', category: 'glass-clear', quantity_value: '1' },
+      ]),
+    });
+  });
+  await page.goto('/platform/demo-city/');
+  const materials = page.locator('[data-demo-materials]');
+  await expect(materials.locator('tbody tr')).toHaveCount(2);
+  await expect(materials.locator('tbody tr').first()).toContainText('392.6 pieces');
+  await page.getByRole('button', { name: 'Berlin' }).click();
+  await expect(materials).toHaveText('No sample materials from Berlin at the moment.');
+  await page.getByRole('button', { name: 'Munich' }).click();
+  await expect(materials).toContainText('All 2 records from Munich.');
+  expect(requests).toBe(1);
 });

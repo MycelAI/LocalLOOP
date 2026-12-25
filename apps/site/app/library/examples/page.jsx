@@ -1,7 +1,11 @@
 // SPDX-FileCopyrightText: 2025-2026 Alphin Tom / Mycel UG (haftungsbeschränkt)
 // SPDX-License-Identifier: MIT
 
+import { DocOpening, ReadOn } from '@/app/components/docs/DocPage';
+import { LinkRows, Section, StatusLine } from '@/app/components/marketing/PageKit';
+import { examples } from '@/app/config/examples';
 import { createMetadata } from '@/app/config/metadata';
+import { schemaIcons } from '../schemaIcons';
 
 export const metadata = createMetadata({
   title: 'Examples',
@@ -9,121 +13,42 @@ export const metadata = createMetadata({
   path: '/library/examples',
 });
 
+const INTROS = {
+  'Close to EU rules': 'They show optional fields. None of them is an official document.',
+  Drafts: 'Draft reference material.',
+};
+const groups = [...new Set(examples.map(({ group }) => group))];
+
 export default function ExamplesPage() {
   return (
-    <div className="content-stack">
-      <div className="content-panel">
-        <h1 className="hub-heading">Examples</h1>
+    <div className="mk">
+      <DocOpening
+        actions={[['How to use them', 'https://github.com/MycelAI/LocalLOOP/blob/main/protocol/examples/README.md']]}
+        status={<StatusLine tag="Draft v0.3.0">Records that are valid under version 0.2.0 stay valid under 0.3.0.</StatusLine>}
+        title="Examples"
+      >
         <p>
-          These examples demonstrate the current baseline interop sequence for both
-          materials and products, plus the handshake and status-update payloads used
-          by the lab backend.
+          An example shows a record that is filled in. Each example is checked against its schema.
+          All {examples.length} are listed here.
         </p>
-        <div className="cta-row">
-          <a className="button primary" href="/library/">Back to library</a>
-          <a
-            className="button secondary"
-            href="https://github.com/MycelAI/LocalLOOP/blob/main/protocol/examples/README.md"
-          >
-            Example README
-          </a>
-        </div>
-      </div>
+      </DocOpening>
 
-      <div className="content-panel">
-        <h2>Current baseline</h2>
-        <div className="table-list">
-          <div><span>Registration</span><div>Material and product onboarding with draft traceability fields</div></div>
-          <div><span>Interop flow</span><div>Offer, match, transfer for both materials and products</div></div>
-          <div><span>Federation</span><div>Handshake request and response examples</div></div>
-        </div>
-      </div>
+      {groups.map((name) => (
+        <Section intro={INTROS[name]} key={name} title={name}>
+          <LinkRows
+            links={examples
+              .filter(({ group }) => group === name)
+              .map(({ slug, title, text, schema }) => [title, text, `/library/examples/${slug}/`, schemaIcons[schema] ?? 'ph-code-block'])}
+          />
+        </Section>
+      ))}
 
-      <div className="content-panel">
-        <h2>Validated examples</h2>
-        <div className="grid">
-          <div className="card has-icon">
-            <span className="card-icon" aria-hidden="true">
-              <i className="ph-bold ph-fingerprint"></i>
-            </span>
-            <h3>Material registration</h3>
-            <p>MaterialDNA example with additive passport and traceability fields.</p>
-            <a href="/library/examples/material-registration/">View example</a>
-          </div>
-          <div className="card has-icon">
-            <span className="card-icon" aria-hidden="true">
-              <i className="ph-bold ph-package"></i>
-            </span>
-            <h3>Offer</h3>
-            <p>Offer payload for a registered material batch.</p>
-            <a href="/library/examples/offer/">View example</a>
-          </div>
-          <div className="card has-icon">
-            <span className="card-icon" aria-hidden="true">
-              <i className="ph-bold ph-handshake"></i>
-            </span>
-            <h3>Match</h3>
-            <p>Accepted match for a material and offer pairing.</p>
-            <a href="/library/examples/match/">View example</a>
-          </div>
-          <div className="card has-icon">
-            <span className="card-icon" aria-hidden="true">
-              <i className="ph-bold ph-truck"></i>
-            </span>
-            <h3>Transfer</h3>
-            <p>Transfer payload for handoff and receipt tracking.</p>
-            <a href="/library/examples/transfer/">View example</a>
-          </div>
-          <div className="card has-icon">
-            <span className="card-icon" aria-hidden="true">
-              <i className="ph-bold ph-list-checks"></i>
-            </span>
-            <h3>Material status</h3>
-            <p>Status-update payload for reservation and withdrawal events.</p>
-            <a href="/library/examples/material-status/">View example</a>
-          </div>
-          <div className="card has-icon">
-            <span className="card-icon" aria-hidden="true">
-              <i className="ph-bold ph-plugs-connected"></i>
-            </span>
-            <h3>Handshake request</h3>
-            <p>Lab-only node handshake request payload.</p>
-            <a href="/library/examples/handshake-request/">View example</a>
-          </div>
-          <div className="card has-icon">
-            <span className="card-icon" aria-hidden="true">
-              <i className="ph-bold ph-check-circle"></i>
-            </span>
-            <h3>Handshake response</h3>
-            <p>Lab-only handshake acceptance payload.</p>
-            <a href="/library/examples/handshake-response/">View example</a>
-          </div>
-          <div className="card has-icon">
-            <span className="card-icon" aria-hidden="true">
-              <i className="ph-bold ph-compass-rose"></i>
-            </span>
-            <h3>Complete flow</h3>
-            <p>Multi-step reference bundle across older and current artifacts.</p>
-            <a href="/library/examples/complete-flow/">View example</a>
-          </div>
-          <div className="card has-icon">
-            <span className="card-icon" aria-hidden="true">
-              <i className="ph-bold ph-cube"></i>
-            </span>
-            <h3>Product registration</h3>
-            <p>ProductDNA registration for office furniture reuse with DPP passport.</p>
-            <a href="/library/examples/product-registration/">View example</a>
-          </div>
-          <div className="card has-icon">
-            <span className="card-icon" aria-hidden="true">
-              <i className="ph-bold ph-arrows-left-right"></i>
-            </span>
-            <h3>Product offer flow</h3>
-            <p>Complete Offer → Match → Transfer flow using product_id.</p>
-            <a href="/library/examples/product-offer-flow/">View example</a>
-          </div>
-        </div>
-      </div>
+      <ReadOn
+        links={[
+          ['Schemas', 'Which fields a record must have.', '/library/schemas/', 'ph-tree-structure'],
+          ['Lab demo', 'Run the whole flow on your own machine.', '/docs/lab-demo/', 'ph-flask'],
+        ]}
+      />
     </div>
   );
 }

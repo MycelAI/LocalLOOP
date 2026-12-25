@@ -1,13 +1,13 @@
 // SPDX-FileCopyrightText: 2025-2026 Alphin Tom / Mycel UG (haftungsbeschränkt)
 // SPDX-License-Identifier: MIT
 
-import { examples } from '@/app/config/examples'
-import MarkdownDoc from '@/app/components/docs/MarkdownDoc'
 import { notFound } from 'next/navigation'
+import { examples } from '@/app/config/examples'
 import { createMetadata } from '@/app/config/metadata'
+import { JsonFilePage } from '../../JsonFilePage'
 
 export function generateStaticParams() {
-  return examples.map(e => ({ slug: e.slug }))
+  return examples.map(({ slug }) => ({ slug }))
 }
 
 export async function generateMetadata({ params }) {
@@ -23,16 +23,7 @@ export async function generateMetadata({ params }) {
 
 export default async function ExamplePage({ params }) {
   const { slug } = await params
-  const example = examples.find(e => e.slug === slug)
-  if (!example) notFound()
-  return (
-    <div className="content-stack">
-      <div className="content-panel">
-        <h1 className="hub-heading">{example.title}</h1>
-      </div>
-      <div className="content-panel">
-        <MarkdownDoc filePath={example.file} />
-      </div>
-    </div>
-  )
+  const index = examples.findIndex(e => e.slug === slug)
+  if (index < 0) notFound()
+  return <JsonFilePage entry={examples[index]} kind="example" next={examples[index + 1]} previous={examples[index - 1]} />
 }

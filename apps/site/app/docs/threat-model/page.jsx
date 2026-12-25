@@ -1,7 +1,9 @@
 // SPDX-FileCopyrightText: 2025-2026 Alphin Tom / Mycel UG (haftungsbeschränkt)
 // SPDX-License-Identifier: MIT
 
-import MarkdownDoc from '@/app/components/docs/MarkdownDoc'
+import { DocBody, DocOpening, ReadOn } from '@/app/components/docs/DocPage';
+import MarkdownDoc, { documentHeadings } from '@/app/components/docs/MarkdownDoc';
+import { Facts, Section } from '@/app/components/marketing/PageKit';
 import { createMetadata } from '@/app/config/metadata';
 
 export const metadata = createMetadata({
@@ -10,32 +12,38 @@ export const metadata = createMetadata({
   path: '/docs/threat-model',
 });
 
+const FILE = 'projects/loop-protocol/docs/compliance/threat-model.md';
+
 export default function ThreatModelPage() {
   return (
-    <div className="content-stack">
-      <div className="content-panel">
-        <h1 className="hub-heading">Threat model</h1>
+    <div className="mk">
+      <DocOpening title="Threat model">
         <p>
           STRIDE-lite threat assessment for the localLOOP lab infrastructure. Covers the key
           threat categories relevant to federated node communication, material data handling,
           and API exposure in a controlled lab environment.
         </p>
-        <div className="cta-row">
-          <a className="button secondary" href="/docs/security/">Security overview</a>
-          <a className="button secondary" href="/docs/">Back to docs</a>
-        </div>
-      </div>
-      <div className="content-panel">
-        <h2>Scope</h2>
-        <div className="table-list">
-          <div><span>Environment</span><div>Lab-only infrastructure — not a production deployment assessment</div></div>
-          <div><span>Method</span><div>STRIDE-lite: Spoofing, Tampering, Repudiation, Information Disclosure, DoS, Elevation of Privilege</div></div>
-          <div><span>Status</span><div>Reviewed periodically; the last completed review date and any overdue notice are at the top of the document below.</div></div>
-        </div>
-      </div>
-      <div className="content-panel">
-        <MarkdownDoc filePath="projects/loop-protocol/docs/compliance/threat-model.md" />
-      </div>
+      </DocOpening>
+
+      <DocBody contents={[{ id: 'scope', text: 'Scope' }, ...documentHeadings(FILE)]}>
+        <Section id="scope" title="Scope">
+          <Facts
+            rows={[
+              ['Environment', 'Lab-only infrastructure — not a production deployment assessment'],
+              ['Method', 'STRIDE-lite: Spoofing, Tampering, Repudiation, Information Disclosure, DoS, Elevation of Privilege'],
+              ['Status', 'Reviewed periodically; the last completed review date and any overdue notice are at the top of the document below.'],
+            ]}
+          />
+        </Section>
+        <MarkdownDoc filePath={FILE} keepTitle />
+      </DocBody>
+
+      <ReadOn
+        links={[
+          ['DPIA lite', 'A first look at data protection in the lab demo.', '/docs/dpia-lite/', 'ph-identification-card'],
+          ['Security guide', 'Keep a lab node safe.', '/docs/security/', 'ph-lock-key'],
+        ]}
+      />
     </div>
-  )
+  );
 }

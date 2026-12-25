@@ -188,7 +188,7 @@ export function HeroStage() {
       engine.sync(step === null ? time() : CHAPTERS[step].start);
     };
     // The last step whose number is above the reading line at 66 % of the
-    // screen, or none. The line beside the steps (marketing.css) ends there too.
+    // screen, or none. The line beside the steps (home.css) ends there too.
     const steps = [...(story?.querySelectorAll('[data-story-step]') ?? [])];
     const reached = new Set();
     let current = -1;
@@ -331,7 +331,7 @@ export function HeroStage() {
           ))}
         </div>
         <p className="hero-story-note">
-          Lab demo with the example values of the <a href="/protocol/spec/">specification, §12.1</a>. LC is a draft unit of account.
+          Lab demo with the example values of the <a href="/protocol/spec/#121-complete-flow-example">specification, §12.1</a>. LC is a draft unit of account.
         </p>
       </figcaption>
     </figure>

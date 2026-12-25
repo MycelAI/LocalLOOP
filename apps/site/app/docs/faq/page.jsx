@@ -1,7 +1,9 @@
 // SPDX-FileCopyrightText: 2025-2026 Alphin Tom / Mycel UG (haftungsbeschränkt)
 // SPDX-License-Identifier: MIT
 
-import MarkdownDoc from '@/app/components/docs/MarkdownDoc'
+import { DocBody, DocOpening, ReadOn } from '@/app/components/docs/DocPage';
+import MarkdownDoc, { documentHeadings } from '@/app/components/docs/MarkdownDoc';
+import { StatusLine } from '@/app/components/marketing/PageKit';
 import { createMetadata } from '@/app/config/metadata';
 
 export const metadata = createMetadata({
@@ -10,28 +12,35 @@ export const metadata = createMetadata({
   path: '/docs/faq',
 });
 
+const FILE = 'projects/loop-protocol/docs/faq.md';
+const CITIES = 'for-city-decision-makers';
+
 export default function FaqPage() {
+  const headings = documentHeadings(FILE, 3);
+  // The questions of cities are the last section of the document.
+  const cities = headings.findIndex(({ id }) => id === CITIES);
   return (
-    <div className="content-stack">
-      <div className="content-panel">
-        <h1 className="hub-heading">FAQ</h1>
-        <p>
-          This FAQ reflects the current early-stage status of localLOOP.
-        </p>
-        <div className="cta-row">
-          <a className="button secondary" href="/docs/">Back to docs</a>
-        </div>
-      </div>
-      <div className="content-panel">
-        <h2>Need more help?</h2>
-        <p>Use the interest form to ask about lab demos, interoperability work, or partnerships.</p>
-        <div className="cta-row">
-          <a className="button primary" href="/interest/">Express interest</a>
-        </div>
-      </div>
-      <div className="content-panel">
-        <MarkdownDoc filePath="projects/loop-protocol/docs/faq.md" />
-      </div>
+    <div className="mk">
+      <DocOpening
+        actions={[['Ask us', 'mailto:dev@mycel-ai.de']]}
+        status={<StatusLine tag="Lab demo only">There are no public pilots or deployments.</StatusLine>}
+        title="FAQ"
+      >
+        <p>Short answers. The questions of cities come first.</p>
+      </DocOpening>
+
+      <DocBody contents={[...headings.slice(cities), ...headings.slice(0, cities)]}>
+        <MarkdownDoc filePath={FILE} only={[CITIES]} />
+        <MarkdownDoc filePath={FILE} skip={[CITIES]} />
+      </DocBody>
+
+      <ReadOn
+        links={[
+          ['Express interest', 'Tell us what your city would need.', '/interest/', 'ph-hand-waving'],
+          ['Glossary', 'The words we use, explained.', '/docs/glossary/', 'ph-book-open-text'],
+          ['What is LOOP?', 'A plain-language guide for cities.', '/protocol/what-is-loop/', 'ph-lightbulb'],
+        ]}
+      />
     </div>
   );
 }

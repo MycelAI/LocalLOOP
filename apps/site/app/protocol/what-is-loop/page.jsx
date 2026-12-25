@@ -3,16 +3,16 @@
 
 import { Fragment } from 'react';
 import { JsonLd } from '@/app/components/JsonLd';
+import { DocBody, ReadOn } from '@/app/components/docs/DocPage';
 import { ExistsLists } from '@/app/components/marketing/ExistsLists';
 import { IdentifierParts } from '@/app/components/marketing/IdentifierParts';
 import { More, PageOpening, StatusLine } from '@/app/components/marketing/PageKit';
-import { PictureCards } from '@/app/components/marketing/PictureCards';
 import { SITE_URL, createMetadata } from '@/app/config/metadata';
-import { concepts } from '@/app/data/concepts';
+import './guide.css';
 
 const PAGE_URL = `${SITE_URL}/protocol/what-is-loop/`;
 const PUBLISHED = '2026-09-06';
-const MODIFIED = '2026-12-24';
+const MODIFIED = '2026-12-25';
 const REGULATORY_STATUS_DATE = 'December 2026';
 
 export const metadata = createMetadata({
@@ -23,17 +23,15 @@ export const metadata = createMetadata({
 });
 
 const sections = [
-  { id: 'why', label: 'Why this exists' },
-  { id: 'how-it-works', label: 'How LOOP works' },
-  { id: 'concepts', label: 'The six core concepts' },
-  { id: 'identifiers', label: 'Anatomy of an identifier' },
-  { id: 'node', label: 'What a node is' },
-  { id: 'data', label: 'Data, privacy, residency' },
-  { id: 'architecture', label: 'How the pieces fit' },
-  { id: 'regulation', label: 'LOOP and regulation' },
-  { id: 'status', label: 'What exists today' },
-  { id: 'governance', label: 'Governance' },
-  { id: 'faq', label: 'Questions cities ask' },
+  { id: 'why', text: 'Why this exists' },
+  { id: 'how-it-works', text: 'How LOOP works' },
+  { id: 'node', text: 'What it would ask of a city' },
+  { id: 'data', text: 'Data, privacy and residency' },
+  { id: 'status', text: 'What exists today, and what does not' },
+  { id: 'regulation', text: 'LOOP and EU rules' },
+  { id: 'faq', text: 'Questions cities ask' },
+  { id: 'governance', text: 'Who decides, and how to take part' },
+  { id: 'architecture', text: 'How the pieces fit together' },
 ];
 
 const flow = [
@@ -67,12 +65,12 @@ const identifierParts = [
 ];
 
 const nodeComponents = [
-  { icon: 'ph-archive', label: 'Material registry', note: 'Implemented' },
-  { icon: 'ph-package', label: 'Product registry', note: 'Implemented' },
-  { icon: 'ph-arrows-left-right', label: 'Settlement handler', note: 'Record-only' },
-  { icon: 'ph-coins', label: 'Currency engine', note: 'Not implemented' },
-  { icon: 'ph-broadcast', label: 'Signal governor', note: 'Not implemented' },
-  { icon: 'ph-path', label: 'Routing calculator', note: 'Not implemented' },
+  { icon: 'ph-archive', label: 'Material registry', note: 'In the lab demo', tone: 'live' },
+  { icon: 'ph-package', label: 'Product registry', note: 'In the lab demo', tone: 'live' },
+  { icon: 'ph-arrows-left-right', label: 'Settlement handler', note: 'Record-only', tone: 'draft' },
+  { icon: 'ph-coins', label: 'Currency engine', note: 'Not implemented', tone: 'draft' },
+  { icon: 'ph-broadcast', label: 'Signal governor', note: 'Not implemented', tone: 'draft' },
+  { icon: 'ph-path', label: 'Routing calculator', note: 'Not implemented', tone: 'draft' },
 ];
 
 const wireFacts = [
@@ -83,7 +81,8 @@ const wireFacts = [
 ];
 
 const categories = [
-  'Plastics by polymer', 'Metals', 'Organics', 'Glass', 'Paper', 'Textiles', 'Electronics', 'Battery waste',
+  'Plastics by polymer', 'Metals', 'Organics', 'Glass', 'Paper', 'Textiles', 'Electronics and batteries',
+  'Minerals such as concrete and bricks',
 ];
 
 const nodeStack = [
@@ -112,7 +111,6 @@ const layers = [
   { name: 'Node implementations', note: 'Any software that speaks the protocol', owner: 'city', ownedBy: 'Your choice' },
   { name: 'This documentation hub', note: 'Mirrors the spec, schemas, and examples', owner: 'city', ownedBy: 'Your choice' },
 ];
-
 
 const timeline = [
   { date: '21 May 2026', title: 'DIWASS is live', state: 'done', note: 'Notified waste shipments are filed electronically. For green-listed waste (Annex VII documents) DIWASS stays voluntary until 1 September 2027.' },
@@ -251,7 +249,7 @@ export default function WhatIsLoopPage() {
       <JsonLd data={jsonLd} />
 
       <PageOpening
-        actions={[['Read the specification', '/protocol/spec/'], ['Express interest', '/interest/']]}
+        actions={[['See how it works', '#how-it-works'], ['What it would ask of a city', '#node']]}
         alt="Model landscape of central Europe with bids from Vienna, Berlin and a farm meeting above Munich."
         picture="what-is-loop"
         status={
@@ -272,612 +270,591 @@ export default function WhatIsLoopPage() {
         </p>
       </PageOpening>
 
-      <nav aria-label="On this page" className="mk-jump">
-        <ol>
-          {sections.map((section) => (
-            <li key={section.id}><a href={`#${section.id}`}>{section.label}</a></li>
-          ))}
-        </ol>
-      </nav>
-
-      <div className="content-panel">
-        <h2 id="why">Why this exists</h2>
-        <p>
-          Cities already hold the data. What they lack is a common way to express it, so surplus in
-          one district and demand in the next stay invisible to each other. LOOP supplies that
-          common expression, and nothing else: no platform to join, no operator in the middle, and
-          no obligation to move records off municipal infrastructure.
-        </p>
-        <p>
-          Material recovery today runs as a set of islands. A city knows, more or less, what enters
-          and leaves its own facilities. It usually has no practical way to know that the district
-          twenty kilometres away is landfilling exactly the feedstock its own processor is
-          importing. The information exists on both sides. It has no shared shape, so nobody can
-          act on it.
-        </p>
-        <div className="wil-network">
-          <div className="wil-network-side">
-            <p className="wil-network-label">Today</p>
-            <div className="wil-network-row wil-network-row--isolated">
-              {[0, 1, 2, 3].map((n) => (
-                <span className="wil-node" key={n}>
-                  <i aria-hidden="true" className="ph-bold ph-buildings" />
-                </span>
-              ))}
-            </div>
-            <p className="wil-network-note">
-              Four neighbouring cities, four separate systems. Each sees only its own flows.
-            </p>
-          </div>
-          <div className="wil-network-side wil-network-side--linked">
-            <p className="wil-network-label">With a shared format</p>
-            <div className="wil-network-row wil-network-row--linked">
-              {[0, 1, 2, 3].map((n) => (
-                <span className="wil-node" key={n}>
-                  <i aria-hidden="true" className="ph-bold ph-buildings" />
-                </span>
-              ))}
-            </div>
-            <p className="wil-network-note">
-              The same four cities, exchanging directly. No central database appears here.
-            </p>
-          </div>
-        </div>
-        <div className="wil-split">
-          <div className="wil-panel wil-panel--warm">
-            <p className="wil-panel-head">
-              <i className="ph-bold ph-buildings" aria-hidden="true" /> The platform answer
-            </p>
-            <p>
-              One operator, one database, everyone joins. Cities are rightly reluctant: it hands
-              operational data and pricing leverage to a third party, and the value of the network
-              accrues to whoever runs it.
-            </p>
-          </div>
-          <div className="wil-panel wil-panel--cool">
-            <p className="wil-panel-head">
-              <i className="ph-bold ph-share-network" aria-hidden="true" /> The protocol answer
-            </p>
-            <p>
-              A shared format and a small set of endpoints, the route email and the web took. Any
-              city that speaks the format can exchange with any other. Nobody joins anything, and
-              no operator sits in the middle.
-            </p>
-          </div>
-        </div>
-        <p className="wil-lead">
-          <i className="ph-bold ph-calendar-check" aria-hidden="true" />
-          <span>
-            There is a second, more immediate reason. Between 2026 and 2027 a series of European
-            rules turn material and product information into something that has to be digital,
-            structured, and exchangeable. Cities will be asked for structured data whether or not
-            they have somewhere to put it. <a href="#regulation">See the dates</a>.
-          </span>
-        </p>
-      </div>
-
-      <div className="content-panel">
-        <h2 id="how-it-works">How LOOP works</h2>
-        <p>
-          The core of the protocol is four steps. The specification calls this the minimal
-          interoperability flow: the smallest thing two nodes can do together and still be useful.
-        </p>
-        <div className="flow-explainer">
-          {flow.map((step, index) => (
-            <Fragment key={step.title}>
-              {index > 0 ? (
-                <span className="flow-arrow" aria-hidden="true">
-                  <i className="ph-bold ph-arrow-right" />
-                </span>
-              ) : null}
-              <div className="flow-step">
-                <div className="flow-step-icon">
-                  <i className={`ph-bold ${step.icon}`} aria-hidden="true" />
-                </div>
-                <span className="flow-step-title">{step.title}</span>
-                <span className="flow-step-desc">{step.desc}</span>
+      <DocBody contents={sections}>
+        <div className="content-panel">
+          <h2 id="why">Why this exists</h2>
+          <p>
+            Cities already hold the data. What they lack is a common way to express it, so surplus in
+            one district and demand in the next stay invisible to each other. LOOP supplies that
+            common expression, and nothing else: no platform to join, no operator in the middle, and
+            no obligation to move records off municipal infrastructure.
+          </p>
+          <p>
+            Material recovery today runs as a set of islands. A city knows, more or less, what enters
+            and leaves its own facilities. It usually has no practical way to know that the district
+            twenty kilometres away is landfilling exactly the feedstock its own processor is
+            importing. The information exists on both sides. It has no shared shape, so nobody can
+            act on it.
+          </p>
+          <div className="wil-network">
+            <div className="wil-network-side">
+              <p className="wil-network-label">Today</p>
+              <div className="wil-network-row wil-network-row--isolated">
+                {[0, 1, 2, 3].map((n) => (
+                  <span className="wil-node" key={n}>
+                    <i aria-hidden="true" className="ph-bold ph-buildings" />
+                  </span>
+                ))}
               </div>
-            </Fragment>
-          ))}
-        </div>
-
-        <h3 className="wil-sub">Four rules stop the obvious failure</h3>
-        <p>
-          These constraints stop the same skip of aluminium being sold to three neighbouring
-          districts at once. The reference implementation enforces them in the database rather than
-          by convention.
-        </p>
-        <ol className="wil-rules">
-          {invariants.map((rule, index) => (
-            <li key={rule}>
-              <span aria-hidden="true">{index + 1}</span>
-              <span>{rule}</span>
-            </li>
-          ))}
-        </ol>
-        <More title="Every record has a defined life">
-        <p>
-          Each entity moves through a fixed set of states. Once something reaches a final state it
-          cannot quietly go backwards.
-        </p>
-        <div className="demo-table-wrap">
-          <table className="demo-table wil-table">
-            <thead>
-              <tr>
-                <th scope="col">Record</th>
-                <th scope="col">States</th>
-                <th scope="col">Final</th>
-              </tr>
-            </thead>
-            <tbody>
-              {lifecycle.map((row) => (
-                <tr key={row.entity}>
-                  <th className="wil-rowhead" scope="row">{row.entity}</th>
-                  <td data-label="States">
-                    <span className="wil-states">
-                      {row.states.map(([label, tone]) => (
-                        <span className={`demo-status demo-status-${tone}`} key={label}>
-                          {label}
-                        </span>
-                      ))}
-                    </span>
-                  </td>
-                  <td data-label="Final state">{row.terminal}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-        <div className="wil-specs">
-          {wireFacts.map((fact) => (
-            <div className="wil-spec" key={fact.label}>
-              <span className="wil-spec-label">{fact.label}</span>
-              <span className="wil-spec-value">{fact.value}</span>
-            </div>
-          ))}
-        </div>
-        </More>
-      </div>
-
-      <div className="content-panel">
-        <h2 id="concepts">Six ideas to know</h2>
-        <p>
-          MaterialDNA and ProductDNA are implemented and exercised in the lab demonstration, and
-          federation has a two-node lab script. LoopSignal exists only as seeded, read-only demo data; LoopCoin and
-          LoopCost are design models on paper. Each card below states which.
-        </p>
-        <PictureCards cards={concepts} />
-        <div className="notice">
-          <strong>The economic layer is not implemented.</strong> The lab backend has no currency
-          engine, wallet, signal voting, LoopCost computation, or settlement execution; the
-          calculator runs only in your browser. The backend serves one seeded, read-only
-          signal configuration and stores transaction and settlement messages as records. Treat
-          the rest as published design intent, not as behaviour you could rely on.
-        </div>
-        <More title="How signal, cost and coin fit together, on paper">
-        <p>
-          LoopSignal is the input and LoopCost is the output. A city expresses, as a number between
-          zero and one, how strongly it wants a material category to circulate locally. That number
-          becomes a penalty on the calculated cost of moving the material across the boundary, in
-          both directions equally.
-        </p>
-        <p>
-          A transfer inside one city incurs only the base price, so short local loops come out
-          structurally cheaper than long ones, without anybody being forbidden from trading further
-          afield when it genuinely makes sense. LoopCoin is the proposed unit those figures would be
-          denominated in, with expiry and decay built in to discourage hoarding.
-        </p>
-        <div className="cta-row">
-          <a className="button secondary" href="/platform/loopcost/#calculator">Try the LoopCost calculator</a>
-        </div>
-        </More>
-      </div>
-
-      <div className="content-panel">
-        <h2 id="identifiers">Anatomy of an identifier</h2>
-        <p>
-          Identifiers are readable on purpose. A material identifier encodes country, city, year,
-          category, and a unique suffix; a product identifier follows the same shape with a
-          different prefix.
-        </p>
-        <IdentifierParts parts={identifierParts} />
-        <p className="text-soft">
-          A product record for a desk from the same city and year reads PRD-DE-MUC-2025-DESK-F4A7B2.
-        </p>
-        <p>
-          Categories are a fixed list rather than free text, which is what makes cross-city search
-          possible.
-        </p>
-        <div className="wil-chips">
-          {categories.map((category) => (
-            <span className="chip chip--teal" key={category}>
-              {category}
-            </span>
-          ))}
-        </div>
-        <p>
-          A product record can point at the material records it is composed of, so a desk
-          references its steel and its particle board without duplicating either.
-        </p>
-        <div className="cta-row">
-          <a className="button secondary" href="/library/schemas/">Published schemas</a>
-          <a className="button secondary" href="/library/examples/">Worked examples</a>
-          <a className="button secondary" href="/docs/glossary/">All terms explained</a>
-        </div>
-      </div>
-
-      <div className="content-panel">
-        <h2 id="node">What a node is, and what running one involves</h2>
-        <p>
-          A node is one city's LOOP implementation. The specification says what a node must be able
-          to do, not how to build it. Two of the six components it describes are built, the
-          settlement handler only records transactions, and the other three are not implemented.
-          The lab node also runs the offer, match and transfer flow.
-        </p>
-        <h3 className="wil-sub">Where the money goes</h3>
-        <ul className="wil-stack">
-          {costLines.map((line) => (
-            <li key={line.label}>
-              <span className="card-icon" aria-hidden="true">
-                <i className="ph-bold ph-currency-eur" />
-              </span>
-              <span className="wil-stack-label">
-                {line.label}
-                <span className="wil-stack-note">{line.note}</span>
-              </span>
-              <span className={`wil-tag wil-tag--${line.tone}`}>{line.value}</span>
-            </li>
-          ))}
-        </ul>
-        <p className="wil-lead">
-          <i className="ph-bold ph-wrench" aria-hidden="true" />
-          <span>
-            Integration, not hosting, is the line that varies. Connecting a node to an existing
-            enterprise resource planning or waste-management system depends entirely on what a
-            city already runs. The <a href="/docs/implementation/">implementation guide</a> sets
-            out a minimum viable checklist.
-          </span>
-        </p>
-        <More title="The six components, and what a lab node runs on">
-        <div className="grid wil-grid-3">
-          {nodeComponents.map((component) => (
-            <div className="card has-icon" key={component.label}>
-              <span className="card-icon" aria-hidden="true">
-                <i className={`ph-bold ${component.icon}`} />
-              </span>
-              <h3>{component.label}</h3>
-              <p>
-                <span
-                  className={`wil-tag wil-tag--${component.note === 'Implemented' ? 'live' : 'draft'}`}
-                >
-                  {component.note}
-                </span>
+              <p className="wil-network-note">
+                Four neighbouring cities, four separate systems. Each sees only its own flows.
               </p>
             </div>
-          ))}
-        </div>
-        <ul className="wil-stack">
-          {nodeStack.map((item) => (
-            <li key={item.label}>
-              <span className="card-icon" aria-hidden="true">
-                <i className={`ph-bold ${item.icon}`} />
-              </span>
-              <span className="wil-stack-label">
-                {item.label}
-                <span className="wil-stack-note">{item.note}</span>
-              </span>
-              <span className="wil-tag wil-tag--draft">Container</span>
-            </li>
-          ))}
-        </ul>
-        </More>
-      </div>
-
-      <div className="content-panel">
-        <h2 id="data">Data, privacy, and residency</h2>
-        <p>
-          The most consequential design decision in LOOP is what it refuses to carry. If personal
-          data is kept out of the shared payload, cross-boundary exchange raises fewer
-          personal-data questions. Each city still needs its own assessment.
-        </p>
-        <div className="wil-split">
-          <div className="wil-panel wil-panel--cool">
-            <p className="wil-panel-head">
-              <i className="ph-bold ph-check-circle" aria-hidden="true" /> Permitted in payloads
-            </p>
-            <ul className="wil-marks wil-marks--yes">
-              <li><i className="ph-bold ph-check" aria-hidden="true" /><span>Node identifiers</span></li>
-              <li><i className="ph-bold ph-check" aria-hidden="true" /><span>City names</span></li>
-              <li><i className="ph-bold ph-check" aria-hidden="true" /><span>Organisation identifiers</span></li>
-              <li><i className="ph-bold ph-check" aria-hidden="true" /><span>Facility and operator references</span></li>
-            </ul>
+            <div className="wil-network-side wil-network-side--linked">
+              <p className="wil-network-label">With a shared format</p>
+              <div className="wil-network-row wil-network-row--linked">
+                {[0, 1, 2, 3].map((n) => (
+                  <span className="wil-node" key={n}>
+                    <i aria-hidden="true" className="ph-bold ph-buildings" />
+                  </span>
+                ))}
+              </div>
+              <p className="wil-network-note">
+                The same four cities, exchanging directly. No central database appears here.
+              </p>
+            </div>
           </div>
-          <div className="wil-panel">
-            <p className="wil-panel-head">
-              <i className="ph-bold ph-prohibit" aria-hidden="true" /> Never in payloads
-            </p>
-            <ul className="wil-marks wil-marks--no">
-              <li><i className="ph-bold ph-x" aria-hidden="true" /><span>Personal names</span></li>
-              <li><i className="ph-bold ph-x" aria-hidden="true" /><span>Email addresses</span></li>
-              <li><i className="ph-bold ph-x" aria-hidden="true" /><span>Phone numbers</span></li>
-              <li><i className="ph-bold ph-x" aria-hidden="true" /><span>Any other personal data</span></li>
-            </ul>
+          <div className="wil-split">
+            <div className="wil-panel wil-panel--warm">
+              <p className="wil-panel-head">
+                <i className="ph-bold ph-buildings" aria-hidden="true" /> The platform answer
+              </p>
+              <p>
+                One operator, one database, everyone joins. Cities are rightly reluctant: it hands
+                operational data and pricing leverage to a third party, and the value of the network
+                accrues to whoever runs it.
+              </p>
+            </div>
+            <div className="wil-panel wil-panel--cool">
+              <p className="wil-panel-head">
+                <i className="ph-bold ph-share-network" aria-hidden="true" /> The protocol answer
+              </p>
+              <p>
+                A shared format and a small set of endpoints, the route email and the web took. Any
+                city that speaks the format can exchange with any other. Nobody joins anything, and
+                no operator sits in the middle.
+              </p>
+            </div>
           </div>
+          <p className="wil-lead">
+            <i className="ph-bold ph-calendar-check" aria-hidden="true" />
+            <span>
+              There is a second, more immediate reason. Between 2026 and 2027 a series of European
+              rules turn material and product information into something that has to be digital,
+              structured, and exchangeable. Cities will be asked for structured data whether or not
+              they have somewhere to put it. <a href="#regulation">See the dates</a>.
+            </span>
+          </p>
         </div>
-        <p className="wil-lead">
-          <i className="ph-bold ph-shield-check" aria-hidden="true" />
-          <span>
-            Federation shares the material, offer, match and transfer records a node chooses to send. Nothing is pooled
-            centrally because there is no centre. A baseline data-protection assessment for the lab
-            demonstration is published at <a href="/docs/dpia-lite/">the DPIA lite page</a>; any
-            real deployment would need its own.
-          </span>
-        </p>
-        <More title="What a node operator is expected to hold up">
-        <ul className="wil-stack">
-          {operatorDuties.map((duty) => (
-            <li key={duty.label}>
-              <span className="card-icon" aria-hidden="true">
-                <i className={`ph-bold ${duty.icon}`} />
-              </span>
-              <span className="wil-stack-label">
-                {duty.label}
-                <span className="wil-stack-note">{duty.note}</span>
-              </span>
-            </li>
-          ))}
-        </ul>
-        </More>
-      </div>
 
-      <div className="content-panel">
-        <h2 id="architecture">How the pieces fit together</h2>
-        <p>
-          The word LOOP covers four distinct things: the written specification, the schemas that
-          make it checkable, the software that implements it, and this documentation hub.
-        </p>
-        <ol className="wil-layers">
-          {layers.map((layer) => (
-            <li className="wil-layer" data-owner={layer.owner} key={layer.name}>
-              <span className="wil-layer-body">
-                <span className="wil-layer-name">{layer.name}</span>
-                <span className="wil-layer-note">{layer.note}</span>
-              </span>
-              <span className="wil-layer-owner">{layer.ownedBy}</span>
-            </li>
-          ))}
-        </ol>
-        <p className="wil-caption">
-          A city can replace the bottom two entirely and still interoperate.
-        </p>
-        <p className="wil-lead">
-          <i className="ph-bold ph-graph" aria-hidden="true" />
-          <span>
-            In the draft spec, nodes discover each other through a registry of peers and send a
-            node identifier, a signature, and a recent timestamp; the lab does not verify the
-            signature yet. Announcements propagate with a limited
-            hop count rather than flooding the network, so a working node needs to know its
-            immediate neighbours, not the whole world.
-          </span>
-        </p>
-      </div>
+        <div className="content-panel">
+          <h2 id="how-it-works">How LOOP works</h2>
+          <p>
+            The core of the protocol is four steps. The specification calls this the minimal
+            interoperability flow: the smallest thing two nodes can do together and still be useful.
+          </p>
+          <div className="flow-explainer">
+            {flow.map((step, index) => (
+              <Fragment key={step.title}>
+                {index > 0 ? (
+                  <span className="flow-arrow" aria-hidden="true">
+                    <i className="ph-bold ph-arrow-right" />
+                  </span>
+                ) : null}
+                <div className="flow-step">
+                  <div className="flow-step-icon">
+                    <i className={`ph-bold ${step.icon}`} aria-hidden="true" />
+                  </div>
+                  <span className="flow-step-title">{step.title}</span>
+                  <span className="flow-step-desc">{step.desc}</span>
+                </div>
+              </Fragment>
+            ))}
+          </div>
 
-      <div className="content-panel">
-        <h2 id="regulation">LOOP and the regulatory landscape</h2>
-        <div className="notice">
-          <strong>Read this first.</strong> This section is informational and is not legal advice.
-          localLOOP is lab-demo software with no public pilots and no deployments, and nothing here
-          is a claim of compliance, certification, or regulatory readiness for LOOP or for any city
-          using it. Regulatory status is summarised as of {REGULATORY_STATUS_DATE}; the maintained
-          version, with sources, lives on the{' '}
-          <a href="/docs/regulatory-alignment/">regulatory alignment page</a>.
-        </div>
-        <p>
-          European rules are moving material and product information from paper and spreadsheets
-          into structured, machine-readable records. Several are already operative. The pattern is
-          consistent: an identifier that travels with the thing, structured data behind it, and an
-          authority or counterparty able to look it up.
-        </p>
-
-        <h3 className="wil-sub">The dates that matter</h3>
-        <ul className="wil-timeline">
-          {timeline.map((entry) => (
-            <li data-state={entry.state} key={entry.title}>
-              <span className="wil-timeline-date">{entry.date}</span>
-              <span className="wil-timeline-title">{entry.title}</span>
-              <span className="wil-timeline-note">{entry.note}</span>
-            </li>
-          ))}
-        </ul>
-
-        <More title="What a city can do about each">
-        <div className="demo-table-wrap">
-          <table className="demo-table wil-table">
-            <thead>
-              <tr>
-                <th scope="col">Regulation</th>
-                <th scope="col">Status</th>
-                <th scope="col">City action</th>
-                <th scope="col">Where LOOP could help</th>
-              </tr>
-            </thead>
-            <tbody>
-              {regulations.map((row) => (
-                <tr key={row.ref}>
-                  <th className="wil-rowhead" scope="row">
-                    {row.name}
-                    <span className="text-soft">{row.ref}</span>
-                  </th>
-                  <td data-label="Status">
-                    <span className={`wil-tag wil-tag--${row.tone}`}>{row.date}</span>
-                  </td>
-                  <td data-label="City action">{row.action}</td>
-                  <td data-label="Where LOOP could help">{row.loop}</td>
-                </tr>
+          <h3 className="wil-sub">Four rules stop the obvious failure</h3>
+          <p>
+            These constraints stop the same skip of aluminium being sold to three neighbouring
+            districts at once. The reference implementation enforces them in the database rather than
+            by convention.
+          </p>
+          <ol className="wil-rules">
+            {invariants.map((rule, index) => (
+              <li key={rule}>
+                <span aria-hidden="true">{index + 1}</span>
+                <span>{rule}</span>
+              </li>
+            ))}
+          </ol>
+          <More title="Every record has a defined life">
+            <p>
+              Each entity moves through a fixed set of states. Once something reaches a final state it
+              cannot quietly go backwards.
+            </p>
+            <div className="demo-table-wrap">
+              <table className="demo-table wil-table">
+                <thead>
+                  <tr>
+                    <th scope="col">Record</th>
+                    <th scope="col">States</th>
+                    <th scope="col">Final</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {lifecycle.map((row) => (
+                    <tr key={row.entity}>
+                      <th className="wil-rowhead" scope="row">{row.entity}</th>
+                      <td data-label="States">
+                        <span className="wil-states">
+                          {row.states.map(([label, tone]) => (
+                            <span className={`demo-status demo-status-${tone}`} key={label}>
+                              {label}
+                            </span>
+                          ))}
+                        </span>
+                      </td>
+                      <td data-label="Final state">{row.terminal}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+            <div className="wil-specs">
+              {wireFacts.map((fact) => (
+                <div className="wil-spec" key={fact.label}>
+                  <span className="wil-spec-label">{fact.label}</span>
+                  <span className="wil-spec-value">{fact.value}</span>
+                </div>
               ))}
-            </tbody>
-          </table>
-        </div>
-        </More>
-        <div className="wil-split">
-          <div className="wil-panel">
-            <p className="wil-panel-head">
-              <i className="ph-bold ph-puzzle-piece" aria-hidden="true" /> Extension points, not claims
-            </p>
-            <p>
-              LOOP carries optional passport, classification, and traceability blocks alongside its
-              core fields. They are draft discussion fields designed to be extensible toward
-              passport-style requirements, so adopting one later is an addition rather than a
-              rebuild. They are not a readiness claim.
-            </p>
-          </div>
-          <div className="wil-panel wil-panel--cool">
-            <p className="wil-panel-head">
-              <i className="ph-bold ph-arrows-in" aria-hidden="true" /> A converging design
-            </p>
-            <p>
-              The EU registry that went live in July 2026 indexes identifiers and metadata only:
-              passport content stays with whoever holds it. That decentralised,
-              reference-by-identifier shape is the one LOOP arrived at independently.
-            </p>
-          </div>
-        </div>
-        <div className="wil-split">
-          <div className="wil-panel wil-panel--warm">
-            <p className="wil-panel-head">
-              <i className="ph-bold ph-warning" aria-hidden="true" /> Caution one
-            </p>
-            <p>
-              Several acts that would define exact data formats are late. The packaging
-              data-carrier format and the rules on who may access battery-passport data are still
-              unadopted. Treat any final field list as provisional. Keep your data structured and your format commitments loose.
-            </p>
-          </div>
-          <div className="wil-panel wil-panel--warm">
-            <p className="wil-panel-head">
-              <i className="ph-bold ph-warning" aria-hidden="true" /> Caution two
-            </p>
-            <p>
-              The international framework that several passport-style field names draw on is itself
-              still pre-release. Any description of a LOOP field as aligned to it is directional,
-              not a conformance statement.
-            </p>
-          </div>
-        </div>
-        <div className="cta-row">
-          <a className="button secondary" href="/docs/regulatory-alignment/">
-            Full roadmap with official sources
-          </a>
-          <a
-            className="button secondary"
-            href="https://eur-lex.europa.eu/"
-            rel="noreferrer noopener"
-            target="_blank"
-          >
-            EUR-Lex
-          </a>
-        </div>
-      </div>
+            </div>
+          </More>
 
-      <div className="content-panel">
-        <h2 id="status">What exists today, and what does not</h2>
-        <p>
-          The protocol is at an early stage. The line between what runs and what is still on paper
-          is drawn below.
-        </p>
-        <ExistsLists />
-        <p className="wil-lead">
-          <i className="ph-bold ph-flask" aria-hidden="true" />
-          <span>
-            The smallest checkable profile covers exactly two nodes, registry and search, the
-            offer-to-transfer sequence, signed messages, an append-only evidence log, and error
-            handling. It is profile conformance, not full protocol conformance, and it says so.
-          </span>
-        </p>
-        <div className="cta-row">
-          <a className="button secondary" href="/platform/demo-city/">Browse the lab records</a>
-          <a className="button secondary" href="/docs/lab-demo/">Lab demo walkthrough</a>
-        </div>
-      </div>
-
-      <div className="content-panel">
-        <h2 id="governance">Governance, and how to take part</h2>
-        <p>
-          Protocol changes go through a public Request for Comments process. Anyone can open a
-          discussion and submit a proposal against a published template; substantial changes are
-          proposed as RFCs and open to comment. The project currently has one maintainer, who decides, and each
-          proposal moves through documented states so the reasoning stays on the record.
-        </p>
-        <div className="wil-split">
-          <div className="wil-panel">
-            <p className="wil-panel-head">
-              <i className="ph-bold ph-git-branch" aria-hidden="true" /> Versioning is a policy
+          <h3 className="wil-sub" id="concepts">The parts around the four steps</h3>
+          <p>
+            MaterialDNA and ProductDNA run in the lab demonstration, and federation has a two-node
+            lab script. LoopSignal exists only as seeded, read-only demo data; LoopCoin and LoopCost
+            are design models on paper. The Platform page shows the status of each part.
+          </p>
+          <div className="notice notice-warning">
+            <strong>The economic layer is not implemented.</strong> The lab backend has no currency
+            engine, wallet, signal voting, LoopCost computation, or settlement execution; the
+            calculator runs only in your browser. The backend serves one seeded, read-only
+            signal configuration and stores transaction and settlement messages as records. Treat
+            the rest as published design intent, not as behaviour you could rely on.
+          </div>
+          <More title="How signal, cost and coin fit together, on paper">
+            <p>
+              LoopSignal is the input and LoopCost is the output. A city expresses, as a number between
+              zero and one, how strongly it wants a material category to circulate locally. That number
+              becomes a penalty on the calculated cost of moving the material across the boundary, in
+              both directions equally.
             </p>
             <p>
-              Minor versions are additive and must not remove or rename existing required fields.
-              Receivers accept additive versions and preserve fields they do not recognise. Payloads
-              written against the previous version stay valid. What you write today should not stop
-              parsing next year.
+              A transfer inside one city incurs only the base price, so short local loops come out
+              structurally cheaper than long ones, without anybody being forbidden from trading further
+              afield when it genuinely makes sense. LoopCoin is the proposed unit those figures would be
+              denominated in, with expiry and decay built in to discourage hoarding.
             </p>
-          </div>
-          <div className="wil-panel">
-            <p className="wil-panel-head">
-              <i className="ph-bold ph-scales" aria-hidden="true" /> Candid about its limits
-            </p>
-            <p>
-              <a href="/governance/solo-operator/">A public proposal</a> records that the standing two-person review quorum is not currently
-              meetable with one active maintainer, and documents the narrower substitute rather than
-              quietly ignoring the rule. <a href="/governance/claims-policy/">A published claims policy</a> forbids asserting pilots,
-              deployments, or compliance without current evidence.
-            </p>
+            <div className="cta-row">
+              <a className="button secondary" href="/platform/loopcost/#calculator">Try the LoopCost calculator</a>
+            </div>
+          </More>
+          <div className="cta-row">
+            <a className="button secondary" href="/platform/">See the building blocks</a>
           </div>
         </div>
-        <p className="wil-lead">
-          <i className="ph-bold ph-megaphone" aria-hidden="true" />
-          <span>
-            Cities can shape the vocabulary while it is still soft. Tell us what would have to be
-            true for this to be worth running, and which existing systems it would need to talk to.
-          </span>
-        </p>
-        <div className="cta-row">
-          <a className="button primary" href="/interest/">Register interest</a>
-          <a className="button secondary" href="/governance/">Governance documents</a>
-          <a className="button secondary" href="/governance/rfcs/">Read the proposals</a>
-        </div>
-      </div>
 
-      <div className="content-panel">
-        <h2 id="faq">Questions cities ask</h2>
-        <div className="wil-faq">
-          {faqs.map((item) => (
-            <details key={item.q}>
-              <summary>{item.q}</summary>
-              <p className="wil-faq-body">{item.a}</p>
-            </details>
-          ))}
+        <div className="content-panel">
+          <h2 id="node">What it would ask of a city</h2>
+          <p>
+            A node is one city's LOOP implementation. The specification says what a node must be able
+            to do, not how to build it. Two of the six components it describes are built, the
+            settlement handler only records transactions, and the other three are not implemented.
+            The lab node also runs the offer, match and transfer flow.
+          </p>
+          <h3 className="wil-sub">Where the money goes</h3>
+          <ul className="wil-stack">
+            {costLines.map((line) => (
+              <li key={line.label}>
+                <span className="card-icon" aria-hidden="true">
+                  <i className="ph-bold ph-currency-eur" />
+                </span>
+                <span className="wil-stack-label">
+                  {line.label}
+                  <span className="wil-stack-note">{line.note}</span>
+                </span>
+                <span className={`wil-tag wil-tag--${line.tone}`}>{line.value}</span>
+              </li>
+            ))}
+          </ul>
+          <p className="wil-lead">
+            <i className="ph-bold ph-wrench" aria-hidden="true" />
+            <span>
+              Integration, not hosting, is the line that varies. Connecting a node to an existing
+              enterprise resource planning or waste-management system depends entirely on what a
+              city already runs. The <a href="/docs/implementation/">implementation guide</a> sets
+              out a minimum viable checklist.
+            </span>
+          </p>
+          <More title="The six components, and what a lab node runs on">
+            <div className="grid wil-grid-3">
+              {nodeComponents.map((component) => (
+                <div className="card has-icon" key={component.label}>
+                  <span className="card-icon" aria-hidden="true">
+                    <i className={`ph-bold ${component.icon}`} />
+                  </span>
+                  <h3>{component.label}</h3>
+                  <p>
+                    <span className={`wil-tag wil-tag--${component.tone}`}>{component.note}</span>
+                  </p>
+                </div>
+              ))}
+            </div>
+            <ul className="wil-stack">
+              {nodeStack.map((item) => (
+                <li key={item.label}>
+                  <span className="card-icon" aria-hidden="true">
+                    <i className={`ph-bold ${item.icon}`} />
+                  </span>
+                  <span className="wil-stack-label">
+                    {item.label}
+                    <span className="wil-stack-note">{item.note}</span>
+                  </span>
+                  <span className="wil-tag wil-tag--draft">Container</span>
+                </li>
+              ))}
+            </ul>
+          </More>
         </div>
-      </div>
 
-      <div className="content-panel">
-        <h2>Where to go next</h2>
-        <div className="quick-start">
-          <a className="quick-start-card" href="/protocol/spec/">
-            <span className="card-icon" aria-hidden="true"><i className="ph-bold ph-scroll" /></span>
-            <h3>The specification</h3>
-            <p>Normative requirements, endpoints, and federation flows in full.</p>
-          </a>
-          <a className="quick-start-card" href="/docs/regulatory-alignment/">
-            <span className="card-icon" aria-hidden="true"><i className="ph-bold ph-scales" /></span>
-            <h3>Regulatory alignment</h3>
-            <p>The maintained regulation roadmap, with official sources and dates.</p>
-          </a>
-          <a className="quick-start-card" href="/interest/">
-            <span className="card-icon" aria-hidden="true"><i className="ph-bold ph-paper-plane-tilt" /></span>
-            <h3>Register interest</h3>
-            <p>Tell us what your city would need before this is worth running.</p>
-          </a>
+        <div className="content-panel">
+          <h2 id="data">Data, privacy and residency</h2>
+          <p>
+            The most consequential design decision in LOOP is what it refuses to carry. If personal
+            data is kept out of the shared payload, cross-boundary exchange raises fewer
+            personal-data questions. Each city still needs its own assessment.
+          </p>
+          <div className="wil-split">
+            <div className="wil-panel wil-panel--cool">
+              <p className="wil-panel-head">
+                <i className="ph-bold ph-check-circle" aria-hidden="true" /> Permitted in payloads
+              </p>
+              <ul className="wil-marks wil-marks--yes">
+                <li><i className="ph-bold ph-check" aria-hidden="true" /><span>Node identifiers</span></li>
+                <li><i className="ph-bold ph-check" aria-hidden="true" /><span>City names</span></li>
+                <li><i className="ph-bold ph-check" aria-hidden="true" /><span>Organisation identifiers</span></li>
+                <li><i className="ph-bold ph-check" aria-hidden="true" /><span>Facility and operator references</span></li>
+              </ul>
+            </div>
+            <div className="wil-panel">
+              <p className="wil-panel-head">
+                <i className="ph-bold ph-prohibit" aria-hidden="true" /> Never in payloads
+              </p>
+              <ul className="wil-marks wil-marks--no">
+                <li><i className="ph-bold ph-x" aria-hidden="true" /><span>Personal names</span></li>
+                <li><i className="ph-bold ph-x" aria-hidden="true" /><span>Email addresses</span></li>
+                <li><i className="ph-bold ph-x" aria-hidden="true" /><span>Phone numbers</span></li>
+                <li><i className="ph-bold ph-x" aria-hidden="true" /><span>Any other personal data</span></li>
+              </ul>
+            </div>
+          </div>
+          <p className="wil-lead">
+            <i className="ph-bold ph-shield-check" aria-hidden="true" />
+            <span>
+              Federation shares the material, offer, match and transfer records a node chooses to
+              send. Nothing is pooled centrally because there is no centre. A baseline data-protection
+              assessment for the lab demonstration is published at{' '}
+              <a href="/docs/dpia-lite/">the DPIA lite page</a>; any real deployment would need its own.
+            </span>
+          </p>
+          <More title="What a node operator is expected to hold up">
+            <ul className="wil-stack">
+              {operatorDuties.map((duty) => (
+                <li key={duty.label}>
+                  <span className="card-icon" aria-hidden="true">
+                    <i className={`ph-bold ${duty.icon}`} />
+                  </span>
+                  <span className="wil-stack-label">
+                    {duty.label}
+                    <span className="wil-stack-note">{duty.note}</span>
+                  </span>
+                </li>
+              ))}
+            </ul>
+          </More>
         </div>
-      </div>
+
+        <div className="content-panel">
+          <h2 id="status">What exists today, and what does not</h2>
+          <p>
+            The protocol is at an early stage. The line between what runs and what is still on paper
+            is drawn below.
+          </p>
+          <ExistsLists />
+          <p className="wil-lead">
+            <i className="ph-bold ph-flask" aria-hidden="true" />
+            <span>
+              The smallest checkable profile covers exactly two nodes, registry and search, the
+              offer-to-transfer sequence, signed messages, an append-only evidence log, and error
+              handling. It is profile conformance, not full protocol conformance, and it says so.
+            </span>
+          </p>
+          <div className="cta-row">
+            <a className="button secondary" href="/platform/demo-city/">Browse the lab records</a>
+            <a className="button secondary" href="/docs/lab-demo/">Lab demo walkthrough</a>
+          </div>
+        </div>
+
+        <div className="content-panel">
+          <h2 id="regulation">LOOP and EU rules</h2>
+          <div className="notice notice-warning">
+            <strong>Read this first.</strong> This section is informational and is not legal advice.
+            localLOOP is lab-demo software with no public pilots and no deployments, and nothing here
+            is a claim of compliance, certification, or regulatory readiness for LOOP or for any city
+            using it. Regulatory status is summarised as of {REGULATORY_STATUS_DATE}; the maintained
+            version, with sources, lives on the{' '}
+            <a href="/docs/regulatory-alignment/">regulatory alignment page</a>.
+          </div>
+          <p>
+            European rules are moving material and product information from paper and spreadsheets
+            into structured, machine-readable records. Several are already operative. The pattern is
+            consistent: an identifier that travels with the thing, structured data behind it, and an
+            authority or counterparty able to look it up.
+          </p>
+
+          <h3 className="wil-sub">The dates that matter</h3>
+          <ul className="wil-timeline">
+            {timeline.map((entry) => (
+              <li data-state={entry.state} key={entry.title}>
+                <span className="wil-timeline-date">{entry.date}</span>
+                <span className="wil-timeline-title">{entry.title}</span>
+                <span className="wil-timeline-note">{entry.note}</span>
+              </li>
+            ))}
+          </ul>
+
+          <More title="What a city can do about each">
+            <div className="demo-table-wrap">
+              <table className="demo-table wil-table">
+                <thead>
+                  <tr>
+                    <th scope="col">Regulation</th>
+                    <th scope="col">Status</th>
+                    <th scope="col">City action</th>
+                    <th scope="col">Where LOOP could help</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {regulations.map((row) => (
+                    <tr key={row.ref}>
+                      <th className="wil-rowhead" scope="row">
+                        {row.name}
+                        <span className="text-soft">{row.ref}</span>
+                      </th>
+                      <td data-label="Status">
+                        <span className={`wil-tag wil-tag--${row.tone}`}>{row.date}</span>
+                      </td>
+                      <td data-label="City action">{row.action}</td>
+                      <td data-label="Where LOOP could help">{row.loop}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </More>
+          <div className="wil-split">
+            <div className="wil-panel">
+              <p className="wil-panel-head">
+                <i className="ph-bold ph-puzzle-piece" aria-hidden="true" /> Extension points, not claims
+              </p>
+              <p>
+                LOOP carries optional passport, classification, and traceability blocks alongside its
+                core fields. They are draft discussion fields designed to be extensible toward
+                passport-style requirements, so adopting one later is an addition rather than a
+                rebuild. They are not a readiness claim.
+              </p>
+            </div>
+            <div className="wil-panel wil-panel--cool">
+              <p className="wil-panel-head">
+                <i className="ph-bold ph-arrows-in" aria-hidden="true" /> A converging design
+              </p>
+              <p>
+                The EU registry that went live in July 2026 indexes identifiers and metadata only:
+                passport content stays with whoever holds it. That decentralised,
+                reference-by-identifier shape is the one LOOP arrived at independently.
+              </p>
+            </div>
+          </div>
+          <div className="wil-split">
+            <div className="wil-panel wil-panel--warm">
+              <p className="wil-panel-head">
+                <i className="ph-bold ph-warning" aria-hidden="true" /> Formats are not final
+              </p>
+              <p>
+                Several acts that would define exact data formats are late. The packaging
+                data-carrier format and the rules on who may access battery-passport data are still
+                unadopted. Treat any final field list as provisional. Keep your data structured and
+                your format commitments loose.
+              </p>
+            </div>
+            <div className="wil-panel wil-panel--warm">
+              <p className="wil-panel-head">
+                <i className="ph-bold ph-warning" aria-hidden="true" /> The framework is still pre-release
+              </p>
+              <p>
+                The international framework that several passport-style field names draw on is itself
+                still pre-release. Any description of a LOOP field as aligned to it is directional,
+                not a conformance statement.
+              </p>
+            </div>
+          </div>
+          <div className="cta-row">
+            <a className="button secondary" href="/docs/regulatory-alignment/">
+              Full roadmap with official sources
+            </a>
+            <a
+              className="button secondary"
+              href="https://eur-lex.europa.eu/"
+              rel="noreferrer noopener"
+              target="_blank"
+            >
+              EUR-Lex
+            </a>
+          </div>
+        </div>
+
+        <div className="content-panel">
+          <h2 id="faq">Questions cities ask</h2>
+          <div className="wil-faq">
+            {faqs.map((item) => (
+              <details key={item.q}>
+                <summary>{item.q}</summary>
+                <p className="wil-faq-body">{item.a}</p>
+              </details>
+            ))}
+          </div>
+        </div>
+
+        <div className="content-panel">
+          <h2 id="governance">Who decides, and how to take part</h2>
+          <p>
+            Protocol changes go through a{' '}
+            <a href="/governance/rfcs/">public Request for Comments process</a>. Anyone can open a
+            discussion and submit a proposal against a published template; substantial changes are
+            proposed as RFCs and open to comment. The project currently has one maintainer, who
+            decides, and each proposal moves through documented states so the reasoning stays on the
+            record.
+          </p>
+          <div className="wil-split">
+            <div className="wil-panel">
+              <p className="wil-panel-head">
+                <i className="ph-bold ph-git-branch" aria-hidden="true" /> Versioning is a policy
+              </p>
+              <p>
+                Minor versions are additive and must not remove or rename existing required fields.
+                Receivers accept additive versions and preserve fields they do not recognise. Payloads
+                written against the previous version stay valid. What you write today should not stop
+                parsing next year.
+              </p>
+            </div>
+            <div className="wil-panel">
+              <p className="wil-panel-head">
+                <i className="ph-bold ph-scales" aria-hidden="true" /> Candid about its limits
+              </p>
+              <p>
+                <a href="/governance/solo-operator/">A public proposal</a> records that the standing
+                two-person review quorum is not currently meetable with one active maintainer, and
+                documents the narrower substitute rather than quietly ignoring the rule.{' '}
+                <a href="/governance/claims-policy/">A published claims policy</a> forbids asserting
+                pilots, deployments, or compliance without current evidence.
+              </p>
+            </div>
+          </div>
+          <p className="wil-lead">
+            <i className="ph-bold ph-megaphone" aria-hidden="true" />
+            <span>
+              Cities can shape the vocabulary while it is still soft. Tell us what would have to be
+              true for this to be worth running, and which existing systems it would need to talk to.
+            </span>
+          </p>
+          <div className="cta-row">
+            <a className="button primary" href="/interest/">Express interest</a>
+          </div>
+        </div>
+
+        <div className="content-panel">
+          <p className="kicker">For the curious</p>
+          <h2 id="architecture">How the pieces fit together</h2>
+          <p>
+            The word LOOP covers four distinct things: the written specification, the schemas that
+            make it checkable, the software that implements it, and this documentation hub.
+          </p>
+          <ol className="wil-layers">
+            {layers.map((layer) => (
+              <li className="wil-layer" data-owner={layer.owner} key={layer.name}>
+                <span className="wil-layer-body">
+                  <span className="wil-layer-name">{layer.name}</span>
+                  <span className="wil-layer-note">{layer.note}</span>
+                </span>
+                <span className="wil-layer-owner">{layer.ownedBy}</span>
+              </li>
+            ))}
+          </ol>
+          <p className="wil-caption">
+            A city can replace the bottom two entirely and still interoperate.
+          </p>
+          <p className="wil-lead">
+            <i className="ph-bold ph-graph" aria-hidden="true" />
+            <span>
+              In the draft spec, nodes discover each other through a registry of peers and send a
+              node identifier, a signature, and a recent timestamp; the lab does not verify the
+              signature yet. Announcements propagate with a limited hop count rather than flooding
+              the network, so a working node needs to know its immediate neighbours, not the whole
+              world.
+            </span>
+          </p>
+
+          <h3 className="wil-sub" id="identifiers">Anatomy of an identifier</h3>
+          <p>
+            Identifiers are readable on purpose. A material identifier encodes country, city, year,
+            category, and a unique suffix; a product identifier follows the same shape with a
+            different prefix.
+          </p>
+          <IdentifierParts parts={identifierParts} />
+          <p className="text-soft">
+            A product record for a desk from the same city and year reads PRD-DE-MUC-2025-DESK-F4A7B2.
+          </p>
+          <p>
+            Categories are a fixed list rather than free text, which is what makes cross-city search
+            possible.
+          </p>
+          <div className="wil-chips">
+            {categories.map((category) => (
+              <span className="chip chip--teal" key={category}>
+                {category}
+              </span>
+            ))}
+          </div>
+          <p><a href="/protocol/spec/#44-standard-categories">All categories</a></p>
+          <p>
+            A product record can point at the material records it is composed of, so a desk
+            references its steel and its particle board without duplicating either.
+          </p>
+          <div className="cta-row">
+            <a className="button secondary" href="/library/schemas/">Published schemas</a>
+            <a className="button secondary" href="/library/examples/">Worked examples</a>
+            <a className="button secondary" href="/docs/glossary/">All terms explained</a>
+          </div>
+        </div>
+      </DocBody>
+
+      <ReadOn
+        links={[
+          ['Specification', 'Normative requirements, endpoints, and federation flows in full.', '/protocol/spec/', 'ph-file-text'],
+          ['Regulatory alignment', 'The maintained regulation roadmap, with official sources and dates.', '/docs/regulatory-alignment/', 'ph-scales'],
+          ['Governance', 'How changes to the LOOP protocol are proposed, reviewed and decided.', '/governance/', 'ph-git-branch'],
+        ]}
+      />
     </div>
   );
 }

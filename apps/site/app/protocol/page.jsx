@@ -1,7 +1,9 @@
 // SPDX-FileCopyrightText: 2025-2026 Alphin Tom / Mycel UG (haftungsbeschränkt)
 // SPDX-License-Identifier: MIT
 
+import { Fragment } from 'react';
 import { LinkRows, PageOpening, Section, StatusLine } from '@/app/components/marketing/PageKit';
+import { RecordExample } from '@/app/components/marketing/RecordExample';
 import { createMetadata } from '@/app/config/metadata';
 
 export const metadata = createMetadata({
@@ -9,6 +11,13 @@ export const metadata = createMetadata({
   description: 'Start here for the LOOP protocol: introduction, draft specification, changelog and security policy.',
   path: '/protocol',
 });
+
+const flow = [
+  { icon: 'ph-fingerprint', title: 'Register', desc: 'Give the batch an identity' },
+  { icon: 'ph-tag', title: 'Offer', desc: 'Publish what is surplus' },
+  { icon: 'ph-handshake', title: 'Match', desc: 'Agree who receives it' },
+  { icon: 'ph-recycle', title: 'Transfer', desc: 'Record the movement' },
+];
 
 export default function ProtocolPage() {
   return (
@@ -27,21 +36,40 @@ export default function ProtocolPage() {
         </p>
       </PageOpening>
 
-      <Section title="Start here">
+      <Section title="The four steps">
+        <div className="flow-explainer">
+          {flow.map((step, index) => (
+            <Fragment key={step.title}>
+              {index > 0 ? (
+                <span className="flow-arrow" aria-hidden="true">
+                  <i className="ph-bold ph-arrow-right" />
+                </span>
+              ) : null}
+              <div className="flow-step">
+                <div className="flow-step-icon">
+                  <i className={`ph-bold ${step.icon}`} aria-hidden="true" />
+                </div>
+                <span className="flow-step-title">{step.title}</span>
+                <span className="flow-step-desc">{step.desc}</span>
+              </div>
+            </Fragment>
+          ))}
+        </div>
+      </Section>
+
+      <Section intro="For people and for software." title="What a record looks like">
+        <RecordExample />
+      </Section>
+
+      <Section title="Read and follow">
         <LinkRows
           links={[
             ['What is LOOP?', 'Plain-language introduction for city leaders and stakeholders.', '/protocol/what-is-loop/', 'ph-lightbulb'],
-            ['Specification v0.3.0', 'Normative requirements, API endpoints, and federation flows.', '/protocol/spec/', 'ph-scroll'],
-          ]}
-        />
-      </Section>
-
-      <Section title="Keep track">
-        <LinkRows
-          links={[
-            ['Changelog', 'Released changes and planned updates.', '/protocol/changelog/', 'ph-archive-box'],
+            ['Specification', 'Normative requirements, API endpoints, and federation flows.', '/protocol/spec/', 'ph-file-text'],
+            ['Schemas', 'Which fields a record must have.', '/library/schemas/', 'ph-tree-structure'],
+            ['Changelog', 'Released changes and planned updates.', '/protocol/changelog/', 'ph-clock-countdown'],
             ['Security policy', 'Disclosure process, cryptography, and operator requirements.', '/protocol/security/', 'ph-shield-check'],
-            ['Compatibility roadmap', 'EU rules on product passports, waste, packaging and batteries, and where LOOP stands.', '/docs/regulatory-alignment/', 'ph-scales'],
+            ['Regulatory alignment', 'EU rules on product passports, waste, packaging and batteries, and where LOOP stands.', '/docs/regulatory-alignment/', 'ph-scales'],
           ]}
         />
       </Section>

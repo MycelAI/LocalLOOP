@@ -1,39 +1,67 @@
 // SPDX-FileCopyrightText: 2025-2026 Alphin Tom / Mycel UG (haftungsbeschränkt)
 // SPDX-License-Identifier: MIT
 
-import MarkdownDoc from '@/app/components/docs/MarkdownDoc'
+import { DocBody, DocOpening, ReadOn } from '@/app/components/docs/DocPage'
+import MarkdownDoc, { documentHeadings } from '@/app/components/docs/MarkdownDoc'
+import { More } from '@/app/components/marketing/PageKit'
 import { createMetadata } from '@/app/config/metadata'
 
 export const metadata = createMetadata({
-  title: 'Protocol changelog',
+  title: 'Changelog',
   description: 'Review draft localLOOP protocol changes, release notes, and planned roadmap items.',
   path: '/protocol/changelog',
 });
 
+// The document: "Unreleased", the versions from new to old, the table of all versions, and notes.
+// The page shows the table first and folds the older versions.
+const SUMMARY = 'version-history-summary'
+const headings = documentHeadings('projects/loop-protocol/CHANGELOG.md')
+  .map(({ id, text }) => ({ id, text: text.replace(/[[\]]/g, '') }))
+const summaryAt = headings.findIndex(({ id }) => id === SUMMARY)
+const newest = headings.slice(0, 4) // "Unreleased" and three versions
+const older = headings.slice(4, summaryAt)
+const notes = headings.slice(summaryAt + 1)
+const idsOf = (list) => list.map(({ id }) => id)
+
+const contents = [
+  headings[summaryAt],
+  ...newest,
+  { id: 'older-versions', text: 'Older versions' },
+  ...older.map((version) => ({ ...version, level: 3 })),
+  ...notes,
+]
+
 export default function ProtocolChangelogPage() {
   return (
-    <div className="content-stack">
-      <div className="content-panel">
-        <h1 className="hub-heading">Changelog</h1>
+    <div className="mk mk--changelog">
+      <DocOpening actions={[['Read the specification', '/protocol/spec/']]} title="Changelog">
         <p>
-          The changelog captures updates to the protocol and planned roadmap items.
-          The project is early-stage with no public pilots yet.
+          What changed in each version. The numbers here count releases of the protocol package;
+          the specification text has its own version, currently 0.3.0. The project is early-stage
+          with no public pilots yet.
         </p>
-        <div className="cta-row">
-          <a className="button secondary" href="/protocol/">Back to overview</a>
-        </div>
-      </div>
-      <div className="content-panel">
-        <h2>How updates ship</h2>
-        <p>Changes are published in the changelog. The RFC process applies to protocol, compatibility and governance changes; not every past change went through it.</p>
-        <div className="table-list">
-          <div><span>RFC review</span><div>Proposals are published for comment; the project currently has one maintainer</div></div>
-          <div><span>Versioning</span><div>Tracked by semantic changelog entries</div></div>
-        </div>
-      </div>
-      <div className="content-panel">
-        <MarkdownDoc filePath="projects/loop-protocol/CHANGELOG.md" />
-      </div>
+        <p>
+          The RFC process applies to protocol, compatibility and governance changes; not every past
+          change went through it. The project currently has one maintainer.
+        </p>
+      </DocOpening>
+
+      <DocBody contents={contents}>
+        <MarkdownDoc filePath="projects/loop-protocol/CHANGELOG.md" skip={idsOf([...newest, ...older, ...notes])} />
+        <MarkdownDoc filePath="projects/loop-protocol/CHANGELOG.md" only={idsOf(newest)} />
+        <More id="older-versions" title="Older versions">
+          <MarkdownDoc filePath="projects/loop-protocol/CHANGELOG.md" only={idsOf(older)} />
+        </More>
+        <MarkdownDoc filePath="projects/loop-protocol/CHANGELOG.md" only={idsOf(notes)} />
+      </DocBody>
+
+      <ReadOn
+        links={[
+          ['Specification', 'The draft rules, record types and endpoints.', '/protocol/spec/', 'ph-file-text'],
+          ['Proposals (RFCs)', 'How the protocol changes, in public.', '/governance/rfcs/', 'ph-notebook'],
+          ['Contribute', 'Report, suggest or send a fix.', '/contribute/', 'ph-git-pull-request'],
+        ]}
+      />
     </div>
   )
 }

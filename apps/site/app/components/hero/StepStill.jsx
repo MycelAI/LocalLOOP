@@ -16,7 +16,7 @@ export function StepStill({ index }) {
   }));
   return (
     <div aria-hidden="true" className="step-still" style={{ aspectRatio: ASPECT }}>
-      <ScenePicture name={`still-${index + 1}`} aspect={ASPECT} widths={[480, 800]} sizes="(min-width: 800px) 760px, 100vw" />
+      <ScenePicture name={`still-${index + 1}`} aspect={ASPECT} widths={[480, 800]} sizes="(min-width: 1400px) 760px, (min-width: 700px) 54vw, 100vw" />
       <StageLabels at={at} chapter={index} />
     </div>
   );

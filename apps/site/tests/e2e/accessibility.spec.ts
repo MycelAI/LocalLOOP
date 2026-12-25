@@ -41,6 +41,8 @@ test('critical routes expose one main, a page footer, and an activating skip lin
     await expect(skip).toBeVisible();
     await skip.press('Enter');
     await expect(page.locator('#main-content')).toBeFocused();
+    await page.keyboard.press('Tab');
+    await expect(page.locator('#main-content :focus'), `first stop after the skip link on ${route}`).toHaveCount(1);
   }
 });
 
@@ -59,7 +61,7 @@ test('legacy aliases redirect to canonical, noindex routes', async ({ page }) =>
   await expect(page).toHaveURL(/\/interest\/?$/);
   for (const alias of ['/contribute/CODE_OF_CONDUCT.md', '/contribute/CODE_OF_CONDUCT.md/']) {
     await page.goto(alias);
-    await expect(page).toHaveURL(/\/contribute\/?$/);
+    await expect(page).toHaveURL(/\/contribute\/?(#code-of-conduct)?$/);
   }
 });
 

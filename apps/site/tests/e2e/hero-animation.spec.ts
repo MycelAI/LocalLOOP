@@ -71,13 +71,15 @@ test('a browser whose worker cannot draw waits for Play, then draws on the page'
   await expect.poll(() => player.filter((url) => url.includes('/_next/static/')).length).toBeGreaterThan(0);
 });
 
-test('the bid adds up to the LoopCost of the worked example', async ({ page }) => {
+test('Vienna’s bid adds up to the LoopCost of the worked example', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto('/');
   await expect(async () => {
     await page.getByRole('button', { name: 'Step 3: LoopCost' }).click();
     await expect(page.locator('.hero-figure .hero-cost')).toBeVisible({ timeout: 500 });
   }).toPass();
+  await expect(page.locator('.hero-figure .hero-cost-head dt')).toHaveText('Vienna’s bid');
+  await expect(page.locator('.hero-figure .hero-label[data-anchor="vienna"]')).toHaveText('ViennaLoopCost 104');
   const values = (await page.locator('.hero-figure .hero-cost dd').allTextContents()).slice(1).map(Number);
   expect(values).toEqual([60, 24, 12, 8, 104]);
   expect(values.slice(0, 4).reduce((sum, value) => sum + value)).toBe(values[4]);
@@ -115,11 +117,12 @@ for (const width of [1100, 1280, 1536, 1920, 2560]) {
   });
 }
 
-for (const width of [320, 360, 390, 800, 1440]) {
-  test(`hero labels do not cover each other at ${width}px`, async ({ page }) => {
+for (const [width, text] of [[320, 100], [360, 100], [390, 100], [601, 100], [800, 100], [1100, 100], [1180, 100], [1440, 100], [390, 150], [601, 150], [800, 150], [1180, 150], [1440, 150]]) {
+  test(`hero labels do not cover each other at ${width}px with ${text} % text`, async ({ page }) => {
     await page.emulateMedia({ reducedMotion: 'reduce' });
     await page.setViewportSize({ width, height: 800 });
     await page.goto('/');
+    await page.evaluate((size) => { document.documentElement.style.fontSize = `${size}%`; }, text);
     // Without the scene the labels stay where the still image has the cities,
     // so start it and stop it again before stepping through the story.
     await page.getByRole('button', { name: 'Play the animation' }).click();

@@ -1,0 +1,21 @@
+/*
+SPDX-FileCopyrightText: 2025-2026 Alphin Tom / Mycel UG (haftungsbeschränkt)
+SPDX-License-Identifier: MIT
+*/
+
+/* Docs pages that are not a document: lab demo, API docs, metrics. */
+
+/* A numbered sentence with its commands below it. */
+.docs-steps { display: grid; gap: var(--space-6); margin: var(--space-6) 0 0; padding: 0; list-style: none; counter-reset: docs-step; }
+.docs-steps > li { min-width: 0; counter-increment: docs-step; }
+.docs-steps p { margin: 0; color: var(--ink); font-size: var(--text-lg); font-weight: 600; }
+.docs-steps p::before { content: counter(docs-step) '. '; color: var(--accent-2); }
+.docs-steps .code-block { margin-top: var(--space-3); }
+
+.docs-page .mk-section-body > p:first-child { margin-top: 0; }
+.docs-page .mk-section-body > .flow-explainer { margin: 0; }
+
+/* Counters in groups; a group of one keeps the width of the others. */
+.docs-page .metrics-group h3 { margin: var(--space-3) 0; font-size: var(--text-lg); }
+.docs-page .metrics-group .metrics-grid { grid-template-columns: repeat(auto-fill, minmax(min(180px, 100%), 1fr)); }
+@media (scripting: none) { .docs-page .metrics-panel { display: none; } }

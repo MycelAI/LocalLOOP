@@ -130,7 +130,7 @@ function NavMenuCard({ item, active }) {
   );
 }
 
-export function SiteHeader({ subtitle = '' }) {
+export function SiteHeader() {
   const pathname = usePathname();
   const headerRef = useRef(null);
   const menuToggleRef = useRef(null);
@@ -269,7 +269,7 @@ export function SiteHeader({ subtitle = '' }) {
   }, []);
 
   return (
-    <header ref={headerRef} className="site-header" data-scrolled={scrolled} data-nav-subtitle={subtitle || undefined}>
+    <header ref={headerRef} className="site-header" data-scrolled={scrolled}>
       <nav className="nav-container" aria-label="Primary">
         <Link href="/" className="nav-brand">
           <img
@@ -283,11 +283,12 @@ export function SiteHeader({ subtitle = '' }) {
             <span className="nav-wordmark">
               local<span className="nav-wordmark-accent">LOOP</span>
             </span>
-            <span className="nav-subtitle">{subtitle}</span>
           </span>
         </Link>
 
         <div className="nav-controls">
+          {/* Shown instead of the button where scripts are off: the footer lists the pages. */}
+          <a className="nav-map-link" href="#site-map">Menu</a>
           <button
             className="nav-toggle"
             ref={menuToggleRef}
