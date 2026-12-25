@@ -32,6 +32,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Fixed
 - The footer no longer has large gaps on phones.
 - The API page no longer scrolls sideways on phones.
+- Long text pages scroll smoothly: panels and cards no longer blur the plain background behind them.
 - The amounts of the LoopCost calculator stand at the right on phones.
 
 ### Removed
