@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.23.0] - 2026-12-25
+
 ### Added
 - Long documents have a contents list beside the text, folded above it on phones, and every page ends with a next step.
 - Each schema and example has a page that says what it is for, lists its fields and lets you copy or download the file. All 24 examples and all nine proposals (RFCs) are listed; before, 14 examples and six proposals could not be found.
@@ -1054,7 +1056,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
-[Unreleased]: https://github.com/MycelAI/LocalLOOP/compare/site/v0.22.1...HEAD
+[Unreleased]: https://github.com/MycelAI/LocalLOOP/compare/site/v0.23.0...HEAD
+[0.23.0]: https://github.com/MycelAI/LocalLOOP/compare/site/v0.22.1...site/v0.23.0
 [0.22.1]: https://github.com/MycelAI/LocalLOOP/compare/site/v0.22.0...site/v0.22.1
 [0.22.0]: https://github.com/MycelAI/LocalLOOP/compare/site/v0.21.0...site/v0.22.0
 [0.21.0]: https://github.com/MycelAI/LocalLOOP/compare/site/v0.20.2...site/v0.21.0
