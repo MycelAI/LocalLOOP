@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.22.1] - 2026-12-25
+
 ### Fixed
 - The line beside the steps on the home page ended far below or above the reader's place. It now has a dot per step and fills down to the step the scene shows; browsers without scroll-driven animations fill it step by step.
 
@@ -1031,7 +1033,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
-[Unreleased]: https://github.com/MycelAI/LocalLOOP/compare/site/v0.22.0...HEAD
+[Unreleased]: https://github.com/MycelAI/LocalLOOP/compare/site/v0.22.1...HEAD
+[0.22.1]: https://github.com/MycelAI/LocalLOOP/compare/site/v0.22.0...site/v0.22.1
 [0.22.0]: https://github.com/MycelAI/LocalLOOP/compare/site/v0.21.0...site/v0.22.0
 [0.21.0]: https://github.com/MycelAI/LocalLOOP/compare/site/v0.20.2...site/v0.21.0
 [0.20.2]: https://github.com/MycelAI/LocalLOOP/compare/site/v0.20.1...site/v0.20.2
