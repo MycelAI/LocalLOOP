@@ -7,6 +7,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+- The line beside the steps on the home page ended far below or above the reader's place. It now has a dot per step and fills down to the step the scene shows; browsers without scroll-driven animations fill it step by step.
+
 ## [0.22.0] - 2026-12-25
 
 ### Added

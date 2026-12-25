@@ -50,3 +50,46 @@ test('the story needs one canvas at most, and its links work from the keyboard',
     expect(await page.locator('canvas').count()).toBeLessThanOrEqual(1);
   }
 });
+
+for (const [width, height] of [[1440, 900], [1180, 700], [1920, 1200]]) {
+  test(`the line beside the steps ends where the reader is, at ${width} × ${height}`, async ({ page }) => {
+    await page.setViewportSize({ width, height });
+    await page.goto('/');
+    await expect(page.locator('[data-story="live"]')).toBeVisible();
+    // How far each part of the line is filled, and where its filled end is on the screen.
+    const line = () => page.locator(steps).evaluateAll((items) => items.slice(0, -1).map((item) => {
+      const style = getComputedStyle(item, '::after');
+      const share = new DOMMatrix(style.transform).d;
+      return { share, end: item.getBoundingClientRect().top + Number.parseFloat(style.top) + Number.parseFloat(style.height) * share };
+    }));
+    const numberAt = (index: number, share: number) => page.evaluate(([i, at]) => {
+      const box = document.querySelectorAll('.story-step-number')[i].getBoundingClientRect();
+      window.scrollTo({ top: window.scrollY + box.top - window.innerHeight * at, behavior: 'instant' });
+    }, [index, share]);
+
+    // Before the first step nothing is filled and no step is marked.
+    await numberAt(0, 0.8);
+    await expect(page.locator('.story-step.is-current')).toHaveCount(0);
+    expect((await line()).every(({ share }) => share === 0)).toBe(true);
+    for (const index of [0, 1, 2, 3, 4, 2, 0]) {
+      await numberAt(index, 0.4);
+      await expect(page.locator('.story-step.is-current')).toHaveAttribute('data-story-step', String(index));
+      await expect(page.locator('.hero-step.is-active')).toHaveAccessibleName(new RegExp(`^Step ${index + 1}:`));
+      const parts = await line();
+      for (const [i, { share, end }] of parts.entries()) {
+        if (i < index) expect(share, `part ${i + 1} at step ${index + 1}`).toBe(1);
+        else if (i > index) expect(share, `part ${i + 1} at step ${index + 1}`).toBe(0);
+        else expect(Math.abs(end - height * 0.66), `end of the line at step ${index + 1}`).toBeLessThan(3);
+      }
+    }
+  });
+}
+
+test('a window widened below the story shows the last step', async ({ page }) => {
+  await page.setViewportSize({ width: 1000, height: 800 });
+  await page.goto('/');
+  await page.evaluate(() => window.scrollTo({ top: document.body.scrollHeight, behavior: 'instant' }));
+  await page.setViewportSize({ width: 1400, height: 900 });
+  await expect(page.locator('.story-step.is-current')).toHaveAttribute('data-story-step', '4');
+  await expect(page.locator('.hero-step.is-active')).toHaveAccessibleName(/^Step 5:/);
+});

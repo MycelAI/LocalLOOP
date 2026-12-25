@@ -140,35 +140,62 @@
   .story[data-story='live'] .story-rest { grid-column: 1; }
   .story[data-story='live'] .step-still { display: none; }
   .story[data-story='live'] .story-step {
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
+    /* Centre of the dot and of the line "Step 1". The text of an average step
+       stands in the middle of its part of the page. */
+    --dot: calc(max(var(--space-6), 31svh - 116px) + 11px);
+    position: relative;
+    display: block;
     min-height: 62svh;
     margin: 0;
-    padding-left: var(--space-8);
+    padding: calc(var(--dot) - 11px) 0 0 var(--space-8);
   }
   .story[data-story='live'] .fact { display: flex; flex-direction: column; justify-content: center; min-height: 82svh; }
   .story[data-story='live'] .story-steps { padding-top: var(--space-16); }
   /* The text beside the scene already tells the step. */
   .story[data-story='live']:has(.story-step.is-current) .hero-story-line { visibility: hidden; }
 
-  .story[data-story='live'] .story-steps ol::before,
-  .story[data-story='live'] .story-steps ol::after {
+  /* A dot per step, and between them a line that fills down to the reading
+     line at 66 % of the screen, where HeroStage switches to the next step. */
+  .story[data-story='live'] .story-step:not(:last-child)::before,
+  .story[data-story='live'] .story-step:not(:last-child)::after {
     content: '';
     position: absolute;
-    inset: 0 auto 0 0;
+    top: var(--dot);
+    left: 5px;
     width: 3px;
-    border-radius: var(--radius-full);
+    height: 100%;
     background: rgba(var(--border-ink-rgb), 0.12);
   }
-  /* The line fills as far as the reader has come; without support it stays grey. */
-  .story[data-story='live'] .story-steps ol::after { background: var(--accent-2); transform: scaleY(0); transform-origin: top; }
+  .story[data-story='live'] .story-step:not(:last-child)::after {
+    background: var(--accent-2);
+    transform: scaleY(0);
+    transform-origin: top;
+    transition: transform var(--duration-normal) var(--ease-morph);
+  }
+  .story[data-story='live'] .story-step.is-read::after { transform: scaleY(1); }
+  .story[data-story='live'] .story-step-number::before {
+    content: '';
+    position: absolute;
+    z-index: 1;
+    top: calc(var(--dot) - 6.5px);
+    left: 0;
+    box-sizing: border-box;
+    width: 13px;
+    height: 13px;
+    border: 3px solid var(--step-dot, rgba(var(--border-ink-rgb), 0.2));
+    border-radius: 50%;
+    background: var(--step-dot, var(--paper));
+    transition: box-shadow var(--duration-normal) var(--ease-morph);
+  }
+  .story[data-story='live'] .story-step:is(.is-read, .is-current) { --step-dot: var(--accent-2); }
+  .story[data-story='live'] .story-step.is-current .story-step-number::before { box-shadow: 0 0 0 5px rgba(var(--accent-2-rgb), 0.2); }
+  /* With scroll-driven animations the line follows the reader exactly;
+     without them it fills step by step. */
   @supports (animation-timeline: view()) {
-    .story[data-story='live'] .story-steps ol { view-timeline: --steps block; }
-    .story[data-story='live'] .story-steps ol::after {
+    .story[data-story='live'] .story-step:not(:last-child)::after {
       animation: steps-read linear both;
-      animation-timeline: --steps;
-      animation-range: cover 0% cover 100%;
+      animation-timeline: view(block 66% 34%);
+      transition: none;
     }
   }
 }
