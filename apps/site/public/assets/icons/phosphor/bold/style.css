@@ -42,9 +42,6 @@
 .ph-bold.ph-archive-box:before {
   content: "\e00e";
 }
-.ph-bold.ph-arrow-counter-clockwise:before {
-  content: "\e038";
-}
 .ph-bold.ph-arrow-right:before {
   content: "\e06c";
 }
@@ -53,6 +50,9 @@
 }
 .ph-bold.ph-arrows-left-right:before {
   content: "\e0a0";
+}
+.ph-bold.ph-article:before {
+  content: "\e0a8";
 }
 .ph-bold.ph-atom:before {
   content: "\e5e4";
@@ -84,17 +84,17 @@
 .ph-bold.ph-chart-bar:before {
   content: "\e150";
 }
+.ph-bold.ph-chart-line-up:before {
+  content: "\e156";
+}
+.ph-bold.ph-chat-circle-dots:before {
+  content: "\e16c";
+}
 .ph-bold.ph-check:before {
   content: "\e182";
 }
 .ph-bold.ph-check-circle:before {
   content: "\e184";
-}
-.ph-bold.ph-check-square:before {
-  content: "\e186";
-}
-.ph-bold.ph-city:before {
-  content: "\ea6a";
 }
 .ph-bold.ph-clipboard-text:before {
   content: "\e198";
@@ -102,11 +102,11 @@
 .ph-bold.ph-clock-countdown:before {
   content: "\ed2c";
 }
-.ph-bold.ph-cloud-arrow-up:before {
-  content: "\e1ae";
-}
 .ph-bold.ph-code:before {
   content: "\e1bc";
+}
+.ph-bold.ph-code-block:before {
+  content: "\eafe";
 }
 .ph-bold.ph-coins:before {
   content: "\e78e";
@@ -126,11 +126,17 @@
 .ph-bold.ph-database:before {
   content: "\e1de";
 }
-.ph-bold.ph-factory:before {
-  content: "\e760";
+.ph-bold.ph-detective:before {
+  content: "\e83e";
+}
+.ph-bold.ph-dna:before {
+  content: "\e924";
 }
 .ph-bold.ph-file-code:before {
   content: "\e914";
+}
+.ph-bold.ph-file-dashed:before {
+  content: "\e704";
 }
 .ph-bold.ph-file-doc:before {
   content: "\eb1e";
@@ -150,9 +156,6 @@
 .ph-bold.ph-gauge:before {
   content: "\e628";
 }
-.ph-bold.ph-gavel:before {
-  content: "\ea32";
-}
 .ph-bold.ph-gear:before {
   content: "\e270";
 }
@@ -162,11 +165,11 @@
 .ph-bold.ph-git-pull-request:before {
   content: "\e282";
 }
-.ph-bold.ph-globe:before {
-  content: "\e288";
-}
 .ph-bold.ph-graph:before {
   content: "\eb58";
+}
+.ph-bold.ph-hammer:before {
+  content: "\e80e";
 }
 .ph-bold.ph-hand-waving:before {
   content: "\e580";
@@ -176,6 +179,9 @@
 }
 .ph-bold.ph-hard-drives:before {
   content: "\e2a0";
+}
+.ph-bold.ph-identification-card:before {
+  content: "\e2c8";
 }
 .ph-bold.ph-lightbulb:before {
   content: "\e2dc";
@@ -216,14 +222,8 @@
 .ph-bold.ph-pause:before {
   content: "\e39e";
 }
-.ph-bold.ph-pencil-line:before {
-  content: "\e3b2";
-}
 .ph-bold.ph-play:before {
   content: "\e3d0";
-}
-.ph-bold.ph-plug:before {
-  content: "\e946";
 }
 .ph-bold.ph-plugs-connected:before {
   content: "\eb5a";
@@ -258,14 +258,14 @@
 .ph-bold.ph-siren:before {
   content: "\e9b8";
 }
-.ph-bold.ph-sliders:before {
-  content: "\e432";
+.ph-bold.ph-squares-four:before {
+  content: "\e464";
 }
 .ph-bold.ph-tag:before {
   content: "\e478";
 }
-.ph-bold.ph-timer:before {
-  content: "\e492";
+.ph-bold.ph-tree-structure:before {
+  content: "\e67c";
 }
 .ph-bold.ph-truck:before {
   content: "\e4b4";

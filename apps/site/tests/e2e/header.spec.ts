@@ -12,7 +12,7 @@ test('desktop header links navigate and dropdowns stay aligned', async ({ page }
   const docsLink = getSectionLink(page, 'Docs');
   await docsLink.hover();
   await expect(page.locator('#nav-menu-docs')).toBeVisible();
-  await expect(page.locator('#nav-menu-docs a', { hasText: 'API Docs' })).toBeVisible();
+  await expect(page.locator('#nav-menu-docs a', { hasText: 'API docs' })).toBeVisible();
 
   const governanceLink = getSectionLink(page, 'Governance');
   await governanceLink.hover();

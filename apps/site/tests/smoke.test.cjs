@@ -322,6 +322,7 @@ test('the served Phosphor subset covers every icon the site uses', () => {
   const sources = [
     ...walk(path.join(process.cwd(), 'app')).filter((file) => /\.(jsx?|mjs)$/.test(file)),
     ...walk(path.join(process.cwd(), 'public', 'assets', 'js')).filter((file) => /\.(jsx?|mjs)$/.test(file)),
+    path.join(process.cwd(), 'public', 'assets', 'navigation.json'),
     // Static pages served as-is (header partial, protocol mirror index).
     ...walk(path.join(process.cwd(), 'public')).filter((file) => file.endsWith('.html')),
   ];
@@ -696,7 +697,7 @@ test('the hero stays light and needs no 3D library', () => {
 
 test('pictures below the first screen stay light', () => {
   const dir = path.join(process.cwd(), 'public', 'assets', 'hero');
-  for (const file of fs.readdirSync(dir).filter((name) => /^(view-|still-[2-5])/.test(name))) {
+  for (const file of fs.readdirSync(dir).filter((name) => /^(card-|view-|still-[2-5])/.test(name))) {
     const { size } = fs.statSync(path.join(dir, file));
     assert.ok(size < (/-1120\./.test(file) ? 160_000 : 90_000), `${file} is ${size} bytes`);
   }
@@ -810,5 +811,28 @@ test('built pages have unique descriptions, and the home page preloads only the 
     seen.set(description, file);
   }
   const home = fs.readFileSync(path.join(outDir, 'index.html'), 'utf8');
-  assert.ok(![...home.matchAll(/<link rel="preload"[^>]*>/g)].some(([tag]) => /\/assets\/hero\/(view-|still-[2-5])/.test(tag)));
+  assert.ok(![...home.matchAll(/<link rel="preload"[^>]*>/g)].some(([tag]) => /\/assets\/hero\/(card-|view-|still-[2-5])/.test(tag)));
+});
+
+test('text sizes come from the type scale', () => {
+  for (const file of ['site.css', 'marketing.css']) {
+    let selector = '';
+    for (const line of read(['public', 'assets', 'css', file]).split('\n')) {
+      if (line.includes('{')) selector = line.split('{')[0].trim();
+      // Icons have their own sizes, and the record label on the small phone scene is part of the picture.
+      if (/(^|[ >.])i(\b|:)|icon/.test(selector) || selector === '.hero-label-batch code') continue;
+      assert.doesNotMatch(line, /(?<!-)font-size: [\d.]+(px|rem)/, `${file}: ${selector} has a size outside the scale`);
+    }
+  }
+});
+
+test('capitals are kept for badges, and labels use sentence case', () => {
+  const css = read(['public', 'assets', 'css', 'site.css']) + read(['public', 'assets', 'css', 'marketing.css']);
+  const upper = [...css.matchAll(/([^{}]+)\{[^{}]*text-transform: uppercase/g)].map(([, selector]) => selector.replace(/\/\*[\s\S]*?\*\//g, '').trim());
+  assert.deepEqual(upper.sort(), ['.demo-status', '.hero-kicker', '.metric-label::first-letter', '.wil-tag']);
+  const names = /\b(DEMO City|LOOP|RFCs?|FAQ|API|DPIA|MaterialDNA|ProductDNA|LoopCoin|LoopSignal|LoopCost)\b/g;
+  const labels = [read(['public', 'assets', 'navigation.json']), read(['app', 'config', 'sections.js'])]
+    .flatMap((text) => [...text.matchAll(/"?label"?: ["']([^"']+)["']/g)].map(([, label]) => label));
+  assert.ok(labels.length > 40);
+  for (const label of labels) assert.doesNotMatch(label.replace(names, 'x').slice(1), /[A-Z]/, `"${label}" is not in sentence case`);
 });

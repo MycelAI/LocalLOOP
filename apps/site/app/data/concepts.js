@@ -6,7 +6,7 @@ export const concepts = [
   {
     name: 'MaterialDNA',
     role: 'Material identity',
-    view: 'materialdna',
+    picture: 'materialdna',
     href: '/platform/materialdna/',
     body: 'The digital identity of a physical material or batch: what it is made of, its category, quantity, quality, where it came from, and optional custody references.',
     tag: 'Implemented',
@@ -15,7 +15,7 @@ export const concepts = [
   {
     name: 'ProductDNA',
     role: 'Product identity',
-    view: 'productdna',
+    picture: 'productdna',
     href: '/platform/productdna/',
     body: 'The same idea one layer up: category, condition, manufacturer, lifecycle stage, and a link to the material records a product is composed of.',
     tag: 'Implemented',
@@ -24,7 +24,7 @@ export const concepts = [
   {
     name: 'Node and federation',
     role: 'The network shape',
-    view: 'protocol',
+    picture: 'federation',
     href: '/docs/federation/',
     body: 'One node per city, holding its own records and choosing its own peers. Announcements travel a limited number of hops in the draft design.',
     tag: 'Two-node demo',
@@ -33,7 +33,7 @@ export const concepts = [
   {
     name: 'LoopSignal',
     role: 'Community preference',
-    view: 'loopsignal',
+    picture: 'loopsignal',
     href: '/platform/loopsignal/',
     body: 'A number between zero and one per material category, expressing how strongly a community wants that material to circulate locally.',
     tag: 'Read-only demo data',
@@ -42,7 +42,7 @@ export const concepts = [
   {
     name: 'LoopCost',
     role: 'Routing metric',
-    view: 'loopcost',
+    picture: 'loopcost',
     href: '/platform/loopcost/',
     body: 'The figure derived from those signals: a base price plus export and import penalties and a distance component.',
     tag: 'Design only',
@@ -51,7 +51,7 @@ export const concepts = [
   {
     name: 'LoopCoin',
     role: 'Local unit of account',
-    view: 'loopcoin',
+    picture: 'loopcoin',
     href: '/platform/loopcoin/',
     body: 'A design for a node-issued local unit with expiry and decay built in, so value circulates rather than accumulates.',
     tag: 'Design only',

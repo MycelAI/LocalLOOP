@@ -14,7 +14,7 @@ export default function SecurityGuidePage() {
   return (
     <div className="content-stack">
       <div className="content-panel">
-        <h1 className="hub-heading">Security Guide</h1>
+        <h1 className="hub-heading">Security guide</h1>
         <p>
           Practical guidance on securing localLOOP nodes and integrations.
         </p>

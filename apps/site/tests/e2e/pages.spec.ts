@@ -27,7 +27,18 @@ test('on a phone the row of section pages shows the current page', async ({ page
   for (const path of ['/platform/loopcost/', '/platform/scenarios/', '/docs/']) {
     await page.goto(path);
     await expect(page.locator('.section-tabs [aria-current]')).toBeInViewport({ ratio: 1 });
-    await expect(page.locator('.side-nav')).toHaveCount(path === '/docs/' ? 1 : 0);
-    if (path === '/docs/') await expect(page.locator('.side-nav')).toBeHidden();
   }
+});
+
+test('on a wide screen every page of a section is in sight above the page', async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 800 });
+  for (const path of ['/platform/', '/docs/faq/', '/protocol/spec/', '/governance/charter/', '/library/schemas/', '/interest/']) {
+    await page.goto(path);
+    const tabs = page.locator('.section-tabs a');
+    expect(await tabs.count(), path).toBeGreaterThan(2);
+    for (const tab of await tabs.all()) await expect(tab, path).toBeInViewport({ ratio: 1 });
+    await expect(page.locator('.section-tabs [aria-current]')).toHaveAttribute('href', path);
+  }
+  await page.goto('/library/schemas/offer/');
+  await expect(page.locator('.section-tabs [aria-current]')).toHaveText('Schemas');
 });

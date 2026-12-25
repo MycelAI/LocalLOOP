@@ -18,14 +18,14 @@ const rgb = (hex) => [(hex >> 16) & 255, (hex >> 8) & 255, hex & 255];
 const mixRgb = (a, b, p) => a.map((v, i) => v + (b[i] - v) * p);
 
 // Colours, chosen next to the site's teal and coral accents.
-const C = {
+export const C = {
   cream: 0xfaf3e6, wall: 0xf3e4cc, stone: 0xe6d3b0, brick: 0xcf6f4e, roof: 0xd2603c, roofDark: 0xb14a2c,
   slate: 0x5d7f8c, teal: 0x14998c, tealDark: 0x0f766e, copper: 0xd9824a, gold: 0xf2b632, grain: 0xf0c04f,
   steel: 0xd6e0e3, glass: 0x9fd2dd, dark: 0x33474f, red: 0xd8432f, white: 0xffffff, wood: 0xb98253,
   leaf: 0x5fa878, leafDark: 0x3f8f72, field: 0xe9cf73, fieldGreen: 0x8dc06f, coral: 0xe8683f, road: 0xf1e6d0,
 };
 
-class Mesh {
+export class Mesh {
   constructor() {
     this.data = [];
     this.bone = 0;
@@ -198,7 +198,7 @@ class Mesh {
 }
 
 // --- places ------------------------------------------------------------------
-function munich(m) {
+export function munich(m) {
   // Frauenkirche: brick nave and two towers with green onion domes.
   m.at(0, 0, -0.12, () => {
     m.box(0.3, 0.34, 0.62, C.brick);
@@ -244,7 +244,7 @@ function brewery(m) {
   }, 0, CITY);
 }
 
-function berlin(m) {
+export function berlin(m) {
   // Fernsehturm
   m.at(0.12, 0, -0.14, () => {
     m.lathe([[0.17, 0], [0.11, 0.05], [0.055, 0.16], [0.034, 0.85]], C.cream, { sides: 18 });
@@ -277,7 +277,7 @@ function berlin(m) {
   for (const [x, z, s] of [[-0.74, 0.4, 1.1], [-0.02, 0.44, 1], [0.24, 0.42, 0.9], [-0.06, -0.52, 1], [0.76, 0, 1]]) m.at(x, 0, z, () => m.tree(s, C.leafDark));
 }
 
-function vienna(m) {
+export function vienna(m) {
   // Stephansdom: steep patterned roof and the tall south tower.
   m.at(-0.34, 0, 0.02, () => {
     m.box(0.28, 0.27, 0.56, C.stone);
@@ -509,7 +509,7 @@ function villages(m) {
 }
 
 /** One hex prism: position (y 0 = bottom, 1 = bevel foot, 2 = top) and normal. */
-function buildPrism() {
+export function buildPrism() {
   const out = [];
   const corner = (i, r) => [Math.sin((i / 6) * TAU) * r, Math.cos((i / 6) * TAU) * r];
   const [R, inner] = [HEX_RADIUS, HEX_RADIUS * 0.88];
@@ -569,7 +569,7 @@ function buildArcs() {
 
 /** 24 bytes per vertex: 3 floats position, 4 bytes normal, 4 bytes colour,
  *  1 byte finish, 1 byte bone, 2 bytes padding. */
-function pack(data) {
+export function pack(data) {
   const count = data.length / 9;
   const buffer = new ArrayBuffer(count * 24);
   const [floats, signed, bytes] = [new Float32Array(buffer), new Int8Array(buffer), new Uint8Array(buffer)];

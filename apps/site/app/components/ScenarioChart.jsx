@@ -5,12 +5,12 @@
 // script. One accent colour plus grey; the same numbers follow in a table.
 
 const WIDE = 460;
-const ACCENT = '#c2410c';
-const GREY = '#64748b';
-const PALE = '#cbd5e1';
-const INK = '#0f172a';
-const SOFT = '#475569';
-const GRID = '#e2e8f0';
+const ACCENT = 'var(--accent)';
+const GREY = 'var(--chart-2)';
+const PALE = 'var(--chart-3)';
+const INK = 'var(--ink)';
+const SOFT = 'var(--ink-soft)';
+const GRID = 'var(--chart-grid)';
 const number = new Intl.NumberFormat('en-GB', { maximumFractionDigits: 1 });
 export const formatNumber = (n) => number.format(n);
 

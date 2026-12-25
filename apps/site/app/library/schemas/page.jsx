@@ -86,7 +86,7 @@ export default function SchemasPage() {
             <span className="card-icon" aria-hidden="true">
               <i className="ph-bold ph-list-checks"></i>
             </span>
-            <h3>Material Status</h3>
+            <h3>Material status</h3>
             <p>Status changes that keep a material record current.</p>
             <a href="/library/schemas/material-status/">Open schema</a>
           </div>

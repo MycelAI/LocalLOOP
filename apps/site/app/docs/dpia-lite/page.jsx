@@ -14,7 +14,7 @@ export default function DpiaLitePage() {
   return (
     <div className="content-stack">
       <div className="content-panel">
-        <h1 className="hub-heading">DPIA Lite</h1>
+        <h1 className="hub-heading">DPIA lite</h1>
         <p>
           Data Protection Impact Assessment (DPIA) lite screening for localLOOP lab deployments.
           Covers the personal data minimisation approach and risk assessment applicable to

@@ -5,7 +5,7 @@ import { ContentLayout } from '../components/layout';
 
 export default function Layout({ children }) {
   return (
-    <ContentLayout nav="tabs" section="engage" subtitle="Engage & Contribute">
+    <ContentLayout section="engage" subtitle="Engage & contribute">
       {children}
     </ContentLayout>
   );

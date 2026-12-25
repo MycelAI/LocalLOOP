@@ -14,7 +14,7 @@ export default function FederationPage() {
   return (
     <div className="content-stack">
       <div className="content-panel">
-        <h1 className="hub-heading">Federation Handshake</h1>
+        <h1 className="hub-heading">Federation handshake</h1>
         <p>
           The lab handshake introduces two nodes and registers them in the demo
           registry. This is not a production federation protocol.

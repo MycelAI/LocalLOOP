@@ -3,41 +3,25 @@
 
 import { SiteHeader } from '../SiteHeader';
 import { SiteFooter } from '../SiteFooter';
-import { SectionTabs, Sidebar } from './Sidebar';
+import { SectionTabs } from './SectionTabs';
 
 /**
- * Unified ContentLayout component - replaces 6 duplicate layout patterns
+ * The frame of every page except the home page.
  *
- * @param {string} section - Section key for sidebar (docs, protocol, governance, library, platform, engage)
+ * @param {string} [section] - Key in config/sections.js; its pages are listed in a row above the page
  * @param {string} subtitle - Header subtitle text (the section name). Each page renders its
  *   own title as the document's single <h1 className="hub-heading">.
- * @param {'sidebar'|'tabs'|'none'} nav - How the section's pages are listed: beside the page
- *   (reference documents; a row on narrow screens), as a row above it (introducing pages), or not at all
  * @param {React.ReactNode} children - Page content
  */
-export function ContentLayout({
-  section,
-  subtitle,
-  nav = 'sidebar',
-  children
-}) {
+export function ContentLayout({ section, subtitle, children }) {
   return (
     <>
       <SiteHeader subtitle={subtitle} />
       <main id="main-content" className="content-main" tabIndex={-1}>
-        {nav !== 'none' && <SectionTabs narrowOnly={nav === 'sidebar'} section={section} />}
-        {nav === 'sidebar' ? (
-          <div className="content-layout">
-            <Sidebar section={section} />
-            <div className="content-body">
-              {children}
-            </div>
-          </div>
-        ) : (
-          <div className="content-body content-body--full">
-            {children}
-          </div>
-        )}
+        {section && <SectionTabs section={section} />}
+        <div className="content-body content-body--full">
+          {children}
+        </div>
       </main>
       <SiteFooter />
     </>
@@ -73,7 +57,7 @@ export function GovernanceLayout({ children }) {
 
 export function PlatformLayout({ children }) {
   return (
-    <ContentLayout nav="tabs" section="platform" subtitle="Platform">
+    <ContentLayout section="platform" subtitle="Platform">
       {children}
     </ContentLayout>
   );

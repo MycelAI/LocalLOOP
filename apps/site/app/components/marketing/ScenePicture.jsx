@@ -19,3 +19,8 @@ export function ScenePicture({ name, alt = '', widths = [560, 1120], aspect = 4 
     </picture>
   );
 }
+
+/** The small scene of a card (scripts/card-scenes.mjs). */
+export function CardPicture({ name }) {
+  return <ScenePicture aspect={16 / 10} name={`card-${name}`} sizes="(min-width: 760px) 31vw, 100vw" />;
+}

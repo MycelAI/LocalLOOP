@@ -14,7 +14,7 @@ export default function ImplementationPage() {
   return (
     <div className="content-stack">
       <div className="content-panel">
-        <h1 className="hub-heading">Implementation Guide</h1>
+        <h1 className="hub-heading">Implementation guide</h1>
         <p>
           Step-by-step guidance for operators and developers. No public deployments
           yet — this guide is a living draft.

@@ -14,7 +14,7 @@ export default function RegulatoryAlignmentPage() {
   return (
     <div className="content-stack">
       <div className="content-panel">
-        <h1 className="hub-heading">Regulatory Alignment</h1>
+        <h1 className="hub-heading">Regulatory alignment</h1>
         <p>
           localLOOP is still lab-demo infrastructure, but the protocol now documents how
           it can be evaluated against DPP, battery, packaging, waste-traceability, and German

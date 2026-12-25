@@ -7,6 +7,21 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+- The cards on the home page, on Platform and on "What is LOOP?" have a small scene of their own subject, drawn in the style of the model island, instead of a detail of the island.
+
+### Changed
+- The pages of every section are listed in tabs above the page. The menu on the left of the docs, protocol, library and governance pages is gone, and these pages use the full width.
+- Every fixed text size is a step of the type scale (about 40 sizes before), and section headings have one size on all pages except the home page scenes.
+- Labels, menus and headings use sentence case. Capitals are kept for short badges, so table headings no longer turn "km per tonne" into capitals.
+- Chart, status and code colours come from the palette.
+
+### Fixed
+- Descriptions in the docs menu are no longer cut off.
+- Code on the DEMO City page uses the code font of the site.
+- Eleven icons of the main menu were blank, and the page showed through the open menu.
+- Titles of the reference pages use the heading font, and the line in the footer is no longer cut off.
+
 ## [0.21.0] - 2026-12-24
 
 ### Added

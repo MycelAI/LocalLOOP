@@ -73,7 +73,7 @@
       },
       {
         "href": "/platform/city-portals",
-        "label": "City Portals",
+        "label": "City portals",
         "icon": "ph-buildings",
         "description": "Illustrative city portal patterns for material flows."
       },
@@ -229,19 +229,19 @@
     "items": [
       {
         "href": "/governance/rfcs",
-        "label": "RFC Guide",
+        "label": "RFC guide",
         "icon": "ph-notebook",
         "description": "How proposals are written, discussed, and decided."
       },
       {
         "href": "/governance/template",
-        "label": "RFC Template",
+        "label": "RFC template",
         "icon": "ph-article",
         "description": "Starter template for new LOOP change proposals."
       },
       {
         "href": "/governance/smart-contracts",
-        "label": "Smart Contracts",
+        "label": "Smart contracts",
         "icon": "ph-file-dashed",
         "description": "Draft notes on contract-shaped settlement experiments."
       },

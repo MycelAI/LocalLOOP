@@ -14,7 +14,7 @@ export default function ThreatModelPage() {
   return (
     <div className="content-stack">
       <div className="content-panel">
-        <h1 className="hub-heading">Threat Model</h1>
+        <h1 className="hub-heading">Threat model</h1>
         <p>
           STRIDE-lite threat assessment for the localLOOP lab infrastructure. Covers the key
           threat categories relevant to federated node communication, material data handling,
