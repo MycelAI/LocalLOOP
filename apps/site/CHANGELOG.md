@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.22.0] - 2026-12-25
+
 ### Added
 - The cards on the home page, on Platform and on "What is LOOP?" have a small scene of their own subject, drawn in the style of the model island, instead of a detail of the island.
 
@@ -1026,7 +1028,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
-[Unreleased]: https://github.com/MycelAI/LocalLOOP/compare/site/v0.21.0...HEAD
+[Unreleased]: https://github.com/MycelAI/LocalLOOP/compare/site/v0.22.0...HEAD
+[0.22.0]: https://github.com/MycelAI/LocalLOOP/compare/site/v0.21.0...site/v0.22.0
 [0.21.0]: https://github.com/MycelAI/LocalLOOP/compare/site/v0.20.2...site/v0.21.0
 [0.20.2]: https://github.com/MycelAI/LocalLOOP/compare/site/v0.20.1...site/v0.20.2
 [0.20.1]: https://github.com/MycelAI/LocalLOOP/compare/site/v0.20.0...site/v0.20.1
