@@ -11,25 +11,25 @@
         "href": "/protocol/what-is-loop",
         "label": "What is LOOP?",
         "icon": "ph-lightbulb",
-        "description": "Plain-language introduction for city leaders and stakeholders."
+        "description": "A plain-language guide for cities."
       },
       {
         "href": "/protocol/spec",
         "label": "Specification",
         "icon": "ph-file-text",
-        "description": "Core LOOP rules, entities, and interchange requirements."
+        "description": "The draft rules, record types and endpoints."
       },
       {
         "href": "/protocol/changelog",
         "label": "Changelog",
         "icon": "ph-clock-countdown",
-        "description": "Version history and what changed between releases."
+        "description": "What changed in each version."
       },
       {
         "href": "/protocol/security",
-        "label": "Security",
+        "label": "Security policy",
         "icon": "ph-shield-check",
-        "description": "Threat posture and security expectations for nodes."
+        "description": "How to report a weakness."
       }
     ]
   },
@@ -45,13 +45,25 @@
         "href": "/platform/materialdna",
         "label": "MaterialDNA",
         "icon": "ph-dna",
-        "description": "Draft identity model for material composition and custody."
+        "description": "An ID card for a batch of material."
       },
       {
         "href": "/platform/productdna",
         "label": "ProductDNA",
         "icon": "ph-package",
-        "description": "Product-level identity linked to constituent materials."
+        "description": "An ID card for a product."
+      },
+      {
+        "href": "/platform/loopsignal",
+        "label": "LoopSignal",
+        "icon": "ph-broadcast",
+        "description": "How much a city wants to keep a material close."
+      },
+      {
+        "href": "/platform/loopcost",
+        "label": "LoopCost",
+        "icon": "ph-path",
+        "description": "A draft formula: price, two signals and distance."
       },
       {
         "href": "/platform/loopcoin",
@@ -60,34 +72,22 @@
         "description": "Lab settlement value model for local exchange scenarios."
       },
       {
-        "href": "/platform/loopsignal",
-        "label": "LoopSignal",
-        "icon": "ph-broadcast",
-        "description": "Preference signals used as illustrative routing inputs."
-      },
-      {
-        "href": "/platform/loopcost",
-        "label": "LoopCost",
-        "icon": "ph-path",
-        "description": "Routing cost function for local vs overflow decisions."
-      },
-      {
-        "href": "/platform/city-portals",
-        "label": "City portals",
-        "icon": "ph-buildings",
-        "description": "Illustrative city portal patterns for material flows."
-      },
-      {
         "href": "/platform/demo-city",
         "label": "DEMO City",
         "icon": "ph-map-pin",
-        "description": "Lab demo city surface for exploring LOOP flows."
+        "description": "A sample city, fed by our lab node."
       },
       {
         "href": "/platform/scenarios",
         "label": "Scenarios",
         "icon": "ph-chart-bar",
-        "description": "Five modelled scenarios on public statistics, with their limits."
+        "description": "Five models on public statistics, with their limits."
+      },
+      {
+        "href": "/platform/city-portals",
+        "label": "City portals",
+        "icon": "ph-buildings",
+        "description": "What a public page for a city’s material could show."
       }
     ]
   },
@@ -103,13 +103,13 @@
         "href": "/library/schemas",
         "label": "Schemas",
         "icon": "ph-tree-structure",
-        "description": "JSON Schema definitions for LOOP entities and payloads."
+        "description": "Which fields a record must have."
       },
       {
         "href": "/library/examples",
         "label": "Examples",
         "icon": "ph-code-block",
-        "description": "Validated example payloads you can inspect and reuse."
+        "description": "Records that are filled in."
       }
     ]
   },
@@ -123,96 +123,101 @@
     "align": "end",
     "groups": [
       {
-        "label": "Guides",
+        "label": "For cities",
         "items": [
-          {
-            "href": "/docs/implementation",
-            "label": "Implementation",
-            "icon": "ph-hammer",
-            "description": "How to stand up a lab node against the LOOP surface."
-          },
-          {
-            "href": "/docs/lab-demo",
-            "label": "Lab demo",
-            "icon": "ph-flask",
-            "description": "Walk through the MaterialDNA → Transfer demo flow."
-          },
-          {
-            "href": "/docs/federation",
-            "label": "Federation handshake",
-            "icon": "ph-handshake",
-            "description": "Peer discovery and handshake patterns between nodes."
-          },
-          {
-            "href": "/docs/security",
-            "label": "Security guide",
-            "icon": "ph-lock-key",
-            "description": "Operational guidance for securing lab deployments."
-          },
-          {
-            "href": "/docs/secure-coding",
-            "label": "Secure coding",
-            "icon": "ph-code",
-            "description": "Coding practices for LOOP-facing service code."
-          },
-          {
-            "href": "/docs/incident-response",
-            "label": "Incident response",
-            "icon": "ph-siren",
-            "description": "Response checklist for lab incidents and abuse."
-          },
-          {
-            "href": "/docs/api",
-            "label": "API docs",
-            "icon": "ph-plugs-connected",
-            "description": "Endpoint reference for the lab backend API."
-          },
-          {
-            "href": "/docs/metrics",
-            "label": "Metrics",
-            "icon": "ph-chart-line-up",
-            "description": "Observability signals exposed by the lab API."
-          },
           {
             "href": "/docs/regulatory-alignment",
             "label": "Regulatory alignment",
             "icon": "ph-scales",
-            "description": "How LOOP concepts map to emerging regulations."
+            "description": "EU rules on passports, batteries and waste: what applies when."
           },
           {
-            "href": "/docs/threat-model",
-            "label": "Threat model",
-            "icon": "ph-detective",
-            "description": "Assets, actors, and risks considered for LOOP labs."
+            "href": "/docs/implementation",
+            "label": "Implementation guide",
+            "icon": "ph-hammer",
+            "description": "A summary for decision-makers, then the checklist."
+          },
+          {
+            "href": "/docs/faq",
+            "label": "FAQ",
+            "icon": "ph-chat-circle-dots",
+            "description": "Cost, GDPR, governance and EU rules."
           },
           {
             "href": "/docs/dpia-lite",
             "label": "DPIA lite",
             "icon": "ph-identification-card",
-            "description": "Lightweight privacy impact notes for demos."
-          }
-        ]
-      },
-      {
-        "label": "Reference",
-        "items": [
-          {
-            "href": "/docs/faq",
-            "label": "FAQ",
-            "icon": "ph-chat-circle-dots",
-            "description": "Common questions about scope, status, and usage."
+            "description": "A first look at data protection in the lab demo."
           },
           {
             "href": "/docs/glossary",
             "label": "Glossary",
             "icon": "ph-book-open-text",
-            "description": "Shared vocabulary for LOOP entities and flows."
+            "description": "The words we use, explained."
+          }
+        ]
+      },
+      {
+        "label": "For developers",
+        "items": [
+          {
+            "href": "/docs/lab-demo",
+            "label": "Lab demo",
+            "icon": "ph-flask",
+            "description": "Run the whole flow on your own machine."
+          },
+          {
+            "href": "/docs/api",
+            "label": "API docs",
+            "icon": "ph-plugs-connected",
+            "description": "The endpoints of the protocol and of the lab API."
+          },
+          {
+            "href": "/docs/federation",
+            "label": "Federation handshake",
+            "icon": "ph-handshake",
+            "description": "How two lab nodes introduce themselves."
+          },
+          {
+            "href": "/docs/metrics",
+            "label": "Metrics",
+            "icon": "ph-chart-line-up",
+            "description": "Live counters of the lab node."
+          },
+          {
+            "href": "/docs/secure-coding",
+            "label": "Secure coding",
+            "icon": "ph-code",
+            "description": "Rules for writing LOOP services."
+          }
+        ]
+      },
+      {
+        "label": "For operators",
+        "items": [
+          {
+            "href": "/docs/security",
+            "label": "Security guide",
+            "icon": "ph-lock-key",
+            "description": "Keep a lab node safe."
+          },
+          {
+            "href": "/docs/incident-response",
+            "label": "Incident response",
+            "icon": "ph-siren",
+            "description": "What to do when something goes wrong."
+          },
+          {
+            "href": "/docs/threat-model",
+            "label": "Threat model",
+            "icon": "ph-detective",
+            "description": "What could go wrong in a lab."
           },
           {
             "href": "/docs/licenses",
             "label": "Licences",
             "icon": "ph-scroll",
-            "description": "Terms for code, specification and brand assets."
+            "description": "Terms for code, specification and brand."
           }
         ]
       }
@@ -228,46 +233,46 @@
     "align": "end",
     "items": [
       {
-        "href": "/governance/rfcs",
-        "label": "RFC guide",
-        "icon": "ph-notebook",
-        "description": "How proposals are written, discussed, and decided."
-      },
-      {
-        "href": "/governance/template",
-        "label": "RFC template",
-        "icon": "ph-article",
-        "description": "Starter template for new LOOP change proposals."
-      },
-      {
-        "href": "/governance/smart-contracts",
-        "label": "Smart contracts",
-        "icon": "ph-file-dashed",
-        "description": "Draft notes on contract-shaped settlement experiments."
-      },
-      {
         "href": "/governance/charter",
         "label": "Charter",
         "icon": "ph-scales",
         "description": "Who decides on LOOP changes, and how."
       },
       {
+        "href": "/governance/solo-operator",
+        "label": "Rules for one maintainer",
+        "icon": "ph-identification-card",
+        "description": "What applies while one person maintains LOOP."
+      },
+      {
+        "href": "/governance/rfcs",
+        "label": "Proposals (RFCs)",
+        "icon": "ph-notebook",
+        "description": "How the protocol changes, in public."
+      },
+      {
+        "href": "/governance/template",
+        "label": "RFC template",
+        "icon": "ph-article",
+        "description": "The form for a new proposal."
+      },
+      {
+        "href": "/governance/smart-contracts",
+        "label": "Smart contracts",
+        "icon": "ph-file-dashed",
+        "description": "An open draft proposal on settlement."
+      },
+      {
         "href": "/governance/claims-policy",
         "label": "Claims policy",
         "icon": "ph-check-circle",
-        "description": "What the project may say about its maturity."
-      },
-      {
-        "href": "/governance/solo-operator",
-        "label": "Solo operator RFC",
-        "icon": "ph-identification-card",
-        "description": "Rules while one person maintains the protocol."
+        "description": "What the project may say about itself."
       }
     ]
   },
   {
     "key": "engage",
-    "label": "Engage",
+    "label": "Take part",
     "href": "/interest",
     "matchPrefixes": [
       "/interest",
@@ -281,19 +286,19 @@
         "href": "/interest",
         "label": "Express interest",
         "icon": "ph-hand-waving",
-        "description": "Register interest for future lab discussions."
+        "description": "Tell us what your city would need."
       },
       {
         "href": "/contribute",
         "label": "Contribute",
         "icon": "ph-git-pull-request",
-        "description": "Ways to contribute specs, examples, and tooling."
+        "description": "Report, suggest or send a fix."
       },
       {
         "href": "/projects",
-        "label": "Project hub",
+        "label": "Source code",
         "icon": "ph-squares-four",
-        "description": "Overview of localLOOP projects and related work."
+        "description": "The open repository and what is in it."
       }
     ]
   }

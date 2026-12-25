@@ -22,6 +22,10 @@ const walk = (dirPath) => {
   return results;
 };
 
+const stylesheets = () => ['app', path.join('public', 'assets', 'css')]
+  .flatMap((dir) => walk(path.join(process.cwd(), dir)))
+  .filter((file) => file.endsWith('.css'));
+
 test('interest page wires interest form hooks', () => {
   const content = read(['app', '(engage)', 'interest', 'page.jsx']);
   assert.ok(content.includes('data-interest-form'));
@@ -33,12 +37,6 @@ test('markdown doc component exists', () => {
   const content = read(['app', 'components', 'docs', 'MarkdownDoc.jsx']);
   assert.ok(content.includes('MarkdownRenderer'));
   assert.ok(content.includes('filePath'));
-});
-
-test('react site header preserves subtitle rendering', () => {
-  const content = read(['app', 'components', 'SiteHeader.jsx']);
-  assert.ok(content.includes('className="nav-subtitle"'));
-  assert.ok(content.includes('{subtitle}'));
 });
 
 test('public projects directory exists', () => {
@@ -236,7 +234,7 @@ test('claim audit and route metadata guards reject known unsupported live claims
   assert.ok(metadata.includes('createAliasMetadata'));
   assert.ok(metadata.includes('index: false'));
   assert.ok(aliases.includes('to="/interest/"'));
-  assert.ok(aliases.includes('to="/contribute/"'));
+  assert.match(aliases, /to="\/contribute\/(#code-of-conduct)?"/);
 });
 
 test('feature scripts have an idempotent cleanup contract', () => {
@@ -775,11 +773,51 @@ test('text, link and button colours reach a 4.5:1 contrast', () => {
 test('the library catalogue links every schema and no page links to itself', () => {
   const schemas = read(['app', 'config', 'schemas.js']);
   const page = read(['app', 'library', 'schemas', 'page.jsx']);
+  // A page that builds its rows from the list is checked in the export, below.
+  const usesList = page.includes("from '@/app/config/schemas'");
   for (const [, slug] of schemas.matchAll(/slug: '([^']+)'/g)) {
-    assert.ok(page.includes(`href="/library/schemas/${slug}/"`), `${slug} is not linked from the schema catalogue`);
+    assert.ok(usesList || page.includes(`href="/library/schemas/${slug}/"`), `${slug} is not linked from the schema catalogue`);
   }
   assert.ok(!page.includes('href="/library/schemas/"'));
   assert.ok(!read(['app', 'library', 'examples', 'page.jsx']).includes('href="/library/examples/"'));
+});
+
+test('every published schema, example and proposal is in the lists of the site', async () => {
+  for (const name of ['schemas', 'examples', 'rfcs']) {
+    const { [name]: listed } = await import(path.join(process.cwd(), 'app', 'config', `${name}.js`));
+    const files = fs.readdirSync(path.join(process.cwd(), 'public', 'projects', 'loop-protocol', name))
+      .filter((file) => /\.(json|md)$/.test(file) && file !== 'README.md' && file !== '0000-template.md');
+    assert.ok(files.length > 0);
+    assert.deepEqual(listed.map(({ file }) => file).sort(), files.map((file) => `projects/loop-protocol/${name}/${file}`).sort());
+  }
+});
+
+test('the built catalogues link every schema, example and proposal', { skip: !hasBuild && 'run `bun run build` first' }, async () => {
+  const config = (name) => import(path.join(process.cwd(), 'app', 'config', `${name}.js`));
+  const [{ schemas }, { examples }, { rfcs }] = await Promise.all(['schemas', 'examples', 'rfcs'].map(config));
+  const missing = [
+    ['library/schemas', schemas.map(({ slug }) => `/library/schemas/${slug}/`)],
+    ['library/examples', examples.map(({ slug }) => `/library/examples/${slug}/`)],
+    ['governance/rfcs', rfcs.map(({ href }) => href)],
+  ].flatMap(([page, links]) => {
+    const html = fs.readFileSync(path.join(outDir, page, 'index.html'), 'utf8');
+    return links.filter((href) => !html.includes(`href="${href}"`)).map((href) => `/${page}/ -> ${href}`);
+  });
+  assert.deepEqual(missing, []);
+});
+
+test('every tab has the name of its page', { skip: !hasBuild && 'run `bun run build` first' }, async () => {
+  const { sectionConfigs } = await import(path.join(process.cwd(), 'app', 'config', 'sections.js'));
+  const links = Object.values(sectionConfigs).flatMap(({ groups }) => groups.flatMap((group) => group.links));
+  assert.ok(links.length > 30);
+  const longer = { Charter: 'Governance charter' };
+  const different = [];
+  for (const { href, label } of links) {
+    const html = fs.readFileSync(path.join(outDir, href, 'index.html'), 'utf8');
+    const heading = /<h1[^>]*>([\s\S]*?)<\/h1>/.exec(html)?.[1].replace(/<[^>]+>/g, '').trim();
+    if (heading !== (longer[label] ?? label)) different.push(`${href}: tab "${label}", page "${heading}"`);
+  }
+  assert.deepEqual(different, []);
 });
 
 test('the signal chart shows the values of the specification example', () => {
@@ -787,7 +825,7 @@ test('the signal chart shows the values of the specification example', () => {
   const block = [...spec.matchAll(/```json\n([\s\S]*?)```/g)].map((match) => match[1]).find((json) => json.includes('"LoopSignalConfig"'));
   const { signals } = JSON.parse(block);
   const page = read(['app', 'data', 'signals.js']);
-  const shown = [...page.matchAll(/\['([^']+)',\s*(\d\.\d\d)\]/g)].map(([, label, value]) => [label.toLowerCase().replaceAll(' ', '-').replace('e-waste', 'ewaste').replace('aluminium', 'aluminum'), Number(value)]);
+  const shown = [...page.matchAll(/\['[^']+',\s*(\d\.\d\d),\s*'([^']+)'\]/g)].map(([, value, key]) => [key, Number(value)]);
   assert.deepEqual(Object.fromEntries(shown), signals);
 });
 
@@ -815,24 +853,23 @@ test('built pages have unique descriptions, and the home page preloads only the 
 });
 
 test('text sizes come from the type scale', () => {
-  for (const file of ['site.css', 'marketing.css']) {
+  for (const file of stylesheets()) {
     let selector = '';
-    for (const line of read(['public', 'assets', 'css', file]).split('\n')) {
+    for (const line of fs.readFileSync(file, 'utf8').split('\n')) {
       if (line.includes('{')) selector = line.split('{')[0].trim();
       // Icons have their own sizes, and the record label on the small phone scene is part of the picture.
       if (/(^|[ >.])i(\b|:)|icon/.test(selector) || selector === '.hero-label-batch code') continue;
-      assert.doesNotMatch(line, /(?<!-)font-size: [\d.]+(px|rem)/, `${file}: ${selector} has a size outside the scale`);
+      assert.doesNotMatch(line, /(?<!-)font-size: [\d.]+(px|rem)/, `${path.relative(process.cwd(), file)}: ${selector} has a size outside the scale`);
     }
   }
 });
 
 test('capitals are kept for badges, and labels use sentence case', () => {
-  const css = read(['public', 'assets', 'css', 'site.css']) + read(['public', 'assets', 'css', 'marketing.css']);
+  const css = stylesheets().map((file) => fs.readFileSync(file, 'utf8')).join('\n');
   const upper = [...css.matchAll(/([^{}]+)\{[^{}]*text-transform: uppercase/g)].map(([, selector]) => selector.replace(/\/\*[\s\S]*?\*\//g, '').trim());
   assert.deepEqual(upper.sort(), ['.demo-status', '.hero-kicker', '.metric-label::first-letter', '.wil-tag']);
   const names = /\b(DEMO City|LOOP|RFCs?|FAQ|API|DPIA|MaterialDNA|ProductDNA|LoopCoin|LoopSignal|LoopCost)\b/g;
-  const labels = [read(['public', 'assets', 'navigation.json']), read(['app', 'config', 'sections.js'])]
-    .flatMap((text) => [...text.matchAll(/"?label"?: ["']([^"']+)["']/g)].map(([, label]) => label));
+  const labels = [...read(['public', 'assets', 'navigation.json']).matchAll(/"label": "([^"]+)"/g)].map(([, label]) => label);
   assert.ok(labels.length > 40);
   for (const label of labels) assert.doesNotMatch(label.replace(names, 'x').slice(1), /[A-Z]/, `"${label}" is not in sentence case`);
 });

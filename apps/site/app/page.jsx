@@ -1,15 +1,17 @@
 // SPDX-FileCopyrightText: 2025-2026 Alphin Tom / Mycel UG (haftungsbeschränkt)
 // SPDX-License-Identifier: MIT
 
+import './home.css';
 import { ScenarioChart } from './components/ScenarioChart';
 import { SiteFooter } from './components/SiteFooter';
 import { SiteHeader } from './components/SiteHeader';
 import { HeroStage } from './components/hero/HeroStage';
 import { StepStill } from './components/hero/StepStill';
 import { ExistsLists } from './components/marketing/ExistsLists';
+import { PictureCards } from './components/marketing/PictureCards';
 import { RecordExample } from './components/marketing/RecordExample';
-import { CardPicture } from './components/marketing/ScenePicture';
 import { createMetadata } from './config/metadata';
+import { paths } from './data/paths';
 import scenarioData from './data/scenarios.json';
 
 export const metadata = createMetadata({
@@ -26,47 +28,29 @@ const REUSED = 1.7;
 // One entry per chapter of the scene (hero/timeline.js).
 const STEPS = [
   {
-    title: 'Give the batch an ID',
-    text: 'A brewery in Munich has 500 kg of spent grain left over. A MaterialDNA record says what it is, how much there is, how good it is and where it is. Finished products get the same kind of record, called ProductDNA.',
+    title: 'Describe the batch and offer it',
+    text: 'A brewery in Munich has 500 kg of spent grain left over. A MaterialDNA record says what it is, how much there is, how good it is and where it is. An offer then says how much of it is available and until when.',
     tag: 'In the lab demo', tone: 'live', href: '/platform/materialdna/', link: 'About MaterialDNA',
   },
   {
     title: 'Say what should stay close',
-    text: 'Each city sets a number from 0 to 1 for every kind of material. A high number means: we would like to keep this here. In this example Munich says 40 % and Vienna 20 %. This is the LoopSignal.',
+    text: 'For every kind of material, each city says how much it wants to keep it close, from 0 to 100 %. Here Munich says 40 % and Vienna 20 %. This is the LoopSignal.',
     tag: 'Read-only demo data', tone: 'soon', href: '/platform/loopsignal/', link: 'About LoopSignal',
   },
   {
     title: 'Compare what a bid really costs',
-    text: 'Vienna bids 60. Both signals and 400 km of road are added on top, so its LoopCost is 104. Transfers inside one city pay no extra.',
+    text: 'Vienna bids 60 LC (LC is a draft unit of account). Both signals and 400 km of road are added on top, so its LoopCost is 104. Transfers inside one city pay no extra.',
     tag: 'Design only', tone: 'draft', href: '/platform/loopcost/', link: 'Try the LoopCost calculator',
   },
   {
     title: 'Match offer and buyer',
-    text: 'The lowest LoopCost wins. Here it is a farm next door, with 50. The grain goes there, and both sides keep a record of the transfer.',
-    tag: 'Match and transfer run in the lab demo', tone: 'live', href: '/docs/lab-demo/', link: 'Run it on your machine',
+    text: 'The lowest LoopCost wins. Here it is a farm next door, with 50, so the grain stays close. Without the farm, Berlin would be next with 103. Both sides keep a record of the transfer. The lab demo runs the match and the transfer, not the cost comparison.',
+    tag: 'Partly in the lab demo', tone: 'soon', href: '/docs/lab-demo/', link: 'Run it on your machine',
   },
   {
     title: 'Settle locally',
     text: 'The farm pays 50 LC. LoopCoin is a draft unit of account that a city could issue for such exchanges. It is an idea on paper: no money moves.',
     tag: 'Design only', tone: 'draft', href: '/platform/loopcoin/', link: 'About LoopCoin',
-  },
-];
-
-const PATHS = [
-  {
-    title: 'I work for a city',
-    text: 'What LOOP is, what it would ask of you, and which EU rules on material data are coming.',
-    href: '/protocol/what-is-loop/', link: 'Read the plain-language guide', picture: 'for-cities',
-  },
-  {
-    title: 'I handle material',
-    text: 'You collect, sort, repair or recycle. See which materials and products a city could offer, and how it would look.',
-    href: '/platform/demo-city/', link: 'Open the sample city', picture: 'for-material',
-  },
-  {
-    title: 'I write software',
-    text: 'Schemas, examples and an open lab API. Run the whole flow on your own machine.',
-    href: '/docs/lab-demo/', link: 'Start with the lab demo', picture: 'for-software',
   },
 ];
 
@@ -111,31 +95,20 @@ export default function HomePage() {
               </p>
               <div className="hero-actions">
                 <a className="button primary" href="#how">See how it works</a>
-                <a className="button secondary" href="/interest/">Express interest</a>
+                <a className="button secondary" href="#paths">Find your starting point</a>
               </div>
             </div>
 
             <div className="hero-figure"><HeroStage /></div>
 
             <div className="story-rest">
-              <div className="fact">
-                <p className="fact-number">{REUSED} %</p>
-                <h2 className="fact-line">of the small IT equipment collected in Germany was prepared for reuse in 2024.</h2>
-                <HundredTiles share={REUSED} />
-                <p>
-                  That is 1,492 of 90,304 tonnes. A depot in the next city may need exactly what
-                  yours has. LOOP is a proposal for a common way to tell each other. It has not
-                  changed this number.
-                </p>
-                <p className="source">
-                  Source: Eurostat, <a href="https://doi.org/10.2908/ENV_WASELEEOS">ENV_WASELEEOS</a>, small IT and
-                  telecommunication equipment, Germany 2024. <a href="/platform/scenarios/#it-equipment-reuse">What our model says about it</a>
-                </p>
-              </div>
-
               <div className="story-steps" id="how">
                 <h2 className="big">How it works</h2>
-                <p className="lead">Follow one batch of spent grain. The figures are the worked example of the specification.</p>
+                <p className="lead">
+                  Follow one batch of spent grain. Registering, offering, matching and recording the
+                  transfer run in the lab demo. Steps 2, 3 and 5 are ideas around that core. The
+                  figures are the worked example of the specification.
+                </p>
                 <ol>
                   {STEPS.map(({ title, text, tag, tone, href, link }, index) => (
                     <li className="story-step" data-story-step={index} key={title}>
@@ -157,7 +130,47 @@ export default function HomePage() {
           </div>
         </section>
 
-        <section aria-labelledby="models" className="band band--plain">
+        <section aria-labelledby="record" className="band band--plain">
+          <div className="band-split">
+            <div>
+              <h2 className="big" id="record">This is what gets shared</h2>
+              <p className="lead">
+                A record is a short text file. People can read it, and so can the software a city
+                already runs. Names, emails and phone numbers have no place in it.
+              </p>
+              <p>
+                This one is another published example: a batch of sorted PET bottles, with sample
+                dates. Our lab node holds more of them, together with example offers.
+              </p>
+              <div className="cta-row">
+                <a className="button primary" href="/platform/demo-city/">Browse the lab records</a>
+                <a className="button secondary" href="/library/examples/material-registration/">Full example</a>
+              </div>
+            </div>
+            <RecordExample />
+          </div>
+        </section>
+
+        <section aria-labelledby="models" className="band">
+          <div className="fact">
+            <div>
+              <p className="fact-number">{REUSED} %</p>
+              <h2 className="fact-line">of the small IT equipment collected in Germany was prepared for reuse in 2024.</h2>
+              <HundredTiles share={REUSED} />
+            </div>
+            <div>
+              <p>
+                That is 1,492 of 90,304 tonnes. A depot in the next city may need exactly what
+                yours has. LOOP is a proposal for a common way to tell each other. It has not
+                changed this number.
+              </p>
+              <p className="source">
+                Source: Eurostat, <a href="https://doi.org/10.2908/ENV_WASELEEOS">ENV_WASELEEOS</a>, small IT and
+                telecommunication equipment, Germany 2024. <a href="/platform/scenarios/#it-equipment-reuse">What our model says about it</a>
+              </p>
+            </div>
+          </div>
+
           <div className="band-head">
             <h2 className="big" id="models">Would it help? Five models on public data</h2>
             <p className="lead">
@@ -172,53 +185,29 @@ export default function HomePage() {
               <article className="model-card" key={id}>
                 <h3><a href={`/platform/scenarios/#${id}`}>{title}</a></h3>
                 <p className="model-chart-title"><strong>{chart.title}</strong> ({chart.unit})</p>
-                <ScenarioChart chart={chart} numbersAt="The scenarios page has the same numbers as a table." width={350} />
+                <div>
+                  <ScenarioChart chart={chart} numbersAt="The scenarios page has the same numbers as a table." width={320} />
+                </div>
               </article>
             ))}
-          </section>
-          <p className="band-more"><a className="button secondary" href="/platform/scenarios/">Assumptions, limits and sources</a></p>
-        </section>
-
-        <section aria-labelledby="record" className="band">
-          <div className="band-split">
-            <div>
-              <h2 className="big" id="record">This is what gets shared</h2>
-              <p className="lead">
-                A record is a short text file. People can read it, and so can the software a city
-                already runs. Names, emails and phone numbers have no place in it.
-              </p>
-              <p>
-                This one is a published example. Our lab node holds more of them, together with
-                example offers.
-              </p>
-              <div className="cta-row">
-                <a className="button primary" href="/platform/demo-city/">Browse the lab records</a>
-                <a className="button secondary" href="/library/examples/material-registration/">Full example</a>
+            <article className="model-card model-card--more">
+              <h3>Assumptions, limits and sources</h3>
+              <div>
+                <p>Every model says what we had to assume, what it does not show and where the data comes from.</p>
+                <a className="button secondary" href="/platform/scenarios/">Open the scenarios</a>
               </div>
-            </div>
-            <RecordExample />
-          </div>
+            </article>
+          </section>
         </section>
 
-        <section aria-labelledby="paths" className="band band--plain">
-          <h2 className="big" id="paths">Where to go from here</h2>
-          <div className="path-cards">
-            {PATHS.map(({ title, text, href, link, picture }) => (
-              <a className="path-card" href={href} key={title}>
-                <CardPicture name={picture} />
-                <span className="path-card-text">
-                  <h3>{title}</h3>
-                  <span>{text}</span>
-                  <span className="path-card-link">{link} <i aria-hidden="true" className="ph-bold ph-arrow-right" /></span>
-                </span>
-              </a>
-            ))}
-          </div>
-        </section>
-
-        <section aria-labelledby="today" className="band band--end">
+        <section aria-labelledby="today" className="band band--plain band--today">
           <h2 className="big" id="today">What exists today, and what does not</h2>
           <ExistsLists />
+        </section>
+
+        <section aria-labelledby="paths" className="band">
+          <h2 className="big" id="paths">Where to go from here</h2>
+          <PictureCards cards={paths} />
           <div className="end-call">
             <p className="end-line">What would your city need before this is worth running?</p>
             <a className="button primary button--large" href="/interest/">Express interest</a>

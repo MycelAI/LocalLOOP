@@ -1,0 +1,294 @@
+/*
+ * SPDX-FileCopyrightText: 2025-2026 Alphin Tom / Mycel UG (haftungsbeschränkt)
+ * SPDX-License-Identifier: MIT
+ */
+
+/* The home page only; site.css has the tokens, marketing.css the parts it shares with other pages. */
+
+/* --- opening and story ----------------------------------------------------- */
+.home { overflow-x: clip; }
+.story {
+  position: relative;
+  margin-top: calc(-1 * var(--header-h));
+  padding: calc(var(--header-h) + var(--space-6)) var(--gutter) var(--space-12);
+}
+.hero-content { position: relative; z-index: 1; }
+.story-open { max-width: 760px; }
+.hero-title {
+  margin: 0 0 var(--space-5);
+  color: var(--ink);
+  font-family: var(--font-display);
+  font-size: clamp(2.125rem, 1.2rem + 4.1vw, 4rem);
+  font-weight: 700;
+  line-height: 1.06;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+}
+.hero-title-accent { color: var(--accent); }
+.hero-description {
+  max-width: 52ch;
+  margin: 0 0 var(--space-6);
+  color: var(--ink-soft);
+  font-size: clamp(1.0625rem, 1rem + 0.35vw, 1.375rem);
+  line-height: 1.6;
+}
+.hero-figure { width: 100%; margin: var(--space-6) 0 0; }
+
+.story-steps { padding-top: var(--space-8); }
+.story-steps ol { position: relative; margin: var(--space-8) 0 0; padding: 0; list-style: none; }
+.story-step + .story-step { margin-top: var(--space-8); }
+.story-step-number { margin: 0 0 var(--space-1); color: var(--accent-2); font-size: var(--text-sm); font-weight: 700; }
+.story-step h3 { margin: 0 0 var(--space-3); font-size: clamp(1.5rem, 1.2rem + 1vw, 2.25rem); line-height: 1.18; text-wrap: balance; }
+.story-step p { max-width: 52ch; margin: 0; font-size: var(--text-lg); }
+.story-step p.story-step-number { font-size: var(--text-sm); }
+.story-step .story-step-more { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2) var(--space-4); margin-top: var(--space-4); font-size: var(--text-base); }
+.story-step .wil-tag { white-space: normal; }
+.step-still { position: relative; width: 100%; max-width: 760px; margin: 0 0 var(--space-4); }
+.step-still img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  /* Fades out like the picture of the scene (site.css). */
+  mask-image:
+    linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent),
+    linear-gradient(transparent, #000 5%, #000 93%, transparent);
+  mask-composite: intersect;
+}
+
+@media (max-width: 699px) {
+  .step-still { width: calc(100% + var(--gutter) * 2); margin-inline: calc(var(--gutter) * -1); }
+}
+
+/* From tablets on, the text of a step stands left of its picture. */
+@media (min-width: 700px) {
+  .story-step {
+    display: grid;
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1fr);
+    column-gap: clamp(32px, 4vw, 88px);
+    align-items: center;
+  }
+  .story-step + .story-step { margin-top: var(--space-12); }
+  .story-step-text { order: -1; }
+  .step-still { margin: 0; }
+}
+
+/* Wide screens: text on the left, the scene on the right. */
+@media (min-width: 1100px) {
+  .story { padding-bottom: 0; }
+  .hero-content {
+    display: grid;
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1fr);
+    column-gap: clamp(32px, 4vw, 88px);
+  }
+  .story-open {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-height: calc(100svh - var(--header-h) - var(--space-12));
+    max-width: none;
+  }
+  .hero-title { font-size: clamp(3rem, 4.4vw, 6.5rem); }
+  .hero-figure { grid-column: 2; grid-row: 1; align-self: center; margin: 0; }
+  .story-rest { grid-column: 1 / -1; }
+}
+
+/* … and where motion is welcome, the scene stays while the text scrolls past. */
+@media (min-width: 1100px) and (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+  .story[data-story='live'] .hero-figure { grid-row: 1 / span 2; align-self: stretch; }
+  .story[data-story='live'] .hero-stage-figure {
+    position: sticky;
+    top: var(--bar-h);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-height: calc(100svh - var(--bar-h) - var(--space-6));
+  }
+  .story[data-story='live'] .story-rest { grid-column: 1; }
+  .story[data-story='live'] .step-still { display: none; }
+  .story[data-story='live'] .story-step {
+    /* Centre of the dot and of the line "Step 1". The text of an average step
+       stands in the middle of its part of the page. */
+    --half-line: calc(var(--text-sm) * 0.8);
+    --dot: calc(max(var(--space-6), 31svh - 116px) + var(--half-line));
+    position: relative;
+    display: block;
+    min-height: 62svh;
+    margin: 0;
+    padding: calc(var(--dot) - var(--half-line)) 0 0 var(--space-8);
+  }
+  /* The text beside the scene already tells the step. */
+  .story[data-story='live']:has(.story-step.is-current) .hero-story-line { visibility: hidden; }
+
+  /* A dot per step, and between them a line that fills down to the reading
+     line at 66 % of the screen, where HeroStage switches to the next step. */
+  .story[data-story='live'] .story-step:not(:last-child)::before,
+  .story[data-story='live'] .story-step:not(:last-child)::after {
+    content: '';
+    position: absolute;
+    top: var(--dot);
+    left: 5px;
+    width: 3px;
+    height: 100%;
+    background: rgba(var(--border-ink-rgb), 0.12);
+  }
+  .story[data-story='live'] .story-step:not(:last-child)::after {
+    background: var(--accent-2);
+    transform: scaleY(0);
+    transform-origin: top;
+    transition: transform var(--duration-normal) var(--ease-morph);
+  }
+  .story[data-story='live'] .story-step.is-read::after { transform: scaleY(1); }
+  .story[data-story='live'] .story-step-number::before {
+    content: '';
+    position: absolute;
+    z-index: 1;
+    top: calc(var(--dot) - 6.5px);
+    left: 0;
+    box-sizing: border-box;
+    width: 13px;
+    height: 13px;
+    border: 3px solid var(--step-dot, rgba(var(--border-ink-rgb), 0.2));
+    border-radius: 50%;
+    background: var(--step-dot, var(--paper));
+    transition: box-shadow var(--duration-normal) var(--ease-morph);
+  }
+  .story[data-story='live'] .story-step:is(.is-read, .is-current) { --step-dot: var(--accent-2); }
+  .story[data-story='live'] .story-step.is-current .story-step-number::before { box-shadow: 0 0 0 5px rgba(var(--accent-2-rgb), 0.2); }
+  /* With scroll-driven animations the line follows the reader exactly;
+     without them it fills step by step. */
+  @supports (animation-timeline: view()) {
+    .story[data-story='live'] .story-step:not(:last-child)::after {
+      animation: steps-read linear both;
+      animation-timeline: view(block 66% 34%);
+      transition: none;
+    }
+  }
+}
+@keyframes steps-read {
+  from { transform: scaleY(0); }
+  to { transform: scaleY(1); }
+}
+
+/* --- labels on the island --------------------------------------------------- */
+/* Their looks are in site.css. The picture is measured in rem here, so that the
+   labels react to a small picture and to enlarged text alike. */
+.hero-figure, .home .hero-stage, .step-still { container-type: inline-size; }
+.home .hero-cost { width: 13rem; }
+:where(.home) .hero-cost > div { gap: var(--space-3); }
+@container (max-width: 38rem) {
+  /* The places are close together here: these offsets keep the labels apart. */
+  .home .hero-label[data-anchor='farm'] { transform: translate(-50%, 0); }
+  .home .hero-label[data-anchor='munich'] { transform: translate(-20%, 100%); }
+  .home .hero-label[data-anchor='vienna'] { transform: translate(-30%, 0); }
+  .home .hero-cost { width: 11.5rem; font-size: var(--text-xs); }
+}
+@container (max-width: 29rem) {
+  .home .hero-label { font-size: var(--text-2xs); }
+  .home .hero-label:not(.hero-label-batch) { gap: 4px; padding: 2px 7px; }
+  .home .hero-label-batch { padding: 4px min(8px, 1.5cqi); }
+  .home .hero-label-batch code { font-size: 0.82em; }
+  .home .hero-cost { width: 10.25rem; padding: 6px 10px; font-size: var(--text-2xs); }
+  :where(.home) .hero-cost > div { padding: 1px 0; }
+}
+@container (max-width: 24rem) {
+  .home .hero-label.has-note { flex-direction: column; gap: 0; border-radius: var(--radius-sm); }
+  .home .hero-cost { padding-block: 4px; line-height: 1.2; }
+  :where(.home) .hero-cost > div { padding: 0; }
+  .home .hero-cost .hero-cost-total { margin-top: 2px; padding-top: 2px; }
+  /* The buttons keep their names for screen readers. */
+  .home .hero-step { min-width: 24px; }
+  .home .hero-step-name { display: none; }
+}
+/* Strongly enlarged text: names only. The text of the steps has the figures. */
+@container (max-width: 19rem) {
+  .home .hero-label.has-note .hero-label-note, .home .hero-label-batch code { display: none; }
+  .home .hero-label[data-anchor='munich'] { transform: translate(-50%, 100%); }
+  .home .hero-label[data-anchor='vienna'] { transform: translate(-20%, 0); }
+  .home .hero-label-batch { max-width: 42cqi; text-align: center; white-space: normal; transform: translate(-100%, 0); }
+  .home .hero-cost { width: auto; }
+  .home .hero-cost > div:not(.hero-cost-head, .hero-cost-total) { display: none; }
+}
+.step-still .hero-cost > div { animation: none; }
+
+/* Without scripts the scene is a picture, and its buttons could do nothing. */
+@media (scripting: none) { .hero-steps { display: none; } }
+
+/* --- bands ---------------------------------------------------------------- */
+.band { padding: clamp(56px, 8vw, 128px) var(--gutter); }
+.band--plain { background: rgba(255, 255, 255, 0.72); border-block: 1px solid var(--border-subtle); }
+.band-head .big { max-width: 30ch; }
+
+.fact { display: grid; gap: var(--space-5); padding-bottom: clamp(40px, 5vw, 72px); }
+.fact-number {
+  margin: 0;
+  color: var(--accent);
+  font-family: var(--font-display);
+  font-size: clamp(5rem, 3rem + 9vw, 11rem);
+  font-weight: 700;
+  line-height: 0.95;
+  letter-spacing: -0.04em;
+}
+.fact-line { max-width: 24ch; margin: var(--space-3) 0 var(--space-5); font-size: clamp(1.375rem, 1.1rem + 1vw, 2.125rem); line-height: 1.22; text-wrap: balance; }
+.fact-tiles { display: block; width: 100%; max-width: 440px; }
+.fact p:not([class]) { max-width: 54ch; margin: 0; font-size: var(--text-lg); }
+@media (min-width: 1100px) {
+  .fact { grid-template-columns: minmax(0, 0.8fr) minmax(0, 1fr); column-gap: clamp(32px, 4vw, 88px); align-items: end; }
+}
+
+.model-cards { display: grid; gap: var(--space-6); margin-top: var(--space-10); }
+.model-card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: var(--space-6);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  background: var(--surface);
+}
+.model-card h3 { margin: 0; font-family: var(--font-sans); font-size: var(--text-lg); line-height: 1.35; letter-spacing: 0; text-wrap: balance; }
+.model-card h3 a { color: var(--ink); text-decoration: underline; text-decoration-color: rgba(var(--accent-rgb), 0.45); text-underline-offset: 4px; }
+.model-card h3 a:hover { color: var(--accent); }
+.model-chart-title { margin: var(--space-3) 0 var(--space-4); color: var(--ink-soft); font-size: var(--text-sm); line-height: 1.45; }
+.model-card .scenario-chart { min-width: 0; max-width: 400px; }
+.model-card .scenario-legend { font-size: var(--text-sm); line-height: 1.35; }
+.model-card .scenario-legend li { align-items: baseline; }
+.model-card--more { background: none; }
+.model-card.model-card--more p { margin: var(--space-3) 0 var(--space-5); color: var(--ink-soft); }
+@media (max-width: 759px) {
+  .model-cards {
+    grid-auto-flow: column;
+    grid-auto-columns: min(94%, 400px);
+    gap: var(--space-4);
+    margin-inline: calc(var(--gutter) * -1);
+    padding: 4px var(--gutter) var(--space-4);
+    overflow-x: auto;
+    scroll-snap-type: x proximity;
+    scroll-padding-inline: var(--gutter);
+  }
+  .model-card { padding: var(--space-5); scroll-snap-align: start; }
+}
+@media (min-width: 760px) {
+  .model-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  /* Cards side by side share the lines for title, chart title and chart. */
+  @supports (grid-template-rows: subgrid) {
+    .model-card { display: grid; grid-row: span 3; grid-template: subgrid / minmax(0, 1fr); row-gap: 0; }
+    .model-card--more > div { grid-row: span 2; }
+  }
+}
+@media (min-width: 1200px) {
+  .model-cards { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+.band-split { display: grid; gap: var(--space-10); }
+.band-split p:not([class]) { max-width: 56ch; margin: var(--space-4) 0 0; }
+.band-split .cta-row { margin-top: var(--space-6); }
+@media (min-width: 1100px) {
+  .band-split { grid-template-columns: minmax(0, 0.8fr) minmax(0, 1fr); column-gap: clamp(32px, 4vw, 88px); align-items: center; }
+}
+
+.band--today .wil-split { margin-top: var(--space-8); }
+.band--today .wil-panel { padding: var(--space-6); }
+.band--today .wil-marks li { font-size: var(--text-base); }
+.band--today .wil-panel-head { font-size: var(--text-base); }
+.end-call { margin-top: clamp(48px, 6vw, 96px); text-align: center; }
+.end-line { max-width: 22ch; margin: 0 auto var(--space-6); font-family: var(--font-display); font-size: clamp(1.75rem, 1.2rem + 2vw, 3rem); font-weight: 700; line-height: 1.15; letter-spacing: -0.02em; text-wrap: balance; }

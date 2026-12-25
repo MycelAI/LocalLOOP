@@ -4,7 +4,9 @@
 'use client';
 import { useId, useState } from 'react';
 
-const DEFAULTS = { base: 100, origin: 0.3, destination: 0.2, distance: 120, sameCity: false };
+// The two offers of the worked example (SPECIFICATION.md, section 12.1).
+const VIENNA = { base: 60, origin: 0.4, destination: 0.2, distance: 400, sameCity: false };
+const FARM = { ...VIENNA, base: 50, sameCity: true };
 const DISTANCE_RATE = 0.02;
 
 const format = (value) =>
@@ -12,7 +14,7 @@ const format = (value) =>
 
 export function LoopCostCalculator() {
   const id = useId();
-  const [state, setState] = useState(DEFAULTS);
+  const [state, setState] = useState(VIENNA);
   const { base, origin, destination, distance, sameCity } = state;
 
   const exportPenalty = sameCity ? 0 : base * origin;
@@ -20,24 +22,42 @@ export function LoopCostCalculator() {
   const distanceCost = sameCity ? 0 : distance * DISTANCE_RATE;
   const total = base + exportPenalty + importPenalty + distanceCost;
 
+  const between = (text) => (sameCity ? 'does not apply inside one city' : text);
   const rows = [
-    { op: '', name: 'Base price', expr: 'the offered price, in LoopCoin', value: base },
-    { op: '+', name: 'Export penalty', expr: 'BasePrice x OriginLoopSignal', value: exportPenalty },
-    { op: '+', name: 'Import penalty', expr: 'BasePrice x DestinationLoopSignal', value: importPenalty },
-    { op: '+', name: 'Distance cost', expr: 'Distance_km x 0.02 LC', value: distanceCost },
+    { name: 'Base price', expr: 'what the buyer offers', value: base },
+    { name: 'Export penalty', expr: between(`${base} × ${origin.toFixed(2)}`), value: exportPenalty },
+    { name: 'Import penalty', expr: between(`${base} × ${destination.toFixed(2)}`), value: importPenalty },
+    { name: 'Distance', expr: between(`${distance} km × ${DISTANCE_RATE} LC`), value: distanceCost },
   ];
 
   const controls = [
     { key: 'base', label: 'Base price', min: 0, max: 500, step: 5, display: `${base} LC` },
-    { key: 'origin', label: 'Origin LoopSignal', min: 0, max: 1, step: 0.05, display: origin.toFixed(2) },
-    { key: 'destination', label: 'Destination LoopSignal', min: 0, max: 1, step: 0.05, display: destination.toFixed(2) },
     { key: 'distance', label: 'Distance', min: 0, max: 1000, step: 10, display: `${distance} km` },
+    { key: 'origin', label: 'Signal of the city it leaves', min: 0, max: 1, step: 0.05, display: origin.toFixed(2), signal: true },
+    { key: 'destination', label: 'Signal of the city it goes to', min: 0, max: 1, step: 0.05, display: destination.toFixed(2), signal: true },
+  ];
+
+  const presets = [
+    { label: 'Bid from Vienna', values: VIENNA, shown: Object.keys(VIENNA).every((key) => state[key] === VIENNA[key]) },
+    { label: 'Farm next door', values: FARM, shown: sameCity && base === FARM.base },
   ];
 
   const set = (key) => (event) => setState((prev) => ({ ...prev, [key]: Number(event.target.value) }));
 
   return (
     <div className="wil-calc">
+      <noscript>
+        <p className="notice">The sliders need JavaScript; the figures show the worked example.</p>
+      </noscript>
+      {/* biome-ignore lint/a11y/useSemanticElements: a fieldset would change the row of buttons; role="group" conveys the same semantics */}
+      <div aria-label="Offers to start from" className="demo-filter-row" role="group">
+        {presets.map(({ label, values, shown }) => (
+          <button aria-pressed={shown} className="demo-filter-btn" key={label} onClick={() => setState(values)} type="button">
+            {label}
+          </button>
+        ))}
+      </div>
+
       <div className="wil-calc-controls">
         {controls.map((control) => (
           <div className="wil-calc-field" key={control.key}>
@@ -46,6 +66,7 @@ export function LoopCostCalculator() {
               <span className="wil-calc-value">{control.display}</span>
             </label>
             <input
+              aria-describedby={control.signal ? `${id}-${control.key}-scale` : undefined}
               disabled={sameCity && control.key !== 'base'}
               id={`${id}-${control.key}`}
               max={control.max}
@@ -55,6 +76,9 @@ export function LoopCostCalculator() {
               type="range"
               value={state[control.key]}
             />
+            {control.signal && (
+              <p className="signal-scale" id={`${id}-${control.key}-scale`}><span>0 no preference</span> <span>1 keep it here</span></p>
+            )}
           </div>
         ))}
         <div className="wil-calc-toggle">
@@ -71,40 +95,34 @@ export function LoopCostCalculator() {
         </div>
       </div>
 
-      <div className="wil-formula">
+      <div className="wil-formula calc-result">
         <p className="wil-formula-head">
           <strong>LoopCost</strong>
           <span>Total routing cost for one transfer</span>
         </p>
-        {rows.map((row) => (
-          <p className="wil-formula-row" key={row.name}>
-            <span aria-hidden="true" className="wil-formula-op">{row.op}</span>
-            <span className="wil-formula-name">{row.name}</span>
-            <span className="wil-formula-expr">{row.expr}</span>
-            <span className="wil-formula-amount">{format(row.value)}</span>
-          </p>
-        ))}
-        <p className="wil-formula-total">
-          <span>Total</span>
-          <output aria-live="polite" htmlFor={`${id}-base`}>
-            {format(total)} LC
-          </output>
-        </p>
+        <dl className="calc-rows">
+          {rows.map((row) => (
+            <div className="wil-formula-row" key={row.name}>
+              <dt className="wil-formula-name">{row.name}</dt>
+              <dd className="wil-formula-expr">{row.expr}</dd>
+              <dd className="wil-formula-amount">{format(row.value)}</dd>
+            </div>
+          ))}
+          <div className="wil-formula-total">
+            <dt>Total</dt>
+            <dd>
+              <output aria-live="polite" htmlFor={controls.map(({ key }) => `${id}-${key}`).join(' ')}>
+                {format(total)} LC
+              </output>
+            </dd>
+          </div>
+        </dl>
       </div>
 
-      <div className="wil-calc-foot">
-        <button
-          className="button secondary"
-          onClick={() => setState(DEFAULTS)}
-          type="button"
-        >
-          Reset
-        </button>
-        <p className="text-soft">
-          The figures update in your browser from the published formula. Nothing is priced,
-          settled, or sent anywhere.
-        </p>
-      </div>
+      <p className="text-soft">
+        The figures update in your browser from the published formula. Nothing is priced,
+        settled, or sent anywhere.
+      </p>
     </div>
   );
 }

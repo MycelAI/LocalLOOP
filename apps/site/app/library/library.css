@@ -1,0 +1,24 @@
+/* SPDX-FileCopyrightText: 2025-2026 Alphin Tom / Mycel UG (haftungsbeschränkt)
+   SPDX-License-Identifier: MIT */
+
+/* The pages of single schemas and examples. */
+.lib-fields { table-layout: fixed; }
+.lib-fields th:nth-child(1) { width: 26%; }
+.lib-fields th:nth-child(2) { width: 24%; }
+.lib-fields th:nth-child(3) { width: 7.5rem; }
+.lib-fields td { padding-top: 12px; vertical-align: top; overflow-wrap: break-word; }
+.lib-fields code { overflow-wrap: anywhere; }
+.lib-fields-group + .lib-fields-group { margin-top: var(--space-10); }
+.lib-fields-group h3 { margin: 0 0 var(--space-3); font-size: var(--text-xl); }
+
+/* The button comes with the script; its room is there from the start. */
+.lib-file-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-3) var(--space-6); min-height: 48px; }
+.lib-file .markdown-doc pre { margin: 0; }
+/* A long file scrolls in its own box, so that the end of the page stays near. */
+.lib-file .markdown-doc pre code { max-height: min(44rem, 75vh); overflow: auto; }
+
+@media (max-width: 860px) {
+  .lib-fields th:nth-child(n) { width: 100%; }
+  .lib-fields td { padding-top: 0; }
+  .lib-fields td:empty { display: none; }
+}

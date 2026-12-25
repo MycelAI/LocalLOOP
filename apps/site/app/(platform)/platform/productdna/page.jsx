@@ -15,11 +15,11 @@ export default function ProductDNAPage() {
   return (
     <div className="mk">
       <PageOpening
-        actions={[['Open the schema', '/library/schemas/product-dna/'], ['See the EU timeline', '/docs/regulatory-alignment/']]}
-        alt="Model of a red Ferris wheel in Vienna: a product made of many parts."
-        picture="productdna"
+        actions={[['See product offers in the lab demo', '/platform/demo-city/#records'], ['Open the schema', '/library/schemas/product-dna/']]}
+        alt="Model of a desk with a lamp, with a large label beside it. In front lie its materials: logs, metal bars and stacked boards."
+        card="productdna"
         status={<StatusLine tag="In the lab demo" tone="live">The lab demo registers and offers ProductDNA records.</StatusLine>}
-        tagline="An ID card for a used product"
+        tagline="An ID card for a product"
         title="ProductDNA"
       >
         <p>
@@ -70,9 +70,10 @@ export default function ProductDNAPage() {
       <Section title="Read on">
         <LinkRows
           links={[
-            ['MaterialDNA', 'The record for a batch of raw or processed material.', '/platform/materialdna/', 'ph-fingerprint'],
+            ['MaterialDNA', 'The record for a batch of raw or processed material.', '/platform/materialdna/', 'ph-dna'],
             ['Used IT devices, modelled', 'Does it help if other cities can see the offer?', '/platform/scenarios/#it-equipment-reuse', 'ph-chart-bar'],
-            ['Express interest', 'Tell us which products your city would start with.', '/interest/', 'ph-paper-plane-tilt'],
+            ['Regulatory alignment', 'EU rules on passports, batteries and waste: what applies when.', '/docs/regulatory-alignment/', 'ph-scales'],
+            ['Express interest', 'Tell us which products your city would start with.', '/interest/', 'ph-hand-waving'],
           ]}
         />
       </Section>

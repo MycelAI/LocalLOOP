@@ -1,9 +1,12 @@
 // SPDX-FileCopyrightText: 2025-2026 Alphin Tom / Mycel UG (haftungsbeschränkt)
 // SPDX-License-Identifier: MIT
 
+import { ReadOn } from '@/app/components/docs/DocPage';
 import { LinkRows, PageOpening, Section, StatusLine } from '@/app/components/marketing/PageKit';
 import { RecordExample } from '@/app/components/marketing/RecordExample';
+import { examples } from '@/app/config/examples';
 import { createMetadata } from '@/app/config/metadata';
+import { schemas } from '@/app/config/schemas';
 
 export const metadata = createMetadata({
   title: 'Library',
@@ -18,7 +21,7 @@ export default function LibraryPage() {
         actions={[['Browse schemas', '/library/schemas/'], ['Browse examples', '/library/examples/']]}
         alt="Model of a Munich brewery from above, with a marked crate of spent grain."
         picture="library"
-        status={<StatusLine tag="Early concept">12 published schemas, version 0.3.0.</StatusLine>}
+        status={<StatusLine tag="Draft v0.3.0">{schemas.length} published schemas.</StatusLine>}
         tagline="Files you can build on"
         title="Library"
       >
@@ -31,8 +34,8 @@ export default function LibraryPage() {
       <Section title="Two shelves">
         <LinkRows
           links={[
-            ['Schemas', 'MaterialDNA, ProductDNA, Offer, Match, Transfer, and more.', '/library/schemas/', 'ph-brackets-curly'],
-            ['Examples', 'Validated records and complete flows.', '/library/examples/', 'ph-file-code'],
+            ['Schemas', `${schemas.length} schemas: MaterialDNA, ProductDNA, Offer, Match, Transfer, and more.`, '/library/schemas/', 'ph-tree-structure'],
+            ['Examples', `${examples.length} examples, sorted by what they are for.`, '/library/examples/', 'ph-code-block'],
           ]}
         />
       </Section>
@@ -40,6 +43,13 @@ export default function LibraryPage() {
       <Section intro="From the shelf with the examples." title="One record, two views">
         <RecordExample />
       </Section>
+
+      <ReadOn
+        links={[
+          ['API docs', 'The endpoints of the lab API.', '/docs/api/', 'ph-plugs-connected'],
+          ['Specification', 'The draft rules, record types and endpoints.', '/protocol/spec/', 'ph-file-text'],
+        ]}
+      />
     </div>
   );
 }

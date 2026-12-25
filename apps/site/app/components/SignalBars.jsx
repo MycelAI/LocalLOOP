@@ -15,6 +15,9 @@ export function SignalBars() {
           <span className="demo-signal-value">{value.toFixed(2)}</span>
         </div>
       ))}
+      <div className="demo-signal-row">
+        <p className="signal-scale"><span>0 no preference</span> <span>1 keep it here</span></p>
+      </div>
     </div>
   );
 }

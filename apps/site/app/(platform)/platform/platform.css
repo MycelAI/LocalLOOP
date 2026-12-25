@@ -1,0 +1,107 @@
+/*
+ * SPDX-FileCopyrightText: 2025-2026 Alphin Tom / Mycel UG (haftungsbeschränkt)
+ * SPDX-License-Identifier: MIT
+ */
+
+/* Only for the pages under /platform/ (site.css has the tokens, marketing.css the shared parts). */
+
+/* --- City portals ---------------------------------------------------------- */
+.portal-compare { display: grid; gap: var(--space-10) clamp(32px, 5cqi, 80px); }
+.portal-compare h3 { margin: 0 0 var(--space-5); font-size: var(--text-xl); }
+.portal-compare .mk-facts > div { grid-template-columns: minmax(0, 1fr); }
+.portal-compare .wil-marks li { font-size: var(--text-lg); }
+@container (min-width: 620px) { .portal-compare { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+/* --- DEMO City ------------------------------------------------------------- */
+.demo-city > .content-panel { margin-bottom: clamp(36px, 5cqi, 76px); }
+.demo-city .mk-section-body > :is(p, h3) { margin: 0 0 var(--space-5); }
+.demo-city .mk-section-body > p { color: var(--ink-soft); font-size: var(--text-lg); }
+.demo-city .mk-section-body > h3 { margin-bottom: var(--space-2); font-size: var(--text-xl); }
+.demo-city .mk-section-body > * + h3 { margin-top: var(--space-10); }
+.demo-city .mk-section-body > :is(.mk-limits, .mk-more) + p { margin-top: var(--space-6); }
+.demo-city .mk-section-body > p:last-child { margin-bottom: 0; }
+
+.demo-records .demo-stats-grid { margin-top: var(--space-5); }
+.demo-records .demo-tab-row { margin: var(--space-6) 0 var(--space-4); }
+.demo-records .notice { margin: 0 0 var(--space-4); }
+.demo-records .notice .button { margin-left: var(--space-3); }
+.demo-stats-grid > .notice { grid-column: 1 / -1; margin: 0; }
+.demo-tab-count { font-size: var(--text-sm); font-variant-numeric: tabular-nums; }
+.demo-records .demo-id { overflow-wrap: anywhere; }
+.demo-records .wil-rowhead .demo-id { display: block; font-weight: 400; }
+
+@media (min-width: 861px) {
+  .demo-records .demo-table td { vertical-align: top; }
+  .demo-records .demo-table td:last-child { min-width: 10rem; }
+  .demo-records .demo-table .wil-rowhead { padding-top: 8px; }
+}
+
+/* A record on a phone: its name, the short values beside each other, the ID. */
+@media (max-width: 860px) {
+  .demo-records .demo-table--stack tbody tr {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(7.5rem, 1fr));
+    gap: var(--space-3) var(--space-4);
+  }
+  .demo-records .demo-table--stack td { margin-top: 0; }
+  .demo-records .demo-table--stack .wil-rowhead { margin-bottom: 0; }
+  .demo-records .demo-table--stack :is(.wil-rowhead, td:last-child) { grid-column: 1 / -1; }
+}
+
+.demo-city .demo-stream { margin-top: var(--space-3); }
+.demo-city .demo-stream:empty { display: none; }
+
+/* Without scripts these would wait for the lab API for ever. */
+@media (scripting: none) {
+  .demo-city :is(.demo-heartbeat, .demo-records, .demo-stream-dot) { display: none; }
+}
+
+/* --- LoopSignal and LoopCost ----------------------------------------------- */
+.signal-scale {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-4);
+  margin: var(--space-1) 0 0;
+  color: var(--ink-soft);
+  font-size: var(--text-sm);
+  line-height: 1.4;
+}
+.signal-scale > :last-child { text-align: right; }
+.demo-signal-row > .signal-scale { grid-column: 2; margin: 0; }
+@container (max-width: 619px) { .demo-signal-row > .signal-scale { grid-column: 2 / -1; } }
+
+.calc-result .wil-formula-head { flex-wrap: wrap; row-gap: 0; }
+.calc-rows,
+.calc-rows dd { margin: 0; }
+.calc-rows > .wil-formula-row::before { content: '+'; color: var(--accent-2); font-family: var(--font-mono); font-weight: 700; }
+.calc-rows > .wil-formula-row:first-child { border-top: 0; }
+.calc-rows > .wil-formula-row:first-child::before { content: ''; }
+.calc-rows > .wil-formula-total dt { color: var(--ink-soft); font-size: var(--text-sm); font-weight: 700; }
+
+/* --- Scenarios ------------------------------------------------------------- */
+.scenario-jump { padding-block: clamp(36px, 5cqi, 76px); }
+.scenario + .mk-section { margin-top: clamp(36px, 5cqi, 76px); }
+.scenario-jump h2 { margin: 0 0 var(--space-5); font-size: var(--text-section); line-height: 1.15; letter-spacing: -0.02em; }
+.scenario-jump-question {
+  display: -webkit-box;
+  overflow: hidden;
+  margin: 0 0 var(--space-2) calc(1.2em + var(--space-3));
+  color: var(--ink-soft);
+  line-height: 1.45;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+.scenario-sentence { display: block; }
+.scenario-sentence + .scenario-sentence { margin-top: 10px; }
+.scenario > .scenario-more { border-bottom: 0; }
+.scenario-more > .mk-more:first-child { margin-top: 0; }
+.scenario-more .mk-more ul { max-width: 80ch; }
+.scenario-next {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--space-2) var(--space-8);
+  margin: var(--space-6) 0 0;
+  padding-top: var(--space-5);
+  border-top: 1px solid var(--border-strong);
+}

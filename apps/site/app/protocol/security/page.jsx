@@ -1,38 +1,41 @@
 // SPDX-FileCopyrightText: 2025-2026 Alphin Tom / Mycel UG (haftungsbeschränkt)
 // SPDX-License-Identifier: MIT
 
-import MarkdownDoc from '@/app/components/docs/MarkdownDoc'
+import { DocBody, DocOpening, ReadOn } from '@/app/components/docs/DocPage'
+import MarkdownDoc, { documentHeadings } from '@/app/components/docs/MarkdownDoc'
 import { createMetadata } from '@/app/config/metadata'
 
 export const metadata = createMetadata({
-  title: 'Protocol security',
+  title: 'Security policy',
   description: 'Read the localLOOP security policy, disclosure guidance, and evolving operator guardrails.',
   path: '/protocol/security',
 });
 
 export default function ProtocolSecurityPage() {
   return (
-    <div className="content-stack">
-      <div className="content-panel">
-        <h1 className="hub-heading">Security policy</h1>
+    <div className="mk">
+      <DocOpening
+        actions={[['Report a weakness', '#-reporting-security-vulnerabilities'], ['Security guide', '/docs/security/']]}
+        title="Security policy"
+      >
         <p>
-          Follow the security policy for responsible disclosure and operator guidance.
+          How to report a weakness, and what the draft expects of people who run a node.
           Implementation guidance will evolve as the protocol matures.
         </p>
-        <div className="cta-row">
-          <a className="button secondary" href="/docs/security/">Security guide</a>
-        </div>
-      </div>
-      <div className="content-panel">
-        <h2>Security playbooks</h2>
-        <div className="table-list">
-          <div><span>Secure coding</span><div>Developer guardrails and best practices</div></div>
-          <div><span>Incident response</span><div>Containment and recovery playbooks</div></div>
-        </div>
-      </div>
-      <div className="content-panel">
+      </DocOpening>
+
+      <DocBody contents={documentHeadings('projects/loop-protocol/SECURITY.md')}>
         <MarkdownDoc filePath="projects/loop-protocol/SECURITY.md" />
-      </div>
+      </DocBody>
+
+      <ReadOn
+        links={[
+          ['Security guide', 'Keep a lab node safe.', '/docs/security/', 'ph-lock-key'],
+          ['Secure coding', 'Rules for writing LOOP services.', '/docs/secure-coding/', 'ph-code'],
+          ['Incident response', 'What to do when something goes wrong.', '/docs/incident-response/', 'ph-siren'],
+          ['Threat model', 'What could go wrong in a lab.', '/docs/threat-model/', 'ph-detective'],
+        ]}
+      />
     </div>
   )
 }

@@ -14,9 +14,9 @@ export default function LoopCoinPage() {
   return (
     <div className="mk">
       <PageOpening
-        actions={[['Read the draft rules', '/protocol/spec/'], ['Open the schema', '/library/schemas/loopcoin/']]}
-        alt="Model landscape with gold coins flying from a farm to a brewery."
-        picture="loopcoin"
+        actions={[['Read the draft rules', '/protocol/spec/#5-loopcoin-specification'], ['Open the schema', '/library/schemas/loopcoin/']]}
+        alt=""
+        card="loopcoin"
         status={<StatusLine tag="Design only">Lab-demo concept only. No public pilots or deployments yet.</StatusLine>}
         tagline="A draft local unit of account"
         title="LoopCoin"
@@ -62,9 +62,9 @@ export default function LoopCoinPage() {
       <Section title="Read on">
         <LinkRows
           links={[
-            ['LoopCost', 'Lab examples may reference the draft LoopCost formula when comparing scenario inputs.', '/platform/loopcost/', 'ph-calculator'],
+            ['LoopCost', 'Lab examples may reference the draft LoopCost formula when comparing scenario inputs.', '/platform/loopcost/', 'ph-path'],
             ['LoopSignal', 'How strongly a community wants a material to stay local.', '/platform/loopsignal/', 'ph-broadcast'],
-            ['Express interest', 'For possible future research updates.', '/interest/', 'ph-paper-plane-tilt'],
+            ['Express interest', 'For possible future research updates.', '/interest/', 'ph-hand-waving'],
           ]}
         />
       </Section>

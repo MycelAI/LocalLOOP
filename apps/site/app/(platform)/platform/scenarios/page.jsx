@@ -1,8 +1,10 @@
 // SPDX-FileCopyrightText: 2025-2026 Alphin Tom / Mycel UG (haftungsbeschränkt)
 // SPDX-License-Identifier: MIT
 
+import '../platform.css';
 import { ScenarioChart, chartTable, formatNumber } from '@/app/components/ScenarioChart';
-import { PageOpening } from '@/app/components/marketing/PageKit';
+import { ReadOn } from '@/app/components/docs/DocPage';
+import { More, PageOpening } from '@/app/components/marketing/PageKit';
 import { createMetadata } from '@/app/config/metadata';
 import data from '@/app/data/scenarios.json';
 
@@ -40,10 +42,21 @@ function Table({ head, rows, caption }) {
   );
 }
 
+const segmenter = new Intl.Segmenter('en', { granularity: 'sentence' });
+
+/** The finding word for word, one sentence per block. */
+function Finding({ id, text }) {
+  return (
+    <p className="scenario-finding" data-scenario-finding={id}>
+      {[...segmenter.segment(text)].map(({ segment, index }) => <span className="scenario-sentence" key={index}>{segment}</span>)}
+    </p>
+  );
+}
+
 // These stand next to the finding; the others are one click away.
 const SHOWN_LIMITS = 3;
 
-function Scenario({ scenario }) {
+function Scenario({ scenario, next }) {
   const { id, title, question, finding, chart, before_after: changes, assumptions, limits, regulation } = scenario;
   const table = chartTable(chart);
   const open = assumptions.filter((a) => a.no_source);
@@ -58,11 +71,10 @@ function Scenario({ scenario }) {
             <figcaption><strong>{chart.title}</strong> ({chart.unit})</figcaption>
             <ScenarioChart chart={chart} width={380} />
           </figure>
-          <details>
-            <summary>The numbers of the chart</summary>
+          <More title="The numbers of the chart">
             <Table head={table.head} rows={table.rows} caption={`Numbers of the chart: ${chart.title}`} />
             {table.note && <p className="text-soft">{table.note.label}: {formatNumber(table.note.value)} {chart.unit}</p>}
-          </details>
+          </More>
         </div>
         <div className="scenario-assumed">
           <h3>What we assumed</h3>
@@ -73,7 +85,7 @@ function Scenario({ scenario }) {
         </div>
         <div className="scenario-says">
           <h3>What the model suggests</h3>
-          <p className="scenario-finding" data-scenario-finding={id}>{finding}</p>
+          <Finding id={id} text={finding} />
 
           <h3>What this does not show</h3>
           <ul>{limits.slice(0, SHOWN_LIMITS).map((l) => <li key={l}>{l}</li>)}</ul>
@@ -93,20 +105,17 @@ function Scenario({ scenario }) {
       </div>
 
       <div className="scenario-more">
-        <details>
-          <summary>{limits.length - SHOWN_LIMITS} more limits of this model</summary>
+        <More title={`${limits.length - SHOWN_LIMITS} more limits of this model`}>
           <ul>{limits.slice(SHOWN_LIMITS).map((l) => <li key={l}>{l}</li>)}</ul>
-        </details>
-        <details>
-          <summary>All {assumptions.length} assumptions and the reason for each</summary>
+        </More>
+        <More title={`All ${assumptions.length} assumptions and the reason for each`}>
           <Table
             caption={`Assumptions: ${title}`}
             head={['Assumption', 'Value', 'Range tested', 'Why']}
             rows={assumptions.map((a) => [a.name, plain(a.value), range(a.range), a.why])}
           />
-        </details>
-        <details>
-          <summary>Rules that matter here ({regulation.length})</summary>
+        </More>
+        <More title={`Rules that matter here (${regulation.length})`}>
           <p>Context for the scenario, not legal advice and not a statement that LOOP meets these rules.</p>
           <ul>
             {regulation.map((r) => (
@@ -115,13 +124,17 @@ function Scenario({ scenario }) {
               </li>
             ))}
           </ul>
-        </details>
+        </More>
       </div>
 
       <p>
         <a href={`${SOURCE}/blob/main/simulations/scenarios/${id}/result.json`}>Full result</a>
         {' · '}
         <a href={`${SOURCE}/tree/main/simulations/scenarios/${id}`}>Model code</a>
+      </p>
+      <p className="scenario-next">
+        <span>Next: <a href={`#${next.id}`}>{next.title}</a></span>
+        <a href="#models">All five models</a>
       </p>
     </section>
   );
@@ -132,7 +145,7 @@ export default function ScenariosPage() {
   return (
     <div className="mk">
       <PageOpening
-        actions={[['Data sources', '#sources'], ['Model code', `${SOURCE}/tree/main/simulations`]]}
+        actions={[['Read the five models', `#${data.scenarios[0].id}`], ['Data sources', '#sources']]}
         alt="Model landscape: a tractor takes a load of spent grain from a Munich brewery to a farm."
         picture="scenarios"
         status={
@@ -143,7 +156,7 @@ export default function ScenariosPage() {
           </div>
         }
         tagline="Five questions, five models, open data"
-        title="Modelled scenarios"
+        title="Scenarios"
       >
         <p>
           Each one is about material that a city could keep in use. It starts from open data, states
@@ -151,13 +164,21 @@ export default function ScenariosPage() {
         </p>
       </PageOpening>
 
-      <nav aria-label="Scenarios on this page" className="mk-jump">
+      <nav aria-labelledby="models-title" className="mk-jump scenario-jump" id="models">
+        <h2 id="models-title">The five models</h2>
         <ol>
-          {data.scenarios.map((s) => <li key={s.id}><a href={`#${s.id}`}>{s.title}</a></li>)}
+          {data.scenarios.map((s) => (
+            <li key={s.id}>
+              <a href={`#${s.id}`}>{s.title}</a>
+              <p className="scenario-jump-question">{s.question}</p>
+            </li>
+          ))}
         </ol>
       </nav>
 
-      {data.scenarios.map((s) => <Scenario key={s.id} scenario={s} />)}
+      {data.scenarios.map((s, index) => (
+        <Scenario key={s.id} next={data.scenarios[index + 1] ?? { id: 'sources', title: 'Data sources' }} scenario={s} />
+      ))}
 
       <section className="content-panel scenario" id="sources" aria-labelledby="sources-title">
         <h2 id="sources-title">Data sources</h2>
@@ -185,6 +206,14 @@ export default function ScenariosPage() {
           <a href={`${SOURCE}/blob/main/protocol/docs/governance/scenario-claims.md`}>claim record</a>.
         </p>
       </section>
+
+      <ReadOn
+        links={[
+          ['DEMO City', 'A sample city, fed by our lab node.', '/platform/demo-city/', 'ph-map-pin'],
+          ['LoopCost', 'A draft formula: price, two signals and distance.', '/platform/loopcost/', 'ph-path'],
+          ['Claims policy', 'What the project may say about itself.', '/governance/claims-policy/', 'ph-check-circle'],
+        ]}
+      />
     </div>
   );
 }

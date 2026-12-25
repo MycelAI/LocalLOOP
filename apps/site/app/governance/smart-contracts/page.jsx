@@ -1,37 +1,40 @@
 // SPDX-FileCopyrightText: 2025-2026 Alphin Tom / Mycel UG (haftungsbeschränkt)
 // SPDX-License-Identifier: MIT
 
-import MarkdownDoc from '@/app/components/docs/MarkdownDoc'
-import { createMetadata } from '@/app/config/metadata'
+import { DocBody, DocOpening, ReadOn } from '@/app/components/docs/DocPage';
+import MarkdownDoc, { documentHeadings } from '@/app/components/docs/MarkdownDoc';
+import { StatusLine } from '@/app/components/marketing/PageKit';
+import { createMetadata } from '@/app/config/metadata';
 
 export const metadata = createMetadata({
-  title: 'Smart contracts RFC',
+  title: 'Smart contracts',
   description: 'Review the draft localLOOP RFC exploring optional smart-contract integration.',
   path: '/governance/smart-contracts',
 });
 
+const FILE = 'projects/loop-protocol/rfcs/0004-smart-contract-integration.md';
+
 export default function SmartContractsPage() {
   return (
-    <div className="content-stack">
-      <div className="content-panel">
-        <h1 className="hub-heading">Smart contract RFC</h1>
-        <p>
-          Draft RFC describing how smart contracts could automate settlement flows.
-        </p>
-        <div className="cta-row">
-          <a className="button secondary" href="/governance/">Back to governance</a>
-        </div>
-      </div>
-      <div className="content-panel">
-        <h2>Draft scope</h2>
-        <div className="table-list">
-          <div><span>Automation</span><div>Settlement and escrow flows</div></div>
-          <div><span>Interoperability</span><div>Optional integration points</div></div>
-        </div>
-      </div>
-      <div className="content-panel">
-        <MarkdownDoc filePath="projects/loop-protocol/rfcs/0004-smart-contract-integration.md" />
-      </div>
+    <div className="mk">
+      <DocOpening
+        actions={[['See all proposals', '/governance/rfcs/']]}
+        status={<StatusLine tag="Draft">The proposal itself is still to be written. No node operator has requested it, and nothing in the lab demo depends on it.</StatusLine>}
+        title="Smart contracts"
+      >
+        <p>RFC-0004 is a placeholder for the question whether smart contracts could settle transfers.</p>
+      </DocOpening>
+
+      <DocBody contents={documentHeadings(FILE)}>
+        <MarkdownDoc filePath={FILE} />
+      </DocBody>
+
+      <ReadOn
+        links={[
+          ['Proposals (RFCs)', 'How the protocol changes, in public.', '/governance/rfcs/', 'ph-notebook'],
+          ['Governance charter', 'Who decides on LOOP changes, and how.', '/governance/charter/', 'ph-scales'],
+        ]}
+      />
     </div>
   );
 }

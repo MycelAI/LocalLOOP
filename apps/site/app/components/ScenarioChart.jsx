@@ -13,6 +13,9 @@ const SOFT = 'var(--ink-soft)';
 const GRID = 'var(--chart-grid)';
 const number = new Intl.NumberFormat('en-GB', { maximumFractionDigits: 1 });
 export const formatNumber = (n) => number.format(n);
+// Names inside a sentence; abbreviations keep their capitals.
+const inSentence = (name) => name.replace(/^[A-Z](?=[a-z])/, (letter) => letter.toLowerCase());
+const xValue = (x, unit) => `${x} ${x === 1 ? unit.replace(/^(\w+)s\b.*/, '$1') : unit}`;
 
 /** Clean axis ticks from 0 to at least max. */
 function ticks(max) {
@@ -113,7 +116,7 @@ function StackedYears({ chart, label, width: W }) {
           const gap = after > 0 ? 2 : 0;
           return (
             <g key={row.year}>
-              <title>{`${row.year}: ${before.toLocaleString('en-GB')} ${series[0].toLowerCase()}; ${after.toLocaleString('en-GB')} ${series[1].toLowerCase()}`}</title>
+              <title>{`${row.year}: ${before.toLocaleString('en-GB')} ${inSentence(series[0])}; ${after.toLocaleString('en-GB')} ${inSentence(series[1])}`}</title>
               <rect x={x} width={width} y={y(before)} height={box.bottom - y(before)} fill={ACCENT} />
               {after > 0 && <rect x={x} width={width} y={y(before + after)} height={Math.max(1, y(before) - y(before + after) - gap)} fill={PALE} />}
               {i % 3 === 0 && <Text x={x + width / 2} y={box.bottom + 18} anchor="middle" size={12}>{row.year}</Text>}
@@ -159,7 +162,7 @@ function Line({ chart, label, labelled, width: W }) {
       <path d={path(rows.map((r) => [r.x, r.value]))} fill="none" stroke={ACCENT} strokeWidth="2" strokeLinejoin="round" strokeLinecap="round" />
       {rows.map((row) => (
         <g key={row.x}>
-          <title>{`${row.x} ${chart.xUnit}: ${formatNumber(row.value)} ${chart.unit}${row.low === undefined ? '' : ` (${formatNumber(row.low)} to ${formatNumber(row.high)})`}`}</title>
+          <title>{`${xValue(row.x, chart.xUnit)}: ${formatNumber(row.value)} ${chart.unit}${row.low === undefined ? '' : ` (${formatNumber(row.low)} to ${formatNumber(row.high)})`}`}</title>
           <circle cx={x(row.x)} cy={y(row.value)} r="12" fill="transparent" />
           <circle cx={x(row.x)} cy={y(row.value)} r="5" fill={ACCENT} stroke="#fff" strokeWidth="2" />
           {labelled.includes(row.x) && <PointLabel x={x(row.x)} y={y(row.value)} floor={box.bottom} isLast={row.x === last}>{formatNumber(row.value)}</PointLabel>}

@@ -1,0 +1,25 @@
+/*
+ * SPDX-FileCopyrightText: 2025-2026 Alphin Tom / Mycel UG (haftungsbeschränkt)
+ * SPDX-License-Identifier: MIT
+ */
+
+/* "What is LOOP?": spacing and widths inside its panels (site.css and marketing.css have the parts). */
+.mk--guide .doc-text > .content-panel:first-child { margin-top: 0; }
+.mk--guide .doc-text > .content-panel > h2:not(.hub-heading) { margin-bottom: var(--space-4); }
+
+.mk--guide .wil-panel > :first-child { margin-top: 0; }
+.mk--guide .wil-panel > :last-child { margin-bottom: 0; }
+
+/* As wide as the panel; the text in it keeps a length that reads well. */
+.mk--guide .wil-lead { max-width: none; }
+.mk--guide .wil-lead > span,
+.mk--guide .wil-timeline-note { max-width: 80ch; }
+
+.mk--guide .wil-caption { text-align: left; }
+.mk--guide .wil-rules li { align-items: center; }
+
+/* Beside the contents the table has less room than the window suggests. */
+.mk--guide .wil-table .wil-tag { white-space: normal; }
+@container (max-width: 800px) {
+  .mk--guide .wil-specs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}

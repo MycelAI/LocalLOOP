@@ -10,25 +10,26 @@ export const metadata = createMetadata({
   path: '/docs',
 });
 
+// In the order and with the names of the header menu (navigation.json).
 const GROUPS = [
-  ['For cities', 'No technical background needed.', [
+  ['For cities', 'Rules, costs and data protection.', [
     ['Regulatory alignment', 'EU product passports, batteries, packaging and waste shipments: what applies when.', '/docs/regulatory-alignment/', 'ph-scales'],
-    ['Implementation guide', 'A summary for decision-makers, then the full checklist for a node.', '/docs/implementation/', 'ph-gear'],
-    ['FAQ', 'Cost, GDPR, governance and timelines.', '/docs/faq/', 'ph-question'],
+    ['Implementation guide', 'A summary for decision-makers, then the full checklist for a node.', '/docs/implementation/#executive-summary-for-city-decision-makers', 'ph-hammer'],
+    ['FAQ', 'Cost, GDPR, governance and EU rules.', '/docs/faq/', 'ph-chat-circle-dots'],
+    ['DPIA lite', 'A first look at data protection in the lab demo.', '/docs/dpia-lite/', 'ph-identification-card'],
     ['Glossary', 'The words we use, explained.', '/docs/glossary/', 'ph-book-open-text'],
   ]],
   ['For developers', 'Run it, call it, connect it.', [
-    ['Lab demo', 'Run the smallest complete flow on your own machine.', '/docs/lab-demo/', 'ph-activity'],
-    ['API reference', 'Every endpoint of the public lab API.', '/docs/api/', 'ph-file-doc'],
-    ['Federation handshake', 'How two lab nodes introduce themselves.', '/docs/federation/', 'ph-shuffle'],
-    ['Metrics', 'Live counters of the lab node.', '/docs/metrics/', 'ph-gauge'],
-    ['Secure coding', 'Guardrails for building LOOP services.', '/docs/secure-coding/', 'ph-lock'],
+    ['Lab demo', 'Run the smallest complete flow on your own machine.', '/docs/lab-demo/', 'ph-flask'],
+    ['API docs', 'The endpoints of the protocol and of the lab API.', '/docs/api/', 'ph-plugs-connected'],
+    ['Federation handshake', 'How two lab nodes introduce themselves.', '/docs/federation/', 'ph-handshake'],
+    ['Metrics', 'Live counters of the lab node.', '/docs/metrics/', 'ph-chart-line-up'],
+    ['Secure coding', 'Rules for writing LOOP services.', '/docs/secure-coding/', 'ph-code'],
   ]],
   ['For operators', 'Keep a lab node safe.', [
-    ['Security guide', 'Operational security, step by step.', '/docs/security/', 'ph-shield-check'],
+    ['Security guide', 'What to secure on a node, from transport to backups.', '/docs/security/', 'ph-lock-key'],
     ['Incident response', 'Containment, recovery and the review afterwards.', '/docs/incident-response/', 'ph-siren'],
-    ['Threat model', 'What could go wrong in a lab environment (STRIDE-lite).', '/docs/threat-model/', 'ph-warning-circle'],
-    ['DPIA lite', 'Baseline data protection assessment for lab demos.', '/docs/dpia-lite/', 'ph-clipboard-text'],
+    ['Threat model', 'What could go wrong in a lab environment.', '/docs/threat-model/', 'ph-detective'],
     ['Licences', 'Terms for code, specification and brand assets.', '/docs/licenses/', 'ph-scroll'],
   ]],
 ];
@@ -44,7 +45,7 @@ export default function DocsPage() {
         tagline="Guides for cities, developers and operators"
         title="Documentation"
       >
-        <p>Pick the group that fits you. Each guide says what works in the lab today and what does not.</p>
+        <p>Pick the group that fits you. The guides are drafts for lab setups.</p>
       </PageOpening>
 
       {GROUPS.map(([title, intro, links]) => (

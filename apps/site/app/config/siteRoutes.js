@@ -2,33 +2,26 @@
 // SPDX-License-Identifier: MIT
 
 /**
- * Single source of truth for site navigation and canonical routes.
+ * Navigation and canonical routes.
  *
- * The nav data itself (sections/items/descriptions) lives in
- * public/assets/navigation.json rather than inline here, because it has two
- * independent consumers that can't share a JS import: this file (bundled at
- * build time for SiteHeader.jsx / sitemap generation) and
- * public/assets/js/site-header.js (a vanilla script with no bundler, used by
- * the static protocol-mirror page, which fetches it at runtime). Keeping one
- * JSON file as the source for both avoids hand-syncing two copies of the nav
- * — which had already silently drifted (stale hrefs, missing items) before
- * this was unified.
+ * The names, order and descriptions of the pages live in
+ * public/assets/navigation.json, the only list of pages. It is a JSON file
+ * because it has readers with and without a bundler: this file (header menu in
+ * SiteHeader.jsx, sitemap), sections.js (the tabs above each page) and
+ * public/assets/js/site-header.js (the header of the static protocol-mirror
+ * page, which fetches it at runtime).
  */
 
 const BASE = 'https://loop.urbnia.com';
 import { schemas } from './schemas.js';
 import { examples } from './examples.js';
+import { rfcs } from './rfcs.js';
 import navigationSectionsData from '../../public/assets/navigation.json' with { type: 'json' };
 
 export const nonCanonicalAliases = ['/engage', '/contribute/CODE_OF_CONDUCT.md'];
 
-const documentationRoutes = [
-  '/docs/threat-model',
-  '/docs/dpia-lite',
-  '/docs/licenses',
-  '/impressum',
-  '/privacy',
-];
+// Pages that are not in the menu.
+const legalRoutes = ['/impressum', '/privacy'];
 
 export const navigationSections = navigationSectionsData;
 
@@ -46,9 +39,10 @@ export function getCanonicalPaths() {
       }
     }
   }
-  for (const path of documentationRoutes) paths.add(path);
+  for (const path of legalRoutes) paths.add(path);
   for (const { slug } of schemas) paths.add(`/library/schemas/${slug}`);
   for (const { slug } of examples) paths.add(`/library/examples/${slug}`);
+  for (const { slug } of rfcs) if (slug) paths.add(`/governance/rfcs/${slug}`);
   for (const path of nonCanonicalAliases) paths.delete(path);
   return [...paths].sort((a, b) => a.localeCompare(b));
 }

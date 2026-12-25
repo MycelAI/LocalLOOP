@@ -20,9 +20,26 @@ export default function MermaidBlocks() {
     // diagram is about to scroll into view, not on page load.
     const loadMermaid = () => {
       mermaidPromise ??= import('mermaid').then(({ default: mermaid }) => {
+        // Mermaid calculates with its colours and measures with its font, so it needs their values and not var().
+        const style = getComputedStyle(document.documentElement)
+        const token = (name) => style.getPropertyValue(`--${name}`).trim()
         // Mermaid 12 re-lays out and recolours diagrams by default; pin the
         // dagre layout and classic look so mirrored diagrams render as before.
-        mermaid.initialize({ startOnLoad: false, theme: 'neutral', layout: 'dagre', look: 'classic' })
+        mermaid.initialize({
+          startOnLoad: false,
+          layout: 'dagre',
+          look: 'classic',
+          theme: 'base',
+          themeVariables: {
+            fontFamily: token('font-sans'),
+            background: token('surface'),
+            primaryColor: token('mist'),
+            primaryTextColor: token('ink'),
+            primaryBorderColor: token('accent-2'),
+            lineColor: token('ink-soft'),
+            edgeLabelBackground: token('surface'),
+          },
+        })
         return mermaid
       })
       return mermaidPromise

@@ -1,8 +1,9 @@
 // SPDX-FileCopyrightText: 2025-2026 Alphin Tom / Mycel UG (haftungsbeschränkt)
 // SPDX-License-Identifier: MIT
 
-import MarkdownDoc from '@/app/components/docs/MarkdownDoc'
-import { createMetadata } from '@/app/config/metadata'
+import { DocBody, DocOpening, ReadOn } from '@/app/components/docs/DocPage';
+import MarkdownDoc, { documentHeadings } from '@/app/components/docs/MarkdownDoc';
+import { createMetadata } from '@/app/config/metadata';
 
 export const metadata = createMetadata({
   title: 'RFC template',
@@ -10,29 +11,28 @@ export const metadata = createMetadata({
   path: '/governance/template',
 });
 
+const FILE = 'projects/loop-protocol/rfcs/0000-template.md';
+
 export default function RfcTemplatePage() {
   return (
-    <div className="content-stack">
-      <div className="content-panel">
-        <h1 className="hub-heading">RFC template</h1>
-        <p>
-          Use the template to structure proposals consistently across the protocol.
-        </p>
-        <div className="cta-row">
-          <a className="button secondary" href="/governance/">Back to governance</a>
-        </div>
-      </div>
-      <div className="content-panel">
-        <h2>Template sections</h2>
-        <div className="table-list">
-          <div><span>Summary</span><div>What changes and why</div></div>
-          <div><span>Specification</span><div>API and schema updates</div></div>
-          <div><span>Rollout</span><div>Migration and compatibility notes</div></div>
-        </div>
-      </div>
-      <div className="content-panel">
-        <MarkdownDoc filePath="projects/loop-protocol/rfcs/0000-template.md" />
-      </div>
+    <div className="mk">
+      <DocOpening
+        actions={[['Download the template', `/${FILE}`, { download: true }], ['How proposals work', '/governance/rfcs/']]}
+        title="RFC template"
+      >
+        <p>The form for a new proposal. Copy it, fill in every section and open a pull request.</p>
+      </DocOpening>
+
+      <DocBody contents={documentHeadings(FILE)}>
+        <MarkdownDoc filePath={FILE} />
+      </DocBody>
+
+      <ReadOn
+        links={[
+          ['Proposals (RFCs)', 'How the protocol changes, in public.', '/governance/rfcs/', 'ph-notebook'],
+          ['Contribute', 'Report, suggest or send a fix.', '/contribute/', 'ph-git-pull-request'],
+        ]}
+      />
     </div>
   );
 }

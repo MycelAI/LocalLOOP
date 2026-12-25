@@ -17,7 +17,9 @@ test.describe('scenarios page without JavaScript', () => {
 
     expect(data.scenarios).toHaveLength(5);
     for (const { id, title, finding, limits, assumptions, before_after: changes } of data.scenarios) {
-      await expect(page.locator(`[data-scenario-finding="${id}"]`)).toHaveText(finding);
+      const shown = page.locator(`[data-scenario-finding="${id}"]`);
+      expect(await shown.textContent()).toBe(finding);
+      expect(await shown.locator('.scenario-sentence').count()).toBeGreaterThan(1);
       const section = page.locator(`#${id}`);
       await expect(section).toContainText(limits[0]);
       const open = assumptions.filter((a: { no_source: boolean }) => a.no_source);

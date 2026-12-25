@@ -45,7 +45,7 @@ It does three things:
 | **Library** | `/library` | Schemas and payload examples |
 | **Docs** | `/docs` | Implementation and reference guides |
 | **Governance** | `/governance` | Charter, claims policy, RFC guide and template, RFCs |
-| **Engage** | `/interest` | Expression of interest form |
+| **Take part** | `/interest` | Form to express interest |
 
 ---
 

@@ -16,9 +16,9 @@ export default function MaterialDNAPage() {
   return (
     <div className="mk">
       <PageOpening
-        actions={[['Open the schema', '/library/schemas/material-dna/'], ['See records in the lab demo', '/platform/demo-city/']]}
-        alt="Model of a Munich brewery with a crate of spent grain above it, marked by two rings."
-        picture="materialdna"
+        actions={[['See records in the lab demo', '/platform/demo-city/#records'], ['Open the schema', '/library/schemas/material-dna/']]}
+        alt="Model of an orange crate full of plastic bottles, with a large label beside it."
+        card="materialdna"
         status={<StatusLine tag="In the lab demo" tone="live">The lab demo registers, lists and offers MaterialDNA records.</StatusLine>}
         tagline="An ID card for a batch of material"
         title="MaterialDNA"
@@ -76,9 +76,9 @@ export default function MaterialDNAPage() {
       <Section title="Read on">
         <LinkRows
           links={[
-            ['ProductDNA', 'The same idea for finished products.', '/platform/productdna/', 'ph-cube'],
-            ['Implementation guide', 'What a node needs to register material.', '/docs/implementation/', 'ph-gear'],
-            ['Express interest', 'Tell us which fields your city would need.', '/interest/', 'ph-paper-plane-tilt'],
+            ['ProductDNA', 'The same idea for finished products.', '/platform/productdna/', 'ph-package'],
+            ['Implementation guide', 'What a node needs to register material.', '/docs/implementation/', 'ph-hammer'],
+            ['Express interest', 'Tell us which fields your city would need.', '/interest/', 'ph-hand-waving'],
           ]}
         />
       </Section>
