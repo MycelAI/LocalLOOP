@@ -187,20 +187,23 @@ export function HeroStage() {
       engine.step = step;
       engine.sync(step === null ? time() : CHAPTERS[step].start);
     };
-    // The step whose text is in the middle of the screen, or none.
+    // The last step whose number is above the reading line at 66 % of the
+    // screen, or none. The line beside the steps (marketing.css) ends there too.
     const steps = [...(story?.querySelectorAll('[data-story-step]') ?? [])];
-    const inMiddle = new Set();
+    const reached = new Set();
+    let current = -1;
     const reader = new IntersectionObserver((entries) => {
-      for (const { target, isIntersecting } of entries) inMiddle[isIntersecting ? 'add' : 'delete'](target);
-      const current = steps.findLastIndex((step) => inMiddle.has(step));
-      for (const [index, step] of steps.entries()) step.classList.toggle('is-current', index === current);
+      for (const { target, isIntersecting } of entries) reached[isIntersecting ? 'add' : 'delete'](target.closest('[data-story-step]'));
+      current = steps.findLastIndex((step) => reached.has(step));
+      for (const [index, step] of steps.entries()) {
+        step.classList.toggle('is-read', index < current);
+        step.classList.toggle('is-current', index === current);
+      }
       if (current >= 0 && follows()) engine.show(current);
-      else if (current < 0 && steps[0].getBoundingClientRect().top > 0) engine.show(null);
-    }, { rootMargin: '-50% 0px -49% 0px' });
-    for (const step of steps) reader.observe(step);
-    const onWide = () => {
-      if (!follows()) engine.show(null);
-    };
+      else if (current < 0) engine.show(null);
+    }, { rootMargin: '100000px 0px -34% 0px' });
+    for (const step of steps) reader.observe(step.querySelector('.story-step-number'));
+    const onWide = () => engine.show(follows() && current >= 0 ? current : null);
     wide.addEventListener('change', onWide);
     query.addEventListener('change', onWide);
 
