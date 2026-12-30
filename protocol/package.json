@@ -29,7 +29,7 @@
     "test": "npm run validate:schemas && npm run check:schemas-readme && npm run check:markers"
   },
   "devDependencies": {
-    "ajv": "^8.20.0",
+    "ajv": "^8.21.0",
     "ajv-formats": "^3.0.1"
   },
   "overrides": {
